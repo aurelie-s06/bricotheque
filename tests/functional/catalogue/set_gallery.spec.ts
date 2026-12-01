@@ -64,10 +64,13 @@ test.group('Set pictures from Brickset', (group) => {
     assert.deepEqual(api.imageCalls, [FALCON_BRICKSET_ID])
   })
 
-  test('the page shows the thumbnails and the credit', async ({ client }) => {
+  test('the page shows the arrows, the counter, the thumbnails and the credit', async ({ client }) => {
     await db.from('sets').where('set_num', '75192-1').update({ additional_image_count: 2 })
     const response = await client.get(FALCON_PAGE)
     response.assertTextIncludes('Afficher la photo 2 sur 3')
+    response.assertTextIncludes('aria-label="Photo précédente"')
+    response.assertTextIncludes('aria-label="Photo suivante"')
+    response.assertTextIncludes('Photo 1 sur 3')
     response.assertTextIncludes('Photos supplémentaires : Brickset')
   })
 
