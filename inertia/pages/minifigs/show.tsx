@@ -86,7 +86,9 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
         </div>
 
         <div className="set-detail__info">
-          <p className="set-card__number">{t('minifig.number', { figNum: minifig.figNum })}</p>
+          <p className="number-brick number-brick--red">
+            {t('minifig.number', { figNum: minifig.figNum })}
+          </p>
           <h1>{minifig.name}</h1>
           <CollectionButtons
             kind="minifigs"
@@ -143,7 +145,7 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
       <hr className="section-divider studs studs--muted" />
 
       <section aria-labelledby="sets-title">
-        <h2 id="sets-title" className="year-heading">
+        <h2 id="sets-title" className="year-heading brick-title">
           {t('minifig.setsTitle', { count: formatNumber(sets.length) })}
         </h2>
         {sets.length ? (
@@ -159,7 +161,6 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
                     />
                   </div>
                   <div className="set-card__body">
-                    <p className="set-card__number">{displaySetNum(set.setNum)}</p>
                     <h3 className="set-card__title">
                       <Link href={set.url} className="set-card__link">
                         {set.name}
@@ -167,6 +168,7 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
                     </h3>
                     <p className="set-card__meta">
                       {[
+                        displaySetNum(set.setNum),
                         set.year,
                         set.quantity ? t('minifig.quantity', { count: set.quantity }) : null,
                       ]

@@ -94,19 +94,35 @@ export default function CollectionButtons({
   const wanted = ids ? (kind === 'sets' ? ids.wantedSets : ids.wantedMinifigs).includes(id) : false
   const ownedSnap = useSnap(owned)
   const wantedSnap = useSnap(wanted)
+  // On the cards (small size), "Je l'ai" and "Je le veux" are their icon
+  // alone: the text stays for screen readers and as a tooltip
+  const iconOnly = size === 'sm'
+  const label = (text: string) => (
+    <span className={iconOnly ? 'visually-hidden' : undefined}>{text}</span>
+  )
+  const ownTitle = iconOnly ? t('collection.own') : undefined
+  const wantTitle = iconOnly ? t('collection.want') : undefined
 
   if (!ids) {
     const login = `/connexion?retour=${encodeURIComponent(url)}`
     return (
       <div className={className}>
         {/* Links to a members-only action: marked with a lock (Opquast rule 143) */}
-        <a href={login} className="collection-button" title={t('collection.loginToUse')}>
-          <Check size={16} aria-hidden="true" /> {t('collection.own')}
+        <a
+          href={login}
+          className="collection-button collection-button--own"
+          title={t('collection.loginToUse')}
+        >
+          <Check size={16} aria-hidden="true" /> {label(t('collection.own'))}
           <Lock size={12} aria-hidden="true" className="collection-button__lock" />
           <span className="visually-hidden"> ({t('collection.loginRequired')})</span>
         </a>
-        <a href={login} className="collection-button" title={t('collection.loginToUse')}>
-          <Heart size={16} aria-hidden="true" /> {t('collection.want')}
+        <a
+          href={login}
+          className="collection-button collection-button--want"
+          title={t('collection.loginToUse')}
+        >
+          <Heart size={16} aria-hidden="true" /> {label(t('collection.want'))}
           <Lock size={12} aria-hidden="true" className="collection-button__lock" />
           <span className="visually-hidden"> ({t('collection.loginRequired')})</span>
         </a>
@@ -141,8 +157,9 @@ export default function CollectionButtons({
             className={`collection-button collection-button--own${ownedSnap ? ' collection-button--snap' : ''}`}
             aria-pressed={owned}
             disabled={busy}
+            title={ownTitle}
           >
-            <Check size={16} aria-hidden="true" /> {t('collection.own')}
+            <Check size={16} aria-hidden="true" /> {label(t('collection.own'))}
             <span className="visually-hidden"> {t('collection.ownLabel', { name })}</span>
           </button>
         )}
@@ -158,9 +175,10 @@ export default function CollectionButtons({
             className={`collection-button collection-button--want${wantedSnap ? ' collection-button--snap' : ''}`}
             aria-pressed={wanted}
             disabled={busy}
+            title={wantTitle}
           >
             <Heart size={16} aria-hidden="true" fill={wanted ? 'currentColor' : 'none'} />{' '}
-            {t('collection.want')}
+            {label(t('collection.want'))}
             <span className="visually-hidden"> {t('collection.wantLabel', { name })}</span>
           </button>
         )}

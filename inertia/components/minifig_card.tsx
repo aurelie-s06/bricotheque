@@ -22,7 +22,9 @@ export default function MinifigCard({
 }) {
   const { t, tc } = useI18n()
   const Heading = `h${headingLevel}` as const
+  // Grey line under the name: number · year · pieces
   const meta = [
+    minifig.figNum,
     minifig.yearFirst,
     minifig.numParts > 0 ? tc('count.pieces', minifig.numParts) : null,
   ].filter(Boolean)
@@ -38,7 +40,6 @@ export default function MinifigCard({
         />
       </div>
       <div className="set-card__body">
-        <p className="set-card__number">{minifig.figNum}</p>
         <Heading className="set-card__title">
           <Link href={minifig.url} className="set-card__link">
             {minifig.name}
@@ -46,8 +47,9 @@ export default function MinifigCard({
         </Heading>
         <p className="set-card__meta">{meta.join(' · ')}</p>
         {entry && <p className="set-card__entry">{tc('collection.copies', entry.quantity)}</p>}
+        {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
-          <div className="set-card__actions">
+          <div className="set-card__quick">
             <CollectionButtons
               kind="minifigs"
               id={minifig.id}

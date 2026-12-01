@@ -153,12 +153,12 @@ export default function DashboardPage(props: Props) {
                     tc('collection.copies', figures.setCopies),
                   ],
                   [
-                    'red',
+                    'white',
                     t('dashboard.minifigs'),
                     figures.minifigs,
                     tc('collection.copies', figures.minifigCopies),
                   ],
-                  ['blue', t('dashboard.pieces'), figures.pieces, t('dashboard.piecesHint')],
+                  ['white', t('dashboard.pieces'), figures.pieces, t('dashboard.piecesHint')],
                 ] as const
               ).map(([color, label, value, hint]) => (
                 <div key={label} className={`baseplate__brick baseplate__brick--${color}`}>

@@ -29,9 +29,12 @@ export default function SetCard({
 }) {
   const { t, tc, formatSetPrice } = useI18n()
   const Heading = `h${headingLevel}` as const
-  const meta = [set.year, set.numParts > 0 ? tc('count.pieces', set.numParts) : null].filter(
-    Boolean
-  )
+  // Grey line under the name: number · year · pieces
+  const meta = [
+    displaySetNum(set.setNum),
+    set.year,
+    set.numParts > 0 ? tc('count.pieces', set.numParts) : null,
+  ].filter(Boolean)
 
   return (
     <article className="set-card">
@@ -44,7 +47,6 @@ export default function SetCard({
         />
       </div>
       <div className="set-card__body">
-        <p className="set-card__number">{displaySetNum(set.setNum)}</p>
         <Heading className="set-card__title">
           <Link href={set.url} className="set-card__link">
             {set.name}
@@ -58,18 +60,22 @@ export default function SetCard({
             {entry.condition && ` · ${t(`condition.${entry.condition}` as 'condition.built')}`}
           </p>
         )}
+        {/* Bottom of the card: the status on the left, the price on the right */}
         <div className="set-card__footer">
           <StatusBadge status={set.availabilityStatus} />
-          {formatSetPrice(set) && <span className="set-card__price">{formatSetPrice(set)}</span>}
+          {formatSetPrice(set) && <p className="set-card__price">{formatSetPrice(set)}</p>}
         </div>
+        {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
-          <CollectionButtons
-            kind="sets"
-            id={set.id}
-            name={`${displaySetNum(set.setNum)} ${set.name}`}
-            reload={reload}
-            showAcquire={showAcquire}
-          />
+          <div className="set-card__quick">
+            <CollectionButtons
+              kind="sets"
+              id={set.id}
+              name={`${displaySetNum(set.setNum)} ${set.name}`}
+              reload={reload}
+              showAcquire={showAcquire}
+            />
+          </div>
         )}
       </div>
     </article>

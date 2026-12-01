@@ -200,7 +200,7 @@ export default function SetShow({
         <div className="set-detail__info set-panel">
           <header className="set-panel__head">
             <div className="set-panel__meta">
-              <p className="set-card__number">
+              <p className="number-brick">
                 {t('set.number', { setNum: displaySetNum(set.setNum) })}
               </p>
               <StatusBadge status={set.availabilityStatus} />
@@ -269,13 +269,15 @@ export default function SetShow({
       <hr className="section-divider studs studs--muted" />
 
       <section aria-labelledby="description-title" className="prose">
-        <h2 id="description-title">{t('set.description')}</h2>
+        <h2 id="description-title" className="brick-title">
+          {t('set.description')}
+        </h2>
         <Description set={set} fallback={fallbackDescription} />
       </section>
 
       {set.minifigs && set.minifigs.length > 0 && (
         <section aria-labelledby="minifigs-title" className="set-minifigs">
-          <h2 id="minifigs-title">
+          <h2 id="minifigs-title" className="brick-title brick-title--red">
             {t('set.minifigsTitle', { count: formatNumber(set.numMinifigs) })}
           </h2>
           <ul className="minifig-grid">
