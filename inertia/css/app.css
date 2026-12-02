@@ -816,8 +816,7 @@ a:hover {
 .brick,
 .set-card,
 .minifig-card,
-.set-detail__media,
-.baseplate__brick {
+.set-detail__media {
   --brick-color: var(--surface);
   --brick-border: var(--line);
 }
@@ -832,9 +831,7 @@ a:hover {
 }
 
 .brick::before,
-.brick::after,
-.baseplate__brick::before,
-.baseplate__brick::after {
+.brick::after {
   content: '';
   position: absolute;
   top: -10px;
@@ -849,13 +846,11 @@ a:hover {
   pointer-events: none;
 }
 
-.brick::before,
-.baseplate__brick::before {
+.brick::before {
   left: 18%;
 }
 
-.brick::after,
-.baseplate__brick::after {
+.brick::after {
   right: 18%;
 }
 
@@ -2925,149 +2920,151 @@ input[type='number'].input::-webkit-outer-spin-button {
   width: auto;
 }
 
-/* The figures of the collection: bricks laid on the page, the first one
-   yellow, the others white (no plate under them any more) */
-.baseplate {
+/* ---------- Dashboard: a wall of bricks of different lengths, so that the
+   joints never line up ---------- */
+.brick-wall {
   display: grid;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-top: 10px;
 }
 
-.baseplate__bricks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+.brick-wall__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 6px;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.baseplate__brick {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  margin-top: 10px;
-  padding: var(--space-2);
-  color: var(--ink);
-  background: var(--brick-color);
-  border: 1px solid var(--brick-border);
-  border-radius: 8px;
+.brick-wall__row > * {
+  flex: 3 1 220px;
+  display: flex;
+  min-width: 0;
 }
 
-.baseplate__brick--yellow {
+.brick-wall__row > :nth-child(3n + 2) {
+  flex-grow: 5;
+}
+
+.brick-wall__row > :nth-child(4n + 3) {
+  flex-grow: 2;
+}
+
+.brick-wall__figures > .brick {
+  --brick-border: var(--brick-color);
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 0;
+  padding: var(--space-3);
+  color: #ffffff;
+}
+
+.brick-wall__figures > :nth-child(1) {
   --brick-color: var(--brick-yellow);
-  --brick-border: var(--brick-yellow);
+  flex-grow: 4;
+  color: var(--ink);
 }
 
-.baseplate__label {
-  margin: 0;
+.brick-wall__figures > :nth-child(2) {
+  --brick-color: var(--brick-red);
+  flex-grow: 3;
+}
+
+.brick-wall__figures > :nth-child(3) {
+  --brick-color: var(--brick-blue);
+  flex-grow: 5;
+}
+
+.brick-wall__figures dt {
   font-weight: 700;
-  font-size: 0.9375rem;
 }
 
-.baseplate__value {
+.brick-wall__figures dd {
   margin: 0;
+  font-size: 0.875rem;
+}
+
+.brick-wall__figures .brick-wall__value {
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
-.baseplate__hint {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
+/* phone: two bricks a row */
+@media (max-width: 599px) {
+  .brick-wall__row > * {
+    flex-basis: 120px;
+  }
+
+  .brick-wall__figures > .brick {
+    padding: var(--space-2);
+  }
+
+  .brick-wall__figures > :nth-child(3) {
+    flex-basis: 100%;
+  }
+
+  .brick-wall__figures .brick-wall__value {
+    font-size: 2rem;
+  }
+
+  .brick-wall .theme-wall__brick {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  .brick-wall .theme-wall__name {
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+  }
 }
 
-.baseplate__brick--yellow .baseplate__hint {
+/* colours of the theme bricks: green first, under the yellow one */
+.brick-wall__row > li:nth-child(4n + 1) .theme-wall__brick {
+  --brick-color: var(--brick-green);
+  --brick-border: var(--brick-green);
+}
+
+.brick-wall__row > li:nth-child(4n + 2) .theme-wall__brick {
+  --brick-color: var(--brick-yellow);
+  --brick-border: var(--brick-yellow);
   color: var(--ink);
 }
 
-.baseplate__brick--wide {
-  gap: var(--space-1);
+.brick-wall__row > li:nth-child(4n + 3) .theme-wall__brick {
+  --brick-color: var(--brick-red);
+  --brick-border: var(--brick-red);
 }
 
-.baseplate__theme {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px var(--space-2);
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.baseplate__theme-value {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.baseplate .baseplate__bar {
-  background: var(--brick-green);
-}
-
-/* a phone: sets and minifigs side by side, a little more compact */
-@media (max-width: 599px) {
-  .baseplate__bricks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* the third brick takes the whole width: never a lonely brick */
-  .baseplate__bricks > .baseplate__brick:nth-child(3) {
-    grid-column: 1 / -1;
-  }
-
-  .baseplate__value {
-    font-size: 1.75rem;
-  }
-}
-
-.completion {
-  display: grid;
-  gap: var(--space-2);
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.completion__row {
-  display: grid;
-  gap: 6px;
-}
-
-.completion__text {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px var(--space-1);
-  font-size: 0.9375rem;
-}
-
-.completion__name {
-  font-weight: 600;
-}
-
-.completion__value {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.completion__track {
+.brick-wall__track {
   display: block;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line);
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.28);
 }
 
-.completion__bar {
+.brick-wall__track > span {
   display: block;
   height: 100%;
-  border-radius: 5px;
-  background: var(--ink-muted);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.brick-wall__row > li:nth-child(4n + 2) .brick-wall__track {
+  background: rgb(0 0 0 / 0.16);
+}
+
+.brick-wall__row > li:nth-child(4n + 2) .brick-wall__track > span {
+  background: var(--ink);
+}
+
+.brick-wall .completion__more[open] summary {
+  margin-bottom: var(--space-3);
 }
 
 .completion__more {
@@ -3608,6 +3605,10 @@ textarea.field__input {
   .dashboard-grid {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  .dashboard-grid--three {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 }
 

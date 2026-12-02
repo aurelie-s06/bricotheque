@@ -35,34 +35,33 @@ type Props = InertiaProps<{
 
 type Completion = { name: string; url: string; owned: number; total: number; percent: number }
 
-/** Themes shown before the "show the others" disclosure */
-const COMPLETION_SHOWN = 6
+/** Themes of the wall before the "show the others" disclosure */
+const THEMES_SHOWN = 9
 
-/** One theme: "Harry Potter · 18 sets out of 140 (12 %)" and a progress bar */
-function CompletionRow({ row }: { row: Completion }) {
+/** One brick per theme: name, "18 sur 140 · 12 %" and a progress bar */
+function ThemeBricks({ rows }: { rows: Completion[] }) {
   const { t, formatNumber } = useI18n()
   return (
-    <li className="completion__row">
-      <div className="completion__text">
-        <Link href={row.url} className="completion__name">
-          {row.name}
-        </Link>
-        <span className="completion__value">
-          {t('completion.value', {
-            owned: formatNumber(row.owned),
-            total: formatNumber(row.total),
-            // A few sets out of a big theme: "< 1 %" rather than a misleading "0 %"
-            percent: row.percent === 0 && row.owned > 0 ? '<\u00a01' : row.percent,
-          })}
-        </span>
-      </div>
-      <span className="completion__track" aria-hidden="true">
-        <span
-          className="completion__bar"
-          style={{ width: `${row.owned > 0 ? Math.max(2, row.percent) : 0}%` }}
-        />
-      </span>
-    </li>
+    <ul className="brick-wall__row">
+      {rows.map((row) => (
+        <li key={row.url}>
+          <Link href={row.url} className="brick theme-wall__brick">
+            <span className="theme-wall__name">{row.name}</span>
+            <span className="theme-wall__count">
+              {t('completion.value', {
+                owned: formatNumber(row.owned),
+                total: formatNumber(row.total),
+                // A few sets out of a big theme: "< 1 %" rather than a misleading "0 %"
+                percent: row.percent === 0 && row.owned > 0 ? '<\u00a01' : row.percent,
+              })}
+            </span>
+            <span className="brick-wall__track" aria-hidden="true">
+              <span style={{ width: `${row.owned > 0 ? Math.max(2, row.percent) : 0}%` }} />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -102,7 +101,6 @@ function SetList({
 export default function DashboardPage(props: Props) {
   const {
     figures,
-    byTheme,
     completion,
     byDecade,
     biggest,
@@ -139,102 +137,52 @@ export default function DashboardPage(props: Props) {
         </div>
       ) : (
         <>
-          <section className="baseplate" aria-labelledby="figures-title">
+          {/* The wall: the figures on top, then one brick per theme */}
+          <section className="brick-wall" aria-labelledby="figures-title">
             <h2 id="figures-title" className="visually-hidden">
               {t('dashboard.figures')}
             </h2>
-            <dl className="baseplate__bricks">
-              {(
-                [
-                  [
-                    'yellow',
-                    t('dashboard.sets'),
-                    figures.sets,
-                    tc('collection.copies', figures.setCopies),
-                  ],
-                  [
-                    'white',
-                    t('dashboard.minifigs'),
-                    figures.minifigs,
-                    tc('collection.copies', figures.minifigCopies),
-                  ],
-                  ['white', t('dashboard.pieces'), figures.pieces, t('dashboard.piecesHint')],
-                ] as const
-              ).map(([color, label, value, hint]) => (
-                <div key={label} className={`baseplate__brick baseplate__brick--${color}`}>
-                  <dt className="baseplate__label">{label}</dt>
-                  <dd className="baseplate__value">{formatNumber(value)}</dd>
-                  <dd className="baseplate__hint">{hint}</dd>
+            <dl className="brick-wall__row brick-wall__figures">
+              {[
+                {
+                  label: t('dashboard.sets'),
+                  value: figures.sets,
+                  hint: tc('collection.copies', figures.setCopies),
+                },
+                {
+                  label: t('dashboard.minifigs'),
+                  value: figures.minifigs,
+                  hint: tc('collection.copies', figures.minifigCopies),
+                },
+                {
+                  label: t('dashboard.pieces'),
+                  value: figures.pieces,
+                  hint: t('dashboard.piecesHint'),
+                },
+              ].map(({ label, value, hint }) => (
+                <div key={label} className="brick">
+                  <dt>{label}</dt>
+                  <dd className="brick-wall__value">{formatNumber(value)}</dd>
+                  <dd>{hint}</dd>
                 </div>
               ))}
             </dl>
             {completion.length > 0 && (
-              <div className="baseplate__brick baseplate__brick--wide">
-                <p className="baseplate__label">{t('dashboard.mainTheme')}</p>
-                <p className="baseplate__theme">
-                  <Link href={completion[0].url}>{completion[0].name}</Link>{' '}
-                  <span className="baseplate__theme-value">
-                    {t('completion.value', {
-                      owned: formatNumber(completion[0].owned),
-                      total: formatNumber(completion[0].total),
-                      percent:
-                        completion[0].percent === 0 && completion[0].owned > 0
-                          ? '<\u00a01'
-                          : completion[0].percent,
-                    })}
-                  </span>
-                </p>
-                <span className="completion__track" aria-hidden="true">
-                  <span
-                    className="completion__bar baseplate__bar"
-                    style={{ width: `${Math.max(2, completion[0].percent)}%` }}
-                  />
-                </span>
-              </div>
+              <>
+                <h2 className="visually-hidden">{t('completion.title')}</h2>
+                <ThemeBricks rows={completion.slice(0, THEMES_SHOWN)} />
+                {completion.length > THEMES_SHOWN && (
+                  <details className="completion__more">
+                    <summary>{tc('completion.others', completion.length - THEMES_SHOWN)}</summary>
+                    <ThemeBricks rows={completion.slice(THEMES_SHOWN)} />
+                  </details>
+                )}
+                <p className="field__hint">{t('completion.hint')}</p>
+              </>
             )}
           </section>
 
-          <div className="dashboard-grid">
-            {byTheme.length > 0 && (
-              <section className="card dashboard-card" aria-labelledby="themes-title">
-                <h2 id="themes-title">{t('dashboard.byTheme')}</h2>
-                <BrickChart
-                  caption={t('dashboard.byThemeCaption')}
-                  labelHeader={t('dashboard.theme')}
-                  valueHeader={t('dashboard.setCount')}
-                  rows={byTheme.map((row) => ({
-                    label: row.name || t('dashboard.others'),
-                    url: row.url,
-                    value: row.count,
-                  }))}
-                />
-              </section>
-            )}
-
-            {completion.length > 0 && (
-              <section className="card dashboard-card" aria-labelledby="completion-title">
-                <h2 id="completion-title">{t('completion.title')}</h2>
-                <p className="field__hint">{t('completion.hint')}</p>
-                <ul className="completion">
-                  {completion.slice(0, COMPLETION_SHOWN).map((row) => (
-                    <CompletionRow key={row.url} row={row} />
-                  ))}
-                </ul>
-                {completion.length > COMPLETION_SHOWN && (
-                  <details className="completion__more">
-                    <summary>
-                      {tc('completion.others', completion.length - COMPLETION_SHOWN)}
-                    </summary>
-                    <ul className="completion">
-                      {completion.slice(COMPLETION_SHOWN).map((row) => (
-                        <CompletionRow key={row.url} row={row} />
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </section>
-            )}
-
+          <div className="dashboard-grid dashboard-grid--three">
             {byDecade.length > 0 && (
               <section className="card dashboard-card" aria-labelledby="decades-title">
                 <h2 id="decades-title">{t('dashboard.byDecade')}</h2>
@@ -266,7 +214,9 @@ export default function DashboardPage(props: Props) {
           </div>
 
           <section className="dashboard-alerts" aria-labelledby="minifigs-title">
-            <h2 id="minifigs-title">{t('dashboard.minifigsSection')}</h2>
+            <h2 id="minifigs-title" className="brick-title brick-title--red">
+              {t('dashboard.minifigsSection')}
+            </h2>
             <div className="dashboard-grid">
               <section className="card dashboard-card" aria-labelledby="missing-title">
                 <h3 id="missing-title">{t('missing.title')}</h3>
@@ -336,7 +286,9 @@ export default function DashboardPage(props: Props) {
           </section>
 
           <section className="dashboard-alerts" aria-labelledby="alerts-title">
-            <h2 id="alerts-title">{t('dashboard.wishlistAlerts')}</h2>
+            <h2 id="alerts-title" className="brick-title brick-title--yellow">
+              {t('dashboard.wishlistAlerts')}
+            </h2>
             <div className="dashboard-grid">
               <section className="card dashboard-card" aria-labelledby="soon-title">
                 <h3 id="soon-title">{t('dashboard.retiringSoon')}</h3>
