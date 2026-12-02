@@ -46,7 +46,10 @@ export default function MinifigCard({
           </Link>
         </Heading>
         <p className="set-card__meta">{meta.join(' · ')}</p>
-        {entry && <p className="set-card__entry">{tc('collection.copies', entry.quantity)}</p>}
+        {/* Copies only from two: a single one goes without saying */}
+        {entry && entry.quantity > 1 && (
+          <p className="set-card__entry">{tc('collection.copies', entry.quantity)}</p>
+        )}
         {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
           <div className="set-card__quick round-buttons">

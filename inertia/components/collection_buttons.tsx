@@ -94,7 +94,7 @@ export default function CollectionButtons({
   const wanted = ids ? (kind === 'sets' ? ids.wantedSets : ids.wantedMinifigs).includes(id) : false
   const ownedSnap = useSnap(owned)
   const wantedSnap = useSnap(wanted)
-  // On the cards (small size), "Je l'ai" and "Je le veux" are their icon
+  // On the cards (small size), "Je l'ai", "Je le veux" and "Je l'ai eu !" are their icon
   // alone: the text shows in a bubble on hover and keyboard focus (and is
   // always there for screen readers)
   const iconOnly = size === 'sm'
@@ -138,7 +138,7 @@ export default function CollectionButtons({
               className="collection-button collection-button--acquire"
               disabled={busy}
             >
-              <PartyPopper size={16} aria-hidden="true" /> {t('collection.acquire')}
+              <PartyPopper size={16} aria-hidden="true" /> {label(t('collection.acquire'))}
               <span className="visually-hidden"> {t('collection.acquireLabel', { name })}</span>
             </button>
           )}

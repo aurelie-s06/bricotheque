@@ -806,6 +806,7 @@ const fr = {
   'dashboard.empty': 'Ton tableau de bord est vide',
   'dashboard.emptyHint':
     'Ajoute des sets à ta collection avec le bouton « Je l’ai » pour voir tes statistiques.',
+  'dashboard.tabs': 'Parties du tableau de bord',
   'dashboard.figures': 'Chiffres clés',
   'dashboard.mainTheme': 'Ton thème principal',
   'dashboard.sets': 'Sets',

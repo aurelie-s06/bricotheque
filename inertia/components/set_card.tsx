@@ -36,6 +36,12 @@ export default function SetCard({
     set.numParts > 0 ? tc('count.pieces', set.numParts) : null,
   ].filter(Boolean)
 
+  // Copies only from two: a single one goes without saying
+  const owned = [
+    entry && entry.quantity > 1 ? tc('collection.copies', entry.quantity) : null,
+    entry?.condition ? t(`condition.${entry.condition}` as 'condition.built') : null,
+  ].filter(Boolean)
+
   return (
     <article className="set-card">
       <div className="set-card__media">
@@ -54,12 +60,7 @@ export default function SetCard({
         </Heading>
         <p className="set-card__meta">{meta.join(' · ')}</p>
         {note && <p className="set-card__note">{note}</p>}
-        {entry && (
-          <p className="set-card__entry">
-            {tc('collection.copies', entry.quantity)}
-            {entry.condition && ` · ${t(`condition.${entry.condition}` as 'condition.built')}`}
-          </p>
-        )}
+        {owned.length > 0 && <p className="set-card__entry">{owned.join(' · ')}</p>}
         {/* Bottom of the card: the status on the left, the price on the right */}
         <div className="set-card__footer">
           <StatusBadge status={set.availabilityStatus} />

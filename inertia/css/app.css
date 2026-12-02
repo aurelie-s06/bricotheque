@@ -1977,6 +1977,41 @@ input[type='number'].input::-webkit-outer-spin-button {
   border-radius: 50%;
 }
 
+/* "Je l'ai eu !" (wishlist): the same circle, in yellow */
+.round-buttons .collection-buttons .collection-button--acquire {
+  position: relative;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: var(--brick-yellow);
+  border-color: var(--brick-yellow);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(31 35 40 / 0.12);
+  color: var(--ink);
+}
+
+.round-buttons .collection-buttons .collection-button--acquire svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* turned on: the whole button takes the colour, the icon is white */
+.round-buttons .collection-buttons .collection-button--own[aria-pressed='true'],
+.round-buttons .collection-buttons .collection-button--own[aria-pressed='true']:hover {
+  background: var(--brick-green);
+  border-color: var(--brick-green);
+  color: #ffffff;
+}
+
+.round-buttons .collection-buttons .collection-button--want[aria-pressed='true'],
+.round-buttons .collection-buttons .collection-button--want[aria-pressed='true']:hover {
+  background: var(--brick-red);
+  border-color: var(--brick-red);
+  color: #ffffff;
+}
+
 /* the keyboard focus stays visible over the soft shadow */
 .round-buttons .collection-buttons .collection-button.collection-button:focus-visible {
   border-radius: 50%;
@@ -3606,10 +3641,6 @@ textarea.field__input {
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
-
-  .dashboard-grid--three {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
 }
 
 .dashboard-card {
@@ -3629,12 +3660,44 @@ textarea.field__input {
   font-size: 1.25rem;
 }
 
-.dashboard-alerts {
-  margin-top: var(--space-6);
+/* Member dashboard: no boxes, only a line between the blocks (across the
+   page on a phone, upright between the columns on a wide screen) */
+.dashboard-grid--split {
+  gap: 0;
 }
 
-.dashboard-alerts > h2 {
-  margin-bottom: var(--space-2);
+.dashboard-grid--split > .dashboard-card {
+  padding: var(--space-3) 0;
+}
+
+.dashboard-grid--split > .dashboard-card + .dashboard-card {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .dashboard-grid--split {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .dashboard-grid--split > .dashboard-card {
+    padding: var(--space-1) var(--space-4);
+  }
+
+  .dashboard-grid--split > .dashboard-card:first-child {
+    padding-left: 0;
+  }
+
+  .dashboard-grid--split > .dashboard-card:last-child {
+    padding-right: 0;
+  }
+
+  .dashboard-grid--split > .dashboard-card + .dashboard-card {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
 }
 
 /* Bar chart: dark grey bars on a light track, the numbers beside them */

@@ -801,6 +801,7 @@ const en: Record<keyof typeof fr, string> = {
   'dashboard.empty': 'Your dashboard is empty',
   'dashboard.emptyHint':
     'Add sets to your collection with the “I have it” button to see your statistics.',
+  'dashboard.tabs': 'Parts of the dashboard',
   'dashboard.figures': 'Key figures',
   'dashboard.mainTheme': 'Your main theme',
   'dashboard.sets': 'Sets',

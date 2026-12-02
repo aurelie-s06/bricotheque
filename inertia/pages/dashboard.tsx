@@ -1,4 +1,5 @@
 import { Link } from '@adonisjs/inertia/react'
+import { usePage } from '@inertiajs/react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -34,6 +35,9 @@ type Props = InertiaProps<{
 }>
 
 type Completion = { name: string; url: string; owned: number; total: number; percent: number }
+
+/** Parts under the wall: one at a time, in the address (works without JavaScript) */
+const TABS = ['sets', 'minifigs', 'wishlist'] as const
 
 /** Themes of the wall before the "show the others" disclosure */
 const THEMES_SHOWN = 9
@@ -115,6 +119,15 @@ export default function DashboardPage(props: Props) {
   } = props
   const missingTotal = missingMinifigs.reduce((total, row) => total + row.count, 0)
   const { t, tc, tn, formatNumber, dateNode } = useI18n()
+  const { url } = usePage()
+  const asked = new URLSearchParams(url.split('?')[1]).get('onglet')
+  const tabs = TABS.filter((tab) => tab !== 'sets' || figures.sets > 0)
+  const current = tabs.find((tab) => tab === asked) ?? tabs[0]
+  const tabLabels = {
+    sets: t('dashboard.sets'),
+    minifigs: t('dashboard.minifigsSection'),
+    wishlist: t('wishlist.title'),
+  }
 
   return (
     <>
@@ -147,12 +160,15 @@ export default function DashboardPage(props: Props) {
                 {
                   label: t('dashboard.sets'),
                   value: figures.sets,
-                  hint: tc('collection.copies', figures.setCopies),
+                  hint: figures.setCopies > 1 ? tc('collection.copies', figures.setCopies) : null,
                 },
                 {
                   label: t('dashboard.minifigs'),
                   value: figures.minifigs,
-                  hint: tc('collection.copies', figures.minifigCopies),
+                  hint:
+                    figures.minifigCopies > 1
+                      ? tc('collection.copies', figures.minifigCopies)
+                      : null,
                 },
                 {
                   label: t('dashboard.pieces'),
@@ -163,7 +179,7 @@ export default function DashboardPage(props: Props) {
                 <div key={label} className="brick">
                   <dt>{label}</dt>
                   <dd className="brick-wall__value">{formatNumber(value)}</dd>
-                  <dd>{hint}</dd>
+                  {hint && <dd>{hint}</dd>}
                 </div>
               ))}
             </dl>
@@ -182,149 +198,178 @@ export default function DashboardPage(props: Props) {
             )}
           </section>
 
-          <div className="dashboard-grid dashboard-grid--three">
-            {byDecade.length > 0 && (
-              <section className="card dashboard-card" aria-labelledby="decades-title">
-                <h2 id="decades-title">{t('dashboard.byDecade')}</h2>
-                <BrickChart
-                  caption={t('dashboard.byDecadeCaption')}
-                  labelHeader={t('dashboard.decade')}
-                  valueHeader={t('dashboard.setCount')}
-                  rows={byDecade.map((row) => ({
-                    label: t('dashboard.decadeLabel', { decade: row.decade }),
-                    value: row.count,
-                  }))}
-                />
-              </section>
-            )}
+          <nav className="tabs" aria-label={t('dashboard.tabs')}>
+            <ul className="tabs__list">
+              {tabs.map((tab) => (
+                <li key={tab}>
+                  <Link
+                    href={`/tableau-de-bord?onglet=${tab}`}
+                    className="tabs__link"
+                    aria-current={tab === current ? 'page' : undefined}
+                    preserveScroll
+                  >
+                    {tabLabels[tab]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            {biggest.length > 0 && (
-              <section className="card dashboard-card" aria-labelledby="biggest-title">
-                <h2 id="biggest-title">{t('dashboard.biggest')}</h2>
-                <SetList sets={biggest} detail={(set) => tc('count.pieces', set.numParts)} />
-              </section>
-            )}
-
-            {oldest.length > 0 && (
-              <section className="card dashboard-card" aria-labelledby="oldest-title">
-                <h2 id="oldest-title">{t('dashboard.oldest')}</h2>
-                <SetList sets={oldest} detail={(set) => set.year ?? '—'} />
-              </section>
-            )}
-          </div>
-
-          <section className="dashboard-alerts" aria-labelledby="minifigs-title">
-            <h2 id="minifigs-title" className="brick-title brick-title--red">
-              {t('dashboard.minifigsSection')}
-            </h2>
-            <div className="dashboard-grid">
-              <section className="card dashboard-card" aria-labelledby="missing-title">
-                <h3 id="missing-title">{t('missing.title')}</h3>
-                {missingTotal > 0 ? (
-                  <>
-                    <p className="field__hint">{tc('missing.summary', missingTotal)}</p>
+          {current === 'sets' && (
+            <section aria-labelledby="sets-title">
+              <h2 id="sets-title" className="visually-hidden">
+                {t('dashboard.sets')}
+              </h2>
+              <div className="dashboard-grid dashboard-grid--split">
+                {byDecade.length > 0 && (
+                  <section className="dashboard-card" aria-labelledby="decades-title">
+                    <h3 id="decades-title">{t('dashboard.byDecade')}</h3>
                     <BrickChart
-                      caption={t('missing.chartCaption')}
-                      labelHeader={t('dashboard.theme')}
-                      valueHeader={t('missing.chartValue')}
-                      rows={missingMinifigs.map((row) => ({
-                        label: row.name,
-                        url: `/ma-collection/minifigs-manquantes?theme=${row.slug}`,
+                      caption={t('dashboard.byDecadeCaption')}
+                      labelHeader={t('dashboard.decade')}
+                      valueHeader={t('dashboard.setCount')}
+                      rows={byDecade.map((row) => ({
+                        label: t('dashboard.decadeLabel', { decade: row.decade }),
                         value: row.count,
                       }))}
                     />
-                    <p className="dashboard-card__more">
-                      <Link href="/ma-collection/minifigs-manquantes">{t('missing.seeAll')}</Link>
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-muted">
-                    {figures.sets > 0 ? t('missing.noneShort') : t('missing.noSets')}
-                  </p>
+                  </section>
                 )}
-              </section>
-              <section className="card dashboard-card" aria-labelledby="doubles-title">
-                <h3 id="doubles-title">{t('doubles.title')}</h3>
-                {doubles.count > 0 ? (
-                  <>
-                    <p className="field__hint">
-                      {tc('doubles.summary', doubles.count)}{' '}
-                      {tc('doubles.extra', doubles.extraCopies)}
-                    </p>
-                    <ol className="set-list">
-                      {doublesTop.map((minifig) => (
-                        <li key={minifig.id} className="set-list__item">
-                          <SetImage
-                            src={minifig.imgUrl}
-                            alt={t('image.minifig', { figNum: minifig.figNum, name: minifig.name })}
-                            className="set-list__image"
-                            thumb
-                          />
-                          <div className="set-list__text">
-                            <Link href={minifig.url} className="set-list__name">
-                              {minifig.name}
-                            </Link>
-                            <span className="text-muted set-list__meta">
-                              {minifig.figNum} ·{' '}
-                              {tc('doubles.copies', doublesQuantities[minifig.id] ?? 2)}
-                            </span>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                    <p className="dashboard-card__more">
-                      <Link href="/ma-collection?tab=minifigs&doubles=1">
-                        {t('doubles.seeAll')}
-                      </Link>
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-muted">{t('doubles.none')}</p>
-                )}
-              </section>
-            </div>
-          </section>
 
-          <section className="dashboard-alerts" aria-labelledby="alerts-title">
-            <h2 id="alerts-title" className="brick-title brick-title--yellow">
-              {t('dashboard.wishlistAlerts')}
-            </h2>
-            <div className="dashboard-grid">
-              <section className="card dashboard-card" aria-labelledby="soon-title">
-                <h3 id="soon-title">{t('dashboard.retiringSoon')}</h3>
-                <p className="field__hint">{t('dashboard.retiringSoonHint')}</p>
-                {retiringSoon.length ? (
-                  <SetList
-                    sets={retiringSoon}
-                    detail={(set) =>
-                      tn('dashboard.until', { date: dateNode(wishlistDates[set.id]) ?? '—' })
-                    }
-                  />
-                ) : (
-                  <p className="text-muted">{t('dashboard.noAlerts')}</p>
+                {biggest.length > 0 && (
+                  <section className="dashboard-card" aria-labelledby="biggest-title">
+                    <h3 id="biggest-title">{t('dashboard.biggest')}</h3>
+                    <SetList sets={biggest} detail={(set) => tc('count.pieces', set.numParts)} />
+                  </section>
                 )}
-              </section>
-              <section className="card dashboard-card" aria-labelledby="retired-title">
-                <h3 id="retired-title">{t('dashboard.retiredWanted')}</h3>
-                <p className="field__hint">{t('dashboard.retiredWantedHint')}</p>
-                {retired.length ? (
-                  <SetList
-                    sets={retired}
-                    detail={(set) => (
-                      <>
-                        {wishlistDates[set.id]
-                          ? tn('dashboard.since', { date: dateNode(wishlistDates[set.id]) })
-                          : set.year}{' '}
-                        <StatusBadge status={set.availabilityStatus} />
-                      </>
-                    )}
-                  />
-                ) : (
-                  <p className="text-muted">{t('dashboard.noAlerts')}</p>
+
+                {oldest.length > 0 && (
+                  <section className="dashboard-card" aria-labelledby="oldest-title">
+                    <h3 id="oldest-title">{t('dashboard.oldest')}</h3>
+                    <SetList sets={oldest} detail={(set) => set.year ?? '—'} />
+                  </section>
                 )}
-              </section>
-            </div>
-          </section>
+              </div>
+            </section>
+          )}
+          {current === 'minifigs' && (
+            <section aria-labelledby="minifigs-title">
+              <h2 id="minifigs-title" className="visually-hidden">
+                {t('dashboard.minifigsSection')}
+              </h2>
+              <div className="dashboard-grid dashboard-grid--split">
+                <section className="dashboard-card" aria-labelledby="missing-title">
+                  <h3 id="missing-title">{t('missing.title')}</h3>
+                  {missingTotal > 0 ? (
+                    <>
+                      <p className="field__hint">{tc('missing.summary', missingTotal)}</p>
+                      <BrickChart
+                        caption={t('missing.chartCaption')}
+                        labelHeader={t('dashboard.theme')}
+                        valueHeader={t('missing.chartValue')}
+                        rows={missingMinifigs.map((row) => ({
+                          label: row.name,
+                          url: `/ma-collection/minifigs-manquantes?theme=${row.slug}`,
+                          value: row.count,
+                        }))}
+                      />
+                      <p className="dashboard-card__more">
+                        <Link href="/ma-collection/minifigs-manquantes">{t('missing.seeAll')}</Link>
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-muted">
+                      {figures.sets > 0 ? t('missing.noneShort') : t('missing.noSets')}
+                    </p>
+                  )}
+                </section>
+                <section className="dashboard-card" aria-labelledby="doubles-title">
+                  <h3 id="doubles-title">{t('doubles.title')}</h3>
+                  {doubles.count > 0 ? (
+                    <>
+                      <p className="field__hint">
+                        {tc('doubles.summary', doubles.count)}{' '}
+                        {tc('doubles.extra', doubles.extraCopies)}
+                      </p>
+                      <ol className="set-list">
+                        {doublesTop.map((minifig) => (
+                          <li key={minifig.id} className="set-list__item">
+                            <SetImage
+                              src={minifig.imgUrl}
+                              alt={t('image.minifig', {
+                                figNum: minifig.figNum,
+                                name: minifig.name,
+                              })}
+                              className="set-list__image"
+                              thumb
+                            />
+                            <div className="set-list__text">
+                              <Link href={minifig.url} className="set-list__name">
+                                {minifig.name}
+                              </Link>
+                              <span className="text-muted set-list__meta">
+                                {minifig.figNum} ·{' '}
+                                {tc('doubles.copies', doublesQuantities[minifig.id] ?? 2)}
+                              </span>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                      <p className="dashboard-card__more">
+                        <Link href="/ma-collection?tab=minifigs&doubles=1">
+                          {t('doubles.seeAll')}
+                        </Link>
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-muted">{t('doubles.none')}</p>
+                  )}
+                </section>
+              </div>
+            </section>
+          )}
+          {current === 'wishlist' && (
+            <section aria-labelledby="alerts-title">
+              <h2 id="alerts-title" className="visually-hidden">
+                {t('dashboard.wishlistAlerts')}
+              </h2>
+              <div className="dashboard-grid dashboard-grid--split">
+                <section className="dashboard-card" aria-labelledby="soon-title">
+                  <h3 id="soon-title">{t('dashboard.retiringSoon')}</h3>
+                  <p className="field__hint">{t('dashboard.retiringSoonHint')}</p>
+                  {retiringSoon.length ? (
+                    <SetList
+                      sets={retiringSoon}
+                      detail={(set) =>
+                        tn('dashboard.until', { date: dateNode(wishlistDates[set.id]) ?? '—' })
+                      }
+                    />
+                  ) : (
+                    <p className="text-muted">{t('dashboard.noAlerts')}</p>
+                  )}
+                </section>
+                <section className="dashboard-card" aria-labelledby="retired-title">
+                  <h3 id="retired-title">{t('dashboard.retiredWanted')}</h3>
+                  <p className="field__hint">{t('dashboard.retiredWantedHint')}</p>
+                  {retired.length ? (
+                    <SetList
+                      sets={retired}
+                      detail={(set) => (
+                        <>
+                          {wishlistDates[set.id]
+                            ? tn('dashboard.since', { date: dateNode(wishlistDates[set.id]) })
+                            : set.year}{' '}
+                          <StatusBadge status={set.availabilityStatus} />
+                        </>
+                      )}
+                    />
+                  ) : (
+                    <p className="text-muted">{t('dashboard.noAlerts')}</p>
+                  )}
+                </section>
+              </div>
+            </section>
+          )}
         </>
       )}
     </>
