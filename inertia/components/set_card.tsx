@@ -13,7 +13,6 @@ export default function SetCard({
   headingLevel = 3,
   entry,
   reload = 'ids',
-  showAcquire = false,
   showButtons = true,
   note,
 }: {
@@ -22,7 +21,6 @@ export default function SetCard({
   /** Quantity and condition in the collection (collection pages) */
   entry?: CollectionEntry
   reload?: 'ids' | 'page'
-  showAcquire?: boolean
   showButtons?: boolean
   /** Extra line under the year (e.g. the release date of an announced set) */
   note?: React.ReactNode
@@ -74,7 +72,6 @@ export default function SetCard({
               id={set.id}
               name={`${displaySetNum(set.setNum)} ${set.name}`}
               reload={reload}
-              showAcquire={showAcquire}
             />
           </div>
         )}

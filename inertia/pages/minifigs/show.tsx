@@ -96,7 +96,6 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
               id={minifig.id}
               name={`${minifig.figNum} ${minifig.name}`}
               reload="page"
-              showAcquire
             />
           </div>
 

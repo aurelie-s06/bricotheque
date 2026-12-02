@@ -10,14 +10,12 @@ export default function MinifigCard({
   headingLevel = 3,
   entry,
   reload = 'ids',
-  showAcquire = false,
   showButtons = true,
 }: {
   minifig: Data.Minifig
   headingLevel?: 2 | 3
   entry?: CollectionEntry
   reload?: 'ids' | 'page'
-  showAcquire?: boolean
   showButtons?: boolean
 }) {
   const { t, tc } = useI18n()
@@ -58,7 +56,6 @@ export default function MinifigCard({
               id={minifig.id}
               name={`${minifig.figNum} ${minifig.name}`}
               reload={reload}
-              showAcquire={showAcquire}
             />
           </div>
         )}

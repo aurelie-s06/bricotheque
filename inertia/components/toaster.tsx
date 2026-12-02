@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { usePage } from '@inertiajs/react'
+import { router, usePage } from '@inertiajs/react'
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import { notify, onNotify, type Toast, type ToastType } from '~/lib/notify'
 import { useI18n } from '~/i18n'
 
 /** Time on screen of the success and info toasts (errors stay until closed) */
 const DURATION_MS = 3000
+/** More time to reach the undo button */
+const UNDO_DURATION_MS = 8000
 /** Length of the exit animation (see .toast--leaving in app.css) */
 const EXIT_MS = 200
 
@@ -17,7 +19,7 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: (id: number) => 
   const { t } = useI18n()
   const Icon = ICONS[toast.type]
   const timer = useRef<number | null>(null)
-  const remaining = useRef(DURATION_MS)
+  const remaining = useRef(toast.undo ? UNDO_DURATION_MS : DURATION_MS)
   const startedAt = useRef(0)
   const [leaving, setLeaving] = useState(false)
 
@@ -60,7 +62,21 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: (id: number) => 
       }}
     >
       <Icon size={20} aria-hidden="true" className="toast__icon" />
-      <p className="toast__message">{toast.message}</p>
+      <div className="toast__message">
+        <p>{toast.message}</p>
+        {toast.undo && (
+          <button
+            type="button"
+            className="toast__undo"
+            onClick={() => {
+              router.post('/collection/annuler', {}, { preserveScroll: true, preserveState: true })
+              leave()
+            }}
+          >
+            {t('toast.undo')}
+          </button>
+        )}
+      </div>
       <button type="button" className="toast__close" onClick={leave} title={t('toast.close')}>
         <X size={18} aria-hidden="true" />
         <span className="visually-hidden">{t('toast.close')}</span>
@@ -95,7 +111,7 @@ export default function Toaster() {
   useEffect(() => {
     for (const type of ['error', 'info', 'success'] as ToastType[]) {
       const message = flash[type]
-      if (message) notify(message, type)
+      if (message) notify(message, type, type === 'success' && flash.undo === true)
     }
   }, [flash])
 

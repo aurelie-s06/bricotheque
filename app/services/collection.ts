@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import { Exception } from '@adonisjs/core/exceptions'
 import type User from '#models/user'
@@ -17,6 +18,17 @@ export type CollectionIds = {
   wantedSets: number[]
   ownedMinifigs: number[]
   wantedMinifigs: number[]
+}
+
+/** What a move from the wishlist to the collection changed, to undo it */
+export type Acquisition = {
+  kind: CollectionKind
+  id: number
+  quantity: number
+  wantedSince: string | null
+  /** false: it was already in the collection, undoing must leave it there */
+  addedToCollection: boolean
+  minifigIds: number[]
 }
 
 /** At most this many numbers in one quick add */
@@ -92,10 +104,61 @@ export default class Collection {
     }
   }
 
-  /** "Je l'ai eu !": from the wishlist to the collection */
-  async acquire(kind: CollectionKind, id: number) {
+  /**
+   * "Je l'ai" on an item of the wishlist: it moves to the collection.
+   * Null when the item is not in the wishlist (nothing is changed).
+   */
+  async acquire(kind: CollectionKind, id: number): Promise<Acquisition | null> {
+    const wanted =
+      kind === 'sets'
+        ? await UserSet.findBy({ userId: this.user.id, setId: id, status: 'wanted' })
+        : await UserMinifig.findBy({ userId: this.user.id, minifigId: id, status: 'wanted' })
+    if (!wanted) return null
+
+    const before = await this.ids()
     await this.remove(kind, id, 'wanted')
-    return this.add(kind, id, 'owned')
+    await this.add(kind, id, 'owned')
+    const after = await this.ids()
+
+    const ownedBefore = kind === 'sets' ? before.ownedSets : before.ownedMinifigs
+    const minifigsBefore = new Set(before.ownedMinifigs)
+    return {
+      kind,
+      id,
+      quantity: wanted.quantity,
+      wantedSince: wanted.createdAt?.toISO() ?? null,
+      addedToCollection: !ownedBefore.includes(id),
+      minifigIds:
+        kind === 'sets'
+          ? after.ownedMinifigs.filter((minifig) => !minifigsBefore.has(minifig))
+          : [],
+    }
+  }
+
+  /** Puts everything back as it was before acquire() */
+  async undoAcquire({
+    kind,
+    id,
+    quantity,
+    wantedSince,
+    addedToCollection,
+    minifigIds,
+  }: Acquisition) {
+    await this.#assertExists(kind, id)
+    if (addedToCollection) await this.remove(kind, id, 'owned')
+    for (const minifigId of minifigIds) await this.remove('minifigs', minifigId, 'owned')
+    const values = {
+      quantity,
+      ...(wantedSince ? { createdAt: DateTime.fromISO(wantedSince) } : {}),
+    }
+    if (kind === 'sets') {
+      await UserSet.firstOrCreate({ userId: this.user.id, setId: id, status: 'wanted' }, values)
+    } else {
+      await UserMinifig.firstOrCreate(
+        { userId: this.user.id, minifigId: id, status: 'wanted' },
+        values
+      )
+    }
   }
 
   /**

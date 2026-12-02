@@ -52,7 +52,7 @@ export type ScannedRoutes = {
     'wishlist.share': { paramsTuple?: []; params?: {} }
     'wishlist.unshare': { paramsTuple?: []; params?: {} }
     'collection.quick_add': { paramsTuple?: []; params?: {} }
-    'collection.acquire': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+    'collection.undo': { paramsTuple?: []; params?: {} }
     'collection.add_set_minifigs': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.minifig_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -196,7 +196,7 @@ export type ScannedRoutes = {
     'wishlist.share': { paramsTuple?: []; params?: {} }
     'wishlist.unshare': { paramsTuple?: []; params?: {} }
     'collection.quick_add': { paramsTuple?: []; params?: {} }
-    'collection.acquire': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+    'collection.undo': { paramsTuple?: []; params?: {} }
     'collection.add_set_minifigs': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.toggle': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue,'status': ParamValue} }
     'admin.health.brickset': { paramsTuple?: []; params?: {} }

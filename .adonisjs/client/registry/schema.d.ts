@@ -632,17 +632,17 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['quickAdd']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'collection.acquire': {
+  'collection.undo': {
     methods: ["POST"]
-    pattern: '/collection/:kind/:id/acquired'
+    pattern: '/collection/annuler'
     types: {
       body: {}
-      paramsTuple: [ParamValue, ParamValue]
-      params: { kind: ParamValue; id: ParamValue }
+      paramsTuple: []
+      params: {}
       query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['acquire']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['acquire']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['acquire']>>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['undo']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['undo']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['undo']>>>
     }
   }
   'collection.add_set_minifigs': {

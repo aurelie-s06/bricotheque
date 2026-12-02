@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { router, usePage } from '@inertiajs/react'
-import { Check, Heart, Lock, PartyPopper } from 'lucide-react'
+import { Check, Heart, Lock } from 'lucide-react'
 import { useI18n } from '~/i18n'
 
 type Kind = 'sets' | 'minifigs'
@@ -67,23 +67,21 @@ function useSnap(pressed: boolean) {
 }
 
 /**
- * "Je l'ai" / "Je le veux" toggle buttons (aria-pressed), and "Je l'ai eu !"
- * on wishlist items. Visitors get links to the login page, which brings
- * them back here.
+ * "Je l'ai" / "Je le veux" toggle buttons (aria-pressed). "Je l'ai" on a
+ * wishlist item moves it to the collection. Visitors get links to the login
+ * page, which brings them back here.
  */
 export default function CollectionButtons({
   kind,
   id,
   name,
   reload = 'ids',
-  showAcquire = false,
   size = 'sm',
 }: {
   kind: Kind
   id: number
   name: string
   reload?: 'ids' | 'page'
-  showAcquire?: boolean
   size?: 'sm' | 'md'
 }) {
   const { props, url } = usePage()
@@ -94,7 +92,7 @@ export default function CollectionButtons({
   const wanted = ids ? (kind === 'sets' ? ids.wantedSets : ids.wantedMinifigs).includes(id) : false
   const ownedSnap = useSnap(owned)
   const wantedSnap = useSnap(wanted)
-  // On the cards (small size), "Je l'ai", "Je le veux" and "Je l'ai eu !" are their icon
+  // On the cards (small size), "Je l'ai" and "Je le veux" are their icon
   // alone: the text shows in a bubble on hover and keyboard focus (and is
   // always there for screen readers)
   const iconOnly = size === 'sm'
@@ -130,20 +128,6 @@ export default function CollectionButtons({
 
   return (
     <div className={className}>
-      {showAcquire && wanted && !owned && (
-        <ActionForm action={`/collection/${kind}/${id}/acquired`} fields={{}} reload={reload}>
-          {(busy) => (
-            <button
-              type="submit"
-              className="collection-button collection-button--acquire"
-              disabled={busy}
-            >
-              <PartyPopper size={16} aria-hidden="true" /> {label(t('collection.acquire'))}
-              <span className="visually-hidden"> {t('collection.acquireLabel', { name })}</span>
-            </button>
-          )}
-        </ActionForm>
-      )}
       <ActionForm
         action={`/collection/${kind}/${id}/owned`}
         fields={{ action: owned ? 'remove' : 'add' }}

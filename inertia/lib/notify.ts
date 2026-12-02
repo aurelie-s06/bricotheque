@@ -8,15 +8,15 @@
  */
 export type ToastType = 'success' | 'info' | 'error'
 
-export type Toast = { id: number; type: ToastType; message: string }
+export type Toast = { id: number; type: ToastType; message: string; undo?: boolean }
 
 type Listener = (toast: Toast) => void
 
 const listeners = new Set<Listener>()
 let lastId = 0
 
-export function notify(message: string, type: ToastType = 'success') {
-  const toast = { id: ++lastId, type, message }
+export function notify(message: string, type: ToastType = 'success', undo = false) {
+  const toast: Toast = { id: ++lastId, type, message, undo }
   for (const listener of listeners) listener(toast)
   return toast.id
 }

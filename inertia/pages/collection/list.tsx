@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
+import { Share2 } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -33,7 +34,7 @@ type Props = InertiaProps<{
 export default function CollectionList(props: Props) {
   const { mode, owner, tab, counts, sets, minifigs, pagination, query, themeOptions, entries } =
     props
-  const { t, tc, formatPrice } = useI18n()
+  const { t, tc, formatNumber, formatPrice } = useI18n()
   const { url } = usePage()
   const path = url.split('?')[0]
   const readOnly = mode === 'shared'
@@ -51,6 +52,13 @@ export default function CollectionList(props: Props) {
         ? t('wishlist.metaDescription')
         : t('shared.metaDescription', { username: owner?.username ?? '' })
   const totalItems = counts.sets + counts.minifigs
+  // Price and numbers as bricks (wishlist), instead of a line of text
+  const showWall = props.wishlistTotal !== null && totalItems > 0
+  // Copies only when there are several of the same item
+  const setCopies =
+    counts.setCopies > counts.sets ? tc('collection.copies', counts.setCopies) : null
+  const minifigCopies =
+    counts.minifigCopies > counts.minifigs ? tc('collection.copies', counts.minifigCopies) : null
   const pageQuery = tab === 'minifigs' ? { ...query, tab: 'minifigs' } : query
   const items = tab === 'sets' ? sets : minifigs
 
@@ -75,22 +83,51 @@ export default function CollectionList(props: Props) {
       <div className="page-header">
         <div className="page-header__row">
           <h1>{title}</h1>
-          {mode !== 'shared' && <QuickAdd status={mode === 'collection' ? 'owned' : 'wanted'} />}
+          {mode !== 'shared' && (
+            <div className="page-header__actions">
+              {mode === 'wishlist' && (
+                // Opens without JavaScript too
+                <details className="share-menu">
+                  <summary className="btn btn--secondary">
+                    <Share2 size={18} aria-hidden="true" /> {t('wishlist.shareOpen')}
+                  </summary>
+                  <SharePanel shareUrl={props.shareUrl} />
+                </details>
+              )}
+              <QuickAdd status={mode === 'collection' ? 'owned' : 'wanted'} />
+            </div>
+          )}
         </div>
-        <p className="text-muted">
-          {tc('count.sets', counts.sets)} ({tc('collection.copies', counts.setCopies)}) ·{' '}
-          {tc('count.minifigs', counts.minifigs)} ({tc('collection.copies', counts.minifigCopies)})
-        </p>
+        {!showWall && (
+          <p className="text-muted">
+            {tc('count.sets', counts.sets)}
+            {setCopies && ` (${setCopies})`} · {tc('count.minifigs', counts.minifigs)}
+            {minifigCopies && ` (${minifigCopies})`}
+          </p>
+        )}
         {readOnly && <p>{t('shared.readonly', { username: owner?.username ?? '' })}</p>}
       </div>
 
-      {props.wishlistTotal && totalItems > 0 && (
-        <div className="wishlist-total" role="status">
-          <p className="wishlist-total__amount">
-            {t('wishlist.total', {
-              price: formatPrice(props.wishlistTotal.total, props.wishlistTotal.currency)!,
-            })}
-          </p>
+      {showWall && props.wishlistTotal && (
+        <div className="brick-wall wishlist-wall" role="status">
+          <dl className="brick-wall__row brick-wall__figures">
+            <div className="brick">
+              <dt>{t('wishlist.totalLabel')}</dt>
+              <dd className="brick-wall__value">
+                {formatPrice(props.wishlistTotal.total, props.wishlistTotal.currency)}
+              </dd>
+            </div>
+            <div className="brick">
+              <dt>{t('search.setsSection')}</dt>
+              <dd className="brick-wall__value">{formatNumber(counts.sets)}</dd>
+              {setCopies && <dd>{setCopies}</dd>}
+            </div>
+            <div className="brick">
+              <dt>{t('search.minifigsSection')}</dt>
+              <dd className="brick-wall__value">{formatNumber(counts.minifigs)}</dd>
+              {minifigCopies && <dd>{minifigCopies}</dd>}
+            </div>
+          </dl>
           <p className="field__hint">
             {t('wishlist.totalHint')}{' '}
             {props.wishlistTotal.unknownPrices > 0 &&
@@ -98,8 +135,6 @@ export default function CollectionList(props: Props) {
           </p>
         </div>
       )}
-
-      {mode === 'wishlist' && <SharePanel shareUrl={props.shareUrl} />}
 
       <nav className="tabs" aria-label={t('collection.tabs')}>
         <ul className="tabs__list">
@@ -182,7 +217,6 @@ export default function CollectionList(props: Props) {
                           headingLevel={2}
                           entry={mode === 'collection' ? entries[set.id] : undefined}
                           reload="page"
-                          showAcquire={mode === 'wishlist'}
                           showButtons={!readOnly}
                         />
                       </li>
@@ -194,7 +228,6 @@ export default function CollectionList(props: Props) {
                           headingLevel={2}
                           entry={mode === 'collection' ? entries[minifig.id] : undefined}
                           reload="page"
-                          showAcquire={mode === 'wishlist'}
                           showButtons={!readOnly}
                         />
                       </li>

@@ -221,7 +221,6 @@ export default function SetShow({
                 id={set.id}
                 name={`${displaySetNum(set.setNum)} ${set.name}`}
                 reload="page"
-                showAcquire
               />
             </div>
           </div>

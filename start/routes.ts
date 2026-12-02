@@ -149,11 +149,7 @@ router
     router
       .post('collection/ajout-rapide', [controllers.CollectionActions, 'quickAdd'])
       .as('collection.quick_add')
-    router
-      .post('collection/:kind/:id/acquired', [controllers.CollectionActions, 'acquire'])
-      .where('kind', /^(sets|minifigs)$/)
-      .where('id', router.matchers.number())
-      .as('collection.acquire')
+    router.post('collection/annuler', [controllers.CollectionActions, 'undo']).as('collection.undo')
     router
       .post('collection/sets/:id/minifigs', [controllers.CollectionActions, 'addSetMinifigs'])
       .where('id', router.matchers.number())

@@ -81,7 +81,10 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
         }
       | undefined = session?.flashMessages.get('quickAdd')
 
-    return { success, info, error, quickAdd }
+    /** The success message can be undone (button in the notification) */
+    const undo: boolean | undefined = session?.flashMessages.get('undo')
+
+    return { success, info, error, quickAdd, undo }
   }
 
   async handle(ctx: HttpContext, next: NextFn) {

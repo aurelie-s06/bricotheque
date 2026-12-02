@@ -1,7 +1,11 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import BrickSet from '#models/brick_set'
 import Minifig from '#models/minifig'
-import Collection, { type CollectionKind, type CollectionStatus } from '#services/collection'
+import Collection, {
+  type Acquisition,
+  type CollectionKind,
+  type CollectionStatus,
+} from '#services/collection'
 import {
   minifigDetailsValidator,
   quickAddValidator,
@@ -12,6 +16,9 @@ import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { Exception } from '@adonisjs/core/exceptions'
 
+/** Session key of the last move that can be undone */
+const UNDO_KEY = 'collectionUndo'
+
 async function itemName(kind: CollectionKind, id: number) {
   const item = kind === 'sets' ? await BrickSet.find(id) : await Minifig.find(id)
   if (!item) {
@@ -21,7 +28,7 @@ async function itemName(kind: CollectionKind, id: number) {
 }
 
 /**
- * Buttons "Je l'ai" / "Je le veux" / "Je l'ai eu !" and the collection
+ * Buttons "Je l'ai" / "Je le veux", undo, and the collection
  * details. Every action works on the logged-in user's own entries.
  * Each action is a plain POST form (works without JavaScript) that goes
  * back to the page.
@@ -34,7 +41,8 @@ export default class CollectionActionsController {
     const id = Number(params.id)
     const locale = resolveLocale(request)
     const name = await itemName(kind, id)
-    const collection = new Collection(auth.getUserOrFail())
+    const user = auth.getUserOrFail()
+    const collection = new Collection(user)
 
     if (request.input('action') === 'remove') {
       await collection.remove(kind, id, status)
@@ -46,6 +54,15 @@ export default class CollectionActionsController {
           { name }
         )
       )
+      return response.redirect().back()
+    }
+
+    // "Je l'ai" on an item of the wishlist: it leaves the wishlist
+    const moved = status === 'owned' ? await collection.acquire(kind, id) : null
+    if (moved) {
+      session.put(UNDO_KEY, { ...moved, userId: user.id })
+      session.flash('undo', true)
+      session.flash('success', serverMessage(locale, 'collection.acquired', { name }))
     } else {
       const minifigs = await collection.add(kind, id, status)
       const key =
@@ -72,13 +89,15 @@ export default class CollectionActionsController {
     return response.redirect().back()
   }
 
-  /** POST /collection/:kind/:id/acquired: "Je l'ai eu !" */
-  async acquire({ params, request, auth, session, response }: HttpContext) {
-    const kind = params.kind as CollectionKind
-    const id = Number(params.id)
-    const name = await itemName(kind, id)
-    await new Collection(auth.getUserOrFail()).acquire(kind, id)
-    session.flash('success', serverMessage(resolveLocale(request), 'collection.acquired', { name }))
+  /** POST /collection/annuler: undoes the last move from the wishlist */
+  async undo({ request, auth, session, response }: HttpContext) {
+    const user = auth.getUserOrFail()
+    const last: (Acquisition & { userId: number }) | undefined = session.pull(UNDO_KEY)
+    if (last && last.userId === user.id) {
+      const name = await itemName(last.kind, last.id)
+      await new Collection(user).undoAcquire(last)
+      session.flash('info', serverMessage(resolveLocale(request), 'collection.undone', { name }))
+    }
     return response.redirect().back()
   }
 

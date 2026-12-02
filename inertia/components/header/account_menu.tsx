@@ -33,9 +33,6 @@ export default function AccountMenu() {
         <ChevronDown size={16} aria-hidden="true" className="dropdown__chevron" />
       </summary>
       <div className="dropdown__panel">
-        <p className="dropdown__heading" aria-hidden="true">
-          {username}
-        </p>
         <ul className="dropdown__list">
           <li>
             <Link route="dashboard" className="dropdown__item">

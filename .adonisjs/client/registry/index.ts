@@ -296,11 +296,11 @@ const routes = {
     tokens: [[0,"collection"],[0,"ajout-rapide"]],
     types: placeholder as Registry['collection.quick_add']['types'],
   },
-  'collection.acquire': {
+  'collection.undo': {
     methods: ["POST"],
-    pattern: '/collection/:kind/:id/acquired',
-    tokens: [[0,"collection"],[1,"kind"],[1,"id"],[0,"acquired"]],
-    types: placeholder as Registry['collection.acquire']['types'],
+    pattern: '/collection/annuler',
+    tokens: [[0,"collection"],[0,"annuler"]],
+    types: placeholder as Registry['collection.undo']['types'],
   },
   'collection.add_set_minifigs': {
     methods: ["POST"],

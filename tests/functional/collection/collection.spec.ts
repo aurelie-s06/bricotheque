@@ -1,4 +1,5 @@
 import { test } from '@japa/runner'
+import { DateTime } from 'luxon'
 import testUtils from '@adonisjs/core/services/test_utils'
 import BrickSet from '#models/brick_set'
 import Minifig from '#models/minifig'
@@ -67,7 +68,7 @@ test.group('Collection: buttons', (group) => {
     assert.deepEqual(await entriesOf(user), [])
   })
 
-  test('"Je l\'ai eu !" moves an item from the wishlist to the collection', async ({
+  test('"Je l\'ai" moves an item from the wishlist to the collection', async ({
     client,
     assert,
   }) => {
@@ -81,14 +82,98 @@ test.group('Collection: buttons', (group) => {
     assert.deepEqual(await entriesOf(user), ['8880-1:wanted'])
 
     const response = await client
-      .post(`/collection/sets/${id}/acquired`)
+      .post(`/collection/sets/${id}/owned`)
       .loginAs(user)
+      .form({ action: 'add' })
       .withCsrfToken()
       .redirects(0)
     response.assertFlashMessage(
       'success',
       'Bravo ! « Super Car » passe de ta wishlist à ta collection.'
     )
+    assert.deepEqual(await entriesOf(user), ['8880-1:owned'])
+  })
+
+  test('a move from the wishlist can be undone, once, with its minifigs', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser()
+    await user.merge({ autoAddMinifigs: true }).save()
+    const id = await setId('75192-1')
+    const since = DateTime.now().minus({ days: 40 }).startOf('second')
+    await UserSet.create({ userId: user.id, setId: id, status: 'wanted', quantity: 2 })
+    await UserSet.query()
+      .where('user_id', user.id)
+      .update({ created_at: since.toSQL({ includeOffset: false }) })
+    const { createdAt: wantedSince } = await UserSet.findByOrFail('user_id', user.id)
+
+    // Already owned before: stays after the undo
+    const kept = await minifigId('fig-000001')
+    await UserMinifig.create({ userId: user.id, minifigId: kept, status: 'owned', quantity: 1 })
+
+    const moved = await client
+      .post(`/collection/sets/${id}/owned`)
+      .loginAs(user)
+      .form({ action: 'add' })
+      .withCsrfToken()
+      .redirects(0)
+    moved.assertFlashMessage('undo', true)
+    assert.deepEqual(await entriesOf(user), ['75192-1:owned'])
+    const collectionUndo = moved.session('collectionUndo')
+    assert.isNotEmpty(collectionUndo.minifigIds)
+
+    const undo = () =>
+      client
+        .post('/collection/annuler')
+        .loginAs(user)
+        .withSession({ collectionUndo })
+        .withCsrfToken()
+        .redirects(0)
+    const undone = await undo()
+    undone.assertFlashMessage(
+      'info',
+      'Annulé : « Millennium Falcon™ » est de nouveau dans ta wishlist.'
+    )
+    assert.isUndefined(undone.session('collectionUndo'))
+    assert.deepEqual(await entriesOf(user), ['75192-1:wanted'])
+    const entry = await UserSet.findByOrFail('user_id', user.id)
+    assert.equal(entry.quantity, 2)
+    assert.equal(entry.createdAt.toMillis(), wantedSince.toMillis())
+    const minifigs = await UserMinifig.query().where('user_id', user.id)
+    assert.deepEqual(
+      minifigs.map((row) => row.minifigId),
+      [kept]
+    )
+  })
+
+  test('undo does nothing without a move, or for another user', async ({ client, assert }) => {
+    const user = await createUser()
+    const other = await createUser({ email: 'other@example.com', username: 'other' })
+    const id = await setId('8880-1')
+    await UserSet.create({ userId: user.id, setId: id, status: 'owned', quantity: 1 })
+    const nothing = await client
+      .post('/collection/annuler')
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
+    nothing.assertStatus(302)
+    await client
+      .post('/collection/annuler')
+      .loginAs(user)
+      .withSession({
+        collectionUndo: {
+          userId: other.id,
+          kind: 'sets',
+          id,
+          quantity: 1,
+          wantedSince: null,
+          addedToCollection: true,
+          minifigIds: [],
+        },
+      })
+      .withCsrfToken()
+      .redirects(0)
     assert.deepEqual(await entriesOf(user), ['8880-1:owned'])
   })
 
