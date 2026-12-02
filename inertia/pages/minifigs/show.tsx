@@ -90,14 +90,15 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
             {t('minifig.number', { figNum: minifig.figNum })}
           </p>
           <h1>{minifig.name}</h1>
-          <CollectionButtons
-            kind="minifigs"
-            id={minifig.id}
-            name={`${minifig.figNum} ${minifig.name}`}
-            reload="page"
-            showAcquire
-            size="md"
-          />
+          <div className="round-buttons">
+            <CollectionButtons
+              kind="minifigs"
+              id={minifig.id}
+              name={`${minifig.figNum} ${minifig.name}`}
+              reload="page"
+              showAcquire
+            />
+          </div>
 
           <dl className="facts">
             {themeChain.length > 0 && (

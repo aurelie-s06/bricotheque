@@ -1,5 +1,4 @@
 import { Link } from '@adonisjs/inertia/react'
-import { Blocks, CalendarDays, Tag, UserRound } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -10,6 +9,7 @@ import Breadcrumb from '~/components/breadcrumb'
 import CollectionButtons from '~/components/collection_buttons'
 import { SetDetailsForm, type SetEntry } from '~/components/collection_details'
 import { usePage } from '@inertiajs/react'
+import DescriptionText from '~/components/description_text'
 import ExternalLink from '~/components/external_link'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
@@ -24,46 +24,6 @@ type Props = InertiaProps<{
   fallbackDescription: string | null
 }>
 
-const paragraphsOf = (text: string | null) => (text ?? '').split(/\n{2,}/).filter(Boolean)
-
-/** Key facts at a glance: pieces, minifigs, year and price in euros */
-function SpecPills({ set }: { set: SetDetail }) {
-  const { t, formatNumber, formatSetPrice } = useI18n()
-  const price = formatSetPrice(set)
-  const pills = [
-    { icon: Blocks, label: t('set.pieces'), value: formatNumber(set.numParts), note: null },
-    {
-      icon: UserRound,
-      label: t('set.minifigs'),
-      value: formatNumber(set.numMinifigs),
-      note: null,
-    },
-    set.year
-      ? { icon: CalendarDays, label: t('set.year'), value: String(set.year), note: null }
-      : null,
-    price
-      ? {
-          icon: Tag,
-          label: t('set.originalPrice'),
-          value: price,
-        }
-      : null,
-  ].filter((pill) => pill !== null)
-
-  return (
-    <dl className="spec-pills">
-      {pills.map(({ icon: Icon, label, value, note }) => (
-        <div key={label} className="spec-pill">
-          <Icon size={20} aria-hidden="true" className="spec-pill__icon" />
-          <dt className="spec-pill__label">{label}</dt>
-          <dd className="spec-pill__value">{value}</dd>
-          {note && <dd className="spec-pill__note">{note}</dd>}
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 function EstimatedValue({ set }: { set: SetDetail }) {
   const { t, formatPrice, formatDate } = useI18n()
   const currency = set.estimatedValueCurrency ?? 'EUR'
@@ -77,7 +37,7 @@ function EstimatedValue({ set }: { set: SetDetail }) {
     usedValue ? t('set.estimateUsed', { price: usedValue }) : null,
   ].filter(Boolean)
   return (
-    <>
+    <div>
       <dt>{t('set.estimatedValue')}</dt>
       <dd>
         {parts.join(' / ')}
@@ -87,7 +47,7 @@ function EstimatedValue({ set }: { set: SetDetail }) {
             t('set.estimateUpdated', { date: formatDate(set.estimatedValueUpdatedAt)! })}
         </span>
       </dd>
-    </>
+    </div>
   )
 }
 
@@ -99,7 +59,7 @@ function Availability({ set }: { set: SetDetail }) {
     return null
   }
   return (
-    <>
+    <div>
       <dt>{t('set.availability')}</dt>
       <dd>
         {from && to
@@ -108,7 +68,7 @@ function Availability({ set }: { set: SetDetail }) {
             ? tn('set.availableFrom', { from })
             : tn('set.availableUntil', { to })}
       </dd>
-    </>
+    </div>
   )
 }
 
@@ -118,27 +78,19 @@ function Availability({ set }: { set: SetDetail }) {
  */
 function Description({ set, fallback }: { set: SetDetail; fallback: string | null }) {
   const { t, locale } = useI18n()
-  const original = paragraphsOf(set.description)
-  const translated = locale === 'fr' ? paragraphsOf(set.descriptionFr) : []
 
-  if (!original.length) {
+  if (!set.description?.trim()) {
     return <p>{fallback}</p>
   }
 
-  if (translated.length) {
+  if (locale === 'fr' && set.descriptionFr?.trim()) {
     return (
       <>
-        {translated.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-        <p className="text-muted">{t('set.descriptionTranslated')}</p>
+        <DescriptionText text={set.descriptionFr} />
+        <p className="text-muted description__source">{t('set.descriptionTranslated')}</p>
         <details className="original-text">
           <summary>{t('set.showOriginal')}</summary>
-          {original.map((paragraph, index) => (
-            <p key={index} lang="en">
-              {paragraph}
-            </p>
-          ))}
+          <DescriptionText text={set.description} lang="en" />
         </details>
       </>
     )
@@ -146,12 +98,8 @@ function Description({ set, fallback }: { set: SetDetail; fallback: string | nul
 
   return (
     <>
-      {original.map((paragraph, index) => (
-        <p key={index} lang="en">
-          {paragraph}
-        </p>
-      ))}
-      <p className="text-muted">{t('set.descriptionOriginal')}</p>
+      <DescriptionText text={set.description} lang="en" />
+      <p className="text-muted description__source">{t('set.descriptionOriginal')}</p>
     </>
   )
 }
@@ -170,7 +118,8 @@ export default function SetShow({
   fallbackDescription,
 }: Props) {
   const { props } = usePage()
-  const { t, formatNumber, locale } = useI18n()
+  const { t, formatNumber, formatSetPrice, locale } = useI18n()
+  const price = formatSetPrice(set)
   const lastTheme = themeChain.at(-1)
   const showSubtheme = set.subtheme && set.subtheme !== lastTheme?.name
   const imageAlt = t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })
@@ -194,13 +143,13 @@ export default function SetShow({
         ]}
       />
 
-      <article className="set-detail">
+      <article className="set-detail set-page">
         <SetGallery setId={set.id} imgUrl={set.imgUrl} gallery={gallery} alt={imageAlt} />
 
-        <div className="set-detail__info set-panel">
-          <header className="set-panel__head">
-            <div className="set-panel__meta">
-              <p className="number-brick">
+        <div className="set-page__info">
+          <header>
+            <div className="set-page__meta">
+              <p className="set-page__number">
                 {t('set.number', { setNum: displaySetNum(set.setNum) })}
               </p>
               <StatusBadge status={set.availabilityStatus} />
@@ -208,57 +157,74 @@ export default function SetShow({
             <h1>{set.name}</h1>
           </header>
 
-          <SpecPills set={set} />
-
-          {/* On a phone, a bar fixed at the bottom of the screen */}
-          <div className="set-detail__actions set-panel__section">
-            <CollectionButtons
-              kind="sets"
-              id={set.id}
-              name={`${displaySetNum(set.setNum)} ${set.name}`}
-              reload="page"
-              showAcquire
-              size="md"
-            />
-          </div>
-
-          <dl className="facts set-panel__section">
-            <dt>{t('set.theme')}</dt>
-            <dd>
-              {themeChain.map((theme, index) => (
-                <span key={theme.url}>
-                  {index > 0 && <span aria-hidden="true"> › </span>}
-                  <Link href={theme.url}>{theme.name}</Link>
-                </span>
-              ))}
-            </dd>
-
+          <dl className="set-rows">
+            <div>
+              <dt>{t('set.pieces')}</dt>
+              <dd>{formatNumber(set.numParts)}</dd>
+            </div>
+            <div>
+              <dt>{t('set.minifigs')}</dt>
+              <dd>{formatNumber(set.numMinifigs)}</dd>
+            </div>
+            {set.year && (
+              <div>
+                <dt>{t('set.year')}</dt>
+                <dd>{set.year}</dd>
+              </div>
+            )}
+            <div>
+              <dt>{t('set.theme')}</dt>
+              <dd>
+                {themeChain.map((theme, index) => (
+                  <span key={theme.url}>
+                    {index > 0 && <span aria-hidden="true"> › </span>}
+                    <Link href={theme.url}>{theme.name}</Link>
+                  </span>
+                ))}
+              </dd>
+            </div>
             {showSubtheme && (
-              <>
+              <div>
                 <dt>{t('set.subtheme')}</dt>
                 <dd>{set.subtheme}</dd>
-              </>
+              </div>
             )}
-
-            <EstimatedValue set={set} />
-
             <Availability set={set} />
+            <EstimatedValue set={set} />
+            {price && (
+              <div className="set-rows__price">
+                <dt>{t('set.originalPrice')}</dt>
+                <dd>{price}</dd>
+              </div>
+            )}
           </dl>
 
-          <ul className="link-list set-panel__links set-panel__section">
-            <li>
-              <ExternalLink href={set.rebrickableUrl} lang="en">
-                {t('set.onRebrickable')}
-              </ExternalLink>
-            </li>
-            {set.bricksetUrl && (
+          {/* Links on the left, the two small round buttons on the right */}
+          <div className="set-page__bottom">
+            <ul className="link-list">
               <li>
-                <ExternalLink href={set.bricksetUrl} lang="en">
-                  {t('set.onBrickset')}
+                <ExternalLink href={set.rebrickableUrl} lang="en">
+                  {t('set.onRebrickable')}
                 </ExternalLink>
               </li>
-            )}
-          </ul>
+              {set.bricksetUrl && (
+                <li>
+                  <ExternalLink href={set.bricksetUrl} lang="en">
+                    {t('set.onBrickset')}
+                  </ExternalLink>
+                </li>
+              )}
+            </ul>
+            <div className="round-buttons">
+              <CollectionButtons
+                kind="sets"
+                id={set.id}
+                name={`${displaySetNum(set.setNum)} ${set.name}`}
+                reload="page"
+                showAcquire
+              />
+            </div>
+          </div>
         </div>
       </article>
 
@@ -268,7 +234,7 @@ export default function SetShow({
 
       <hr className="section-divider studs studs--muted" />
 
-      <section aria-labelledby="description-title" className="prose">
+      <section aria-labelledby="description-title">
         <h2 id="description-title" className="brick-title">
           {t('set.description')}
         </h2>

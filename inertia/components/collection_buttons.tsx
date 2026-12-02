@@ -95,15 +95,15 @@ export default function CollectionButtons({
   const ownedSnap = useSnap(owned)
   const wantedSnap = useSnap(wanted)
   // On the cards (small size), "Je l'ai" and "Je le veux" are their icon
-  // alone: the text stays for screen readers and as a tooltip
+  // alone: the text shows in a bubble on hover and keyboard focus (and is
+  // always there for screen readers)
   const iconOnly = size === 'sm'
   const label = (text: string) => (
-    <span className={iconOnly ? 'visually-hidden' : undefined}>{text}</span>
+    <span className={iconOnly ? 'collection-button__tip' : undefined}>{text}</span>
   )
-  const ownTitle = iconOnly ? t('collection.own') : undefined
-  const wantTitle = iconOnly ? t('collection.want') : undefined
 
   if (!ids) {
+    const visitorLabel = (text: string) => `${text} (${t('collection.loginRequired')})`
     const login = `/connexion?retour=${encodeURIComponent(url)}`
     return (
       <div className={className}>
@@ -111,20 +111,18 @@ export default function CollectionButtons({
         <a
           href={login}
           className="collection-button collection-button--own"
-          title={t('collection.loginToUse')}
+          title={iconOnly ? undefined : t('collection.loginToUse')}
         >
-          <Check size={16} aria-hidden="true" /> {label(t('collection.own'))}
+          <Check size={16} aria-hidden="true" /> {label(visitorLabel(t('collection.own')))}
           <Lock size={12} aria-hidden="true" className="collection-button__lock" />
-          <span className="visually-hidden"> ({t('collection.loginRequired')})</span>
         </a>
         <a
           href={login}
           className="collection-button collection-button--want"
-          title={t('collection.loginToUse')}
+          title={iconOnly ? undefined : t('collection.loginToUse')}
         >
-          <Heart size={16} aria-hidden="true" /> {label(t('collection.want'))}
+          <Heart size={16} aria-hidden="true" /> {label(visitorLabel(t('collection.want')))}
           <Lock size={12} aria-hidden="true" className="collection-button__lock" />
-          <span className="visually-hidden"> ({t('collection.loginRequired')})</span>
         </a>
       </div>
     )
@@ -157,7 +155,6 @@ export default function CollectionButtons({
             className={`collection-button collection-button--own${ownedSnap ? ' collection-button--snap' : ''}`}
             aria-pressed={owned}
             disabled={busy}
-            title={ownTitle}
           >
             <Check size={16} aria-hidden="true" /> {label(t('collection.own'))}
             <span className="visually-hidden"> {t('collection.ownLabel', { name })}</span>
@@ -175,7 +172,6 @@ export default function CollectionButtons({
             className={`collection-button collection-button--want${wantedSnap ? ' collection-button--snap' : ''}`}
             aria-pressed={wanted}
             disabled={busy}
-            title={wantTitle}
           >
             <Heart size={16} aria-hidden="true" fill={wanted ? 'currentColor' : 'none'} />{' '}
             {label(t('collection.want'))}

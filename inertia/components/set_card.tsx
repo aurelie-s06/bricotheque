@@ -67,7 +67,7 @@ export default function SetCard({
         </div>
         {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
-          <div className="set-card__quick">
+          <div className="set-card__quick round-buttons">
             <CollectionButtons
               kind="sets"
               id={set.id}

@@ -817,7 +817,6 @@ a:hover {
 .set-card,
 .minifig-card,
 .set-detail__media,
-.spec-pill,
 .baseplate__brick {
   --brick-color: var(--surface);
   --brick-border: var(--line);
@@ -1954,26 +1953,26 @@ input[type='number'].input::-webkit-outer-spin-button {
   max-width: calc(100% - var(--space-2));
 }
 
-.set-card__quick .collection-buttons {
+.round-buttons .collection-buttons {
   justify-content: flex-end;
   gap: var(--space-1);
   margin: 0;
 }
 
-.set-card__quick .collection-buttons .collection-button--own,
-.set-card__quick .collection-buttons .collection-button--want,
-.set-card__quick .collection-buttons .collection-button--own[aria-pressed],
-.set-card__quick .collection-buttons .collection-button--want[aria-pressed],
-.set-card__quick .collection-buttons .collection-button--own:hover,
-.set-card__quick .collection-buttons .collection-button--want:hover {
+.round-buttons .collection-buttons .collection-button--own,
+.round-buttons .collection-buttons .collection-button--want,
+.round-buttons .collection-buttons .collection-button--own[aria-pressed],
+.round-buttons .collection-buttons .collection-button--want[aria-pressed],
+.round-buttons .collection-buttons .collection-button--own:hover,
+.round-buttons .collection-buttons .collection-button--want:hover {
   background: rgb(255 255 255 / 0.92);
   border-color: var(--line);
   box-shadow: 0 1px 3px rgb(31 35 40 / 0.12);
 }
 
 /* Perfect circles: the icon alone in the middle */
-.set-card__quick .collection-buttons .collection-button--own,
-.set-card__quick .collection-buttons .collection-button--want {
+.round-buttons .collection-buttons .collection-button--own,
+.round-buttons .collection-buttons .collection-button--want {
   position: relative;
   width: 40px;
   min-width: 40px;
@@ -1983,8 +1982,44 @@ input[type='number'].input::-webkit-outer-spin-button {
   border-radius: 50%;
 }
 
+/* the keyboard focus stays visible over the soft shadow */
+.round-buttons .collection-buttons .collection-button.collection-button:focus-visible {
+  border-radius: 50%;
+  box-shadow: var(--focus-ring);
+}
+
+/* Name of the button in a bubble, on hover and keyboard focus. Transparent
+   rather than hidden: screen readers always read it */
+.collection-button__tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) ease;
+}
+
+@media (hover: hover) {
+  .collection-button:hover > .collection-button__tip {
+    opacity: 1;
+  }
+}
+
+.collection-button:focus-visible > .collection-button__tip {
+  opacity: 1;
+}
+
 /* Members only (Opquast 143): the lock as a small pastille on the circle */
-.set-card__quick .collection-button__lock {
+.round-buttons .collection-button__lock {
   position: absolute;
   right: -3px;
   bottom: -3px;
@@ -2121,14 +2156,17 @@ input[type='number'].input::-webkit-outer-spin-button {
 /* ---------- Set detail ---------- */
 .set-detail {
   display: grid;
+  /* never wider than the screen: the thumbnails scroll inside */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 @media (min-width: 900px) {
   .set-detail {
-    /* a big picture (two thirds), the facts beside it; the picture does
+    /* the picture (a little over half), the facts beside it; the picture does
        not move and is centred in its brick */
-    grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+    grid-template-columns: minmax(0, 11fr) minmax(340px, 9fr);
+    column-gap: var(--space-6);
     align-items: start;
   }
 
@@ -2136,12 +2174,13 @@ input[type='number'].input::-webkit-outer-spin-button {
     display: flex;
     align-items: center;
     justify-content: center;
+    align-self: stretch;
     aspect-ratio: auto;
-    min-height: 520px;
+    min-height: 400px;
   }
 
   .set-detail .set-detail__media .set-image {
-    max-height: 680px;
+    max-height: 440px;
   }
 }
 
@@ -2188,198 +2227,103 @@ input[type='number'].input::-webkit-outer-spin-button {
   right: 16%;
 }
 
-/* ---------- Right column of the set page: one white card in sections ---------- */
-.set-panel {
+/* ---------- Set page: picture on the left; on the right the name, the facts
+   in thin rows, then links and small round buttons ---------- */
+.set-page__info {
   display: flex;
   flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.set-panel__head {
-  display: grid;
-  gap: var(--space-1);
-  padding-bottom: var(--space-2);
-}
-
-.set-panel__head h1 {
-  margin: 0;
-}
-
-.set-panel__meta {
+.set-page__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-1);
+  gap: var(--space-1) 12px;
 }
 
-.set-panel__section {
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--line);
-}
-
-/* The four figures: bricks two by two, the pieces in yellow */
-.set-panel .spec-pills {
-  gap: var(--space-3) var(--space-2);
-  padding-block: var(--space-2);
-}
-
-.set-panel .spec-pill__value {
-  font-size: 1.625rem;
-}
-
-.spec-pill__note {
-  grid-area: note;
-  margin: 0;
-  font-size: 0.75rem;
+.set-page__number {
   font-weight: 700;
-  color: var(--brick-red-dark);
+  color: var(--ink-muted);
 }
 
-/* Details: "label ........ value" rows */
-.set-panel .facts {
-  grid-template-columns: max-content 1fr;
-  gap: 0;
+.set-page__meta + h1 {
+  margin-top: var(--half);
 }
 
-.set-panel .facts dt,
-.set-panel .facts dd {
-  padding-block: 10px;
+.set-rows {
+  margin: 0;
   border-bottom: 1px solid var(--line);
 }
 
-.set-panel .facts dt:last-of-type,
-.set-panel .facts dd:last-of-type {
-  border-bottom: 0;
+.set-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
 }
 
-.set-panel .facts dt {
-  padding-right: var(--space-2);
-  font-weight: 600;
+.set-rows dt {
+  flex-shrink: 0;
   color: var(--ink-muted);
 }
 
-.set-panel .facts dd {
+.set-rows dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 700;
   text-align: right;
-}
-
-.set-panel .facts dd .text-muted {
-  display: block;
-  font-size: 0.875rem;
-}
-
-.set-panel__links {
-  margin: auto 0 0;
-  padding-bottom: 0;
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 479px) {
-  .set-panel .facts {
-    grid-template-columns: 1fr;
-  }
-
-  .set-panel .facts dt {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .set-panel .facts dd {
-    padding-top: 2px;
-    text-align: left;
-  }
-}
-
-/* ---------- Key facts (set page) ---------- */
-.spec-pills {
-  display: grid;
-  /* always 2 × 2: never a lonely pill on its own row */
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1);
-  margin: 0;
-}
-
-/* Label above, big value below; the icon in the corner */
-.spec-pill {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    'label icon'
-    'value value'
-    'note note';
-  align-items: center;
-  column-gap: var(--space-1);
-  padding: 12px 14px 14px;
-  background: var(--brick-color);
-  border: 1px solid var(--brick-border);
-  border-radius: 8px;
-}
-
-/* one brick of colour: the first figure (pieces) */
-.spec-pill:first-child {
-  --brick-color: var(--brick-yellow);
-  --brick-border: var(--brick-yellow);
-}
-
-.spec-pill:first-child .spec-pill__label,
-.spec-pill:first-child .spec-pill__icon {
-  color: var(--ink);
-}
-
-.spec-pill__icon {
-  grid-area: icon;
-  color: var(--ink-muted);
-}
-
-.spec-pill__value {
-  grid-area: value;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.2;
+  text-wrap: balance;
   font-variant-numeric: tabular-nums;
 }
 
-.spec-pill__label {
-  grid-area: label;
-  font-family: var(--font-display);
+.set-rows dd .text-muted {
+  display: block;
   font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--ink-muted);
+  font-weight: 400;
 }
 
-/* ---------- "Je l'ai" / "Je le veux" bar fixed at the bottom on a phone ---------- */
-@media (max-width: 899px) {
-  .set-detail__actions {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 20;
-    padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08);
-  }
+.set-rows__price dd {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
 
-  /* one row, whatever the number of buttons (up to 3) */
-  .set-detail__actions .collection-buttons {
-    flex-wrap: nowrap;
-    margin-top: 0;
+.set-page__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.set-page__bottom .link-list {
+  flex-direction: column;
+  gap: var(--half);
+  font-size: 0.875rem;
+}
+
+.set-page__bottom .round-buttons {
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .set-page .set-detail__media--gallery {
+    align-items: stretch;
     justify-content: center;
   }
 
-  .set-detail__actions .collection-button {
-    flex: 1 1 0;
-    justify-content: center;
-    min-width: 0;
-    padding: 0 10px;
-    font-size: 0.9375rem;
-    white-space: nowrap;
+  .set-page .set-gallery__main {
+    aspect-ratio: auto;
+    height: 380px;
   }
 
-  /* room below the page so the bar never hides the footer */
-  body:has(.set-detail__actions) .site-footer {
-    padding-bottom: calc(var(--space-4) + 72px);
+  .set-page .set-gallery__main .set-image {
+    max-height: 380px;
   }
 }
 
@@ -2472,6 +2416,10 @@ input[type='number'].input::-webkit-outer-spin-button {
   list-style: none;
 }
 
+.set-gallery__thumbs > li {
+  flex-shrink: 0;
+}
+
 .set-gallery__thumb {
   display: block;
   width: 64px;
@@ -2507,23 +2455,6 @@ input[type='number'].input::-webkit-outer-spin-button {
   margin: 0;
   font-size: 0.8125rem;
   color: var(--ink-muted);
-}
-
-@media (min-width: 900px) {
-  .set-detail .set-detail__media--gallery {
-    align-items: stretch;
-    justify-content: flex-start;
-  }
-
-  .set-detail .set-gallery__main {
-    flex: 1;
-    aspect-ratio: auto;
-    min-height: 460px;
-  }
-
-  .set-detail .set-detail__media--gallery .set-image {
-    max-height: 600px;
-  }
 }
 
 .set-detail__info {
@@ -2721,6 +2652,64 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 /* ---------- Original text (translated descriptions) ---------- */
+/* ---------- Description of a set: introduction, then highlights in a grid ---------- */
+.description {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.description p {
+  margin: 0;
+}
+
+/* long texts: two columns on a wide screen, so they fill the page */
+.description__columns {
+  columns: 2 340px;
+  column-gap: var(--space-5);
+}
+
+.description__columns p + p {
+  margin-top: var(--space-2);
+}
+
+.description__short {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 72ch;
+}
+
+.description strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.description__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.description__features li {
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.description__notes {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.description__source {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+}
+
 .original-text {
   margin-top: var(--space-2);
 }
@@ -3433,12 +3422,6 @@ input[type='number'].input::-webkit-outer-spin-button {
   border-color: transparent;
   box-shadow: none;
   color: var(--brick-red);
-}
-
-.collection-buttons--md .collection-button {
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  font-size: 1rem;
 }
 
 .set-card__entry {

@@ -49,7 +49,7 @@ export default function MinifigCard({
         {entry && <p className="set-card__entry">{tc('collection.copies', entry.quantity)}</p>}
         {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
-          <div className="set-card__quick">
+          <div className="set-card__quick round-buttons">
             <CollectionButtons
               kind="minifigs"
               id={minifig.id}
