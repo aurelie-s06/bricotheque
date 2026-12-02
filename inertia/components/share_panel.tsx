@@ -7,7 +7,14 @@ import { notify } from '~/lib/notify'
  * Share link of the wishlist: turn sharing on, copy the link, turn it off.
  * Used on the wishlist page and on the account page.
  */
-export default function SharePanel({ shareUrl }: { shareUrl: string | null }) {
+export default function SharePanel({
+  shareUrl,
+  bare = false,
+}: {
+  shareUrl: string | null
+  /** Inside a block that already has the title: no card, no title */
+  bare?: boolean
+}) {
   const { t } = useI18n()
   async function copy() {
     if (!shareUrl) return
@@ -20,10 +27,15 @@ export default function SharePanel({ shareUrl }: { shareUrl: string | null }) {
   }
 
   return (
-    <section className="card share-panel" aria-labelledby="share-title">
-      <h2 id="share-title">
-        <Share2 size={20} aria-hidden="true" /> {t('wishlist.shareTitle')}
-      </h2>
+    <section
+      className={bare ? 'share-panel share-panel--bare' : 'card share-panel'}
+      aria-labelledby="share-title"
+    >
+      {!bare && (
+        <h2 id="share-title">
+          <Share2 size={20} aria-hidden="true" /> {t('wishlist.shareTitle')}
+        </h2>
+      )}
       <p className="text-muted">{t('wishlist.shareText')}</p>
       {shareUrl ? (
         <>

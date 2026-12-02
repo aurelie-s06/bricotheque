@@ -2814,27 +2814,150 @@ input[type='number'].input::-webkit-outer-spin-button {
   flex-shrink: 0;
 }
 
-/* Account page: stacked cards, one form each, deletion apart below */
-.account-sections {
+/* Account page: the member as a brick on the left, one thin line per setting
+   on the right; forms open on demand */
+.account-layout {
   display: grid;
-  gap: var(--space-3);
-  max-width: 640px;
+  gap: var(--space-4);
 }
 
-.account-section {
+@media (min-width: 900px) {
+  .account-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+}
+
+.account-profile {
+  display: grid;
+  gap: var(--half);
+  align-content: start;
   padding: var(--space-3);
 }
 
-.account-section h2,
-.account-sections .share-panel h2 {
-  font-size: 1.25rem;
+@media (min-width: 900px) {
+  .account-profile {
+    position: sticky;
+    top: 110px;
+    padding-block: var(--space-5);
+  }
+}
+
+.account-profile p {
+  margin: 0;
+}
+
+.account-profile__avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
   margin-bottom: var(--space-1);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--brick-yellow);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
 }
 
-.account-section__lead {
-  margin-bottom: var(--space-2);
+.account-profile__name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
+.account-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.account-rows > .account-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.account-row > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  min-height: 64px;
+  padding-block: var(--space-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.account-row > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-row h2 {
+  flex: 0 0 200px;
+  font-size: 1.0625rem;
+}
+
+.account-row__value {
+  flex: 1 1 160px;
+  min-width: 0;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.account-row__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--half);
+  margin-left: auto;
+  color: var(--brick-blue-dark);
+  font-weight: 700;
+}
+
+.account-row > summary:hover .account-row__edit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-row[open] .account-row__edit svg {
+  rotate: 180deg;
+}
+
+.account-row--danger h2,
+.account-row--danger .account-row__edit {
+  color: var(--brick-red-dark);
+}
+
+.account-row__body {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 520px;
+  padding: var(--space-1) 0 var(--space-3);
+}
+
+.account-row__extra {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+@media (max-width: 599px) {
+  .account-row h2 {
+    flex: 1 1 auto;
+  }
+
+  .account-row__value {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+.share-panel.share-panel--bare {
+  margin: 0;
+  padding: 0;
+}
+
+/* Forms of the account page and of the back office */
 .account-form {
   display: grid;
   gap: var(--space-2);
@@ -2846,23 +2969,6 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 .account-form .required-notice {
   margin-bottom: calc(var(--space-1) * -1);
-}
-
-.account-section__actions {
-  margin-top: 0;
-}
-
-.account-sections .share-panel {
-  margin: 0;
-}
-
-.account-section__extra {
-  display: grid;
-  gap: var(--space-1);
-  justify-items: start;
-  margin-top: var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px dashed var(--line);
 }
 
 .news-months {
@@ -3270,28 +3376,6 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 .minifig-prompt__hint {
   font-size: 0.875rem;
-}
-
-.account-danger-zone {
-  max-width: 640px;
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--line);
-}
-
-.account-section--danger {
-  border-color: var(--brick-red);
-  border-left: var(--brick-edge) solid var(--brick-red);
-}
-
-.account-section--danger h2 {
-  color: var(--brick-red-dark);
-}
-
-@media (max-width: 479px) {
-  .account-section {
-    padding: var(--space-2);
-  }
 }
 
 /* ---------- Collection buttons ---------- */
