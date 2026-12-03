@@ -23,7 +23,13 @@ export default function AdminUsers({ q, users, pagination }: Props) {
   const { t, tc, formatNumber, dateNode } = useI18n()
   return (
     <AdminShell title={t('admin.nav.users')}>
-      <form className="search" role="search" action="/admin/utilisateurs" method="get">
+      <form
+        className="search"
+        role="search"
+        aria-label={t('admin.users.search')}
+        action="/admin/utilisateurs"
+        method="get"
+      >
         <label className="visually-hidden" htmlFor="users-q">
           {t('admin.users.search')}
         </label>
@@ -46,7 +52,7 @@ export default function AdminUsers({ q, users, pagination }: Props) {
       {users.length === 0 ? (
         <p>{t('admin.users.none')}</p>
       ) : (
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={t('admin.nav.users')}>
           <table className="data-table">
             <caption className="visually-hidden">{t('admin.nav.users')}</caption>
             <thead>

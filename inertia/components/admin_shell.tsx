@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { usePage } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
 import {
@@ -29,8 +29,8 @@ const ITEMS = [
 ] as const
 
 /**
- * Frame of the back office pages: same look as the site, a menu on the
- * left (above on a phone) and the page content.
+ * Frame of the back office pages: same look as the site, a menu at the
+ * top (one row that scrolls sideways on a phone) and the page content.
  */
 export default function AdminShell({
   title,
@@ -45,6 +45,17 @@ export default function AdminShell({
   const { t } = useI18n()
   const { url } = usePage()
   const path = url.split('?')[0]
+  const menu = useRef<HTMLUListElement>(null)
+
+  // Phone: brings the current page into view in the scrolling menu
+  useEffect(() => {
+    const list = menu.current
+    const link = list?.querySelector<HTMLElement>('[aria-current]')
+    if (!list || !link) return
+    const box = link.getBoundingClientRect()
+    list.scrollLeft +=
+      box.left + box.width / 2 - list.getBoundingClientRect().left - list.clientWidth / 2
+  }, [path])
 
   return (
     <>
@@ -63,8 +74,7 @@ export default function AdminShell({
       <div className="admin">
         <Seo title={`${title} – ${t('admin.title')}`} />
         <nav className="admin__nav" aria-label={t('admin.navLabel')}>
-          <p className="admin__brand">{t('admin.title')}</p>
-          <ul>
+          <ul className="admin__menu" ref={menu}>
             {ITEMS.map(({ href, label, icon: Icon }) => {
               const current = href === '/admin' ? path === '/admin' : path.startsWith(href)
               return (
@@ -74,7 +84,10 @@ export default function AdminShell({
                     className="admin__link"
                     aria-current={current ? 'page' : undefined}
                   >
-                    <Icon size={18} aria-hidden="true" /> {t(label)}
+                    <span className="admin__icon">
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    {t(label)}
                   </Link>
                 </li>
               )

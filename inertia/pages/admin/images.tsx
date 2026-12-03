@@ -31,8 +31,8 @@ function CheckPanel({ check }: { check: Props['check'] }) {
   const percent = check.total ? Math.floor((check.checked / check.total) * 100) : 0
 
   return (
-    <section className="card image-check" aria-labelledby="image-check-title">
-      <h2 id="image-check-title" className="image-check__title">
+    <section className="image-check" aria-labelledby="image-check-title">
+      <h2 id="image-check-title" className="image-check__title brick-title brick-title--green">
         {t('admin.image.checkTitle')}
       </h2>
       <p>

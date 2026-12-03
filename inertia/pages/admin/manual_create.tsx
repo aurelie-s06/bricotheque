@@ -24,7 +24,7 @@ export default function AdminManualCreate({ kind, themes }: Props) {
       <p className="text-muted">
         {isSet ? t('admin.manual.createSetLead') : t('admin.manual.createMinifigLead')}
       </p>
-      <Form route="admin.manual.store" routeParams={{ kind }} className="card admin-edit">
+      <Form route="admin.manual.store" routeParams={{ kind }} className="admin-edit">
         {({ errors: formErrors, processing }) => {
           const errors = formErrors as Record<string, string | undefined>
           return (

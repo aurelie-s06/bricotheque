@@ -47,7 +47,13 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
             ))}
           </ul>
         </nav>
-        <form className="search" role="search" action="/admin/catalogue" method="get">
+        <form
+          className="search"
+          role="search"
+          aria-label={t('admin.catalogue.search')}
+          action="/admin/catalogue"
+          method="get"
+        >
           <input type="hidden" name="type" value={kind} />
           <label className="visually-hidden" htmlFor="catalogue-q">
             {t('admin.catalogue.search')}
@@ -74,7 +80,12 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
       {items.length === 0 ? (
         <p>{q ? t('admin.catalogue.none') : t('admin.catalogue.noneCorrected')}</p>
       ) : (
-        <div className="table-scroll">
+        <div
+          className="table-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label={t('admin.nav.catalogue')}
+        >
           <table className="data-table">
             <caption className="visually-hidden">{t('admin.nav.catalogue')}</caption>
             <thead>

@@ -1,6 +1,7 @@
 import { Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import AdminFigures from '~/components/admin_figures'
 import TranslationForm, { type TranslationItem } from '~/components/translation_form'
 import Pagination, { type PaginationData } from '~/components/pagination'
 import { type InertiaProps } from '~/types'
@@ -19,7 +20,7 @@ type Props = InertiaProps<{
 const FILTERS: Filter[] = ['todo', 'done', 'all']
 
 export default function AdminTranslations({ filter, q, counts, items, pagination }: Props) {
-  const { t, tc, formatNumber } = useI18n()
+  const { t, tc } = useI18n()
   const total = counts.translated + counts.toTranslate
   const percent = total ? Math.round((counts.translated / total) * 100) : 0
   const href = (status: Filter) =>
@@ -29,17 +30,16 @@ export default function AdminTranslations({ filter, q, counts, items, pagination
     <AdminShell title={t('admin.nav.translations')}>
       <p className="text-muted">{t('admin.translations.lead')}</p>
 
-      <dl className="stat-tiles">
-        <div className="stat-tile admin-tile">
-          <dt className="stat-tile__label">{t('admin.translations.translated')}</dt>
-          <dd className="stat-tile__value">{formatNumber(counts.translated)}</dd>
-          <dd className="stat-tile__hint">{t('admin.translations.percent', { percent })}</dd>
-        </div>
-        <div className="stat-tile admin-tile">
-          <dt className="stat-tile__label">{t('admin.translations.toTranslate')}</dt>
-          <dd className="stat-tile__value">{formatNumber(counts.toTranslate)}</dd>
-        </div>
-      </dl>
+      <AdminFigures
+        figures={[
+          {
+            label: t('admin.translations.translated'),
+            value: counts.translated,
+            hint: t('admin.translations.percent', { percent }),
+          },
+          { label: t('admin.translations.toTranslate'), value: counts.toTranslate },
+        ]}
+      />
 
       <div className="translations-toolbar">
         <nav className="tabs" aria-label={t('admin.translations.filters')}>
@@ -57,7 +57,13 @@ export default function AdminTranslations({ filter, q, counts, items, pagination
             ))}
           </ul>
         </nav>
-        <form className="search" role="search" action="/admin/traductions" method="get">
+        <form
+          className="search"
+          role="search"
+          aria-label={t('admin.translations.search')}
+          action="/admin/traductions"
+          method="get"
+        >
           <input type="hidden" name="statut" value={filter} />
           <label className="visually-hidden" htmlFor="translations-q">
             {t('admin.translations.search')}

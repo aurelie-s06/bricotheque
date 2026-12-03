@@ -32,8 +32,8 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
   }
 
   return (
-    <article className="card translation" aria-labelledby={`${fieldId}-title`}>
-      <h2 className="translation__title" id={`${fieldId}-title`}>
+    <article className="admin-section translation" aria-labelledby={`${fieldId}-title`}>
+      <h2 className="translation__title brick-title" id={`${fieldId}-title`}>
         <Link href={item.url}>
           {displaySetNum(item.setNum)} {item.name}
         </Link>
@@ -61,7 +61,7 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
             lang="en"
             tabIndex={0}
             role="region"
-            aria-labelledby={`${fieldId}-en-label`}
+            aria-labelledby={`${fieldId}-en-label ${fieldId}-title`}
           >
             {item.description.split(/\n{2,}/).map((paragraph, index) => (
               <p key={index}>{paragraph}</p>

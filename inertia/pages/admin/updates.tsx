@@ -75,8 +75,10 @@ export default function AdminUpdates({ job, history }: Props) {
     <AdminShell title={t('admin.nav.updates')}>
       <p className="text-muted">{t('admin.update.lead')}</p>
 
-      <section className="card admin-update" aria-labelledby="update-title">
-        <h2 id="update-title">{t('admin.update.title')}</h2>
+      <section className="admin-update" aria-labelledby="update-title">
+        <h2 id="update-title" className="brick-title brick-title--yellow">
+          {t('admin.update.title')}
+        </h2>
         <Form route="admin.updates.store">
           {({ processing }) => (
             <button type="submit" className="btn" disabled={processing || active}>
@@ -147,9 +149,16 @@ export default function AdminUpdates({ job, history }: Props) {
         )}
       </section>
 
-      <section aria-labelledby="history-title">
-        <h2 id="history-title">{t('admin.update.history')}</h2>
-        <div className="table-scroll">
+      <div className="admin-section">
+        <h2 id="history-title" className="brick-title brick-title--red">
+          {t('admin.update.history')}
+        </h2>
+        <div
+          className="table-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label={t('admin.update.history')}
+        >
           <table className="data-table">
             <caption className="visually-hidden">{t('admin.update.history')}</caption>
             <thead>
@@ -186,7 +195,7 @@ export default function AdminUpdates({ job, history }: Props) {
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </AdminShell>
   )
 }

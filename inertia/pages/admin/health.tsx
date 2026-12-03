@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
-import { CircleAlert, CircleCheck, CircleX } from 'lucide-react'
+import { CircleAlert, CircleCheck, CircleX, Server, Wrench } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import { type InertiaProps } from '~/types'
@@ -55,7 +55,7 @@ function Check({
   const Icon = ICONS[status]
   return (
     <section
-      className={`card health-check health-check--${status}`}
+      className={`admin-section health-check health-check--${status}`}
       aria-labelledby={`${id}-title`}
     >
       <h2 id={`${id}-title`} className="health-check__title">
@@ -92,7 +92,7 @@ export default function AdminHealth({
     <AdminShell title={t('admin.nav.health')}>
       <p className="text-muted">{t('admin.health.lead')}</p>
 
-      <div className="admin-user__grid">
+      <div className="admin-sections">
         <Check id="cron" title={t('admin.health.cron')} status={cron.status}>
           <p>
             {t('admin.health.cronLast')} <strong>{when(cron.lastRun)}</strong>
@@ -132,8 +132,9 @@ export default function AdminHealth({
           </p>
         </Check>
 
-        <section className="card health-check" aria-labelledby="server-title">
+        <section className="admin-section health-check" aria-labelledby="server-title">
           <h2 id="server-title" className="health-check__title">
+            <Server size={22} aria-hidden="true" className="health-check__icon" />
             {t('admin.health.server')}
           </h2>
           <ul className="health-check__list">
@@ -148,8 +149,9 @@ export default function AdminHealth({
           </ul>
         </section>
 
-        <section className="card health-check" aria-labelledby="tools-title">
+        <section className="admin-section health-check" aria-labelledby="tools-title">
           <h2 id="tools-title" className="health-check__title">
+            <Wrench size={22} aria-hidden="true" className="health-check__icon" />
             {t('admin.health.tools')}
           </h2>
           <p className="text-muted">{t('admin.health.toolsLead')}</p>
@@ -176,7 +178,7 @@ export default function AdminHealth({
         </section>
       </div>
 
-      <h2 className="admin-user__actions-title">{t('admin.health.logs')}</h2>
+      <h2 className="admin__subtitle">{t('admin.health.logs')}</h2>
       <p className="text-muted">
         {showIdle ? (
           <Link href="/admin/sante">{t('admin.health.hideIdle')}</Link>
@@ -187,7 +189,7 @@ export default function AdminHealth({
       {logs.map((log) => (
         <section
           key={log.name}
-          className="card health-log"
+          className="admin-section health-log"
           aria-labelledby={`log-${log.name}-title`}
         >
           <div className="translation__label-row">

@@ -2,6 +2,7 @@ import { type ReactNode } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import AdminFigures from '~/components/admin_figures'
 import FormField from '~/components/form_field'
 import FormAlert from '~/components/form_alert'
 import RequiredNotice from '~/components/required_notice'
@@ -29,11 +30,13 @@ type Props = InertiaProps<{
   listLimit: number
 }>
 
-/** One card of the page, with its title */
+/** One section of the page, with its title */
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="card admin-user__section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>{title}</h2>
+    <section className="admin-section" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="brick-title">
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -65,7 +68,7 @@ function ItemList({ items, total, limit }: { items: Item[]; total: number; limit
 }
 
 export default function AdminUserShow({ account, counts, lists, listLimit }: Props) {
-  const { t, formatNumber, dateNode } = useI18n()
+  const { t, dateNode } = useI18n()
   const id = account.id
 
   return (
@@ -73,56 +76,51 @@ export default function AdminUserShow({ account, counts, lists, listLimit }: Pro
       title={account.username}
       parent={{ name: t('admin.nav.users'), url: '/admin/utilisateurs' }}
     >
-      <dl className="admin-user__facts">
-        <div>
-          <dt>{t('auth.email')}</dt>
-          <dd>
-            <a href={`mailto:${account.email}`}>{account.email}</a>
-          </dd>
-        </div>
-        <div>
-          <dt>{t('admin.users.since')}</dt>
-          <dd>{account.createdAt ? dateNode(account.createdAt) : '–'}</dd>
-        </div>
-        <div>
-          <dt>{t('admin.user.emailStatus')}</dt>
-          <dd>
-            {account.emailVerifiedAt ? (
-              <>
-                {t('admin.users.verified')} ({dateNode(account.emailVerifiedAt)})
-              </>
-            ) : (
-              <strong>{t('admin.users.notVerified')}</strong>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>{t('admin.user.role')}</dt>
-          <dd>{account.isAdmin ? t('admin.user.roleAdmin') : t('admin.user.roleMember')}</dd>
-        </div>
-        <div>
-          <dt>{t('admin.user.wishlistShared')}</dt>
-          <dd>{account.wishlistShared ? t('admin.user.yes') : t('admin.user.no')}</dd>
-        </div>
-      </dl>
-
-      <dl className="stat-tiles">
-        {(
-          [
-            ['admin.user.setsOwned', counts.sets.owned],
-            ['admin.user.setsWanted', counts.sets.wanted],
-            ['admin.user.minifigsOwned', counts.minifigs.owned],
-            ['admin.user.minifigsWanted', counts.minifigs.wanted],
-          ] as const
-        ).map(([label, value]) => (
-          <div key={label} className="stat-tile admin-tile">
-            <dt className="stat-tile__label">{t(label)}</dt>
-            <dd className="stat-tile__value">{formatNumber(value)}</dd>
+      <div className="admin-user__top">
+        <dl className="set-rows">
+          <div>
+            <dt>{t('auth.email')}</dt>
+            <dd>
+              <a href={`mailto:${account.email}`}>{account.email}</a>
+            </dd>
           </div>
-        ))}
-      </dl>
+          <div>
+            <dt>{t('admin.users.since')}</dt>
+            <dd>{account.createdAt ? dateNode(account.createdAt) : '–'}</dd>
+          </div>
+          <div>
+            <dt>{t('admin.user.emailStatus')}</dt>
+            <dd>
+              {account.emailVerifiedAt ? (
+                <>
+                  {t('admin.users.verified')} ({dateNode(account.emailVerifiedAt)})
+                </>
+              ) : (
+                <strong>{t('admin.users.notVerified')}</strong>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>{t('admin.user.role')}</dt>
+            <dd>{account.isAdmin ? t('admin.user.roleAdmin') : t('admin.user.roleMember')}</dd>
+          </div>
+          <div>
+            <dt>{t('admin.user.wishlistShared')}</dt>
+            <dd>{account.wishlistShared ? t('admin.user.yes') : t('admin.user.no')}</dd>
+          </div>
+        </dl>
 
-      <div className="admin-user__grid">
+        <AdminFigures
+          figures={[
+            { label: t('admin.user.setsOwned'), value: counts.sets.owned },
+            { label: t('admin.user.setsWanted'), value: counts.sets.wanted },
+            { label: t('admin.user.minifigsOwned'), value: counts.minifigs.owned },
+            { label: t('admin.user.minifigsWanted'), value: counts.minifigs.wanted },
+          ]}
+        />
+      </div>
+
+      <div className="admin-sections">
         <Section id="sets-owned" title={t('admin.user.setsOwned')}>
           <ItemList items={lists.setsOwned} total={counts.sets.owned} limit={listLimit} />
         </Section>
@@ -137,13 +135,13 @@ export default function AdminUserShow({ account, counts, lists, listLimit }: Pro
         </Section>
       </div>
 
-      <h2 className="admin-user__actions-title">{t('admin.user.actions')}</h2>
+      <h2 className="admin__subtitle">{t('admin.user.actions')}</h2>
       {account.isSelf ? (
         <p className="text-muted">
           {t('admin.user.selfHint')} <Link href="/mon-compte">{t('account.title')}</Link>.
         </p>
       ) : (
-        <div className="admin-user__grid">
+        <div className="admin-sections">
           {!account.emailVerifiedAt && (
             <Section id="confirmation" title={t('admin.user.confirmationTitle')}>
               <p className="text-muted">{t('admin.user.confirmationHint')}</p>

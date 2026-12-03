@@ -26,7 +26,7 @@ export default function ImageUrlForm({ item }: { item: AdminImageItem }) {
   const previewUrl = value.startsWith('https://') ? value : null
 
   return (
-    <article className="card admin-image">
+    <article className="admin-section admin-image">
       <div className="admin-image__preview" aria-live="polite">
         {previewUrl ? (
           <img

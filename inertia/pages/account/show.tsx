@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from 'react'
 import { usePage } from '@inertiajs/react'
-import { ChevronDown } from 'lucide-react'
-import { Form } from '@adonisjs/inertia/react'
+import { KeyRound, Mail, Pencil, Share2, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
 import FormField from '~/components/form_field'
@@ -24,54 +23,6 @@ type Props = InertiaProps<{
   shareUrl: string | null
 }>
 
-/** Once saved, the line closes */
-function closeRow(id: string) {
-  const row = document.getElementById(`${id}-row`)
-  if (row instanceof HTMLDetailsElement) row.open = false
-}
-
-/**
- * One line of the page: name, current value and "Edit". Its form opens under
- * it (without JavaScript too), stays open on errors and closes once saved.
- */
-function Row({
-  id,
-  title,
-  value,
-  open = false,
-  danger = false,
-  children,
-}: {
-  id: string
-  title: string
-  value?: ReactNode
-  /** Errors of its form: shown at once */
-  open?: boolean
-  danger?: boolean
-  children: ReactNode
-}) {
-  const { t } = useI18n()
-  // Errors sent with a whole page (no JavaScript); afterwards the member decides
-  const [openAtFirst] = useState(open)
-  return (
-    <details
-      id={`${id}-row`}
-      open={openAtFirst}
-      className={`account-row${danger ? ' account-row--danger' : ''}`}
-    >
-      <summary>
-        <h2 id={`${id}-title`}>{title}</h2>
-        {value && <span className="account-row__value">{value}</span>}
-        <span className="account-row__edit">
-          {danger ? t('account.deleteOpen') : t('account.edit')}
-          <ChevronDown size={18} aria-hidden="true" />
-        </span>
-      </summary>
-      <div className="account-row__body">{children}</div>
-    </details>
-  )
-}
-
 /** Submit button, under the fields it saves */
 function SaveButton({
   processing,
@@ -93,16 +44,34 @@ function SaveButton({
 }
 
 /**
- * Account page: the member as a brick, then one line per setting. Each form
- * opens on demand; the account deletion comes last and is confirmed.
+ * Account page: the member's card, then one round button per setting. Its
+ * form opens below, one at a time; the deletion is confirmed.
  */
 export default function AccountShow({ account, missingMinifigs, shareUrl }: Props) {
   const { t, tc, tn, dateNode } = useI18n()
-  const preferences = [
-    account.autoAddMinifigs ? t('account.prefMinifigs') : null,
-    account.wishlistAlerts ? t('account.prefAlerts') : null,
-  ].filter(Boolean)
-  const failed: Record<string, unknown> = usePage().props.errors ?? {}
+  const { url } = usePage()
+  const settings = [
+    { key: 'pseudo', label: t('account.usernameTitle'), icon: Pencil },
+    { key: 'email', label: t('account.emailShort'), icon: Mail },
+    { key: 'mot-de-passe', label: t('account.passwordTitle'), icon: KeyRound },
+    { key: 'preferences', label: t('account.preferencesTitle'), icon: SlidersHorizontal },
+    {
+      key: 'partage',
+      label: t('account.shareShort'),
+      icon: Share2,
+      title: t('wishlist.shareTitle'),
+    },
+    {
+      key: 'suppression',
+      label: t('account.deleteOpen'),
+      icon: Trash2,
+      title: t('account.deleteTitle'),
+    },
+  ].map((setting) => ({ ...setting, title: setting.title ?? setting.label }))
+  // In the address: works without JavaScript, and the form with errors stays open
+  const asked = new URLSearchParams(url.split('?')[1]).get('reglage')
+  const opened = settings.find((setting) => setting.key === asked)
+  const current = opened?.key
 
   return (
     <>
@@ -115,29 +84,44 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
         <h1>{t('account.title')}</h1>
       </div>
 
-      <div className="account-layout">
-        {/* The member, as a brick */}
-        <div className="brick brick--yellow account-profile">
-          <span className="account-profile__avatar" aria-hidden="true">
-            {account.username.charAt(0).toUpperCase()}
-          </span>
-          <p className="account-profile__name">{account.username}</p>
+      {/* The member's card */}
+      <div className="brick brick--yellow member-card">
+        <span className="member-card__avatar" aria-hidden="true">
+          {account.username.charAt(0).toUpperCase()}
+        </span>
+        <div className="member-card__text">
+          <p className="member-card__name">{account.username}</p>
+          <p>{account.email}</p>
           <p>{tn('account.memberSince', { date: dateNode(account.createdAt) })}</p>
         </div>
+      </div>
 
-        <div className="account-rows">
-          <Row
-            id="username"
-            title={t('account.usernameTitle')}
-            value={account.username}
-            open={'username' in failed}
-          >
-            <>
-              <Form
-                route="account.update_username"
-                className="account-form"
-                onSuccess={() => closeRow('username')}
+      <nav aria-label={t('account.settings')}>
+        <ul className="account-settings">
+          {settings.map(({ key, label, icon: Icon }) => (
+            <li key={key}>
+              <Link
+                href={key === current ? '/mon-compte' : `/mon-compte?reglage=${key}`}
+                className={`account-settings__link${key === 'suppression' ? ' account-settings__link--danger' : ''}`}
+                aria-current={key === current ? 'true' : undefined}
+                preserveScroll
               >
+                <span className="account-settings__icon">
+                  <Icon size={26} aria-hidden="true" />
+                </span>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {opened && (
+        <section className="account-panel" key={opened.key} aria-labelledby="setting-title">
+          <h2 id="setting-title">{opened.title}</h2>
+          {current === 'pseudo' && (
+            <>
+              <Form route="account.update_username" className="account-form">
                 {({ errors, processing }) => (
                   <>
                     <FormAlert errors={errors} />
@@ -158,20 +142,13 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
                 )}
               </Form>
             </>
-          </Row>
-
-          <Row
-            id="email"
-            title={t('account.emailTitle')}
-            value={account.email}
-            open={'email' in failed || 'currentPassword' in failed}
-          >
+          )}
+          {current === 'email' && (
             <>
               <p className="text-muted">{t('account.emailLead')}</p>
               <Form
                 route="account.update_email"
                 className="account-form"
-                onSuccess={() => closeRow('email')}
                 resetOnSuccess={['currentPassword']}
                 resetOnError={['currentPassword']}
               >
@@ -203,28 +180,12 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
                 )}
               </Form>
             </>
-          </Row>
-
-          <Row
-            id="password"
-            title={t('account.passwordTitle')}
-            value={
-              <>
-                <span aria-hidden="true">••••••••••</span>
-                <span className="visually-hidden">{t('account.passwordHidden')}</span>
-              </>
-            }
-            open={
-              'password' in failed ||
-              'passwordConfirmation' in failed ||
-              'currentPassword' in failed
-            }
-          >
+          )}
+          {current === 'mot-de-passe' && (
             <>
               <Form
                 route="account.update_password"
                 className="account-form"
-                onSuccess={() => closeRow('password')}
                 resetOnSuccess
                 resetOnError
               >
@@ -264,76 +225,60 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
                 )}
               </Form>
             </>
-          </Row>
-
-          <Row
-            id="preferences"
-            title={t('account.preferencesTitle')}
-            value={preferences.length ? preferences.join(' · ') : t('account.prefNone')}
-          >
-            <Form
-              route="account.update_preferences"
-              className="account-form"
-              onSuccess={() => closeRow('preferences')}
-            >
-              {({ processing }) => (
-                <>
-                  <div className="field field--checkbox">
-                    <input
-                      type="checkbox"
-                      id="autoAddMinifigs"
-                      name="autoAddMinifigs"
-                      value="true"
-                      defaultChecked={account.autoAddMinifigs}
-                    />
-                    <label htmlFor="autoAddMinifigs">{t('account.autoAddMinifigs')}</label>
-                  </div>
-                  <div className="field field--checkbox">
-                    <input
-                      type="checkbox"
-                      id="wishlistAlerts"
-                      name="wishlistAlerts"
-                      value="true"
-                      defaultChecked={account.wishlistAlerts}
-                      aria-describedby="wishlistAlerts-hint"
-                    />
-                    <label htmlFor="wishlistAlerts">{t('account.wishlistAlerts')}</label>
-                  </div>
-                  <p className="field__hint" id="wishlistAlerts-hint">
-                    {t('account.wishlistAlertsHint')}
-                  </p>
-                  <SaveButton processing={processing} label={t('account.savePreferences')} />
-                </>
+          )}
+          {current === 'preferences' && (
+            <>
+              <Form route="account.update_preferences" className="account-form">
+                {({ processing }) => (
+                  <>
+                    <div className="field field--checkbox">
+                      <input
+                        type="checkbox"
+                        id="autoAddMinifigs"
+                        name="autoAddMinifigs"
+                        value="true"
+                        defaultChecked={account.autoAddMinifigs}
+                      />
+                      <label htmlFor="autoAddMinifigs">{t('account.autoAddMinifigs')}</label>
+                    </div>
+                    <div className="field field--checkbox">
+                      <input
+                        type="checkbox"
+                        id="wishlistAlerts"
+                        name="wishlistAlerts"
+                        value="true"
+                        defaultChecked={account.wishlistAlerts}
+                        aria-describedby="wishlistAlerts-hint"
+                      />
+                      <label htmlFor="wishlistAlerts">{t('account.wishlistAlerts')}</label>
+                    </div>
+                    <p className="field__hint" id="wishlistAlerts-hint">
+                      {t('account.wishlistAlertsHint')}
+                    </p>
+                    <SaveButton processing={processing} label={t('account.savePreferences')} />
+                  </>
+                )}
+              </Form>
+              {missingMinifigs > 0 && (
+                <div className="account-panel__extra">
+                  <p className="text-muted">{tc('account.missingMinifigs', missingMinifigs)}</p>
+                  <Form route="account.add_owned_minifigs">
+                    {({ processing }) => (
+                      <button type="submit" className="btn btn--secondary" disabled={processing}>
+                        {t('account.addOwnedMinifigs')}
+                      </button>
+                    )}
+                  </Form>
+                </div>
               )}
-            </Form>
-            {missingMinifigs > 0 && (
-              <div className="account-row__extra">
-                <p className="text-muted">{tc('account.missingMinifigs', missingMinifigs)}</p>
-                <Form route="account.add_owned_minifigs">
-                  {({ processing }) => (
-                    <button type="submit" className="btn btn--secondary" disabled={processing}>
-                      {t('account.addOwnedMinifigs')}
-                    </button>
-                  )}
-                </Form>
-              </div>
-            )}
-          </Row>
-
-          <Row
-            id="share"
-            title={t('wishlist.shareTitle')}
-            value={shareUrl ? t('account.shareOn') : t('account.shareOff')}
-          >
-            <SharePanel shareUrl={shareUrl} bare />
-          </Row>
-
-          <Row
-            id="delete"
-            title={t('account.deleteTitle')}
-            danger
-            open={'deletePassword' in failed || 'understand' in failed}
-          >
+            </>
+          )}
+          {current === 'partage' && (
+            <>
+              <SharePanel shareUrl={shareUrl} bare />
+            </>
+          )}
+          {current === 'suppression' && (
             <>
               <p className="text-muted">{t('account.deleteWarning')}</p>
               <Form route="account.destroy" className="account-form" resetOnError={['password']}>
@@ -366,9 +311,9 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
                 )}
               </Form>
             </>
-          </Row>
-        </div>
-      </div>
+          )}
+        </section>
+      )}
     </>
   )
 }

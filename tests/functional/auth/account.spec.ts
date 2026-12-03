@@ -13,6 +13,18 @@ test.group('My account', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
   group.each.setup(() => resetRateLimits())
 
+  test('a form with errors comes back to its setting', async ({ client, assert }) => {
+    const user = await createUser()
+    const response = await client
+      .put('/mon-compte/pseudo')
+      .loginAs(user)
+      .header('referer', '/mon-compte?reglage=pseudo')
+      .form({ username: 'a' })
+      .withCsrfToken()
+      .redirects(0)
+    assert.equal(response.header('location'), '/mon-compte?reglage=pseudo')
+  })
+
   test('changes the username without the password', async ({ client, assert }) => {
     const user = await createUser()
     const response = await client

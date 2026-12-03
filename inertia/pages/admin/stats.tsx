@@ -1,5 +1,6 @@
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import AdminFigures from '~/components/admin_figures'
 import BrickChart from '~/components/brick_chart'
 import { displaySetNum } from '~/lib/set_number'
 import { type InertiaProps } from '~/types'
@@ -35,7 +36,7 @@ const TOPS = [
 ] as const
 
 export default function AdminStats({ figures, signups, top }: Props) {
-  const { t, formatNumber, locale } = useI18n()
+  const { t, locale } = useI18n()
   // Same text on the server and in the browser: fixed time zone
   const monthFormat = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     month: 'long',
@@ -55,18 +56,13 @@ export default function AdminStats({ figures, signups, top }: Props) {
 
   return (
     <AdminShell title={t('admin.nav.stats')}>
-      <dl className="stat-tiles">
-        {tiles.map(([label, value]) => (
-          <div key={label} className="stat-tile admin-tile">
-            <dt className="stat-tile__label">{t(label)}</dt>
-            <dd className="stat-tile__value">{formatNumber(value)}</dd>
-          </div>
-        ))}
-      </dl>
+      <AdminFigures figures={tiles.map(([label, value]) => ({ label: t(label), value }))} />
 
-      <div className="dashboard-grid admin-stats">
-        <section className="card dashboard-card" aria-labelledby="signups-title">
-          <h2 id="signups-title">{t('admin.stats.signups')}</h2>
+      <div className="admin-sections">
+        <section className="admin-section" aria-labelledby="signups-title">
+          <h2 id="signups-title" className="brick-title">
+            {t('admin.stats.signups')}
+          </h2>
           <BrickChart
             caption={t('admin.stats.signupsCaption')}
             labelHeader={t('admin.stats.month')}
@@ -79,8 +75,10 @@ export default function AdminStats({ figures, signups, top }: Props) {
         </section>
 
         {TOPS.map(({ key, title, sets }) => (
-          <section key={key} className="card dashboard-card" aria-labelledby={`${key}-title`}>
-            <h2 id={`${key}-title`}>{t(title)}</h2>
+          <section key={key} className="admin-section" aria-labelledby={`${key}-title`}>
+            <h2 id={`${key}-title`} className="brick-title">
+              {t(title)}
+            </h2>
             {top[key].length === 0 ? (
               <p className="text-muted">{t('admin.stats.empty')}</p>
             ) : (

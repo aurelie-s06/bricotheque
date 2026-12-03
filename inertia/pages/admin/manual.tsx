@@ -138,14 +138,10 @@ export default function AdminManual({ kind, items }: Props) {
       {items.length === 0 ? (
         <p>{t('admin.manual.none')}</p>
       ) : (
-        <div className="admin-user__grid">
+        <div className="admin-sections">
           {items.map((item) => (
-            <section
-              key={item.id}
-              className="card admin-user__section"
-              aria-labelledby={`manual-${item.id}`}
-            >
-              <h2 id={`manual-${item.id}`}>
+            <section key={item.id} className="admin-section" aria-labelledby={`manual-${item.id}`}>
+              <h2 id={`manual-${item.id}`} className="brick-title">
                 <Link href={item.url}>
                   {kind === 'sets' ? displaySetNum(item.number) : item.number} {item.name}
                 </Link>
