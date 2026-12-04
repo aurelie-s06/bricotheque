@@ -1,6 +1,9 @@
 import { type ReactNode } from 'react'
+import { usePage } from '@inertiajs/react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
+import SetImage from '~/components/set_image'
+import { displaySetNum } from '~/lib/set_number'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
 import FormField from '~/components/form_field'
@@ -9,7 +12,15 @@ import RequiredNotice from '~/components/required_notice'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
 
-type Item = { number: string; name: string; url: string; quantity: number }
+type Kind = 'sets' | 'minifigs'
+type Item = {
+  id: number
+  number: string
+  name: string
+  url: string
+  imgUrl: string | null
+  quantity: number
+}
 
 type Props = InertiaProps<{
   account: {
@@ -42,22 +53,74 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
-/** Sets or minifigs of the user, with a link to each page */
-function ItemList({ items, total, limit }: { items: Item[]; total: number; limit: number }) {
+/** Collection of the user: one list at a time, in the address (works without JavaScript) */
+const LISTS = [
+  { key: 'setsOwned', slug: 'sets-possedes', kind: 'sets', status: 'owned' },
+  { key: 'setsWanted', slug: 'sets-voulus', kind: 'sets', status: 'wanted' },
+  { key: 'minifigsOwned', slug: 'minifigs-possedees', kind: 'minifigs', status: 'owned' },
+  { key: 'minifigsWanted', slug: 'minifigs-voulues', kind: 'minifigs', status: 'wanted' },
+] as const
+
+/** Pictures shown before the "show the others" disclosure */
+const ITEMS_SHOWN = 16
+
+function Items({ kind, items }: { kind: Kind; items: Item[] }) {
+  const { t } = useI18n()
+  return (
+    <ul className="admin-user__items">
+      {items.map((item) => {
+        const number = kind === 'sets' ? displaySetNum(item.number) : item.number
+        return (
+          <li key={item.number} className="admin-user__item">
+            <SetImage
+              src={item.imgUrl}
+              alt={
+                kind === 'sets'
+                  ? t('image.set', { setNum: number, name: item.name })
+                  : t('image.minifig', { figNum: number, name: item.name })
+              }
+              className="admin-user__image"
+              thumb
+              item={{ kind, id: item.id }}
+            />
+            <Link href={item.url} className="admin-user__name">
+              {item.name}
+            </Link>
+            <span className="text-muted admin-user__number">
+              {number}
+              {item.quantity > 1 && ` × ${item.quantity}`}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** Pictures of the sets or minifigs of the user, with a link to each page */
+function ItemList({
+  kind,
+  items,
+  total,
+  limit,
+}: {
+  kind: Kind
+  items: Item[]
+  total: number
+  limit: number
+}) {
   const { t, formatNumber } = useI18n()
   if (total === 0) return <p className="text-muted">{t('admin.user.empty')}</p>
+  const others = items.slice(ITEMS_SHOWN)
   return (
     <>
-      <ul className="admin-user__items">
-        {items.map((item) => (
-          <li key={item.number}>
-            <Link href={item.url}>
-              {item.number} {item.name}
-            </Link>
-            {item.quantity > 1 && <span className="text-muted"> × {item.quantity}</span>}
-          </li>
-        ))}
-      </ul>
+      <Items kind={kind} items={items.slice(0, ITEMS_SHOWN)} />
+      {others.length > 0 && (
+        <details className="completion__more admin-user__more">
+          <summary>{t('admin.user.showOthers', { count: formatNumber(others.length) })}</summary>
+          <Items kind={kind} items={others} />
+        </details>
+      )}
       {total > limit && (
         <p className="text-muted">
           {t('admin.user.more', { shown: formatNumber(limit), total: formatNumber(total) })}
@@ -70,6 +133,9 @@ function ItemList({ items, total, limit }: { items: Item[]; total: number; limit
 export default function AdminUserShow({ account, counts, lists, listLimit }: Props) {
   const { t, dateNode } = useI18n()
   const id = account.id
+  const { url } = usePage()
+  const asked = new URLSearchParams(url.split('?')[1]).get('liste')
+  const current = LISTS.find((list) => list.slug === asked) ?? LISTS[0]
 
   return (
     <AdminShell
@@ -120,20 +186,34 @@ export default function AdminUserShow({ account, counts, lists, listLimit }: Pro
         />
       </div>
 
-      <div className="admin-sections">
-        <Section id="sets-owned" title={t('admin.user.setsOwned')}>
-          <ItemList items={lists.setsOwned} total={counts.sets.owned} limit={listLimit} />
-        </Section>
-        <Section id="sets-wanted" title={t('admin.user.setsWanted')}>
-          <ItemList items={lists.setsWanted} total={counts.sets.wanted} limit={listLimit} />
-        </Section>
-        <Section id="minifigs-owned" title={t('admin.user.minifigsOwned')}>
-          <ItemList items={lists.minifigsOwned} total={counts.minifigs.owned} limit={listLimit} />
-        </Section>
-        <Section id="minifigs-wanted" title={t('admin.user.minifigsWanted')}>
-          <ItemList items={lists.minifigsWanted} total={counts.minifigs.wanted} limit={listLimit} />
-        </Section>
-      </div>
+      <nav className="tabs admin-user__tabs" aria-label={t('admin.user.lists')}>
+        <ul className="tabs__list">
+          {LISTS.map((list) => (
+            <li key={list.slug}>
+              <Link
+                href={`/admin/utilisateurs/${id}?liste=${list.slug}`}
+                className="tabs__link"
+                preserveScroll
+                aria-current={list === current ? 'page' : undefined}
+              >
+                {t(`admin.user.${list.key}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <section aria-labelledby="list-title">
+        <h2 id="list-title" className="visually-hidden">
+          {t(`admin.user.${current.key}`)}
+        </h2>
+        <ItemList
+          key={current.slug}
+          kind={current.kind}
+          items={lists[current.key]}
+          total={counts[current.kind][current.status]}
+          limit={listLimit}
+        />
+      </section>
 
       <h2 className="admin__subtitle">{t('admin.user.actions')}</h2>
       {account.isSelf ? (

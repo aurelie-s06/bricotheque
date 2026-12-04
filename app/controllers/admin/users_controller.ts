@@ -36,10 +36,20 @@ async function userSets(userId: number, status: 'owned' | 'wanted') {
     .where('user_sets.user_id', userId)
     .where('user_sets.status', status)
     .orderBy('user_sets.created_at', 'desc')
-    .select('sets.set_num', 'sets.slug', 'sets.name', 'user_sets.quantity')
+    .select(
+      'sets.id',
+      'sets.set_num',
+      'sets.slug',
+      'sets.name',
+      'sets.img_url',
+      'sets.img_url_manual',
+      'user_sets.quantity'
+    )
     .limit(LIST_LIMIT)
   return rows.map((row) => ({
+    id: Number(row.id),
     number: String(row.set_num),
+    imgUrl: (row.img_url_manual ?? row.img_url) as string | null,
     name: String(row.name),
     url: setPath({ setNum: row.set_num, slug: row.slug }),
     quantity: Number(row.quantity),
@@ -54,10 +64,20 @@ async function userMinifigs(userId: number, status: 'owned' | 'wanted') {
     .where('user_minifigs.user_id', userId)
     .where('user_minifigs.status', status)
     .orderBy('user_minifigs.created_at', 'desc')
-    .select('minifigs.fig_num', 'minifigs.slug', 'minifigs.name', 'user_minifigs.quantity')
+    .select(
+      'minifigs.id',
+      'minifigs.fig_num',
+      'minifigs.slug',
+      'minifigs.name',
+      'minifigs.img_url',
+      'minifigs.img_url_manual',
+      'user_minifigs.quantity'
+    )
     .limit(LIST_LIMIT)
   return rows.map((row) => ({
+    id: Number(row.id),
     number: String(row.fig_num),
+    imgUrl: (row.img_url_manual ?? row.img_url) as string | null,
     name: String(row.name),
     url: minifigPath({ figNum: row.fig_num, slug: row.slug }),
     quantity: Number(row.quantity),

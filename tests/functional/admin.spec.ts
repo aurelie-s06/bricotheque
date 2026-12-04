@@ -294,6 +294,7 @@ test.group('Back office: users', (group) => {
     show.assertInertiaComponent('admin/user_show')
     assert.deepEqual(show.inertiaProps.counts.sets, { owned: 1, wanted: 1 })
     assert.deepInclude(show.inertiaProps.lists.setsOwned[0], { number: '75192-1', quantity: 2 })
+    assert.properties(show.inertiaProps.lists.setsOwned[0], ['id', 'imgUrl'])
     assert.equal(show.inertiaProps.lists.setsWanted[0].number, '8880-1')
     assert.isFalse(show.inertiaProps.account.isSelf)
 

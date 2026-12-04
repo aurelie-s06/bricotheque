@@ -258,6 +258,8 @@ const fr = {
   'admin.users.verified': 'Confirmée',
   'admin.users.notVerified': 'Non confirmée',
   'admin.user.empty': 'Rien pour l’instant.',
+  'admin.user.showOthers': 'Voir les {count} autres',
+  'admin.user.lists': 'Collection du membre',
   'admin.user.more': '{shown} affichés sur {total}.',
   'admin.user.emailStatus': 'Adresse e-mail',
   'admin.user.role': 'Rôle',

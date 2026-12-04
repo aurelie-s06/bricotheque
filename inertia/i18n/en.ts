@@ -258,6 +258,8 @@ const en: Record<keyof typeof fr, string> = {
   'admin.users.verified': 'Confirmed',
   'admin.users.notVerified': 'Not confirmed',
   'admin.user.empty': 'Nothing yet.',
+  'admin.user.showOthers': 'Show the {count} others',
+  'admin.user.lists': 'Member collection',
   'admin.user.more': '{shown} shown out of {total}.',
   'admin.user.emailStatus': 'Email address',
   'admin.user.role': 'Role',
