@@ -18,6 +18,7 @@ type Props = InertiaProps<{
     createdAt: string
     autoAddMinifigs: boolean
     wishlistAlerts: boolean
+    newSetsAlerts: boolean
   }
   missingMinifigs: number
   shareUrl: string | null
@@ -254,6 +255,20 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
                     </div>
                     <p className="field__hint" id="wishlistAlerts-hint">
                       {t('account.wishlistAlertsHint')}
+                    </p>
+                    <div className="field field--checkbox">
+                      <input
+                        type="checkbox"
+                        id="newSetsAlerts"
+                        name="newSetsAlerts"
+                        value="true"
+                        defaultChecked={account.newSetsAlerts}
+                        aria-describedby="newSetsAlerts-hint"
+                      />
+                      <label htmlFor="newSetsAlerts">{t('account.newSetsAlerts')}</label>
+                    </div>
+                    <p className="field__hint" id="newSetsAlerts-hint">
+                      {t('account.newSetsAlertsHint')}
                     </p>
                     <SaveButton processing={processing} label={t('account.savePreferences')} />
                   </>

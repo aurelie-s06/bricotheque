@@ -60,6 +60,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['show']>>>
     }
   }
+  'news.added': {
+    methods: ["GET","HEAD"]
+    pattern: '/nouveautes/ajouts'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/news_controller').default['added']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/news_controller').default['added']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['added']>>>
+    }
+  }
   'news.month': {
     methods: ["GET","HEAD"]
     pattern: '/nouveautes/:month'
@@ -721,6 +734,19 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribe']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribe']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribe']>>>
+    }
+  }
+  'new_sets_alerts.unsubscribe': {
+    methods: ["GET","HEAD"]
+    pattern: '/alertes-nouveautes/desinscription/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribeNewSets']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribeNewSets']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['unsubscribeNewSets']>>>
     }
   }
   'admin.dashboard': {

@@ -5,6 +5,7 @@ import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
 import Breadcrumb from '~/components/breadcrumb'
 import SetCard from '~/components/set_card'
+import NewsTabs from '~/components/news_tabs'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
 
@@ -91,6 +92,8 @@ export default function NewsShow({
         <h1>{title}</h1>
         <p className="text-muted">{isFuture ? t('news.leadFuture') : t('news.lead')}</p>
       </div>
+
+      <NewsTabs current="month" />
 
       <div className="news-months">
         <nav aria-label={t('news.monthsNav')} className="news-months__recent">

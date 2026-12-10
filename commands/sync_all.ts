@@ -2,13 +2,14 @@ import { BaseCommand } from '@adonisjs/core/ace'
 import type { CommandOptions } from '@adonisjs/core/types/ace'
 import SyncJob from '#services/jobs/sync_job'
 import WishlistAlerts from '#services/wishlist_alerts'
+import NewSetsAlerts from '#services/new_sets_alerts'
 import ImageHealth, { NIGHTLY_LIMIT } from '#services/admin/image_health'
 import DbBackup from '#services/admin/db_backup'
 import SetGallery from '#services/brickset/set_gallery'
 
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
- * cron, after the weekly backup of the database, then the wishlist alerts
+ * cron, after the weekly backup of the database, then the wishlist and new sets alerts
  * and a batch of picture checks. It shares the lock of the back office: it does nothing when an
  * update is already pending or running.
  */
@@ -53,6 +54,15 @@ export default class SyncAll extends BaseCommand {
       this.logger.success(`Alertes wishlist : ${sent} e-mail(s) envoyé(s)`)
     } catch (error) {
       this.logger.error(`Alertes wishlist en échec : ${(error as Error).message}`)
+      this.exitCode = 1
+    }
+
+    // The sets added tonight, to the members who asked for them
+    try {
+      const sent = await NewSetsAlerts.run()
+      this.logger.success(`Alertes nouveaux sets : ${sent} e-mail(s) envoyé(s)`)
+    } catch (error) {
+      this.logger.error(`Alertes nouveaux sets en échec : ${(error as Error).message}`)
       this.exitCode = 1
     }
 

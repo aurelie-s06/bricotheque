@@ -12,6 +12,7 @@ export const PUBLIC_PAGES = [
   '/minifigs',
   '/themes',
   '/nouveautes',
+  '/nouveautes/ajouts',
   '/a-propos',
   '/plan-du-site',
   '/mentions-legales',

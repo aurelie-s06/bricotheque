@@ -21,6 +21,7 @@ router.get('/', [controllers.Home, 'index']).as('home')
 router.get('sets', [controllers.Sets, 'index']).as('sets.index')
 router.get('sets/:ref', [controllers.Sets, 'show']).as('sets.show')
 router.get('nouveautes', [controllers.News, 'show']).as('news.current')
+router.get('nouveautes/ajouts', [controllers.News, 'added']).as('news.added')
 router
   .get('nouveautes/:month', [controllers.News, 'show'])
   .where('month', /^\d{4}-\d{2}$/)
@@ -182,6 +183,10 @@ router
   .get('alertes-wishlist/desinscription/:id', [controllers.WishlistAlerts, 'unsubscribe'])
   .where('id', router.matchers.number())
   .as('wishlist_alerts.unsubscribe')
+router
+  .get('alertes-nouveautes/desinscription/:id', [controllers.WishlistAlerts, 'unsubscribeNewSets'])
+  .where('id', router.matchers.number())
+  .as('new_sets_alerts.unsubscribe')
 
 /**
  * Back office (administrators only: 404 for everyone else)

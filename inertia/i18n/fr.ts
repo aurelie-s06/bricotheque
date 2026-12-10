@@ -756,6 +756,21 @@ const fr = {
   'quickAdd.alreadyThere_other': '{count} déjà présents',
   'quickAdd.unknown_one': '{count} numéro introuvable dans le catalogue :',
   'quickAdd.unknown_other': '{count} numéros introuvables dans le catalogue :',
+  'account.newSetsAlerts': 'M’envoyer un e-mail quand de nouveaux sets arrivent sur le site',
+  'account.newSetsAlertsHint':
+    'Au plus un e-mail par jour, après la mise à jour de la nuit, avec la liste des sets ajoutés. Chaque e-mail contient un lien de désinscription.',
+  'news.addedTab': 'Derniers ajouts',
+  'news.monthTab': 'Sorties par mois',
+  'news.tabs': 'Nouveautés',
+  'news.addedTitle': 'Derniers ajouts au site',
+  'news.addedLead':
+    'Les sets arrivés dans le catalogue ces {days} derniers jours, du plus récent au plus ancien. La liste se met à jour chaque nuit.',
+  'news.addedMeta': 'Les sets ajoutés au catalogue de Bricothèque ces {days} derniers jours.',
+  'news.addedOn': 'Ajoutés le {date}',
+  'news.addedTotal_one': '{count} set ajouté',
+  'news.addedTotal_other': '{count} sets ajoutés',
+  'news.addedEmpty': 'Aucun set ajouté ces {days} derniers jours.',
+  'news.addedAlerts': 'Être prévenu·e par e-mail des nouveaux sets',
   'account.wishlistAlerts':
     'M’envoyer un e-mail quand un set de ma wishlist sort ou va bientôt quitter les magasins',
   'account.wishlistAlertsHint':

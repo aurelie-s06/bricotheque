@@ -1,0 +1,96 @@
+import { DateTime } from 'luxon'
+import db from '@adonisjs/lucid/services/db'
+import mail from '@adonisjs/mail/services/main'
+import { signedUrlFor } from '@adonisjs/core/services/url_builder'
+import env from '#start/env'
+import User from '#models/user'
+import { NewSetsMail } from '#mails/account_mails'
+import { isLocale } from '#helpers/locale'
+import { setPath } from '#helpers/urls'
+
+/** Sets written in one email; the others are counted ("and 12 more") */
+export const MAIL_LIMIT = 30
+/** The "latest additions" page covers this period */
+export const RECENT_DAYS = 30
+
+const UNSUBSCRIBE_PURPOSE = 'new-sets-alerts-unsubscribe'
+
+const siteUrl = () => env.get('APP_URL').replace(/\/$/, '')
+
+/**
+ * Sets added to the catalogue after a moment. The very first import (the
+ * whole catalogue at once) is not news: sets created that day are left out.
+ */
+export function addedSince(since: DateTime) {
+  return db
+    .from('sets')
+    .where('kind', 'set')
+    .where('created_at', '>', since.toSQL({ includeOffset: false })!)
+    .where(
+      'created_at',
+      '>=',
+      db.raw(
+        '(SELECT DATE_ADD(DATE(MIN(`first`.`created_at`)), INTERVAL 1 DAY) FROM `sets` AS `first`)'
+      )
+    )
+}
+
+/**
+ * Email to the members who asked for it: the sets added to the catalogue
+ * since their last email (or since they turned it on). At most one email
+ * per night, run after the update.
+ */
+export default class NewSetsAlerts {
+  static unsubscribeUrl(user: User) {
+    const path = signedUrlFor(
+      'new_sets_alerts.unsubscribe',
+      { id: user.id },
+      { purpose: UNSUBSCRIBE_PURPOSE }
+    )
+    return `${siteUrl()}${path}`
+  }
+
+  static isValidUnsubscribe(request: { hasValidSignature(purpose?: string): boolean }) {
+    return request.hasValidSignature(UNSUBSCRIBE_PURPOSE)
+  }
+
+  /** Returns the number of emails sent */
+  static async run(now = DateTime.utc()) {
+    const users = await User.query()
+      .where('new_sets_alerts', true)
+      .whereNotNull('email_verified_at')
+    let sent = 0
+    for (const user of users) {
+      // Turned on without a date (should not happen): starts from now
+      const since = user.newSetsAlertedAt ?? now
+      const [{ total }] = await addedSince(since).count('* as total')
+      const count = Number(total)
+      if (count > 0) {
+        const rows: { set_num: string; slug: string; name: string; year: number | null }[] =
+          await addedSince(since)
+            .orderBy('created_at', 'desc')
+            .orderBy('set_num', 'asc')
+            .limit(MAIL_LIMIT)
+            .select('set_num', 'slug', 'name', 'year')
+        const locale = isLocale(user.locale) ? user.locale : 'fr'
+        await mail.send(
+          new NewSetsMail(user, locale, {
+            sets: rows.map((row) => ({
+              setNum: row.set_num,
+              name: row.name,
+              url: `${siteUrl()}${setPath({ setNum: row.set_num, slug: row.slug })}`,
+              year: row.year,
+            })),
+            total: count,
+            pageUrl: `${siteUrl()}/nouveautes/ajouts`,
+            unsubscribeUrl: this.unsubscribeUrl(user),
+          })
+        )
+        sent++
+      }
+      user.newSetsAlertedAt = now
+      await user.save()
+    }
+    return sent
+  }
+}

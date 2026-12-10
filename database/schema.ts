@@ -292,7 +292,7 @@ export class UserSetSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['autoAddMinifigs', 'createdAt', 'email', 'emailVerifiedAt', 'id', 'isAdmin', 'locale', 'minifigPromptAnswered', 'password', 'updatedAt', 'username', 'wishlistAlerts', 'wishlistAlertsPromptAnswered', 'wishlistShareToken'] as const
+  static $columns = ['autoAddMinifigs', 'createdAt', 'email', 'emailVerifiedAt', 'id', 'isAdmin', 'locale', 'minifigPromptAnswered', 'newSetsAlertedAt', 'newSetsAlerts', 'password', 'updatedAt', 'username', 'wishlistAlerts', 'wishlistAlertsPromptAnswered', 'wishlistShareToken'] as const
   $columns = UserSchema.$columns
   @booleanColumn()
   declare autoAddMinifigs: boolean
@@ -310,6 +310,10 @@ export class UserSchema extends BaseModel {
   declare locale: string | null
   @booleanColumn()
   declare minifigPromptAnswered: boolean
+  @column.dateTime()
+  declare newSetsAlertedAt: DateTime | null
+  @booleanColumn()
+  declare newSetsAlerts: boolean
   @column({ serializeAs: null })
   declare password: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })

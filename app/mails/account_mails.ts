@@ -135,3 +135,36 @@ export class WishlistAlertMail extends NoticeMail {
     })
   }
 }
+
+export type NewSet = { setNum: string; name: string; url: string; year: number | null }
+
+/** Sets added to the catalogue since the last email */
+export class NewSetsMail extends NoticeMail {
+  constructor(
+    user: User,
+    locale: Locale,
+    data: { sets: NewSet[]; total: number; pageUrl: string; unsubscribeUrl: string }
+  ) {
+    const t = translator(locale)
+    const count = String(data.total)
+    const paragraphs = [
+      t(data.total > 1 ? 'mail.newSetsIntroMany' : 'mail.newSetsIntroOne', { count }),
+      ...data.sets.map(
+        (set) =>
+          `• ${set.setNum.replace(/-1$/, '')} ${set.name}${set.year ? ` (${set.year})` : ''} : ${set.url}`
+      ),
+    ]
+    if (data.total > data.sets.length) {
+      paragraphs.push(t('mail.newSetsMore', { count: String(data.total - data.sets.length) }))
+    }
+    super(user.email, locale, {
+      subject: t(data.total > 1 ? 'mail.newSetsSubjectMany' : 'mail.newSetsSubjectOne', {
+        count,
+      }),
+      greeting: t('mail.resetGreeting', { username: user.username }),
+      paragraphs,
+      button: { label: t('mail.newSetsButton'), url: data.pageUrl },
+      notes: [t('mail.newSetsUnsubscribe', { url: data.unsubscribeUrl })],
+    })
+  }
+}

@@ -51,5 +51,6 @@ declare module '@adonisjs/inertia/types' {
     'sets/show': ExtractProps<(typeof import('../../inertia/pages/sets/show.tsx'))['default']>
     'themes/index': ExtractProps<(typeof import('../../inertia/pages/themes/index.tsx'))['default']>
     'themes/show': ExtractProps<(typeof import('../../inertia/pages/themes/show.tsx'))['default']>
+    'news/added': ExtractProps<(typeof import('../../inertia/pages/news/added.tsx'))['default']>
   }
 }

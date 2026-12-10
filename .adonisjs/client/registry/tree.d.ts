@@ -9,6 +9,7 @@ export interface ApiDefinition {
   }
   news: {
     current: typeof routes['news.current']
+    added: typeof routes['news.added']
     month: typeof routes['news.month']
   }
   themes: {
@@ -86,6 +87,9 @@ export interface ApiDefinition {
     share: typeof routes['wishlist.share']
     unshare: typeof routes['wishlist.unshare']
     shared: typeof routes['wishlist.shared']
+  }
+  newSetsAlerts: {
+    unsubscribe: typeof routes['new_sets_alerts.unsubscribe']
   }
   admin: {
     dashboard: typeof routes['admin.dashboard']

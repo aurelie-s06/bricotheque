@@ -32,6 +32,12 @@ const routes = {
     tokens: [[0,"nouveautes"]],
     types: placeholder as Registry['news.current']['types'],
   },
+  'news.added': {
+    methods: ["GET","HEAD"],
+    pattern: '/nouveautes/ajouts',
+    tokens: [[0,"nouveautes"],[0,"ajouts"]],
+    types: placeholder as Registry['news.added']['types'],
+  },
   'news.month': {
     methods: ["GET","HEAD"],
     pattern: '/nouveautes/:month',
@@ -337,6 +343,12 @@ const routes = {
     pattern: '/alertes-wishlist/desinscription/:id',
     tokens: [[0,"alertes-wishlist"],[0,"desinscription"],[1,"id"]],
     types: placeholder as Registry['wishlist_alerts.unsubscribe']['types'],
+  },
+  'new_sets_alerts.unsubscribe': {
+    methods: ["GET","HEAD"],
+    pattern: '/alertes-nouveautes/desinscription/:id',
+    tokens: [[0,"alertes-nouveautes"],[0,"desinscription"],[1,"id"]],
+    types: placeholder as Registry['new_sets_alerts.unsubscribe']['types'],
   },
   'admin.dashboard': {
     methods: ["GET","HEAD"],

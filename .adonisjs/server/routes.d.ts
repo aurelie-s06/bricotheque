@@ -8,6 +8,7 @@ export type ScannedRoutes = {
     'sets.index': { paramsTuple?: []; params?: {} }
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
+    'news.added': { paramsTuple?: []; params?: {} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }
@@ -59,6 +60,7 @@ export type ScannedRoutes = {
     'collection.toggle': { paramsTuple: [ParamValue,ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue,'status': ParamValue} }
     'wishlist.shared': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'wishlist_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'new_sets_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.stats': { paramsTuple?: []; params?: {} }
     'admin.health': { paramsTuple?: []; params?: {} }
@@ -93,6 +95,7 @@ export type ScannedRoutes = {
     'sets.index': { paramsTuple?: []; params?: {} }
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
+    'news.added': { paramsTuple?: []; params?: {} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }
@@ -121,6 +124,7 @@ export type ScannedRoutes = {
     'collection.missing_minifigs': { paramsTuple?: []; params?: {} }
     'wishlist.shared': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'wishlist_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'new_sets_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.stats': { paramsTuple?: []; params?: {} }
     'admin.health': { paramsTuple?: []; params?: {} }
@@ -140,6 +144,7 @@ export type ScannedRoutes = {
     'sets.index': { paramsTuple?: []; params?: {} }
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
+    'news.added': { paramsTuple?: []; params?: {} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }
@@ -168,6 +173,7 @@ export type ScannedRoutes = {
     'collection.missing_minifigs': { paramsTuple?: []; params?: {} }
     'wishlist.shared': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'wishlist_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'new_sets_alerts.unsubscribe': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.stats': { paramsTuple?: []; params?: {} }
     'admin.health': { paramsTuple?: []; params?: {} }

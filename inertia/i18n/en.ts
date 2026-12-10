@@ -751,6 +751,21 @@ const en: Record<keyof typeof fr, string> = {
   'quickAdd.alreadyThere_other': '{count} already there',
   'quickAdd.unknown_one': '{count} number not found in the catalogue:',
   'quickAdd.unknown_other': '{count} numbers not found in the catalogue:',
+  'account.newSetsAlerts': 'Email me when new sets arrive on the site',
+  'account.newSetsAlertsHint':
+    'At most one email a day, after the nightly update, with the list of the sets added. Each email has an unsubscribe link.',
+  'news.addedTab': 'Latest additions',
+  'news.monthTab': 'Releases by month',
+  'news.tabs': 'News',
+  'news.addedTitle': 'Latest additions to the site',
+  'news.addedLead':
+    'The sets added to the catalogue in the last {days} days, newest first. The list is updated every night.',
+  'news.addedMeta': 'The sets added to the Bricothèque catalogue in the last {days} days.',
+  'news.addedOn': 'Added on {date}',
+  'news.addedTotal_one': '{count} set added',
+  'news.addedTotal_other': '{count} sets added',
+  'news.addedEmpty': 'No set added in the last {days} days.',
+  'news.addedAlerts': 'Get an email about new sets',
   'account.wishlistAlerts':
     'Email me when a set of my wishlist comes out or will soon leave the shops',
   'account.wishlistAlertsHint':

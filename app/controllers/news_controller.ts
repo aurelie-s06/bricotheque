@@ -4,6 +4,7 @@ import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import BrickSetTransformer from '#transformers/brick_set_transformer'
+import { addedSince, RECENT_DAYS } from '#services/new_sets_alerts'
 
 /** Oldest month with a page */
 export const FIRST_YEAR = 1949
@@ -46,6 +47,28 @@ async function comingMonths(thisMonth: DateTime) {
  * that can still change). Filled by the nightly update.
  */
 export default class NewsController {
+  /** GET /nouveautes/ajouts: the sets added to the catalogue lately, by day */
+  async added({ inertia }: HttpContext) {
+    const since = DateTime.utc().minus({ days: RECENT_DAYS }).startOf('day')
+    const rows: { id: number; day: string }[] = await addedSince(since)
+      .orderBy('created_at', 'desc')
+      .orderBy('set_num', 'asc')
+      .limit(MAX_SETS)
+      .select('id', db.raw("DATE_FORMAT(created_at, '%Y-%m-%d') AS day"))
+    const sets = await BrickSet.query().whereIn(
+      'id',
+      rows.map((row) => row.id)
+    )
+    const byId = new Map(sets.map((set) => [set.id, set]))
+    const ordered = rows.flatMap((row) => byId.get(row.id) ?? [])
+
+    return inertia.render('news/added', {
+      days: RECENT_DAYS,
+      sets: BrickSetTransformer.transform(ordered),
+      addedOn: Object.fromEntries(rows.map((row) => [row.id, String(row.day)])),
+    })
+  }
+
   /**
    * GET /nouveautes (this month), GET /nouveautes/:month (e.g. 2026-11),
    * and GET /nouveautes?annee=2020&mois=03 (the "other month" form)

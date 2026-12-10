@@ -1,3 +1,4 @@
+import { DateTime } from 'luxon'
 import type { HttpContext } from '@adonisjs/core/http'
 import Collection from '#services/collection'
 import hash from '@adonisjs/core/services/hash'
@@ -29,6 +30,7 @@ export default class AccountController {
         createdAt: user.createdAt.toISODate()!,
         autoAddMinifigs: user.autoAddMinifigs,
         wishlistAlerts: user.wishlistAlerts,
+        newSetsAlerts: user.newSetsAlerts,
       },
       /** Minifigs of the owned sets not in the collection yet */
       missingMinifigs: await new Collection(user).countMissingMinifigsOfOwnedSets(),
@@ -89,6 +91,10 @@ export default class AccountController {
     })
     user.autoAddMinifigs = data.autoAddMinifigs ?? false
     user.wishlistAlerts = data.wishlistAlerts ?? false
+    // Turned on now: only the sets added from now on are sent
+    const newSetsAlerts = data.newSetsAlerts ?? false
+    if (newSetsAlerts && !user.newSetsAlerts) user.newSetsAlertedAt = DateTime.utc()
+    user.newSetsAlerts = newSetsAlerts
     // The member chose: no need to ask any more
     user.minifigPromptAnswered = true
     user.wishlistAlertsPromptAnswered = true
