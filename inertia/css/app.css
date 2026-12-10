@@ -1313,60 +1313,43 @@ input[type='number'].input::-webkit-outer-spin-button {
   }
 }
 
-.theme-tiles--small {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-@media (min-width: 600px) {
-  .theme-tiles--small {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 1000px) {
-  .theme-tiles--small {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-
-.theme-tiles--small .theme-tile__name {
-  font-size: 0.9375rem;
-}
-
-.theme-tiles--small .theme-tile__count {
-  font-size: 0.8125rem;
-}
-
+/* The photo stands on a coloured brick with the name: yellow, red, blue,
+   green, the next row shifted so the colours never line up */
 .theme-tile {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  padding: var(--space-1) var(--space-1) var(--space-2);
+  /* own background: the white of the photos melts into it */
+  isolation: isolate;
+  background: var(--paper);
   color: var(--ink);
   text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
+  transition: transform 0.2s;
 }
 
 .theme-tile:hover {
-  border-color: var(--ink-muted);
-  transform: translateY(-2px);
+  color: var(--ink);
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.theme-tiles > li:nth-child(even) .theme-tile:hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.theme-tile:focus-visible {
+  outline: 0;
+}
+
+.theme-tile:focus-visible .theme-tile__brick {
+  box-shadow: var(--focus-ring);
 }
 
 .theme-tile__media {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   aspect-ratio: 4 / 3;
-  margin-bottom: var(--space-1);
-  /* white like the photos of the catalogue: no visible frame around them */
-  background: #fff;
-  border-radius: calc(var(--radius) - 2px);
-  overflow: hidden;
+  padding: var(--space-1) var(--space-2) 0;
 }
 
 .theme-tile__media img {
@@ -1375,7 +1358,44 @@ input[type='number'].input::-webkit-outer-spin-button {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  padding: var(--space-1);
+  mix-blend-mode: multiply;
+}
+
+.theme-tile__brick {
+  --brick-color: var(--brick-yellow);
+  --brick-border: var(--brick-yellow);
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 2px;
+  margin-top: var(--space-2);
+  padding: 12px var(--space-2) 14px;
+  color: #ffffff;
+  /* clickable: the relief of a brick that can be pressed */
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+}
+
+.theme-tiles > li:nth-child(8n + 2) .theme-tile__brick,
+.theme-tiles > li:nth-child(8n + 5) .theme-tile__brick {
+  --brick-color: var(--brick-red);
+  --brick-border: var(--brick-red);
+}
+
+.theme-tiles > li:nth-child(8n + 3) .theme-tile__brick,
+.theme-tiles > li:nth-child(8n + 8) .theme-tile__brick {
+  --brick-color: var(--brick-blue);
+  --brick-border: var(--brick-blue);
+}
+
+.theme-tiles > li:nth-child(8n + 4) .theme-tile__brick,
+.theme-tiles > li:nth-child(8n + 7) .theme-tile__brick {
+  --brick-color: var(--brick-green);
+  --brick-border: var(--brick-green);
+}
+
+.theme-tiles > li:nth-child(8n + 1) .theme-tile__brick,
+.theme-tiles > li:nth-child(8n + 6) .theme-tile__brick {
+  color: var(--ink);
 }
 
 .theme-tile__count span {
@@ -1383,20 +1403,38 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 .theme-tile__name {
-  padding-inline: var(--space-1);
   font-family: var(--font-display);
+  font-size: 1.125rem;
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .theme-tile__count {
-  padding-inline: var(--space-1);
   font-size: 0.875rem;
-  color: var(--ink-muted);
+}
+
+/* The other themes: a wall of bricks of every colour */
+.theme-bricks {
+  padding-top: 10px;
+}
+
+.theme-bricks > li {
+  flex-basis: 180px;
+}
+
+.theme-bricks .theme-wall__brick {
+  min-height: 64px;
+}
+
+.theme-bricks .theme-wall__name {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-tile,
-  .theme-tile:hover {
+  .theme-tile:hover,
+  .theme-tiles > li:nth-child(even) .theme-tile:hover {
     transition: none;
     transform: none;
   }

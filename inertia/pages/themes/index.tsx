@@ -18,7 +18,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 /** Main themes shown first, in big tiles */
 const BIG_THEMES = 12
 
-/** A theme as a tile: the picture of its biggest recent set, its name and figures */
+/** A theme as a tile: the picture of its biggest recent set, on a coloured brick with its name */
 function ThemeTile({ theme }: { theme: RootTheme }) {
   const { tc } = useI18n()
   return (
@@ -38,15 +38,17 @@ function ThemeTile({ theme }: { theme: RootTheme }) {
             height={250}
           />
         </span>
-        <span className="theme-tile__name">{theme.name}</span>
-        <span className="theme-tile__count">
-          <span>{tc('count.sets', theme.count)}</span>
-          {theme.subthemes.length > 0 && (
-            <>
-              {' · '}
-              <span>{tc('themes.subthemesCount', theme.subthemes.length)}</span>
-            </>
-          )}
+        <span className="brick theme-tile__brick">
+          <span className="theme-tile__name">{theme.name}</span>
+          <span className="theme-tile__count">
+            <span>{tc('count.sets', theme.count)}</span>
+            {theme.subthemes.length > 0 && (
+              <>
+                {' · '}
+                <span>{tc('themes.subthemesCount', theme.subthemes.length)}</span>
+              </>
+            )}
+          </span>
         </span>
       </Link>
     </li>
@@ -118,7 +120,9 @@ export default function ThemesIndex({ themes }: Props) {
 
       {big.length > 0 && (
         <section aria-labelledby="big-title" className="home-section">
-          <h2 id="big-title">{t('themes.biggest')}</h2>
+          <h2 id="big-title" className="brick-title brick-title--yellow">
+            {t('themes.biggest')}
+          </h2>
           <ul className="theme-tiles">
             {big.map((theme) => (
               <ThemeTile key={theme.url} theme={theme} />
@@ -132,10 +136,18 @@ export default function ThemesIndex({ themes }: Props) {
       ) : (
         others.length > 0 && (
           <section aria-labelledby="others-title" className="home-section">
-            <h2 id="others-title">{needle ? t('themes.all') : t('themes.others')}</h2>
-            <ul className="theme-tiles theme-tiles--small">
+            <h2 id="others-title" className="brick-title brick-title--red">
+              {needle ? t('themes.all') : t('themes.others')}
+            </h2>
+            {/* A wall of coloured bricks, one per theme */}
+            <ul className="brick-wall__row theme-bricks">
               {others.map((theme) => (
-                <ThemeTile key={theme.url} theme={theme} />
+                <li key={theme.url}>
+                  <Link href={theme.url} className="brick theme-wall__brick">
+                    <span className="theme-wall__name">{theme.name}</span>
+                    <span className="theme-wall__count">{tc('count.sets', theme.count)}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
           </section>
