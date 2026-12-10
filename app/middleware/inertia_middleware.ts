@@ -75,6 +75,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       | {
           added: number
           alreadyThere: number
+          fromWishlist: number
           minifigs: number
           unknown: string[]
           status: 'owned' | 'wanted'

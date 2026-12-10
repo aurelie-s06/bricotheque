@@ -45,6 +45,7 @@ test.group('Collection: quick add by set numbers', (group) => {
     assert.deepEqual(first.flashMessages().quickAdd, {
       added: 2,
       alreadyThere: 0,
+      fromWishlist: 0,
       minifigs: 4,
       unknown: ['99999'],
       status: 'owned',
@@ -78,5 +79,24 @@ test.group('Collection: quick add by set numbers', (group) => {
       .withCsrfToken()
       .redirects(0)
     assert.exists(formErrors(empty).numbers)
+  })
+
+  test('a set added to the collection leaves the wishlist', async ({ client, assert }) => {
+    const user = await createUser()
+    await client
+      .post('/collection/ajout-rapide')
+      .form({ numbers: '8880 75192', status: 'wanted' })
+      .loginAs(user)
+      .withCsrfToken()
+
+    const response = await client
+      .post('/collection/ajout-rapide')
+      .form({ numbers: '8880', status: 'owned' })
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
+    assert.include(response.flashMessages().quickAdd, { added: 1, fromWishlist: 1 })
+    assert.deepEqual(await setsOf(user, 'owned'), ['8880-1'])
+    assert.deepEqual(await setsOf(user, 'wanted'), ['75192-1'])
   })
 })

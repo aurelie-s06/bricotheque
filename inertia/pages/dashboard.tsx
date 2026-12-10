@@ -19,6 +19,7 @@ type Props = InertiaProps<{
     minifigs: number
     minifigCopies: number
     pieces: number
+    value: Record<'eur' | 'usd', { total: number; sets: number }>
   }
   byTheme: { name: string; url: string | null; count: number }[]
   completion: { name: string; url: string; owned: number; total: number; percent: number }[]
@@ -118,7 +119,10 @@ export default function DashboardPage(props: Props) {
     missingMinifigs,
   } = props
   const missingTotal = missingMinifigs.reduce((total, row) => total + row.count, 0)
-  const { t, tc, tn, formatNumber, dateNode } = useI18n()
+  const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode } = useI18n()
+  // Value of the collection in the currency of the language
+  const currency = priceCurrency
+  const worth = figures.value[currency === 'USD' ? 'usd' : 'eur']
   const { url } = usePage()
   const asked = new URLSearchParams(url.split('?')[1]).get('onglet')
   const tabs = TABS.filter((tab) => tab !== 'sets' || figures.sets > 0)
@@ -159,12 +163,12 @@ export default function DashboardPage(props: Props) {
               {[
                 {
                   label: t('dashboard.sets'),
-                  value: figures.sets,
+                  value: formatNumber(figures.sets),
                   hint: figures.setCopies > 1 ? tc('collection.copies', figures.setCopies) : null,
                 },
                 {
                   label: t('dashboard.minifigs'),
-                  value: figures.minifigs,
+                  value: formatNumber(figures.minifigs),
                   hint:
                     figures.minifigCopies > 1
                       ? tc('collection.copies', figures.minifigCopies)
@@ -172,13 +176,28 @@ export default function DashboardPage(props: Props) {
                 },
                 {
                   label: t('dashboard.pieces'),
-                  value: figures.pieces,
+                  value: formatNumber(figures.pieces),
                   hint: t('dashboard.piecesHint'),
                 },
+                ...(worth.sets > 0
+                  ? [
+                      {
+                        label: t('dashboard.value'),
+                        value: formatPrice(worth.total, currency)!,
+                        hint:
+                          worth.sets === figures.sets
+                            ? t('dashboard.valueHintAll')
+                            : t('dashboard.valueHint', {
+                                count: formatNumber(worth.sets),
+                                total: formatNumber(figures.sets),
+                              }),
+                      },
+                    ]
+                  : []),
               ].map(({ label, value, hint }) => (
                 <div key={label} className="brick">
                   <dt>{label}</dt>
-                  <dd className="brick-wall__value">{formatNumber(value)}</dd>
+                  <dd className="brick-wall__value">{value}</dd>
                   {hint && <dd>{hint}</dd>}
                 </div>
               ))}

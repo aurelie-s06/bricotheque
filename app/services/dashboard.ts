@@ -20,6 +20,8 @@ type OwnedSetRow = {
   year: number | null
   theme_id: number
   num_parts: number
+  rrp_eur: string | number | null
+  rrp_usd: string | number | null
 }
 
 /** 1987 → 1980 */
@@ -39,7 +41,9 @@ export default class Dashboard {
         'user_sets.quantity',
         'sets.year',
         'sets.theme_id',
-        'sets.num_parts'
+        'sets.num_parts',
+        'sets.rrp_eur',
+        'sets.rrp_usd'
       )
 
     const minifigs: { quantity: number }[] = await db
@@ -126,7 +130,18 @@ export default class Dashboard {
       minifigs: minifigs.length,
       minifigCopies: minifigs.reduce((total, row) => total + row.quantity, 0),
       pieces: owned.reduce((total, row) => total + row.num_parts * row.quantity, 0),
+      value: { eur: this.#value(owned, 'rrp_eur'), usd: this.#value(owned, 'rrp_usd') },
     }
+  }
+
+  /**
+   * What the collection cost new: retail price × copies, and how many sets
+   * have a known price (the others are left out of the total)
+   */
+  #value(owned: OwnedSetRow[], column: 'rrp_eur' | 'rrp_usd') {
+    const priced = owned.filter((row) => row[column] !== null)
+    const total = priced.reduce((sum, row) => sum + Number(row[column]) * row.quantity, 0)
+    return { total: Math.round(total * 100) / 100, sets: priced.length }
   }
 
   /** Owned sets per root theme, most represented first */

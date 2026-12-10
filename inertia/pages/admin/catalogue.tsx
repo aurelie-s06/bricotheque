@@ -86,7 +86,7 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
           role="region"
           aria-label={t('admin.nav.catalogue')}
         >
-          <table className="data-table">
+          <table className="data-table data-table--stack">
             <caption className="visually-hidden">{t('admin.nav.catalogue')}</caption>
             <thead>
               <tr>
@@ -106,8 +106,12 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
                       {kind === 'sets' ? displaySetNum(item.number) : item.number} {item.name}
                     </Link>
                   </th>
-                  {kind === 'sets' && <td>{item.year ?? '–'}</td>}
-                  <td>{item.locked.length || '–'}</td>
+                  {kind === 'sets' && (
+                    <td data-label={t('admin.catalogue.field.year')}>{item.year ?? '–'}</td>
+                  )}
+                  <td data-label={t('admin.catalogue.lockedColumn')}>
+                    {item.locked.length || '–'}
+                  </td>
                   <td>
                     <Link
                       href={`/admin/catalogue/${item.kind}/${item.id}`}

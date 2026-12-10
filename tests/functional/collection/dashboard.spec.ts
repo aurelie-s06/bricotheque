@@ -73,6 +73,22 @@ test.group('Dashboard', (group) => {
       minifigs: 1,
       minifigCopies: 2,
       pieces: 7541 + 1343 * 2 + 7541 * 3,
+      value: response.inertiaProps.figures.value,
+    })
+    assert.properties(response.inertiaProps.figures.value, ['eur', 'usd'])
+    // Retail price × copies, only the sets with a known price
+    const prices = await db
+      .from('sets')
+      .whereIn('set_num', ['75192-1', '8880-1', '75192-2'])
+      .select('set_num', 'rrp_eur')
+    const copies: Record<string, number> = { '75192-1': 1, '8880-1': 2, '75192-2': 3 }
+    const priced = prices.filter((row) => row.rrp_eur !== null)
+    assert.deepEqual(response.inertiaProps.figures.value.eur, {
+      total:
+        Math.round(
+          priced.reduce((sum, row) => sum + Number(row.rrp_eur) * copies[row.set_num], 0) * 100
+        ) / 100,
+      sets: priced.length,
     })
   })
 

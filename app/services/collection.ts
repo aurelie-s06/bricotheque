@@ -248,6 +248,7 @@ export default class Collection {
   /**
    * Adds many sets typed by number. Returns what was added, what was
    * already there, the numbers not found and the minifigs added with them.
+   * Sets added to the collection leave the wishlist.
    */
   async quickAdd(text: string, status: CollectionStatus) {
     const numbers = parseSetNumbers(text)
@@ -264,7 +265,14 @@ export default class Collection {
     const ids = await this.ids()
     const already = new Set(status === 'owned' ? ids.ownedSets : ids.wantedSets)
 
-    const result = { added: 0, alreadyThere: 0, minifigs: 0, unknown: [] as string[] }
+    const wanted = new Set(ids.wantedSets)
+    const result = {
+      added: 0,
+      alreadyThere: 0,
+      fromWishlist: 0,
+      minifigs: 0,
+      unknown: [] as string[],
+    }
     for (const number of numbers) {
       const id = byNum.get(number.setNum)
       if (id === undefined) {
@@ -275,6 +283,11 @@ export default class Collection {
         result.minifigs += await this.add('sets', id, status)
         already.add(id)
         result.added++
+        // Like "Je l'ai": a set now owned leaves the wishlist
+        if (status === 'owned' && wanted.has(id)) {
+          await this.remove('sets', id, 'wanted')
+          result.fromWishlist++
+        }
       }
     }
     return result

@@ -53,7 +53,7 @@ export default function AdminUsers({ q, users, pagination }: Props) {
         <p>{t('admin.users.none')}</p>
       ) : (
         <div className="table-scroll" tabIndex={0} role="region" aria-label={t('admin.nav.users')}>
-          <table className="data-table">
+          <table className="data-table data-table--stack">
             <caption className="visually-hidden">{t('admin.nav.users')}</caption>
             <thead>
               <tr>
@@ -71,12 +71,12 @@ export default function AdminUsers({ q, users, pagination }: Props) {
                     <Link href={`/admin/utilisateurs/${user.id}`}>{user.username}</Link>
                     {user.isAdmin && <span className="admin-badge"> {t('admin.users.admin')}</span>}
                   </th>
-                  <td>{user.email}</td>
-                  <td>
+                  <td data-label={t('auth.email')}>{user.email}</td>
+                  <td data-label={t('admin.users.status')}>
                     {user.isVerified ? t('admin.users.verified') : t('admin.users.notVerified')}
                   </td>
-                  <td>{dateNode(user.createdAt)}</td>
-                  <td>{formatNumber(user.sets)}</td>
+                  <td data-label={t('admin.users.since')}>{dateNode(user.createdAt)}</td>
+                  <td data-label={t('admin.users.sets')}>{formatNumber(user.sets)}</td>
                 </tr>
               ))}
             </tbody>

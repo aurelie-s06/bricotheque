@@ -2654,6 +2654,59 @@ input[type='number'].input::-webkit-outer-spin-button {
   vertical-align: top;
 }
 
+/* Phone: each row becomes a small block, the name on top and one line per
+   column with its title (data-label) */
+@media (max-width: 599px) {
+  .data-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .data-table--stack tr {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .data-table--stack th,
+  .data-table--stack td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table--stack th[scope='row'] {
+    order: -1;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.0625rem;
+    text-align: left;
+  }
+
+  .data-table--stack td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  .data-table--stack td:not([data-label]) {
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -3100,6 +3153,11 @@ input[type='number'].input::-webkit-outer-spin-button {
   flex-grow: 5;
 }
 
+.brick-wall__figures > :nth-child(4) {
+  --brick-color: var(--brick-green);
+  flex-grow: 4;
+}
+
 .brick-wall__figures dt {
   font-weight: 700;
 }
@@ -3127,7 +3185,8 @@ input[type='number'].input::-webkit-outer-spin-button {
     padding: var(--space-2);
   }
 
-  .brick-wall__figures > :nth-child(3) {
+  /* pieces and value (long numbers): each takes the whole row */
+  .brick-wall__figures > :nth-child(n + 3) {
     flex-basis: 100%;
   }
 

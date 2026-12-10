@@ -159,7 +159,7 @@ export default function AdminUpdates({ job, history }: Props) {
           role="region"
           aria-label={t('admin.update.history')}
         >
-          <table className="data-table">
+          <table className="data-table data-table--stack">
             <caption className="visually-hidden">{t('admin.update.history')}</caption>
             <thead>
               <tr>
@@ -175,7 +175,7 @@ export default function AdminUpdates({ job, history }: Props) {
             <tbody>
               {history.map((run) => (
                 <tr key={run.id}>
-                  <td className="nowrap">
+                  <td className="nowrap" data-label={t('admin.update.colDate')}>
                     {run.startedAt ? (
                       <time dateTime={run.startedAt}>{formatDateTime(run.startedAt)}</time>
                     ) : (
@@ -185,11 +185,21 @@ export default function AdminUpdates({ job, history }: Props) {
                   <th scope="row">
                     {run.source} <span className="text-muted">({run.type})</span>
                   </th>
-                  <td>{t(`admin.run.${run.status}` as MessageKey)}</td>
-                  <td>{duration(run.durationSeconds)}</td>
-                  <td>{formatNumber(run.stats?.created ?? 0)}</td>
-                  <td>{formatNumber(run.stats?.updated ?? 0)}</td>
-                  <td>{run.error ?? formatNumber(run.stats?.errors ?? 0)}</td>
+                  <td data-label={t('admin.update.colStatus')}>
+                    {t(`admin.run.${run.status}` as MessageKey)}
+                  </td>
+                  <td data-label={t('admin.update.colDuration')}>
+                    {duration(run.durationSeconds)}
+                  </td>
+                  <td data-label={t('admin.update.colCreated')}>
+                    {formatNumber(run.stats?.created ?? 0)}
+                  </td>
+                  <td data-label={t('admin.update.colUpdated')}>
+                    {formatNumber(run.stats?.updated ?? 0)}
+                  </td>
+                  <td data-label={t('admin.update.colErrors')}>
+                    {run.error ?? formatNumber(run.stats?.errors ?? 0)}
+                  </td>
                 </tr>
               ))}
             </tbody>

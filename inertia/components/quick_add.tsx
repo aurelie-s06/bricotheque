@@ -57,6 +57,9 @@ export default function QuickAdd({ status }: { status: 'owned' | 'wanted' }) {
               {result.alreadyThere > 0 && (
                 <> · {tc('quickAdd.alreadyThere', result.alreadyThere)}</>
               )}
+              {result.fromWishlist > 0 && (
+                <> · {tc('quickAdd.fromWishlist', result.fromWishlist)}</>
+              )}
             </p>
             {result.unknown.length > 0 && (
               <p>
