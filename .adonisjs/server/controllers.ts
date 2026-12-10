@@ -31,4 +31,5 @@ export const controllers = {
   Sitemap: () => import('#controllers/sitemap_controller'),
   Themes: () => import('#controllers/themes_controller'),
   WishlistAlerts: () => import('#controllers/wishlist_alerts_controller'),
+  YearRecap: () => import('#controllers/year_recap_controller'),
 }

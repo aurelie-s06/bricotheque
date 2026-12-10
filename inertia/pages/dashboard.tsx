@@ -1,5 +1,6 @@
 import { Link } from '@adonisjs/inertia/react'
 import { usePage } from '@inertiajs/react'
+import { CalendarHeart } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -139,8 +140,13 @@ export default function DashboardPage(props: Props) {
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('dashboard.title') }]}
       />
-      <div className="page-header">
+      <div className="page-header page-header__row">
         <h1>{t('dashboard.title')}</h1>
+        {(figures.sets > 0 || figures.minifigs > 0) && (
+          <Link href="/mon-annee" className="btn btn--secondary">
+            <CalendarHeart size={18} aria-hidden="true" /> {t('dashboard.yearLink')}
+          </Link>
+        )}
       </div>
 
       {figures.sets === 0 && figures.minifigs === 0 ? (

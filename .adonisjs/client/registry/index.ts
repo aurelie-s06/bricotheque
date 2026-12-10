@@ -260,6 +260,18 @@ const routes = {
     tokens: [[0,"tableau-de-bord"]],
     types: placeholder as Registry['dashboard']['types'],
   },
+  'year.current': {
+    methods: ["GET","HEAD"],
+    pattern: '/mon-annee',
+    tokens: [[0,"mon-annee"]],
+    types: placeholder as Registry['year.current']['types'],
+  },
+  'year.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/mon-annee/:year',
+    tokens: [[0,"mon-annee"],[1,"year"]],
+    types: placeholder as Registry['year.show']['types'],
+  },
   'collection.index': {
     methods: ["GET","HEAD"],
     pattern: '/ma-collection',

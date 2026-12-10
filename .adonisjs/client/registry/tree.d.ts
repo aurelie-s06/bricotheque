@@ -71,6 +71,10 @@ export interface ApiDefinition {
     unsubscribe: typeof routes['wishlist_alerts.unsubscribe']
   }
   dashboard: typeof routes['dashboard']
+  year: {
+    current: typeof routes['year.current']
+    show: typeof routes['year.show']
+  }
   collection: {
     index: typeof routes['collection.index']
     missingMinifigs: typeof routes['collection.missing_minifigs']

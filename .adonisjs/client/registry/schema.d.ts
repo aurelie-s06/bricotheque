@@ -554,6 +554,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/dashboard_controller').default['show']>>>
     }
   }
+  'year.current': {
+    methods: ["GET","HEAD"]
+    pattern: '/mon-annee'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+    }
+  }
+  'year.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/mon-annee/:year'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { year: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/year_recap_controller').default['show']>>>
+    }
+  }
   'collection.index': {
     methods: ["GET","HEAD"]
     pattern: '/ma-collection'

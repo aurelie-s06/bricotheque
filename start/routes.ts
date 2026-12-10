@@ -134,6 +134,11 @@ router
 
     // Collection and wishlist
     router.get('tableau-de-bord', [controllers.Dashboard, 'show']).as('dashboard')
+    router.get('mon-annee', [controllers.YearRecap, 'show']).as('year.current')
+    router
+      .get('mon-annee/:year', [controllers.YearRecap, 'show'])
+      .where('year', /^(19|20)\d{2}$/)
+      .as('year.show')
     router.get('ma-collection', [controllers.MyCollection, 'collection']).as('collection.index')
     router.get('ma-wishlist', [controllers.MyCollection, 'wishlist']).as('wishlist.index')
     router

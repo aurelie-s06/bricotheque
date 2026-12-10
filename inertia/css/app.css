@@ -4873,3 +4873,199 @@ a:not([class]):visited {
 .translation__form .btn {
   margin-top: var(--space-1);
 }
+
+/* ---------- Year in bricks (/mon-annee) ---------- */
+.recap__lead {
+  max-width: 60ch;
+  font-size: 1.125rem;
+}
+
+.recap__section {
+  margin-bottom: var(--space-5);
+}
+
+.recap__section > .brick-title {
+  margin-bottom: var(--space-3);
+}
+
+.recap__fact {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* months: a column of small bricks per month */
+.recap-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.recap-months > li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.recap-months__bar {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 100%;
+  max-width: 44px;
+  min-height: 8px;
+  border-bottom: 3px solid var(--line);
+}
+
+.recap-months__brick {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--brick-blue);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.3);
+}
+
+.recap-months__best .recap-months__brick {
+  background: var(--brick-red);
+}
+
+.recap-months__count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.recap-months__name {
+  font-size: 0.8125rem;
+  text-transform: capitalize;
+}
+
+/* favourite themes: the first one is the long brick of the row */
+.recap-themes > li:first-child {
+  flex-grow: 6;
+}
+
+.recap-themes__rank {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* records: one brick each, with the picture on a light plate */
+.recap-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recap-record {
+  --brick-color: var(--brick-blue);
+  --brick-border: var(--brick-blue);
+  display: flex;
+  flex-direction: column;
+  gap: var(--half);
+  min-width: 0;
+  padding: var(--space-2);
+  color: #ffffff;
+}
+
+.recap-records > :nth-child(4n + 2) {
+  --brick-color: var(--brick-red);
+  --brick-border: var(--brick-red);
+}
+
+.recap-records > :nth-child(4n + 3) {
+  --brick-color: var(--brick-green);
+  --brick-border: var(--brick-green);
+}
+
+.recap-records > :nth-child(4n + 4) {
+  --brick-color: var(--brick-yellow);
+  --brick-border: var(--brick-yellow);
+  color: var(--ink);
+}
+
+.recap-record__title {
+  margin: 0;
+  font-size: 1.125rem;
+  color: inherit;
+}
+
+.recap-record__picture {
+  aspect-ratio: 4 / 3;
+  padding: var(--space-1);
+  border-radius: 6px;
+  background: var(--paper);
+  isolation: isolate;
+}
+
+.recap-record__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.recap-record__name {
+  font-weight: 700;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.recap-record__name:hover,
+.recap-record__name:visited {
+  color: inherit;
+}
+
+.recap-record__detail {
+  font-size: 0.875rem;
+}
+
+.recap__share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 599px) {
+  .recap-months {
+    gap: 3px;
+  }
+
+  .recap-months__name {
+    font-size: 0.6875rem;
+  }
+
+  .recap-months__brick {
+    height: 10px;
+  }
+
+  /* records: two a row, smaller pictures */
+  .recap-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) 6px;
+  }
+
+  .recap-record {
+    padding: 12px;
+  }
+
+  .recap-record__title {
+    font-size: 1rem;
+  }
+}
+
+/* small phone: the months in two rows of six */
+@media (max-width: 419px) {
+  .recap-months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: var(--space-2);
+  }
+}

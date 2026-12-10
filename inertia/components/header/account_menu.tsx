@@ -1,6 +1,15 @@
 import { usePage } from '@inertiajs/react'
 import { Form, Link } from '@adonisjs/inertia/react'
-import { ChartBar, ChevronDown, Heart, LibraryBig, LogOut, Settings, UserRound } from 'lucide-react'
+import {
+  CalendarHeart,
+  ChartBar,
+  ChevronDown,
+  Heart,
+  LibraryBig,
+  LogOut,
+  Settings,
+  UserRound,
+} from 'lucide-react'
 import { useI18n } from '~/i18n'
 import { useDismissableDetails } from '~/components/header/use_dismiss'
 
@@ -38,6 +47,12 @@ export default function AccountMenu() {
             <Link route="dashboard" className="dropdown__item">
               <ChartBar size={18} aria-hidden="true" />
               {t('nav.dashboard')}
+            </Link>
+          </li>
+          <li>
+            <Link route="year.current" className="dropdown__item">
+              <CalendarHeart size={18} aria-hidden="true" />
+              {t('nav.year')}
             </Link>
           </li>
           <li>
