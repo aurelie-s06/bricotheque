@@ -4322,19 +4322,20 @@ a:not([class]):visited {
   font-variant-numeric: tabular-nums;
 }
 
-.admin-figures__value a,
-.admin-figures__value a:hover {
+.admin-figures__link,
+.admin-figures__link:hover,
+.admin-figures__link:visited {
   color: inherit;
   text-decoration: none;
 }
 
-.admin-figures__value a:focus-visible {
+.admin-figures__link:focus-visible {
   box-shadow: none;
   outline: 0;
 }
 
 /* the whole brick can be clicked */
-.admin-figures__value a::after {
+.admin-figures__link::after {
   content: '';
   position: absolute;
   inset: 0;

@@ -13,7 +13,11 @@ export default function AdminFigures({ figures }: { figures: AdminFigure[] }) {
           <dt>{label}</dt>
           <dd className="admin-figures__value">
             {href ? (
-              <Link href={href} aria-label={`${formatNumber(value)} – ${label}`}>
+              <Link
+                href={href}
+                className="admin-figures__link"
+                aria-label={`${formatNumber(value)} – ${label}`}
+              >
                 {formatNumber(value)}
               </Link>
             ) : (
