@@ -1300,7 +1300,8 @@ input[type='number'].input::-webkit-outer-spin-button {
 /* ---------- Big themes (home): 2 rows of 4, or 4 rows of 2 on a phone ---------- */
 .theme-tiles {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, 1fr): equal columns, whatever the size of the photos (Safari) */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -1309,7 +1310,7 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 @media (min-width: 800px) {
   .theme-tiles {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1348,16 +1349,19 @@ input[type='number'].input::-webkit-outer-spin-button {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   padding: var(--space-1) var(--space-2) 0;
+  overflow: hidden;
 }
 
 .theme-tile__media img {
-  /* the whole set, never cropped */
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
+  /* the whole set, never cropped, within its box */
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: contain;
+  object-position: center bottom;
   mix-blend-mode: multiply;
 }
 
