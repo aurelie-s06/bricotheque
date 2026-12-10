@@ -1325,16 +1325,20 @@ input[type='number'].input::-webkit-outer-spin-button {
   background: var(--paper);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 0.2s;
 }
 
 .theme-tile:hover {
   color: var(--ink);
-  transform: translateY(-4px) rotate(-1deg);
 }
 
-.theme-tiles > li:nth-child(even) .theme-tile:hover {
-  transform: translateY(-4px) rotate(1deg);
+/* hover: the name is underlined, nothing moves */
+.theme-tile:hover .theme-tile__name,
+.theme-bricks .theme-wall__brick:hover .theme-wall__name {
+  text-decoration: underline;
+}
+
+.theme-bricks .theme-wall__brick:hover {
+  transform: none;
 }
 
 .theme-tile:focus-visible {
@@ -1418,7 +1422,10 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 /* The other themes: a wall of bricks of every colour */
-.theme-bricks {
+/* (.brick-wall__row resets the margins: this one wins) */
+.brick-wall__row.theme-bricks {
+  /* room for the studs under the title */
+  margin-top: var(--space-3);
   padding-top: 10px;
 }
 
@@ -1437,8 +1444,7 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 @media (prefers-reduced-motion: reduce) {
   .theme-tile,
-  .theme-tile:hover,
-  .theme-tiles > li:nth-child(even) .theme-tile:hover {
+  .theme-tile:hover {
     transition: none;
     transform: none;
   }
