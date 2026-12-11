@@ -305,6 +305,9 @@ const fr = {
   'nav.accountMenu': 'Menu du compte',
 
   // Search
+  'search.siteLandmark': 'Recherche du site',
+  'search.pageLandmark': 'Recherche dans le catalogue',
+  'pagination.short': 'page {page}',
   'search.label': 'Rechercher un set ou une minifig',
   'search.placeholder': 'Nom ou numéro (ex. 75192)',
   'search.submit': 'Rechercher',
@@ -620,6 +623,7 @@ const fr = {
   // Accounts (forms)
   'nav.account': 'Mon compte',
   'form.requiredNotice': 'Les champs marqués d’un astérisque (*) sont obligatoires.',
+  'form.maxLength': '{max} caractères au plus.',
   'form.required': 'obligatoire',
   'form.showPassword': 'Afficher le mot de passe',
   'form.hidePassword': 'Masquer le mot de passe',
@@ -910,7 +914,8 @@ const fr = {
   'build.buildingStep': 'En cours · étape {step}',
   'build.step': 'Sachet ou étape en cours',
   'build.note': 'Ma note',
-  'build.noteHint': 'Pièces manquantes, modifications, souvenirs… Visible par toi seul·e.',
+  'build.noteHint':
+    'Pièces manquantes, modifications, souvenirs… Visible par toi seul·e. 2 000 caractères au plus.',
   'details.copy': 'Mon exemplaire',
   'build.addNote': 'Ajouter une note',
   'build.stepShort': 'étape {step}',

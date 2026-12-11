@@ -35,6 +35,8 @@ export default function SearchForm({
     <form
       className={`search ${compact ? 'search--compact' : ''} ${className}`.trim()}
       role="search"
+      // Two searches on some pages (header and page): each landmark has its own name
+      aria-label={compact ? t('search.siteLandmark') : t('search.pageLandmark')}
       action={action}
       method="get"
       onSubmit={onSubmit}

@@ -28,8 +28,15 @@ export default function FormField({
   id = name,
   ...input
 }: FieldProps) {
-  const { t } = useI18n()
-  const hintId = hint ? `${id}-hint` : undefined
+  const { t, formatNumber } = useI18n()
+  // Opquast rule 72: the length limit of a field is told before typing
+  // (not repeated when the hint already gives it, e.g. "3 to 30 characters")
+  const limit =
+    input.maxLength && input.maxLength > 0 && !hint?.includes(String(input.maxLength))
+      ? t('form.maxLength', { max: formatNumber(input.maxLength) })
+      : null
+  const fullHint = [hint, limit].filter(Boolean).join(' ')
+  const hintId = fullHint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
   const strengthId = strengthMeter ? `${id}-strength` : undefined
   const describedBy = [hintId, strengthId, errorId].filter(Boolean).join(' ') || undefined
@@ -48,9 +55,9 @@ export default function FormField({
           </>
         )}
       </label>
-      {hint && (
+      {fullHint && (
         <p id={hintId} className="field__hint">
-          {hint}
+          {fullHint}
         </p>
       )}
       <div className={isPassword ? 'password-input' : undefined}>

@@ -77,7 +77,20 @@ export default function CollectionList(props: Props) {
 
   return (
     <>
-      <Seo noindex title={title} description={description} />
+      <Seo
+        noindex
+        // Each tab and page has its own title: "Minifigs – Ma collection – page 2"
+        title={[
+          tab === 'minifigs' ? t('search.minifigsSection') : null,
+          title,
+          pagination.currentPage > 1
+            ? t('pagination.short', { page: pagination.currentPage })
+            : null,
+        ]
+          .filter(Boolean)
+          .join(' – ')}
+        description={description}
+      />
       <Breadcrumb items={[{ name: t('breadcrumb.home'), url: '/' }, { name: title }]} />
 
       <div className="page-header">

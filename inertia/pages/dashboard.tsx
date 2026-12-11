@@ -136,7 +136,16 @@ export default function DashboardPage(props: Props) {
 
   return (
     <>
-      <Seo noindex title={t('dashboard.title')} description={t('dashboard.metaDescription')} />
+      <Seo
+        noindex
+        // The tab in the title: each one is a page of its own
+        title={
+          current === tabs[0]
+            ? t('dashboard.title')
+            : `${tabLabels[current]} – ${t('dashboard.title')}`
+        }
+        description={t('dashboard.metaDescription')}
+      />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('dashboard.title') }]}
       />

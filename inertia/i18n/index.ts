@@ -82,13 +82,18 @@ export function createI18n(locale: Locale) {
     return dateFormat.format(new Date(`${isoDate.slice(0, 10)}T00:00:00Z`))
   }
 
-  /** "17 novembre 2026, 17:08" from an ISO date-time, in the site language */
+  /**
+   * "17 novembre 2026, 17:08" from an ISO date-time, in the site language.
+   * Always Paris time: the server and the browser must write the same thing
+   * (otherwise the page is rebuilt after loading).
+   */
   const dateTimeFormat = new Intl.DateTimeFormat(intlLocale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: 'Europe/Paris',
   })
   function formatDateTime(iso: string | null | undefined) {
     return iso ? dateTimeFormat.format(new Date(iso)) : null

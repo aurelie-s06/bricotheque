@@ -305,6 +305,9 @@ const en: Record<keyof typeof fr, string> = {
   'nav.accountMenu': 'Account menu',
 
   // Search
+  'search.siteLandmark': 'Site search',
+  'search.pageLandmark': 'Catalogue search',
+  'pagination.short': 'page {page}',
   'search.label': 'Search for a set or a minifig',
   'search.placeholder': 'Name or number (e.g. 75192)',
   'search.submit': 'Search',
@@ -617,6 +620,7 @@ const en: Record<keyof typeof fr, string> = {
   // Accounts (forms)
   'nav.account': 'My account',
   'form.requiredNotice': 'Fields marked with an asterisk (*) are required.',
+  'form.maxLength': '{max} characters at most.',
   'form.required': 'required',
   'form.showPassword': 'Show password',
   'form.hidePassword': 'Hide password',
@@ -903,7 +907,8 @@ const en: Record<keyof typeof fr, string> = {
   'build.buildingStep': 'Building · step {step}',
   'build.step': 'Current bag or step',
   'build.note': 'My note',
-  'build.noteHint': 'Missing pieces, changes, memories… Only you can see it.',
+  'build.noteHint':
+    'Missing pieces, changes, memories… Only you can see it. 2,000 characters at most.',
   'details.copy': 'My copy',
   'build.addNote': 'Add a note',
   'build.stepShort': 'step {step}',
