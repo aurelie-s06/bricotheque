@@ -75,7 +75,17 @@ export default class SetsController {
       set: BrickSetTransformer.transform(set).useVariant('forDetail'),
       themeChain: chain.map((theme) => ({ name: theme.name, url: themePath(theme) })),
       gallery,
-      ownedEntry: owned ? { quantity: owned.quantity, condition: owned.condition } : null,
+      ownedEntry: owned
+        ? {
+            quantity: owned.quantity,
+            condition: owned.condition,
+            buildStatus: owned.buildStatus,
+            buildStep: owned.buildStep,
+            buildNote: owned.buildNote,
+            buildStartedAt: owned.buildStartedAt?.toISODate() ?? null,
+            buildFinishedAt: owned.buildFinishedAt?.toISODate() ?? null,
+          }
+        : null,
       fallbackDescription: set.description
         ? null
         : fallbackDescription(

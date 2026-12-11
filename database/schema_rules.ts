@@ -53,7 +53,8 @@ export default {
     user_sets: {
       columns: {
         status: collectionStatus,
-        condition: enumOf(['built', 'in_box', 'sealed', 'partial']),
+        condition: enumOf(['in_box', 'sealed', 'partial']),
+        build_status: enumOf(['todo', 'building', 'done']),
       },
     },
     user_minifigs: {

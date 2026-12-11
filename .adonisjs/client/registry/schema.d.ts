@@ -710,6 +710,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetDetails']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'collection.set_build': {
+    methods: ["PUT"]
+    pattern: '/collection/sets/:id/montage'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/collection').setBuildValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/collection').setBuildValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetBuild']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetBuild']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetBuild']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'collection.minifig_details': {
     methods: ["PUT"]
     pattern: '/collection/minifigs/:id/details'

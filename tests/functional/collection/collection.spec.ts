@@ -305,7 +305,7 @@ test.group('Collection: details of an owned item', (group) => {
     assert.notProperty(entry.serialize(), 'purchasePrice')
 
     const page = await client.get('/sets/75192-1-millennium-falcon').loginAs(user).withInertia()
-    assert.deepEqual(page.inertiaProps.ownedEntry, { quantity: 2, condition: 'sealed' })
+    assert.deepInclude(page.inertiaProps.ownedEntry, { quantity: 2, condition: 'sealed' })
   })
 
   test('the details are validated', async ({ client, assert }) => {
@@ -504,7 +504,7 @@ test.group('Collection pages', (group) => {
       userId: user.id,
       setId: await setId('8880-1'),
       status: 'owned',
-      condition: 'built',
+      condition: 'partial',
     })
     await UserSet.create({ userId: user.id, setId: await setId('0003977811-1'), status: 'owned' })
 
@@ -524,6 +524,8 @@ test.group('Collection pages', (group) => {
     assert.deepEqual(sealed.inertiaProps.entries[await setId('75192-1')], {
       quantity: 1,
       condition: 'sealed',
+      buildStatus: null,
+      buildStep: null,
     })
 
     const technic = await client

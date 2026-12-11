@@ -271,10 +271,20 @@ export class UserMinifigSchema extends BaseModel {
 }
 
 export class UserSetSchema extends BaseModel {
-  static $columns = ['condition', 'createdAt', 'id', 'quantity', 'setId', 'status', 'updatedAt', 'userId'] as const
+  static $columns = ['buildFinishedAt', 'buildNote', 'buildStartedAt', 'buildStatus', 'buildStep', 'condition', 'createdAt', 'id', 'quantity', 'setId', 'status', 'updatedAt', 'userId'] as const
   $columns = UserSetSchema.$columns
+  @column.dateTime()
+  declare buildFinishedAt: DateTime | null
   @column()
-  declare condition: 'built' | 'in_box' | 'sealed' | 'partial' | null
+  declare buildNote: string | null
+  @column.dateTime()
+  declare buildStartedAt: DateTime | null
+  @column()
+  declare buildStatus: 'todo' | 'building' | 'done' | null
+  @column()
+  declare buildStep: number | null
+  @column()
+  declare condition: 'in_box' | 'sealed' | 'partial' | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column({ isPrimary: true })

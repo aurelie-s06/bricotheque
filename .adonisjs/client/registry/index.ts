@@ -332,6 +332,12 @@ const routes = {
     tokens: [[0,"collection"],[0,"sets"],[1,"id"],[0,"details"]],
     types: placeholder as Registry['collection.set_details']['types'],
   },
+  'collection.set_build': {
+    methods: ["PUT"],
+    pattern: '/collection/sets/:id/montage',
+    tokens: [[0,"collection"],[0,"sets"],[1,"id"],[0,"montage"]],
+    types: placeholder as Registry['collection.set_build']['types'],
+  },
   'collection.minifig_details': {
     methods: ["PUT"],
     pattern: '/collection/minifigs/:id/details',

@@ -9,12 +9,14 @@ import Collection, {
 import {
   minifigDetailsValidator,
   quickAddValidator,
+  setBuildValidator,
   setDetailsValidator,
 } from '#validators/collection'
 import { validationMessages } from '#validators/messages'
 import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { Exception } from '@adonisjs/core/exceptions'
+import { applyBuild } from '#services/build_tracking'
 
 /** Session key of the last move that can be undone */
 const UNDO_KEY = 'collectionUndo'
@@ -125,6 +127,24 @@ export default class CollectionActionsController {
     await entry.save()
     const name = await itemName('sets', entry.setId)
     session.flash('success', serverMessage(locale, 'collection.detailsSaved', { name }))
+    return response.redirect().back()
+  }
+
+  /** PUT /collection/sets/:id/montage: build status, bag or step, note */
+  async updateSetBuild({ params, request, auth, session, response }: HttpContext) {
+    const locale = resolveLocale(request)
+    const entry = await new Collection(auth.getUserOrFail()).ownedSet(Number(params.id))
+    if (!entry) {
+      throw new Exception('Set absent de la collection', { status: 404, code: 'E_NOT_OWNED' })
+    }
+    const data = await request.validateUsing(setBuildValidator, {
+      messagesProvider: validationMessages(locale),
+    })
+    const wasDone = entry.buildStatus === 'done'
+    await applyBuild(entry, data).save()
+    const name = await itemName('sets', entry.setId)
+    const message = entry.buildStatus === 'done' && !wasDone ? 'buildDone' : 'buildSaved'
+    session.flash('success', serverMessage(locale, `collection.${message}`, { name }))
     return response.redirect().back()
   }
 

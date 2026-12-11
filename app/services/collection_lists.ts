@@ -12,8 +12,9 @@ import {
 import BrickSetTransformer from '#transformers/brick_set_transformer'
 import MinifigTransformer from '#transformers/minifig_transformer'
 import type { CollectionStatus } from '#services/collection'
+import { BUILD_STATUSES, type BuildStatus } from '#services/build_tracking'
 
-export const CONDITIONS = ['built', 'in_box', 'sealed', 'partial'] as const
+export const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 type Condition = (typeof CONDITIONS)[number]
 
 const pagination = (page: {
@@ -41,22 +42,30 @@ export async function setsOfUser(
   // In a collection, books and gear count too: every type by default
   const filters = parseSetFilters({ type: 'all', ...qs })
   const condition = CONDITIONS.includes(qs.condition) ? (qs.condition as Condition) : null
+  const build = BUILD_STATUSES.includes(qs.montage) ? (qs.montage as BuildStatus) : null
   const themes = await ThemeTree.load()
 
   const query = setCatalogueQuery(filters, themes, locale).whereIn('id', (sub) => {
     sub.from('user_sets').select('set_id').where({ user_id: userId, status })
     if (condition && status === 'owned') sub.where('condition', condition)
+    if (build && status === 'owned') sub.where('build_status', build)
   })
   const page = await query.paginate(filters.page, SETS_PER_PAGE)
 
-  const entryRows: { set_id: number; quantity: number; condition: Condition | null }[] = await db
+  const entryRows: {
+    set_id: number
+    quantity: number
+    condition: Condition | null
+    build_status: BuildStatus | null
+    build_step: number | null
+  }[] = await db
     .from('user_sets')
     .where({ user_id: userId, status })
     .whereIn(
       'set_id',
       page.all().map((set) => set.id)
     )
-    .select('set_id', 'quantity', 'condition')
+    .select('set_id', 'quantity', 'condition', 'build_status', 'build_step')
 
   const counts = await themes.setCounts()
   // "all" is the default here: only an explicit other type goes in the URL
@@ -64,6 +73,7 @@ export async function setsOfUser(
   delete queryString.type
   if (filters.type !== 'all') queryString.type = filters.type
   if (condition) queryString.condition = condition
+  if (build) queryString.montage = build
 
   return {
     sets: BrickSetTransformer.transform(page.all()),
@@ -71,7 +81,15 @@ export async function setsOfUser(
     query: queryString,
     themeOptions: themes.options(counts),
     entries: Object.fromEntries(
-      entryRows.map((row) => [row.set_id, { quantity: row.quantity, condition: row.condition }])
+      entryRows.map((row) => [
+        row.set_id,
+        {
+          quantity: row.quantity,
+          condition: row.condition,
+          buildStatus: row.build_status,
+          buildStep: row.build_step,
+        },
+      ])
     ),
   }
 }

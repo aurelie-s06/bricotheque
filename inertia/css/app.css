@@ -3671,6 +3671,88 @@ input[type='number'].input::-webkit-outer-spin-button {
   border-top: 1px solid var(--line);
 }
 
+/* Owned set: "my copy" and "my build" side by side, between thin lines */
+.owned-panel {
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.owned-panel__parts {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .owned-panel__parts {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0;
+  }
+
+  .owned-panel__part + .owned-panel__part {
+    padding-left: var(--space-4);
+    margin-left: var(--space-4);
+    border-left: 1px solid var(--line);
+  }
+}
+
+.owned-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* where the build is: a coloured brick */
+.build-badge {
+  --brick-color: var(--brick-blue);
+  --brick-border: var(--brick-blue);
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: 10px var(--space-2) 12px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.build-badge--building {
+  --brick-color: var(--brick-yellow);
+  --brick-border: var(--brick-yellow);
+  color: var(--ink);
+}
+
+.build-badge--done {
+  --brick-color: var(--brick-green);
+  --brick-border: var(--brick-green);
+}
+
+/* fields shown for the chosen status only (all shown without :has() support):
+   bag or step while building, start date while building or built, end date when built */
+.build-form:has(input[name='buildStatus']:checked:not([value='building'])) .build-form__step,
+.build-form:has(input[name='buildStatus']:checked:not([value='done'])) .build-form__finished,
+.build-form:has(input[name='buildStatus'][value='']:checked) .build-form__dates,
+.build-form:has(input[name='buildStatus'][value='']:checked) .build-form__dates-hint,
+.build-form:has(input[name='buildStatus'][value='todo']:checked) .build-form__dates,
+.build-form:has(input[name='buildStatus'][value='todo']:checked) .build-form__dates-hint {
+  display: none;
+}
+
+.build-form__dates-hint {
+  margin-top: calc(var(--space-2) * -1 + var(--half));
+}
+
+.build-form__note summary {
+  width: fit-content;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.build-form__note[open] summary {
+  margin-bottom: var(--half);
+}
+
 textarea.field__input {
   min-height: 88px;
   resize: vertical;

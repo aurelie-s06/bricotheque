@@ -7,7 +7,7 @@ import SetGallery, { type GalleryImage } from '~/components/set_gallery'
 import StatusBadge from '~/components/status_badge'
 import Breadcrumb from '~/components/breadcrumb'
 import CollectionButtons from '~/components/collection_buttons'
-import { SetDetailsForm, type SetEntry } from '~/components/collection_details'
+import { SetCollectionPanel, type SetEntry } from '~/components/collection_details'
 import { usePage } from '@inertiajs/react'
 import DescriptionText from '~/components/description_text'
 import ExternalLink from '~/components/external_link'
@@ -208,6 +208,16 @@ export default function SetShow({
                   {t('set.onRebrickable')}
                 </ExternalLink>
               </li>
+              {set.kind === 'set' && (
+                <li>
+                  {/* Official building instructions (LEGO site, in the visitor's language) */}
+                  <ExternalLink
+                    href={`https://www.lego.com/service/buildinginstructions/${set.number}`}
+                  >
+                    {t('set.instructions')}
+                  </ExternalLink>
+                </li>
+              )}
               {set.bricksetUrl && (
                 <li>
                   <ExternalLink href={set.bricksetUrl} lang="en">
@@ -229,7 +239,7 @@ export default function SetShow({
       </article>
 
       {ownedEntry && (
-        <SetDetailsForm setId={set.id} entry={ownedEntry} hasMinifigs={set.numMinifigs > 0} />
+        <SetCollectionPanel setId={set.id} entry={ownedEntry} hasMinifigs={set.numMinifigs > 0} />
       )}
 
       <hr className="section-divider studs studs--muted" />

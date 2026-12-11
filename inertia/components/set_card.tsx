@@ -6,7 +6,12 @@ import CollectionButtons from '~/components/collection_buttons'
 import { useI18n } from '~/i18n'
 import { displaySetNum } from '~/lib/set_number'
 
-export type CollectionEntry = { quantity: number; condition: string | null }
+export type CollectionEntry = {
+  quantity: number
+  condition: string | null
+  buildStatus?: 'todo' | 'building' | 'done' | null
+  buildStep?: number | null
+}
 
 export default function SetCard({
   set,
@@ -37,7 +42,17 @@ export default function SetCard({
   // Copies only from two: a single one goes without saying
   const owned = [
     entry && entry.quantity > 1 ? tc('collection.copies', entry.quantity) : null,
-    entry?.condition ? t(`condition.${entry.condition}` as 'condition.built') : null,
+    entry?.condition ? t(`condition.${entry.condition}` as 'condition.sealed') : null,
+    // Build in progress: "En cours · sachet 4"
+    entry?.buildStatus === 'building'
+      ? entry.buildStep
+        ? t('build.buildingStep', { step: entry.buildStep })
+        : t('build.building')
+      : entry?.buildStatus === 'todo'
+        ? t('build.todo')
+        : entry?.buildStatus === 'done'
+          ? t('build.done')
+          : null,
   ].filter(Boolean)
 
   return (

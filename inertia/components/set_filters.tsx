@@ -9,7 +9,8 @@ const SORTS = ['oldest', 'name', 'parts_desc', 'parts_asc', 'price_asc', 'price_
 const STATUSES = ['upcoming', 'available', 'retired', 'unknown'] as const
 // Spare parts (kind "parts") stay in the catalogue but have no button of their own
 const TYPES = ['set', 'book', 'gear', 'bundle', 'all'] as const
-const CONDITIONS = ['built', 'in_box', 'sealed', 'partial'] as const
+const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
+const BUILD_STATUSES = ['todo', 'building', 'done'] as const
 
 /**
  * Set filters: search, sort, product type (pills) and the advanced filters
@@ -89,6 +90,16 @@ export default function SetFilters({
       label: t(`condition.${query.condition as (typeof CONDITIONS)[number]}`),
     })
   }
+  if (
+    showCondition &&
+    query.montage &&
+    (BUILD_STATUSES as readonly string[]).includes(query.montage)
+  ) {
+    active.push({
+      keys: ['montage'],
+      label: t(`build.${query.montage as (typeof BUILD_STATUSES)[number]}`),
+    })
+  }
 
   return (
     <FilterBar
@@ -158,6 +169,18 @@ export default function SetFilters({
               value: condition,
               label: t(`condition.${condition}`),
             })),
+          ]}
+        />
+      )}
+
+      {showCondition && (
+        <PillGroup
+          name="montage"
+          legend={t('filters.build')}
+          value={value('montage')}
+          options={[
+            { value: '', label: t('filters.allBuilds') },
+            ...BUILD_STATUSES.map((status) => ({ value: status, label: t(`build.${status}`) })),
           ]}
         />
       )}

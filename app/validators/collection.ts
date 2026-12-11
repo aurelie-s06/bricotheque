@@ -2,7 +2,24 @@ import vine from '@vinejs/vine'
 
 export const setDetailsValidator = vine.create({
   quantity: vine.number().withoutDecimals().range([1, 999]),
-  condition: vine.enum(['built', 'in_box', 'sealed', 'partial'] as const).optional(),
+  condition: vine.enum(['in_box', 'sealed', 'partial'] as const).optional(),
+})
+
+/** Build tracking: empty status = not tracked */
+export const setBuildValidator = vine.create({
+  buildStatus: vine.enum(['todo', 'building', 'done'] as const).optional(),
+  buildStep: vine.number().withoutDecimals().range([1, 999]).optional(),
+  buildNote: vine.string().trim().maxLength(2000).optional(),
+  // Empty: unknown (a set built long ago)
+  buildStartedAt: vine
+    .date({ formats: ['YYYY-MM-DD'] })
+    .beforeOrEqual('today')
+    .optional(),
+  buildFinishedAt: vine
+    .date({ formats: ['YYYY-MM-DD'] })
+    .beforeOrEqual('today')
+    .afterOrSameAs('buildStartedAt')
+    .optional(),
 })
 
 export const minifigDetailsValidator = vine.create({

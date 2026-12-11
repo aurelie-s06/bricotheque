@@ -24,6 +24,9 @@ const messages: Record<Locale, Record<string, string>> = {
     'enum': 'Choisis une valeur dans la liste.',
     'boolean': 'Valeur invalide.',
     'accepted': 'Coche cette case pour confirmer.',
+    'date': 'Saisis une date valide.',
+    'date.beforeOrEqual': 'La date ne peut pas être dans le futur.',
+    'date.afterOrSameAs': 'La fin du montage ne peut pas être avant son début.',
   },
   en: {
     'required': 'The “{{ field }}” field is required.',
@@ -43,6 +46,9 @@ const messages: Record<Locale, Record<string, string>> = {
     'enum': 'Choose a value from the list.',
     'boolean': 'Invalid value.',
     'accepted': 'Tick this box to confirm.',
+    'date': 'Enter a valid date.',
+    'date.beforeOrEqual': 'The date cannot be in the future.',
+    'date.afterOrSameAs': 'The build cannot end before it started.',
   },
 }
 
@@ -55,6 +61,11 @@ const fields: Record<Locale, Record<string, string>> = {
     currentPassword: 'Mot de passe actuel',
     quantity: 'Quantité',
     condition: 'État',
+    buildStatus: 'Où en est le montage',
+    buildStep: 'Sachet ou étape en cours',
+    buildNote: 'Note',
+    buildStartedAt: 'Commencé le',
+    buildFinishedAt: 'Terminé le',
   },
   en: {
     username: 'Username',
@@ -64,6 +75,11 @@ const fields: Record<Locale, Record<string, string>> = {
     currentPassword: 'Current password',
     quantity: 'Quantity',
     condition: 'Condition',
+    buildStatus: 'Build status',
+    buildStep: 'Current bag or step',
+    buildNote: 'Note',
+    buildStartedAt: 'Started on',
+    buildFinishedAt: 'Finished on',
   },
 }
 
