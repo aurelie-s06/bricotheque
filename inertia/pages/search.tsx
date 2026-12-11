@@ -25,7 +25,7 @@ export default function Search({ q, sets, setsTotal, minifigs, minifigsTotal }: 
 
   return (
     <>
-      <Seo title={title} description={t('search.metaDescription')} />
+      <Seo noindex title={title} description={t('search.metaDescription')} />
       <Breadcrumb items={[{ name: t('breadcrumb.home'), url: '/' }, { name: title }]} />
 
       <div className="page-header">

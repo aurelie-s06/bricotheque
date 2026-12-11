@@ -176,7 +176,7 @@ export default function YearPage(props: Props) {
 
   return (
     <>
-      <Seo title={title} description={t('recap.metaDescription')} />
+      <Seo noindex title={title} description={t('recap.metaDescription')} />
       <Breadcrumb
         items={[
           { name: t('breadcrumb.home'), url: '/' },

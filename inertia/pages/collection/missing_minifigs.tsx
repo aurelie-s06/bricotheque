@@ -21,7 +21,7 @@ export default function MissingMinifigs({ theme, minifigs, pagination }: Props) 
 
   return (
     <>
-      <Seo title={title} description={t('missing.lead')} />
+      <Seo noindex title={title} description={t('missing.lead')} />
       <Breadcrumb
         items={[
           { name: t('breadcrumb.home'), url: '/' },

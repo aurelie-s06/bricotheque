@@ -128,6 +128,7 @@ export default function SetShow({
     <>
       <Seo
         title={`${displaySetNum(set.setNum)} ${set.name}`}
+        image={set.imgUrl}
         description={t('set.metaDescription', {
           setNum: displaySetNum(set.setNum),
           name: set.name,

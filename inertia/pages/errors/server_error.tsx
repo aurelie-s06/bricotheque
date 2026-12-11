@@ -8,7 +8,7 @@ export default function ServerError() {
   const { t } = useI18n()
   return (
     <>
-      <Seo title={t('error.serverPageTitle')} />
+      <Seo noindex title={t('error.serverPageTitle')} />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('error.serverPageTitle') }]}
       />

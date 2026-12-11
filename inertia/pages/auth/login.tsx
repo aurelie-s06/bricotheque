@@ -18,7 +18,7 @@ export default function Login({ email }: Props) {
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('auth.loginTitle') }]}
       />
       <div className="card auth-card">
-        <Seo title={t('auth.loginTitle')} />
+        <Seo noindex title={t('auth.loginTitle')} />
         <h1>{t('auth.loginTitle')}</h1>
         <p className="text-muted">{t('auth.loginLead')}</p>
         <p className="field__hint">{t('auth.sessionNotice')}</p>

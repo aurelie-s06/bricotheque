@@ -6,6 +6,7 @@ import { resolveLocale } from '#helpers/locale'
 import { catalogueUrls } from '#helpers/catalogue_memory'
 import Collection from '#services/collection'
 import type User from '#models/user'
+import env from '#start/env'
 
 async function minifigPrompt(user: User | undefined) {
   if (!user || user.autoAddMinifigs || user.minifigPromptAnswered) return null
@@ -43,6 +44,8 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       errors: ctx.inertia.always(this.getValidationErrors(ctx)),
       user: ctx.inertia.always(auth?.user ? UserTransformer.transform(auth.user) : undefined),
       locale: ctx.inertia.always(resolveLocale(request)),
+      /** Address of the site, for the canonical links and the sharing previews */
+      siteUrl: ctx.inertia.always(env.get('APP_URL').replace(/\/$/, '')),
       catalogueUrls: ctx.inertia.always(catalogueUrls(ctx)),
       /** What the visitor owns and wants, for the buttons of every page */
       collectionIds: ctx.inertia.always(auth?.user ? await new Collection(auth.user).ids() : null),

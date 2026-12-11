@@ -72,7 +72,7 @@ export default function AdminShell({
         ]}
       />
       <div className="admin">
-        <Seo title={`${title} – ${t('admin.title')}`} />
+        <Seo noindex title={`${title} – ${t('admin.title')}`} />
         <nav className="admin__nav" aria-label={t('admin.navLabel')}>
           <ul className="admin__menu" ref={menu}>
             {ITEMS.map(({ href, label, icon: Icon }) => {

@@ -136,7 +136,7 @@ export default function DashboardPage(props: Props) {
 
   return (
     <>
-      <Seo title={t('dashboard.title')} description={t('dashboard.metaDescription')} />
+      <Seo noindex title={t('dashboard.title')} description={t('dashboard.metaDescription')} />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('dashboard.title') }]}
       />

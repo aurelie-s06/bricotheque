@@ -57,6 +57,7 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
     <>
       <Seo
         title={`${minifig.figNum} ${minifig.name}`}
+        image={minifig.imgUrl}
         description={
           sets.length
             ? t('minifig.metaDescription', {

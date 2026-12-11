@@ -15,7 +15,7 @@ export default function Signup() {
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('auth.signupTitle') }]}
       />
       <div className="card auth-card">
-        <Seo title={t('auth.signupTitle')} />
+        <Seo noindex title={t('auth.signupTitle')} />
         <h1>{t('auth.signupTitle')}</h1>
         <p className="text-muted">{t('auth.signupLead')}</p>
         <p className="field__hint">{t('auth.signupConfirmNotice')}</p>

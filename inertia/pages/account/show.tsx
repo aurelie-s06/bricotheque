@@ -76,7 +76,7 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
 
   return (
     <>
-      <Seo title={t('account.title')} />
+      <Seo noindex title={t('account.title')} />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('account.title') }]}
       />

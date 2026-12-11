@@ -27,7 +27,7 @@ export default function CheckEmail({ email }: Props) {
         ]}
       />
       <div className="card auth-card">
-        <Seo title={t('auth.checkEmailTitle')} />
+        <Seo noindex title={t('auth.checkEmailTitle')} />
         <h1>{t('auth.checkEmailTitle')}</h1>
         <p className="check-email__lead">
           <MailCheck size={24} aria-hidden="true" /> {t('auth.checkEmailLead')}

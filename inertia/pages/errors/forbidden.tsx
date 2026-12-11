@@ -9,7 +9,7 @@ export default function Forbidden() {
   const { t } = useI18n()
   return (
     <>
-      <Seo title={t('error.forbiddenTitle')} />
+      <Seo noindex title={t('error.forbiddenTitle')} />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('error.forbiddenTitle') }]}
       />

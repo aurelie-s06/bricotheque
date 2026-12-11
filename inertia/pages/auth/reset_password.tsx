@@ -16,7 +16,7 @@ export default function ResetPassword({ token, valid }: Props) {
   if (!valid) {
     return (
       <div className="card auth-card">
-        <Seo title={t('auth.resetInvalidTitle')} />
+        <Seo noindex title={t('auth.resetInvalidTitle')} />
         <h1>{t('auth.resetInvalidTitle')}</h1>
         <p>{t('auth.resetInvalidText')}</p>
         <p className="form-actions">
@@ -34,7 +34,7 @@ export default function ResetPassword({ token, valid }: Props) {
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('auth.resetTitle') }]}
       />
       <div className="card auth-card">
-        <Seo title={t('auth.resetTitle')} />
+        <Seo noindex title={t('auth.resetTitle')} />
         <h1>{t('auth.resetTitle')}</h1>
         <p className="text-muted">{t('auth.resetLead')}</p>
 

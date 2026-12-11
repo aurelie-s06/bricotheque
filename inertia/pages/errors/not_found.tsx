@@ -10,7 +10,7 @@ export default function NotFound() {
   const { t } = useI18n()
   return (
     <>
-      <Seo title={t('error.notFoundTitle')} />
+      <Seo noindex title={t('error.notFoundTitle')} />
       <Breadcrumb
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('error.notFoundTitle') }]}
       />

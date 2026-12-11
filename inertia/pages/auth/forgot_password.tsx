@@ -15,7 +15,7 @@ export default function ForgotPassword() {
         items={[{ name: t('breadcrumb.home'), url: '/' }, { name: t('auth.forgotTitle') }]}
       />
       <div className="card auth-card">
-        <Seo title={t('auth.forgotTitle')} />
+        <Seo noindex title={t('auth.forgotTitle')} />
         <h1>{t('auth.forgotTitle')}</h1>
         <p className="text-muted">{t('auth.forgotLead')}</p>
 

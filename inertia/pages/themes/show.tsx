@@ -58,6 +58,7 @@ export default function ThemeShow({
     <>
       <Seo
         title={`${t('theme.title', { name: theme.name })}${pageSuffix}`}
+        image={featured?.imgUrl}
         description={t('theme.metaDescription', { name: theme.name })}
       />
       <Breadcrumb

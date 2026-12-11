@@ -1,7 +1,8 @@
 import { Link } from '@adonisjs/inertia/react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
-import Seo from '~/components/seo'
+import Seo, { JsonLd } from '~/components/seo'
+import { usePage } from '@inertiajs/react'
 import SetCard from '~/components/set_card'
 import SearchForm from '~/components/search_form'
 import { type InertiaProps } from '~/types'
@@ -20,9 +21,24 @@ type Props = InertiaProps<{
 
 export default function Home({ showcase, announcements }: Props) {
   const { t, tc, tn, dateNode, formatNumber } = useI18n()
+  const { siteUrl } = usePage().props
   return (
     <>
       <Seo />
+      {/* The site and its search, for the search engines */}
+      <JsonLd
+        id="website"
+        data={{
+          '@type': 'WebSite',
+          'name': 'Bricothèque',
+          'url': `${siteUrl}/`,
+          'potentialAction': {
+            '@type': 'SearchAction',
+            'target': `${siteUrl}/recherche?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        }}
+      />
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__content">

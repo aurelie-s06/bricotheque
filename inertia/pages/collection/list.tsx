@@ -77,7 +77,7 @@ export default function CollectionList(props: Props) {
 
   return (
     <>
-      <Seo title={title} description={description} />
+      <Seo noindex title={title} description={description} />
       <Breadcrumb items={[{ name: t('breadcrumb.home'), url: '/' }, { name: title }]} />
 
       <div className="page-header">
