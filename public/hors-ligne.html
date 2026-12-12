@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2B3036" />
+    <title>Hors connexion – Bricothèque</title>
+    <style>
+      body {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        box-sizing: border-box;
+        text-align: center;
+        font:
+          1.0625rem/1.5 system-ui,
+          sans-serif;
+        color: #1f2328;
+        background: #fafaf7;
+      }
+      svg {
+        width: 96px;
+      }
+      h1 {
+        margin: 16px 0 0;
+        font-size: 1.75rem;
+      }
+      p {
+        max-width: 40ch;
+        margin: 8px 0;
+      }
+      a {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 12px 24px;
+        font-weight: 700;
+        color: #1f2328;
+        text-decoration: none;
+        background: #f2b11f;
+        border-radius: 6px;
+        box-shadow: inset 0 -3px 0 #d9961a;
+      }
+      a:focus-visible {
+        outline: 3px solid #2d6cb5;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="10" fill="#2B3036" />
+      <path d="M18 12h16a10 10 0 0 1 0 20a10 10 0 0 1 0 20H18z" fill="#D9961A" />
+      <path d="M18 10h16a10 10 0 0 1 0 20a10 10 0 0 1 0 20H18z" fill="#F2B11F" />
+      <g fill="#F9D36B">
+        <circle cx="34" cy="20" r="5" />
+        <circle cx="34" cy="40" r="5" />
+      </g>
+    </svg>
+    <h1>Pas de connexion</h1>
+    <p>
+      Bricothèque a besoin d’Internet pour afficher ta collection. Vérifie ta connexion, puis
+      réessaie.
+    </p>
+    <p lang="en">You are offline. Check your connection, then try again.</p>
+    <!-- Empty address: loads again the page that was asked for -->
+    <a href="">Réessayer <span lang="en">/ Try again</span></a>
+  </body>
+</html>

@@ -52,7 +52,7 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: (id: number) => 
   }, [start])
 
   return (
-    <li
+    <div
       className={`toast toast--${toast.type}${leaving ? ' toast--leaving' : ''}`}
       onMouseEnter={pause}
       onMouseLeave={start}
@@ -81,7 +81,7 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: (id: number) => 
         <X size={18} aria-hidden="true" />
         <span className="visually-hidden">{t('toast.close')}</span>
       </button>
-    </li>
+    </div>
   )
 }
 
@@ -120,16 +120,16 @@ export default function Toaster() {
 
   return (
     <div className="toaster">
-      <ul role="alert" className="toaster__list">
+      <div role="alert" className="toaster__list">
         {errors.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onClose={close} />
         ))}
-      </ul>
-      <ul role="status" aria-live="polite" className="toaster__list">
+      </div>
+      <div role="status" aria-live="polite" className="toaster__list">
         {others.map((toast) => (
           <ToastItem key={toast.id} toast={toast} onClose={close} />
         ))}
-      </ul>
+      </div>
     </div>
   )
 }

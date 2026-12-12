@@ -1,10 +1,19 @@
 import './css/app.css'
+import './lib/install_app'
 import { client } from './client'
 import { pageTitle } from './title'
 import { hydrateRoot } from 'react-dom/client'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react'
+
+// Page shown without network (see public/sw.js). Not in development, where it
+// would get in the way of the Vite server.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}
 
 createInertiaApp({
   title: pageTitle,

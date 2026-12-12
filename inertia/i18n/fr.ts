@@ -929,6 +929,28 @@ const fr = {
   'build.days_other': 'en {count} jours',
   'filters.build': 'Montage (sets possédés)',
   'filters.allBuilds': 'Tous',
+
+  // Installing the site as an application
+  'install.title': 'Installer Bricothèque',
+  'install.text': 'Ta collection à un clic, comme une application.',
+  'install.yes': 'Installer',
+  'install.later': 'Plus tard',
+  'install.laterDone':
+    'D’accord ! Le bouton «\u00a0Installer l’application\u00a0» reste disponible en bas de chaque page.',
+  'install.open': 'Installer l’application',
+  'install.setting': 'Application',
+  'install.already': 'Bricothèque est installée sur cet appareil.',
+  'install.unavailable':
+    'L’installation n’est pas proposée ici : Bricothèque est peut-être déjà installée, ou ton navigateur ne le permet pas. Dans ce cas, ouvre le site avec Chrome, Edge ou Safari.',
+  'install.close': 'Fermer',
+  'install.ios1':
+    'Touche le bouton Partager du navigateur (le carré avec une flèche vers le haut).',
+  'install.ios2': 'Choisis « Sur l’écran d’accueil ».',
+  'install.ios3': 'Touche « Ajouter » : Bricothèque apparaît avec tes autres applications.',
+  'install.mac1': 'Dans la barre de menus de Safari, ouvre « Fichier », puis « Ajouter au Dock… ».',
+  'install.mac2': 'Clique sur « Ajouter » : Bricothèque apparaît dans le Dock.',
+  'install.menu1': 'Ouvre le menu du navigateur (les trois points, en haut à droite).',
+  'install.menu2': 'Choisis « Installer Bricothèque » ou « Ajouter à l’écran d’accueil ».',
 } as const
 
 export default fr

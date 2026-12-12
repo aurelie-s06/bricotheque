@@ -160,6 +160,11 @@ export default function Privacy({ contact, host }: Props) {
           ? 'Un cookie de session technique supplémentaire, au nom aléatoire, accompagne le cookie adonis-session.'
           : 'An extra technical session cookie, with a random name, comes with the adonis-session cookie.'}
       </p>
+      <p>
+        {fr
+          ? 'Si vous choisissez « Plus tard » quand le site propose d’installer l’application, ce choix est retenu 30 jours dans votre navigateur (stockage local « install-later »). Il n’est pas envoyé au site.'
+          : 'If you choose “Later” when the site offers to install the app, your choice is kept for 30 days in your browser (local storage “install-later”). It is not sent to the site.'}
+      </p>
     </InfoPage>
   )
 }

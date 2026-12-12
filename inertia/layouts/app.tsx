@@ -9,6 +9,7 @@ import SearchForm from '~/components/search_form'
 import Toaster from '~/components/toaster'
 import MinifigPrompt from '~/components/minifig_prompt'
 import WishlistAlertsPrompt from '~/components/wishlist_alerts_prompt'
+import { InstallBanner, InstallButton } from '~/components/install_app'
 import LanguageSwitcher from '~/components/language_switcher'
 import { useI18n } from '~/i18n'
 
@@ -58,6 +59,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         </div>
       </main>
 
+      <InstallBanner />
+
       <footer className="site-footer">
         <div className="container site-footer__inner">
           <div className="studs" aria-hidden="true" />
@@ -81,6 +84,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <li>
                 <Link href="/conditions-utilisation">{t('footer.terms')}</Link>
               </li>
+              <InstallButton
+                className="site-footer__install"
+                wrap={(button) => <li>{button}</li>}
+              />
             </ul>
           </nav>
           <p>

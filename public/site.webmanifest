@@ -1,31 +1,37 @@
 {
+  "id": "/",
   "name": "Bricothèque",
   "short_name": "Bricothèque",
+  "description": "Le catalogue des sets et minifigs, ta collection et ta wishlist.",
   "lang": "fr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#FAFAF7",
   "theme_color": "#2B3036",
   "icons": [
     {
-      "src": "/favicon.svg?v=2",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    },
-    {
       "src": "/icon-192.png?v=2",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png?v=2",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
     },
     {
-      "src": "/icons/bricotheque-180.png",
+      "src": "/icon-512.png?v=2",
       "type": "image/png",
-      "sizes": "180x180"
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg?v=2",
+      "type": "image/svg+xml",
+      "sizes": "any"
     }
   ]
 }

@@ -922,6 +922,26 @@ const en: Record<keyof typeof fr, string> = {
   'build.days_other': 'in {count} days',
   'filters.build': 'Build (owned sets)',
   'filters.allBuilds': 'All',
+
+  // Installing the site as an application
+  'install.title': 'Install Bricothèque',
+  'install.text': 'Your collection one click away, like an app.',
+  'install.yes': 'Install',
+  'install.later': 'Later',
+  'install.laterDone': 'OK! The “Install the app” button stays at the bottom of every page.',
+  'install.open': 'Install the app',
+  'install.setting': 'App',
+  'install.already': 'Bricothèque is installed on this device.',
+  'install.unavailable':
+    'Installing is not offered here: Bricothèque may already be installed, or your browser does not allow it. In that case, open the site with Chrome, Edge or Safari.',
+  'install.close': 'Close',
+  'install.ios1': 'Tap the Share button of the browser (the square with an arrow pointing up).',
+  'install.ios2': 'Choose “Add to Home Screen”.',
+  'install.ios3': 'Tap “Add”: Bricothèque appears with your other apps.',
+  'install.mac1': 'In the Safari menu bar, open “File”, then “Add to Dock…”.',
+  'install.mac2': 'Click “Add”: Bricothèque appears in the Dock.',
+  'install.menu1': 'Open the menu of the browser (the three dots, at the top right).',
+  'install.menu2': 'Choose “Install Bricothèque” or “Add to Home screen”.',
 }
 
 export default en

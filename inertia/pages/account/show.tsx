@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react'
-import { KeyRound, Mail, Pencil, Share2, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Download, KeyRound, Mail, Pencil, Share2, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -10,6 +10,7 @@ import SharePanel from '~/components/share_panel'
 import Breadcrumb from '~/components/breadcrumb'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
+import { InstallPanel } from '~/components/install_app'
 
 type Props = InertiaProps<{
   account: {
@@ -61,6 +62,12 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
       label: t('account.shareShort'),
       icon: Share2,
       title: t('wishlist.shareTitle'),
+    },
+    {
+      key: 'application',
+      label: t('install.setting'),
+      icon: Download,
+      title: t('install.title'),
     },
     {
       key: 'suppression',
@@ -123,6 +130,7 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
       {opened && (
         <section className="account-panel" key={opened.key} aria-labelledby="setting-title">
           <h2 id="setting-title">{opened.title}</h2>
+          {current === 'application' && <InstallPanel />}
           {current === 'pseudo' && (
             <>
               <Form route="account.update_username" className="account-form">
