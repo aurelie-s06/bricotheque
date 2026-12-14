@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import mail from '@adonisjs/mail/services/main'
 import env from '#start/env'
 import User from '#models/user'
+import AccountLimits from '#services/account_limits'
 import EmailVerification from '#services/email_verification'
 import { AccountExistsMail } from '#mails/account_mails'
 import { forgotPasswordValidator, signupValidator } from '#validators/user'
@@ -32,8 +33,15 @@ export default class NewAccountController {
     const existing = await User.findBy('email', email)
     if (existing) {
       const base = env.get('APP_URL').replace(/\/$/, '')
-      await mail.send(
-        new AccountExistsMail(existing, `${base}/connexion`, `${base}/mot-de-passe-oublie`, locale)
+      await AccountLimits.sendEmail(email, () =>
+        mail.send(
+          new AccountExistsMail(
+            existing,
+            `${base}/connexion`,
+            `${base}/mot-de-passe-oublie`,
+            locale
+          )
+        )
       )
     } else {
       const user = await User.create({ username, email, password })
@@ -60,9 +68,15 @@ export default class NewAccountController {
       return response.redirect().clearQs().toRoute('email.pending')
     }
 
-    if (!user.emailVerifiedAt) {
-      await EmailVerification.markVerified(user)
+    // Link already used: it does not log in a second time
+    if (user.emailVerifiedAt) {
+      return response
+        .redirect()
+        .clearQs()
+        .toRoute(auth.user ? 'account.show' : 'session.create')
     }
+
+    await EmailVerification.markVerified(user)
     session.forget(PENDING_EMAIL_KEY)
     await auth.use('web').login(user)
     session.flash('success', serverMessage(locale, 'auth.verified', { username: user.username }))

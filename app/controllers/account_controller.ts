@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon'
 import type { HttpContext } from '@adonisjs/core/http'
+import PasswordReset from '#services/password_reset'
 import Collection from '#services/collection'
 import hash from '@adonisjs/core/services/hash'
 import { preferencesValidator } from '#validators/collection'
@@ -76,6 +77,8 @@ export default class AccountController {
     const previousEmail = user.email
     user.email = data.email
     await user.save()
+    // Reset links sent to the previous address stop working
+    await PasswordReset.consumeAll(user)
     // Warn the previous address, in case someone else made the change
     await mail.send(new SecurityAlertMail(previousEmail, user, 'email', forgotUrl(), locale))
     session.flash('success', serverMessage(locale, 'account.emailUpdated'))
@@ -157,6 +160,9 @@ export default class AccountController {
 
     user.password = data.password
     await user.save()
+    await PasswordReset.consumeAll(user)
+    // The other devices are logged out; this one gets a new session
+    await auth.use('web').login(user)
     await mail.send(new SecurityAlertMail(user.email, user, 'password', forgotUrl(), locale))
     session.flash('success', serverMessage(locale, 'account.passwordUpdated'))
     return response.redirect().toRoute('account.show')

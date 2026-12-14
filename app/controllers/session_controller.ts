@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { errors as authErrors } from '@adonisjs/auth'
-import limiter from '@adonisjs/limiter/services/main'
-import User from '#models/user'
+import type User from '#models/user'
+import AccountLimits from '#services/account_limits'
 import EmailVerification from '#services/email_verification'
 import { loginValidator } from '#validators/user'
 import { validationMessages } from '#validators/messages'
@@ -12,13 +12,6 @@ import { PENDING_EMAIL_KEY } from '#controllers/new_account_controller'
 
 /** Session key of the page a visitor wanted before being asked to log in */
 export const INTENDED_URL_KEY = 'auth.intended'
-
-/**
- * 5 failed attempts per address and IP in 15 minutes, then 15 minutes
- * of waiting. Successful logins do not count.
- */
-const loginLimiter = () =>
-  limiter.use({ requests: 5, duration: '15 mins', blockDuration: '15 mins' })
 
 export default class SessionController {
   async create({ inertia, session, request, response }: HttpContext) {
@@ -47,17 +40,14 @@ export default class SessionController {
 
     let user: User
     try {
-      const [throttled, verified] = await loginLimiter().penalize(
-        `login_${request.ip()}_${email}`,
-        () => User.verifyCredentials(email, password)
-      )
-      if (throttled) {
-        const minutes = Math.max(1, Math.ceil(throttled.response.availableIn / 60))
+      const result = await AccountLimits.verifyCredentials(request.ip(), email, password)
+      if ('waitSeconds' in result) {
+        const minutes = Math.max(1, Math.ceil(result.waitSeconds / 60))
         return backWithErrors(ctx, {
           form: serverMessage(locale, 'auth.tooManyAttempts', { minutes }),
         })
       }
-      user = verified
+      user = result.user
     } catch (error) {
       if (error instanceof authErrors.E_INVALID_CREDENTIALS) {
         // Same message whether the email exists or not

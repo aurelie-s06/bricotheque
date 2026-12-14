@@ -4,7 +4,8 @@
 |--------------------------------------------------------------------------
 |
 | Rate limits of the account forms, per IP address. Failed logins are
-| limited in SessionController (only failures count there).
+| limited in AccountLimits (only failures count there), which also limits
+| the emails sent to one address.
 |
 */
 

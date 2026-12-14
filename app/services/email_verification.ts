@@ -4,6 +4,7 @@ import { signedUrlFor } from '@adonisjs/core/services/url_builder'
 import env from '#start/env'
 import type User from '#models/user'
 import type { Locale } from '#helpers/locale'
+import AccountLimits from '#services/account_limits'
 import { ConfirmEmailMail } from '#mails/account_mails'
 
 const PURPOSE = 'email-verification'
@@ -23,7 +24,9 @@ export default class EmailVerification {
   }
 
   static async send(user: User, locale: Locale) {
-    await mail.send(new ConfirmEmailMail(user, this.url(user), locale))
+    await AccountLimits.sendEmail(user.email, () =>
+      mail.send(new ConfirmEmailMail(user, this.url(user), locale))
+    )
   }
 
   /** The link is valid and was sent to the current address of the account */

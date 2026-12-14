@@ -3,6 +3,7 @@ import { DateTime } from 'luxon'
 import mail from '@adonisjs/mail/services/main'
 import env from '#start/env'
 import User from '#models/user'
+import AccountLimits from '#services/account_limits'
 import PasswordReset from '#services/password_reset'
 import ResetPasswordNotification from '#mails/reset_password_notification'
 import { forgotPasswordValidator, resetPasswordValidator } from '#validators/user'
@@ -28,9 +29,11 @@ export default class PasswordResetController {
 
     const user = await User.findBy('email', email)
     if (user) {
-      const token = await PasswordReset.createToken(user)
-      const resetUrl = `${env.get('APP_URL')}/mot-de-passe/reinitialiser/${token}`
-      await mail.send(new ResetPasswordNotification(user, resetUrl, locale))
+      await AccountLimits.sendEmail(user.email, async () => {
+        const token = await PasswordReset.createToken(user)
+        const resetUrl = `${env.get('APP_URL')}/mot-de-passe/reinitialiser/${token}`
+        await mail.send(new ResetPasswordNotification(user, resetUrl, locale))
+      })
     }
 
     session.flash('success', serverMessage(locale, 'password.resetSent'))
@@ -60,6 +63,7 @@ export default class PasswordResetController {
     user.emailVerifiedAt ??= DateTime.now()
     await user.save()
     await PasswordReset.consumeAll(user)
+    await AccountLimits.clearLogin(user.email)
 
     session.flash('success', serverMessage(locale, 'password.resetDone'))
     session.flash('email', user.email) // pre-filled on the login page

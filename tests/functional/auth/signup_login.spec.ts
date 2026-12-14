@@ -59,6 +59,34 @@ test.group('Signup', (group) => {
     assert.isNotNull(user.emailVerifiedAt)
   })
 
+  test('the confirmation link logs in only once', async ({ client }) => {
+    const user = await createUser({ emailVerifiedAt: null })
+    const link = new URL(EmailVerification.url(user))
+    await client.get(link.pathname + link.search).redirects(0)
+
+    const again = await client.get(link.pathname + link.search).redirects(0)
+    again.assertHeader('location', '/connexion')
+    again.assertSessionMissing('auth_web')
+  })
+
+  test('one address gets at most 5 account emails per hour, whatever the IP', async ({
+    client,
+    assert,
+  }) => {
+    const fake = mail.fake()
+    await createUser({ emailVerifiedAt: null })
+    for (let index = 0; index < 7; index++) {
+      await client
+        .post('/connexion')
+        .header('x-forwarded-for', `203.0.113.${index}`)
+        .form({ email: 'fan@example.com', password: PASSWORD })
+        .withCsrfToken()
+        .redirects(0)
+    }
+    assert.lengthOf(fake.mails.sent(), 5)
+    mail.restore()
+  })
+
   test('a forged or outdated confirmation link is refused', async ({ client, assert }) => {
     const user = await createUser({ emailVerifiedAt: null })
     const link = new URL(EmailVerification.url(user))
@@ -254,6 +282,42 @@ test.group('Login and logout', (group) => {
       firstError(formErrors(blocked).form),
       'Trop de tentatives. Pour ta sécurité, réessaie dans 15 min.'
     )
+  })
+
+  test('blocks the account after 30 failures from changing IP addresses', async ({
+    client,
+    assert,
+  }) => {
+    await createUser()
+    const attempt = (index: number, password: string) =>
+      client
+        .post('/connexion')
+        .header('x-forwarded-for', `203.0.113.${index}`)
+        .form({ email: 'fan@example.com', password })
+        .withCsrfToken()
+        .redirects(0)
+    for (let index = 0; index < 30; index++) await attempt(index, `wrong ${index}`)
+
+    const blocked = await attempt(99, PASSWORD)
+    assert.match(firstError(formErrors(blocked).form)!, /Trop de tentatives/)
+  })
+
+  test('never sends the visitor to another site after logging in', async ({ client }) => {
+    await createUser()
+    for (const intended of [
+      '//evil.example',
+      '/\\evil.example',
+      '/\t/evil.example',
+      'https://evil.example',
+    ]) {
+      const response = await client
+        .post('/connexion')
+        .withSession({ auth: { intended } })
+        .form({ email: 'fan@example.com', password: PASSWORD })
+        .withCsrfToken()
+        .redirects(0)
+      response.assertHeader('location', '/')
+    }
   })
 
   test('successful logins are not limited', async ({ client }) => {

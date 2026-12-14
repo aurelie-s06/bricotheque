@@ -1,5 +1,6 @@
 import { defineConfig } from '@adonisjs/auth'
-import { sessionGuard, sessionUserProvider } from '@adonisjs/auth/session'
+import { sessionGuard } from '@adonisjs/auth/session'
+import { PasswordBoundUserProvider } from '#services/session_user_provider'
 import type { InferAuthenticators, InferAuthEvents, Authenticators } from '@adonisjs/auth/types'
 
 const authConfig = defineConfig({
@@ -18,7 +19,7 @@ const authConfig = defineConfig({
        */
       useRememberMeTokens: false,
 
-      provider: sessionUserProvider({
+      provider: new PasswordBoundUserProvider({
         model: () => import('#models/user'),
       }),
     }),

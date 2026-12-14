@@ -105,6 +105,46 @@ test.group('My account', (group) => {
     assert.include(after.inertiaProps.shareUrl, `/wishlist/${user.wishlistShareToken}`)
   })
 
+  test('changing the password logs out the other devices, not this one', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser()
+    const guardSession = async () => {
+      const page = await client.get('/mon-compte').loginAs(user).redirects(0)
+      return page.session()
+    }
+    const otherDevice = await guardSession()
+    const before = await client.get('/mon-compte').withSession(otherDevice).redirects(0)
+    before.assertStatus(200)
+
+    const fake = mail.fake()
+    const change = await client
+      .put('/mon-compte/mot-de-passe')
+      .loginAs(user)
+      .form({
+        currentPassword: PASSWORD,
+        password: 'another long password',
+        passwordConfirmation: 'another long password',
+      })
+      .withCsrfToken()
+      .redirects(0)
+    fake.mails.assertSent(SecurityAlertMail)
+    mail.restore()
+
+    const other = await client.get('/mon-compte').withSession(otherDevice).redirects(0)
+    other.assertHeader('location', '/connexion')
+    const same = await client.get('/mon-compte').withSession(change.session()).redirects(0)
+    same.assertStatus(200)
+    assert.notEqual(change.session().auth_web, otherDevice.auth_web)
+  })
+
+  test('a session with only the user id is refused', async ({ client }) => {
+    const user = await createUser()
+    const response = await client.get('/mon-compte').withSession({ auth_web: user.id }).redirects(0)
+    response.assertHeader('location', '/connexion')
+  })
+
   test('changes the password with the current one', async ({ client, assert }) => {
     const user = await createUser()
     const wrong = await client

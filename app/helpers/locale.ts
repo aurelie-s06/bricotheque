@@ -28,10 +28,11 @@ export function resolveLocale(request: HttpRequest | undefined): Locale {
 }
 
 /**
- * Only local paths are accepted as return URL (no open redirect).
+ * Only local paths are accepted as return URL (no open redirect). Browsers
+ * read "/\site" like "//site" and skip tabs and new lines: refused too.
  */
 export function safeReturnPath(value: unknown) {
-  return typeof value === 'string' && value.startsWith('/') && !value.startsWith('//') ? value : '/'
+  return typeof value === 'string' && /^\/(?![/\\])[^\\\p{Cc}]*$/u.test(value) ? value : '/'
 }
 
 /**
