@@ -11,7 +11,6 @@ import {
   UserRound,
 } from 'lucide-react'
 import { useI18n } from '~/i18n'
-import { InstallButton } from '~/components/install_app'
 import { useDismissableDetails } from '~/components/header/use_dismiss'
 
 /**
@@ -74,7 +73,6 @@ export default function AccountMenu() {
               {t('nav.account')}
             </Link>
           </li>
-          <InstallButton className="dropdown__item" wrap={(button) => <li>{button}</li>} />
           {props.user.isAdmin && (
             <li>
               <Link route="admin.dashboard" className="dropdown__item">

@@ -35,6 +35,16 @@ test.group('Translations typed in the site', (group) => {
     assert.isAbove(page.inertiaProps.counts.toTranslate, 0)
   })
 
+  test('the list is filtered by theme', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    const total = async (theme: string) => {
+      const page = await client.get('/admin/traductions').qs({ theme }).loginAs(admin).withInertia()
+      return page.inertiaProps.pagination.total as number
+    }
+    assert.equal(await total('star-wars'), 1)
+    assert.equal(await total('technic'), 0)
+  })
+
   test('saves a translation, shown on the set page; an empty field removes it', async ({
     client,
     assert,

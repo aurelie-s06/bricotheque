@@ -86,6 +86,49 @@ test.group('Back office: automatic picture check', (group) => {
     assert.isNull(falcon.imgBrokenAt)
   })
 
+  test('a set without picture at Rebrickable gets the one of Brickset', async ({ assert }) => {
+    ImageHealth.fetcher = (async (input: string | URL | Request) =>
+      String(input).startsWith('https://images.brickset.com/')
+        ? new Response('', { status: 200, headers: { 'content-type': 'image/jpeg' } })
+        : new Response('', { status: 404 })) as typeof fetch
+    const stats = await ImageHealth.run({ all: true })
+    assert.isAbove(stats.replaced, 0)
+    const falcon = await BrickSet.findByOrFail('set_num', '75192-1')
+    assert.equal(falcon.imgUrlManual, 'https://images.brickset.com/sets/images/75192-1.jpg')
+    assert.isNull(falcon.imgBrokenAt)
+  })
+
+  test('the list is filtered by state, theme and number', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    await db
+      .from('sets')
+      .where('set_num', '8880-1')
+      .update({ img_broken_at: '2026-12-01 00:00:00' })
+    const numbers = async (qs: Record<string, string>) => {
+      const page = await client.get('/admin/images').qs(qs).loginAs(admin).withInertia()
+      return page.inertiaProps.items.map((item: { number: string }) => item.number) as string[]
+    }
+    assert.deepEqual(await numbers({ etat: 'broken' }), ['8880-1'])
+    assert.notInclude(await numbers({ etat: 'missing' }), '8880-1')
+    assert.deepEqual(await numbers({ q: '8880' }), ['8880-1'])
+    assert.deepEqual(await numbers({ q: '%' }), [])
+    const technic = await numbers({ theme: 'technic' })
+    assert.include(technic, '8880-1')
+    assert.notInclude(technic, '75192-2')
+    assert.notInclude(await numbers({ theme: 'star-wars' }), '8880-1')
+  })
+
+  test('the edit page gives the picture and the translation of a set', async ({
+    client,
+    assert,
+  }) => {
+    const admin = await createAdmin()
+    const falcon = await BrickSet.findByOrFail('set_num', '75192-1')
+    const page = await client.get(`/admin/images/sets/${falcon.id}`).loginAs(admin).withInertia()
+    assert.equal(page.inertiaProps.item.number, '75192-1')
+    assert.equal(page.inertiaProps.translation.description, falcon.description)
+  })
+
   test('"check everything now" runs in the background, next to a data update', async ({
     client,
     assert,

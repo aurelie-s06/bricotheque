@@ -5,6 +5,8 @@ import vine from '@vinejs/vine'
 import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import Minifig from '#models/minifig'
+import CatalogueFilter from '#services/admin/catalogue_filter'
+import { describeTranslation } from '#controllers/admin/translations_controller'
 import ImageUrlCheck from '#services/admin/image_url_check'
 import ImageHealth from '#services/admin/image_health'
 import ImageCheckJob from '#services/jobs/image_check_job'
@@ -19,6 +21,7 @@ const SQL_DATETIME = 'yyyy-LL-dd HH:mm:ss'
 
 type Kind = 'sets' | 'minifigs'
 const PER_PAGE = 24
+const STATES = ['missing', 'broken'] as const
 
 const kindOf = (value: unknown): Kind => (value === 'minifigs' ? 'minifigs' : 'sets')
 
@@ -52,14 +55,19 @@ function describe(kind: Kind, item: BrickSet | Minifig) {
  * never overwritten by the imports.
  */
 export default class ImagesController {
-  /** GET /admin/images?type=sets|minifigs&page= */
+  /** GET /admin/images?type=sets|minifigs&etat=missing|broken&theme=slug&q=&page= */
   async index({ inertia, request }: HttpContext) {
     const kind = kindOf(request.input('type'))
     const page = Math.max(1, Number(request.input('page', 1)) || 1)
+    const state = STATES.find((value) => value === request.input('etat')) ?? ''
+    const filter = await CatalogueFilter.parse(request.qs())
     const Model = kind === 'sets' ? BrickSet : Minifig
-    const result = await Model.query()
-      .whereNull('img_url_manual')
-      .where((query) => query.whereNull('img_url').orWhereNotNull('img_broken_at'))
+    const list = Model.query().whereNull('img_url_manual')
+    if (state === 'missing') list.whereNull('img_url')
+    else if (state === 'broken') list.whereNotNull('img_broken_at')
+    else list.where((query) => query.whereNull('img_url').orWhereNotNull('img_broken_at'))
+    filter.apply(list, kind)
+    const result = await list
       .orderByRaw('img_broken_at IS NULL')
       .orderBy(kind === 'sets' ? 'set_num' : 'fig_num')
       .paginate(page, PER_PAGE)
@@ -70,6 +78,8 @@ export default class ImagesController {
 
     return inertia.render('admin/images', {
       kind,
+      state,
+      filters: filter.toProps(),
       check: {
         ...(await ImageHealth.summary()),
         job: job && {
@@ -100,11 +110,14 @@ export default class ImagesController {
     return response.redirect().back()
   }
 
-  /** GET /admin/images/:kind/:id */
+  /** GET /admin/images/:kind/:id: picture, and French description of a set */
   async edit({ inertia, params }: HttpContext) {
     const kind = kindOf(params.kind)
     const item = await findItem(kind, Number(params.id))
-    return inertia.render('admin/image_edit', { item: describe(kind, item) })
+    return inertia.render('admin/image_edit', {
+      item: describe(kind, item),
+      translation: item instanceof BrickSet && item.description ? describeTranslation(item) : null,
+    })
   }
 
   /** PUT /admin/images/:kind/:id: saves (or clears) the manual picture */
@@ -140,7 +153,8 @@ export default class ImagesController {
       .from(kind)
       .where('id', Number(params.id))
       .whereNull('img_url_manual')
-      .update({ img_broken_at: DateTime.now().toFormat(SQL_DATETIME) })
+      // No check date: first in line for the check of the night
+      .update({ img_broken_at: DateTime.now().toFormat(SQL_DATETIME), img_checked_at: null })
     return response.noContent()
   }
 }

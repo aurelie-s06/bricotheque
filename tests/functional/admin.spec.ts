@@ -224,6 +224,7 @@ test.group('Back office: data updates', (group) => {
     assert.equal(claimed?.id, job?.id)
     assert.equal(claimed?.status, 'running')
     assert.isNull(await SyncJob.claim())
+    assert.isNull(await SyncJob.claim('sync'))
     assert.isNull(await SyncJob.enqueue(null))
 
     // No news for a long time: the job is marked as failed, a new one can start

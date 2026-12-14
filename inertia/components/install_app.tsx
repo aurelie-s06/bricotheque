@@ -23,7 +23,7 @@ const canInstall = (method: InstallMethod) => method !== 'none' && method !== 'i
 /**
  * Proposal shown at the first visit, at the bottom of the window. It never
  * blocks the page. "Later" hides it for a month; the link of the footer and
- * of the account menu stays.
+ * the account page stay.
  */
 export function InstallBanner() {
   const { t } = useI18n()
@@ -117,7 +117,7 @@ function InstallHelp({ method }: { method: InstallMethod }) {
 }
 
 /**
- * Permanent "Install the app" button (footer, account menu). Nothing when
+ * Permanent "Install the app" button (footer). Nothing when
  * the browser cannot install or when the app is already installed.
  */
 export function InstallButton({
@@ -125,7 +125,7 @@ export function InstallButton({
   wrap = (button) => button,
 }: {
   className: string
-  /** Element around the button, e.g. the <li> of a list */
+  /** Element around the button, e.g. a paragraph */
   wrap?: (button: ReactNode) => ReactNode
 }) {
   const { t } = useI18n()

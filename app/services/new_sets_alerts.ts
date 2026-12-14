@@ -1,4 +1,5 @@
 import { DateTime } from 'luxon'
+import logger from '@adonisjs/core/services/logger'
 import db from '@adonisjs/lucid/services/db'
 import mail from '@adonisjs/mail/services/main'
 import { signedUrlFor } from '@adonisjs/core/services/url_builder'
@@ -54,43 +55,62 @@ export default class NewSetsAlerts {
     return request.hasValidSignature(UNSUBSCRIBE_PURPOSE)
   }
 
-  /** Returns the number of emails sent */
+  static #members() {
+    return User.query().where('new_sets_alerts', true).whereNotNull('email_verified_at')
+  }
+
+  /** Members who asked for these emails */
+  static async countMembers() {
+    const members = await this.#members()
+    return members.length
+  }
+
+  /**
+   * Returns the number of emails sent. An email that fails does not stop
+   * the others: its member gets the same sets the next night.
+   */
   static async run(now = DateTime.utc()) {
-    const users = await User.query()
-      .where('new_sets_alerts', true)
-      .whereNotNull('email_verified_at')
     let sent = 0
-    for (const user of users) {
-      // Turned on without a date (should not happen): starts from now
-      const since = user.newSetsAlertedAt ?? now
-      const [{ total }] = await addedSince(since).count('* as total')
-      const count = Number(total)
-      if (count > 0) {
-        const rows: { set_num: string; slug: string; name: string; year: number | null }[] =
-          await addedSince(since)
-            .orderBy('created_at', 'desc')
-            .orderBy('set_num', 'asc')
-            .limit(MAIL_LIMIT)
-            .select('set_num', 'slug', 'name', 'year')
-        const locale = isLocale(user.locale) ? user.locale : 'fr'
-        await mail.send(
-          new NewSetsMail(user, locale, {
-            sets: rows.map((row) => ({
-              setNum: row.set_num,
-              name: row.name,
-              url: `${siteUrl()}${setPath({ setNum: row.set_num, slug: row.slug })}`,
-              year: row.year,
-            })),
-            total: count,
-            pageUrl: `${siteUrl()}/nouveautes/ajouts`,
-            unsubscribeUrl: this.unsubscribeUrl(user),
-          })
-        )
-        sent++
+    for (const user of await this.#members()) {
+      try {
+        if (await this.#notify(user, now)) sent++
+      } catch (error) {
+        logger.error({ err: error, userId: user.id }, 'Alerte nouveaux sets non envoyée')
       }
-      user.newSetsAlertedAt = now
-      await user.save()
     }
     return sent
+  }
+
+  /** True when an email was sent */
+  static async #notify(user: User, now: DateTime) {
+    // Turned on without a date (should not happen): starts from now
+    const since = user.newSetsAlertedAt ?? now
+    const [{ total }] = await addedSince(since).count('* as total')
+    const count = Number(total)
+    if (count > 0) {
+      const rows: { set_num: string; slug: string; name: string; year: number | null }[] =
+        await addedSince(since)
+          .orderBy('created_at', 'desc')
+          .orderBy('set_num', 'asc')
+          .limit(MAIL_LIMIT)
+          .select('set_num', 'slug', 'name', 'year')
+      const locale = isLocale(user.locale) ? user.locale : 'fr'
+      await mail.send(
+        new NewSetsMail(user, locale, {
+          sets: rows.map((row) => ({
+            setNum: row.set_num,
+            name: row.name,
+            url: `${siteUrl()}${setPath({ setNum: row.set_num, slug: row.slug })}`,
+            year: row.year,
+          })),
+          total: count,
+          pageUrl: `${siteUrl()}/nouveautes/ajouts`,
+          unsubscribeUrl: this.unsubscribeUrl(user),
+        })
+      )
+    }
+    user.newSetsAlertedAt = now
+    await user.save()
+    return count > 0
   }
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import SetImage, { thumbnailOf } from '~/components/set_image'
+import AdminEditLink from '~/components/admin_edit_link'
 import { useI18n } from '~/i18n'
 
 export type GalleryImage = { url: string; thumbnailUrl: string | null }
@@ -86,6 +87,7 @@ export default function SetGallery({
     return (
       <div className="set-detail__media">
         <SetImage src={imgUrl} alt={alt} eager item={{ kind: 'sets', id: setId }} />
+        <AdminEditLink kind="sets" id={setId} />
       </div>
     )
   }
@@ -148,6 +150,7 @@ export default function SetGallery({
         <p className="set-gallery__counter" aria-live="polite">
           {t('set.photoCurrent', { number: selected + 1, total })}
         </p>
+        <AdminEditLink kind="sets" id={setId} />
       </div>
 
       <ul ref={thumbs} className="set-gallery__thumbs">

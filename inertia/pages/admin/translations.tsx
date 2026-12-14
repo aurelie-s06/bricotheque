@@ -3,6 +3,7 @@ import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
 import TranslationForm, { type TranslationItem } from '~/components/translation_form'
+import AdminFilters, { type AdminFilterValues } from '~/components/admin_filters'
 import Pagination, { type PaginationData } from '~/components/pagination'
 import { type InertiaProps } from '~/types'
 import { useI18n, type MessageKey } from '~/i18n'
@@ -11,7 +12,7 @@ type Filter = 'todo' | 'done' | 'all'
 
 type Props = InertiaProps<{
   filter: Filter
-  q: string
+  filters: AdminFilterValues
   counts: { translated: number; toTranslate: number }
   items: TranslationItem[]
   pagination: PaginationData
@@ -19,12 +20,16 @@ type Props = InertiaProps<{
 
 const FILTERS: Filter[] = ['todo', 'done', 'all']
 
-export default function AdminTranslations({ filter, q, counts, items, pagination }: Props) {
+export default function AdminTranslations({ filter, filters, counts, items, pagination }: Props) {
   const { t, tc } = useI18n()
   const total = counts.translated + counts.toTranslate
   const percent = total ? Math.round((counts.translated / total) * 100) : 0
+  const query: Record<string, string> = {
+    ...(filters.theme && { theme: filters.theme }),
+    ...(filters.q && { q: filters.q }),
+  }
   const href = (status: Filter) =>
-    `/admin/traductions?statut=${status}${q ? `&q=${encodeURIComponent(q)}` : ''}`
+    `/admin/traductions?${new URLSearchParams({ statut: status, ...query })}`
 
   return (
     <AdminShell title={t('admin.nav.translations')}>
@@ -41,46 +46,22 @@ export default function AdminTranslations({ filter, q, counts, items, pagination
         ]}
       />
 
-      <div className="translations-toolbar">
-        <nav className="tabs" aria-label={t('admin.translations.filters')}>
-          <ul className="tabs__list">
-            {FILTERS.map((status) => (
-              <li key={status}>
-                <Link
-                  href={href(status)}
-                  className="tabs__link"
-                  aria-current={filter === status ? 'page' : undefined}
-                >
-                  {t(`admin.translations.filter.${status}` as MessageKey)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <form
-          className="search"
-          role="search"
-          aria-label={t('admin.translations.search')}
-          action="/admin/traductions"
-          method="get"
-        >
-          <input type="hidden" name="statut" value={filter} />
-          <label className="visually-hidden" htmlFor="translations-q">
-            {t('admin.translations.search')}
-          </label>
-          <input
-            id="translations-q"
-            className="input search__input"
-            type="search"
-            name="q"
-            defaultValue={q}
-            placeholder={t('admin.translations.searchPlaceholder')}
-          />
-          <button type="submit" className="btn btn--secondary">
-            {t('search.submit')}
-          </button>
-        </form>
-      </div>
+      <nav className="tabs" aria-label={t('admin.translations.filters')}>
+        <ul className="tabs__list">
+          {FILTERS.map((status) => (
+            <li key={status}>
+              <Link
+                href={href(status)}
+                className="tabs__link"
+                aria-current={filter === status ? 'page' : undefined}
+              >
+                {t(`admin.translations.filter.${status}` as MessageKey)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <AdminFilters path="/admin/traductions" hidden={{ statut: filter }} filters={filters} />
 
       <p className="text-muted" role="status">
         {tc('admin.translations.count', pagination.total)}
@@ -98,7 +79,7 @@ export default function AdminTranslations({ filter, q, counts, items, pagination
       <Pagination
         pagination={pagination}
         path="/admin/traductions"
-        query={{ statut: filter, ...(q ? { q } : {}) }}
+        query={{ statut: filter, ...query }}
       />
     </AdminShell>
   )

@@ -6,6 +6,8 @@ const SQL_DATETIME = 'yyyy-LL-dd HH:mm:ss'
 
 /** A checked picture is checked again after this delay */
 export const RECHECK_AFTER = { days: 30 }
+/** A broken picture can be repaired by its server: checked again sooner */
+export const RECHECK_BROKEN_AFTER = { days: 7 }
 /** Pictures checked each night after the update */
 export const NIGHTLY_LIMIT = 5000
 /** Requests at the same time (polite with the picture servers) */
@@ -14,8 +16,14 @@ const TIMEOUT_MS = 10_000
 
 export type ImageState = 'ok' | 'broken' | 'unknown'
 type Kind = 'sets' | 'minifigs'
-type Candidate = { kind: Kind; id: number; url: string }
-export type ImageCheckStats = { checked: number; broken: number; unknown: number; total: number }
+type Candidate = { kind: Kind; id: number; number: string; url: string }
+export type ImageCheckStats = {
+  checked: number
+  broken: number
+  unknown: number
+  total: number
+  replaced: number
+}
 
 /**
  * Finds the broken pictures of the catalogue without browsing the site:
@@ -55,9 +63,19 @@ export default class ImageHealth {
     return 'unknown'
   }
 
+  /**
+   * Rebrickable lists a picture address for every set, even when the file
+   * does not exist. Brickset often has the picture of these sets.
+   */
+  static async bricksetPicture(setNum: string) {
+    const url = `https://images.brickset.com/sets/images/${encodeURIComponent(setNum)}.jpg`
+    return (await this.checkUrl(url)) === 'ok' ? url : null
+  }
+
   /** Pictures to check: never checked first, then the oldest checks */
   static async candidates(limit: number, all = false): Promise<Candidate[]> {
     const before = DateTime.now().minus(RECHECK_AFTER).toFormat(SQL_DATETIME)
+    const brokenBefore = DateTime.now().minus(RECHECK_BROKEN_AFTER).toFormat(SQL_DATETIME)
     const result: Candidate[] = []
     for (const kind of ['sets', 'minifigs'] as const) {
       if (result.length >= limit) break
@@ -69,12 +87,21 @@ export default class ImageHealth {
         .orderBy('img_checked_at', 'asc')
         .orderBy('id', 'asc')
         .limit(limit - result.length)
-        .select('id', 'img_url')
+        .select('id', 'img_url', kind === 'sets' ? 'set_num as number' : 'fig_num as number')
       if (!all) {
-        query.where((sub) => sub.whereNull('img_checked_at').orWhere('img_checked_at', '<', before))
+        query.where((sub) =>
+          sub
+            .whereNull('img_checked_at')
+            .orWhere('img_checked_at', '<', before)
+            .orWhere((broken) =>
+              broken.whereNotNull('img_broken_at').where('img_checked_at', '<', brokenBefore)
+            )
+        )
       }
-      const rows: { id: number; img_url: string }[] = await query
-      result.push(...rows.map((row) => ({ kind, id: Number(row.id), url: row.img_url })))
+      const rows: { id: number; number: string; img_url: string }[] = await query
+      result.push(
+        ...rows.map((row) => ({ kind, id: Number(row.id), number: row.number, url: row.img_url }))
+      )
     }
     return result
   }
@@ -106,16 +133,27 @@ export default class ImageHealth {
   ): Promise<ImageCheckStats> {
     const limit = options.limit ?? Number.MAX_SAFE_INTEGER
     const candidates = await this.candidates(limit, options.all)
-    const stats: ImageCheckStats = { checked: 0, broken: 0, unknown: 0, total: candidates.length }
+    const stats: ImageCheckStats = {
+      checked: 0,
+      broken: 0,
+      unknown: 0,
+      total: candidates.length,
+      replaced: 0,
+    }
 
     let next = 0
     const worker = async () => {
       while (next < candidates.length) {
         const candidate = candidates[next++]
         const state = await this.checkUrl(candidate.url)
-        await this.#save(candidate, state)
+        const replacement =
+          state === 'broken' && candidate.kind === 'sets'
+            ? await this.bricksetPicture(candidate.number)
+            : null
+        await this.#save(candidate, state, replacement)
         stats.checked++
-        if (state === 'broken') stats.broken++
+        if (replacement) stats.replaced++
+        else if (state === 'broken') stats.broken++
         if (state === 'unknown') stats.unknown++
         if (options.onProgress && stats.checked % 100 === 0) await options.onProgress({ ...stats })
       }
@@ -125,16 +163,20 @@ export default class ImageHealth {
     return stats
   }
 
-  static async #save(candidate: Candidate, state: ImageState) {
+  static async #save(candidate: Candidate, state: ImageState, replacement: string | null) {
     if (state === 'unknown') return
     const now = DateTime.now().toFormat(SQL_DATETIME)
     await db
       .from(candidate.kind)
       .where('id', candidate.id)
+      // A picture pasted in the back office during the check is kept
+      .whereNull('img_url_manual')
       .update(
-        state === 'ok'
-          ? { img_checked_at: now, img_broken_at: null }
-          : { img_checked_at: now, img_broken_at: db.raw('COALESCE(`img_broken_at`, ?)', [now]) }
+        replacement
+          ? { img_url_manual: replacement, img_checked_at: now, img_broken_at: null }
+          : state === 'ok'
+            ? { img_checked_at: now, img_broken_at: null }
+            : { img_checked_at: now, img_broken_at: db.raw('COALESCE(`img_broken_at`, ?)', [now]) }
       )
   }
 

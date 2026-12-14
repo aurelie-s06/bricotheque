@@ -3,6 +3,7 @@ import { Exception } from '@adonisjs/core/exceptions'
 import vine from '@vinejs/vine'
 import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
+import CatalogueFilter from '#services/admin/catalogue_filter'
 import { sha1 } from '#services/translation/description_translator'
 import { nowForSql } from '#services/rebrickable/bulk'
 import { resolveLocale } from '#helpers/locale'
@@ -20,7 +21,7 @@ const translationValidator = vine.create({
 const hasEnglish = (query: ReturnType<typeof db.from>) =>
   query.whereNotNull('description').where('description', '<>', '')
 
-const describe = (set: BrickSet) => ({
+export const describeTranslation = (set: BrickSet) => ({
   id: set.id,
   setNum: set.setNum,
   name: set.name,
@@ -34,12 +35,12 @@ const describe = (set: BrickSet) => ({
  * list of the sets to translate.
  */
 export default class TranslationsController {
-  /** GET /admin/traductions?statut=todo|done|all&q=&page= */
+  /** GET /admin/traductions?statut=todo|done|all&theme=slug&q=&page= */
   async index({ inertia, request }: HttpContext) {
     const filter: Filter = FILTERS.includes(request.input('statut'))
       ? request.input('statut')
       : 'todo'
-    const q = String(request.input('q', '')).trim().slice(0, 100)
+    const catalogueFilter = await CatalogueFilter.parse(request.qs())
     const page = Math.max(1, Number(request.input('page', 1)) || 1)
 
     const query = BrickSet.query()
@@ -50,11 +51,7 @@ export default class TranslationsController {
     if (filter === 'todo')
       query.where((sub) => sub.whereNull('description_fr').orWhere('description_fr', ''))
     if (filter === 'done') query.whereNotNull('description_fr').where('description_fr', '<>', '')
-    if (q) {
-      query.where((sub) =>
-        sub.whereRaw('`name` LIKE ?', [`%${q}%`]).orWhereRaw('`set_num` LIKE ?', [`${q}%`])
-      )
-    }
+    catalogueFilter.apply(query, 'sets')
     const result = await query.paginate(page, PER_PAGE)
 
     const [counts] = await hasEnglish(db.from('sets')).select(
@@ -65,9 +62,9 @@ export default class TranslationsController {
 
     return inertia.render('admin/translations', {
       filter,
-      q,
+      filters: catalogueFilter.toProps(),
       counts: { translated, toTranslate: Number(counts.total) - translated },
-      items: result.all().map(describe),
+      items: result.all().map(describeTranslation),
       pagination: {
         currentPage: result.currentPage,
         lastPage: result.lastPage,

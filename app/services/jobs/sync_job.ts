@@ -67,11 +67,13 @@ export default class SyncJob {
 
   /**
    * Takes the oldest pending job (atomically) whose type is not already
-   * running, or null. A data update and a picture check can run side by side.
+   * running, or null (only the jobs of `type` when given). A data update and a picture check can run side by side.
    */
-  static async claim() {
+  static async claim(type?: Job['type']) {
     await this.cleanUp()
-    const pending = await Job.query().where('status', 'pending').orderBy('id')
+    const query = Job.query().where('status', 'pending').orderBy('id')
+    if (type) query.where('type', type)
+    const pending = await query
     for (const job of pending) {
       const running = await Job.query().where({ type: job.type, status: 'running' }).first()
       if (running) continue
@@ -89,6 +91,14 @@ export default class SyncJob {
       return job
     }
     return null
+  }
+
+  /** Waits until the update run by another process ends (an hour at most) */
+  static async waitForCurrent(pollMs = 10_000) {
+    const deadline = DateTime.now().plus({ hours: 1 })
+    while ((await this.current()) && DateTime.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, pollMs))
+    }
   }
 
   /**

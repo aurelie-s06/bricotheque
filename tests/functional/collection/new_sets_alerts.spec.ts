@@ -55,6 +55,30 @@ test.group('New sets alerts by email', (group) => {
     assert.equal(await NewSetsAlerts.run(now.plus({ minutes: 5 })), 0)
   })
 
+  test('an email that fails does not stop the others and is tried again', async ({ assert }) => {
+    const now = DateTime.utc()
+    await addedToday(now)
+    for (const name of ['first', 'second']) {
+      const user = await createUser({ email: `${name}@example.com`, username: name })
+      user.newSetsAlerts = true
+      user.newSetsAlertedAt = now.minus({ days: 1 })
+      await user.save()
+    }
+    mail.fake()
+    const unsubscribeUrl = NewSetsAlerts.unsubscribeUrl
+    let calls = 0
+    NewSetsAlerts.unsubscribeUrl = (user) => {
+      if (++calls === 1) throw new Error('SMTP down')
+      return unsubscribeUrl.call(NewSetsAlerts, user)
+    }
+    try {
+      assert.equal(await NewSetsAlerts.run(now), 1)
+    } finally {
+      NewSetsAlerts.unsubscribeUrl = unsubscribeUrl
+    }
+    assert.equal(await NewSetsAlerts.run(now), 1)
+  })
+
   test('the preference starts from the moment it is turned on', async ({ client, assert }) => {
     const { mails } = mail.fake()
     await addedToday(DateTime.utc())

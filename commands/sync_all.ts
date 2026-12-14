@@ -10,8 +10,8 @@ import SetGallery from '#services/brickset/set_gallery'
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
  * cron, after the weekly backup of the database, then the wishlist and new sets alerts
- * and a batch of picture checks. It shares the lock of the back office: it does nothing when an
- * update is already pending or running.
+ * and a batch of picture checks. It shares the lock of the back office: when an
+ * update is already running, it waits for its end instead of starting another one.
  */
 export default class SyncAll extends BaseCommand {
   static commandName = 'sync:all'
@@ -30,24 +30,10 @@ export default class SyncAll extends BaseCommand {
       this.exitCode = 1
     }
 
-    const job = await SyncJob.enqueue(null)
-    if (!job) {
-      this.logger.warning('Une mise à jour est déjà en attente ou en cours : rien à faire')
-      return
-    }
-    const claimed = await SyncJob.claim()
-    if (!claimed) return
-    const done = await SyncJob.run(claimed, (line) => this.logger.log(line))
-    if (done.status === 'failed') {
-      this.logger.error(done.error ?? 'Échec')
-      this.exitCode = 1
-      return
-    }
-    const { newSets = [], newMinifigs = [] } = done.result ?? {}
-    this.logger.success(
-      `Mise à jour terminée : ${newSets.length} nouveau(x) set(s), ${newMinifigs.length} nouvelle(s) minifig(s)`
-    )
+    await this.#update()
 
+    // From here, even after a failed update: the sets imported before the
+    // failure are announced, and the members get their emails
     // With fresh dates: the wishlist alerts of the day
     try {
       const sent = await WishlistAlerts.run()
@@ -59,8 +45,11 @@ export default class SyncAll extends BaseCommand {
 
     // The sets added tonight, to the members who asked for them
     try {
+      const members = await NewSetsAlerts.countMembers()
       const sent = await NewSetsAlerts.run()
-      this.logger.success(`Alertes nouveaux sets : ${sent} e-mail(s) envoyé(s)`)
+      this.logger.success(
+        `Alertes nouveaux sets : ${members} inscrit(s), ${sent} e-mail(s) envoyé(s)`
+      )
     } catch (error) {
       this.logger.error(`Alertes nouveaux sets en échec : ${(error as Error).message}`)
       this.exitCode = 1
@@ -70,7 +59,7 @@ export default class SyncAll extends BaseCommand {
     try {
       const stats = await ImageHealth.run({ limit: NIGHTLY_LIMIT })
       this.logger.success(
-        `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.unknown} sans réponse`
+        `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.replaced} remplacée(s) par Brickset, ${stats.unknown} sans réponse`
       )
     } catch (error) {
       this.logger.error(`Vérification des images en échec : ${(error as Error).message}`)
@@ -85,5 +74,27 @@ export default class SyncAll extends BaseCommand {
       this.logger.error(`Photos supplémentaires en échec : ${(error as Error).message}`)
       this.exitCode = 1
     }
+  }
+
+  /** The data update, by this command or by the cron task of the button */
+  async #update() {
+    await SyncJob.enqueue(null)
+    const claimed = await SyncJob.claim('sync')
+    if (!claimed) {
+      // `jobs:work` starts every minute: it can take the update first
+      this.logger.info('Mise à jour déjà en cours dans une autre tâche : attente de la fin')
+      await SyncJob.waitForCurrent()
+      return
+    }
+    const done = await SyncJob.run(claimed, (line) => this.logger.log(line))
+    if (done.status === 'failed') {
+      this.logger.error(done.error ?? 'Échec')
+      this.exitCode = 1
+      return
+    }
+    const { newSets = [], newMinifigs = [] } = done.result ?? {}
+    this.logger.success(
+      `Mise à jour terminée : ${newSets.length} nouveau(x) set(s), ${newMinifigs.length} nouvelle(s) minifig(s)`
+    )
   }
 }
