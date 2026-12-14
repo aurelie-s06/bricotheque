@@ -3,6 +3,7 @@ import { Form, Link } from '@adonisjs/inertia/react'
 import { CircleAlert, CircleCheck, CircleX, Server, Wrench } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import { displaySetNum } from '~/lib/set_number'
 import { type InertiaProps } from '~/types'
 import { useI18n, type MessageKey } from '~/i18n'
 
@@ -27,6 +28,20 @@ type Props = InertiaProps<{
     lastFailure: { source: string; startedAt: string; error: string } | null
   }
   database: { status: CheckStatus; sizeBytes: number | null }
+  translations: {
+    status: CheckStatus
+    configured: boolean
+    total: number
+    toCheck: number
+    latest: {
+      id: number
+      setNum: string
+      name: string
+      url: string
+      translatedAt: string
+      ok: boolean
+    }[]
+  }
   environment: {
     node: string
     mode: string
@@ -78,6 +93,7 @@ export default function AdminHealth({
   cron,
   imports,
   database,
+  translations,
   environment,
   logs,
 }: Props) {
@@ -130,6 +146,48 @@ export default function AdminHealth({
               ? t('admin.health.databaseDown')
               : t('admin.health.databaseSize', { size: megabytes(database.sizeBytes) })}
           </p>
+        </Check>
+
+        <Check
+          id="translations"
+          title={t('admin.health.translations')}
+          status={translations.status}
+        >
+          <p>
+            {tc('admin.health.translationsTotal', translations.total)}{' '}
+            {translations.total > 0 &&
+              (translations.toCheck > 0 ? (
+                <Link href="/admin/traductions?statut=check">
+                  {tc('admin.health.translationsToCheck', translations.toCheck)}
+                </Link>
+              ) : (
+                t('admin.health.translationsOk')
+              ))}
+          </p>
+          {!translations.configured && (
+            <p className="text-muted">{t('admin.health.translationsNoKey')}</p>
+          )}
+          {translations.latest.length > 0 && (
+            <>
+              <h3 className="health-check__subtitle">{t('admin.health.translationsLatest')}</h3>
+              <ul className="health-check__list">
+                {translations.latest.map((set) => (
+                  <li key={set.id}>
+                    <Link href={set.url}>
+                      {displaySetNum(set.setNum)} {set.name}
+                    </Link>
+                    <span className="text-muted"> · {formatDateTime(set.translatedAt)}</span>
+                    {!set.ok && <strong> · {t('admin.translations.filter.check')}</strong>}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <Link href="/admin/traductions?statut=done">
+                  {t('admin.health.translationsAll')}
+                </Link>
+              </p>
+            </>
+          )}
         </Check>
 
         <section className="admin-section health-check" aria-labelledby="server-title">

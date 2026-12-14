@@ -73,13 +73,38 @@ const fr = {
   'admin.image.imported': 'Image importée :',
   'admin.image.clearHint': 'Vide le champ et enregistre pour revenir à l’image importée.',
   'admin.translations.lead':
-    'Écris la traduction française de chaque description. Une description sans traduction s’affiche en anglais.',
+    'Chaque nuit, quelques descriptions sont traduites automatiquement (DeepL) : d’abord les sets des collections et des wishlists, puis les plus gros, toutes années confondues. Tu peux corriger ou écrire chaque traduction : elle n’est jamais remplacée.',
   'admin.translations.translated': 'Descriptions traduites',
   'admin.translations.toTranslate': 'À traduire',
   'admin.translations.percent': '{percent} % des descriptions',
   'admin.translations.filters': 'Filtrer les descriptions',
   'admin.translations.filter.todo': 'À traduire',
   'admin.translations.filter.done': 'Traduites',
+  'admin.translations.filter.check': 'À vérifier',
+  'admin.translations.noneToCheck':
+    'Aucun problème de mise en forme : toutes les traductions s’affichent comme le texte anglais.',
+  'admin.translations.doneOn': 'traduit le {date}',
+  'admin.translations.issues': 'À vérifier par rapport au texte anglais :',
+  'admin.translations.issue.same': 'Le texte est resté en anglais.',
+  'admin.translations.issue.short':
+    'Le texte est beaucoup plus court : il manque peut-être une partie.',
+  'admin.translations.issue.code': 'Des balises ou des codes s’affichent dans le texte.',
+  'admin.translations.issue.paragraphs':
+    'Le nombre de paragraphes est différent (une ligne vide sépare deux paragraphes).',
+  'admin.translations.issue.features':
+    'Le nombre de points forts est différent (chaque point commence par « • »).',
+  'admin.translations.issue.titles':
+    'Un titre de point fort ne s’affiche pas en gras (écris « • Titre – texte », avec un titre de 110 caractères au plus).',
+  'admin.health.translations': 'Traductions',
+  'admin.health.translationsTotal_one': '{count} description traduite.',
+  'admin.health.translationsTotal_other': '{count} descriptions traduites.',
+  'admin.health.translationsToCheck_one': '{count} est à vérifier',
+  'admin.health.translationsToCheck_other': '{count} sont à vérifier',
+  'admin.health.translationsOk': 'Toutes ont la même mise en forme que le texte anglais.',
+  'admin.health.translationsNoKey':
+    'La traduction de nuit est arrêtée : ajoute la clé DEEPL_API_KEY dans le fichier .env.',
+  'admin.health.translationsLatest': 'Dernières traductions',
+  'admin.health.translationsAll': 'Voir tous les sets traduits',
   'admin.translations.filter.all': 'Toutes',
   'admin.translations.searchPlaceholder': 'Nom ou numéro (ex. 75192)',
   'admin.translations.count_one': '{count} set',
@@ -89,7 +114,7 @@ const fr = {
   'admin.translations.english': 'Texte anglais (Brickset)',
   'admin.translations.french': 'Traduction française',
   'admin.translations.frenchHint':
-    'Laisse une ligne vide entre deux paragraphes. Vide le champ pour revenir au texte anglais.',
+    'Laisse une ligne vide entre deux paragraphes. Vide le champ pour revenir au texte anglais : le set pourra être traduit de nouveau une prochaine nuit.',
   'admin.translations.save': 'Enregistrer la traduction',
   'admin.translations.copy': 'Copier le texte anglais',
   'admin.translations.copied': 'Texte anglais copié',

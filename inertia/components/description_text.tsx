@@ -1,36 +1,4 @@
-type Feature = { title: string | null; text: string }
-
-/** Longest text before a dash that still reads as a title */
-const MAX_TITLE = 70
-
-/** "• Authentic details – The trash chute…" → title and text */
-function parseFeature(line: string): Feature {
-  const content = line.replace(/^•\s*/, '')
-  const match = /^(.+?)\s+[–—-]\s+(.+)$/s.exec(content)
-  return match && match[1].length <= MAX_TITLE
-    ? { title: match[1], text: match[2] }
-    : { title: null, text: content }
-}
-
-/**
- * Splits a LEGO.com description: the paragraphs before the bullets, the
- * bullets, then the paragraphs after them (terms, delivery…). No word is
- * dropped.
- */
-export function splitDescription(text: string) {
-  const intro: string[] = []
-  const features: Feature[] = []
-  const notes: string[] = []
-  // A bullet starts a block of its own, even after a single line break
-  for (const raw of text.split(/\n{2,}|\n(?=•)/)) {
-    const block = raw.trim()
-    if (!block) continue
-    if (block.startsWith('•')) features.push(parseFeature(block))
-    else if (features.length) notes.push(block)
-    else intro.push(block)
-  }
-  return { intro, features, notes }
-}
+import { MAX_TITLE, splitDescription } from '../../app/helpers/description_blocks'
 
 /** Long enough to fill two columns */
 const isLong = (blocks: string[]) => blocks.join('').length > 350

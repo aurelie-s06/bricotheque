@@ -8,17 +8,17 @@ import Pagination, { type PaginationData } from '~/components/pagination'
 import { type InertiaProps } from '~/types'
 import { useI18n, type MessageKey } from '~/i18n'
 
-type Filter = 'todo' | 'done' | 'all'
+type Filter = 'todo' | 'done' | 'check' | 'all'
 
 type Props = InertiaProps<{
   filter: Filter
   filters: AdminFilterValues
-  counts: { translated: number; toTranslate: number }
+  counts: { translated: number; toTranslate: number; toCheck: number }
   items: TranslationItem[]
   pagination: PaginationData
 }>
 
-const FILTERS: Filter[] = ['todo', 'done', 'all']
+const FILTERS: Filter[] = ['todo', 'done', 'check', 'all']
 
 export default function AdminTranslations({ filter, filters, counts, items, pagination }: Props) {
   const { t, tc } = useI18n()
@@ -43,6 +43,7 @@ export default function AdminTranslations({ filter, filters, counts, items, pagi
             hint: t('admin.translations.percent', { percent }),
           },
           { label: t('admin.translations.toTranslate'), value: counts.toTranslate },
+          { label: t('admin.translations.filter.check'), value: counts.toCheck },
         ]}
       />
 
@@ -68,7 +69,9 @@ export default function AdminTranslations({ filter, filters, counts, items, pagi
       </p>
 
       {items.length === 0 ? (
-        <p>{t('admin.translations.none')}</p>
+        <p>
+          {t(filter === 'check' ? 'admin.translations.noneToCheck' : 'admin.translations.none')}
+        </p>
       ) : (
         <div className="translations">
           {items.map((item) => (

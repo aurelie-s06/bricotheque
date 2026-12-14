@@ -4,6 +4,9 @@ import { DateTime } from 'luxon'
 import app from '@adonisjs/core/services/app'
 import db from '@adonisjs/lucid/services/db'
 import env from '#start/env'
+import TranslationCheck from '#services/translation/translation_check'
+import NightlyTranslator from '#services/translation/nightly_translator'
+import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
 
@@ -23,6 +26,8 @@ const TAIL_BYTES = 64 * 1024
 
 const CRON_LATE_MINUTES = 15
 const SYNC_LATE_HOURS = 36
+/** Latest translations shown */
+const TRANSLATIONS_SHOWN = 10
 
 /**
  * Health of the site for the back office: cron task, nightly update,
@@ -121,6 +126,36 @@ export default class SiteHealth {
       return { status: 'ok' as CheckStatus, sizeBytes: Number(rows[0]?.size ?? 0) }
     } catch {
       return { status: 'error' as CheckStatus, sizeBytes: null }
+    }
+  }
+
+  /** French descriptions: layout check, and the latest translated sets */
+  static async translations() {
+    const toCheck = new Set(await TranslationCheck.setsToCheck())
+    const translated = () =>
+      db.from('sets').where('description', '<>', '').where('description_fr', '<>', '')
+    const [{ total }] = await translated().count('* as total')
+    const latest = await translated()
+      .whereNotNull('description_fr_translated_at')
+      .orderBy('description_fr_translated_at', 'desc')
+      .orderBy('id', 'desc')
+      .limit(TRANSLATIONS_SHOWN)
+      .select('id', 'set_num', 'slug', 'name', 'description_fr_translated_at')
+    const configured = NightlyTranslator.isConfigured()
+    const status: CheckStatus = toCheck.size > 0 || !configured ? 'warning' : 'ok'
+    return {
+      status,
+      configured,
+      total: Number(total),
+      toCheck: toCheck.size,
+      latest: latest.map((row) => ({
+        id: Number(row.id),
+        setNum: String(row.set_num),
+        name: String(row.name),
+        url: setPath({ setNum: row.set_num, slug: row.slug }),
+        translatedAt: new Date(row.description_fr_translated_at).toISOString(),
+        ok: !toCheck.has(Number(row.id)),
+      })),
     }
   }
 

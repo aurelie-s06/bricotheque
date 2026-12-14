@@ -132,6 +132,8 @@ Les descriptions françaises s'écrivent directement dans le site, par un admini
 - Vider le champ supprime la traduction : la description s'affiche de nouveau en anglais.
 - **Affichage** : la traduction si elle existe, sinon la description anglaise (balisée `lang="en"`), sinon le texte généré automatiquement.
 
+**Chaque nuit**, `sync:all` traduit aussi quelques descriptions avec DeepL (`DEEPL_API_KEY`, offre gratuite ; 20 sets par nuit, réglable avec `DEEPL_SETS_PER_NIGHT`) : les sets des collections et des wishlists d'abord, puis les plus gros, toutes années confondues. Seuls les sets sans texte français sont traduits, et la commande s'arrête avant la limite gratuite du mois. À la main : `node ace translate:nightly --limit=5`. La mise en forme de chaque traduction (paragraphes, points forts, titres) est comparée au texte anglais : le résultat est dans **Santé du site** et dans l'onglet « À vérifier » de `/admin/traductions`.
+
 L'ancienne commande `translate:descriptions` (traduction automatique par l'API Claude, payante) reste disponible si une clé `ANTHROPIC_API_KEY` est ajoutée ; une traduction saisie à la main est marquée à jour et n'est pas retraduite.
 
 ## Comptes utilisateurs

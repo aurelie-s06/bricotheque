@@ -3848,7 +3848,8 @@ textarea.field__input {
 
 .tabs__list {
   display: flex;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
   list-style: none;
   padding: 0;
 }
@@ -3864,6 +3865,7 @@ textarea.field__input {
   font-family: var(--font-display);
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .tabs__link[aria-current='page']::after {
@@ -5023,6 +5025,26 @@ a:not([class]):visited {
   color: var(--brick-green-dark);
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.translation__issues {
+  padding: var(--space-1) var(--space-2);
+  background: var(--brick-yellow-light);
+  border-left: 4px solid var(--brick-yellow-dark);
+}
+
+.translation__issues p,
+.translation__issues ul {
+  margin: 0;
+}
+
+.translation__issues ul {
+  padding-left: var(--space-2);
+}
+
+.health-check__subtitle {
+  margin: var(--space-1) 0 var(--half);
+  font-size: 1rem;
 }
 
 .translation__columns {

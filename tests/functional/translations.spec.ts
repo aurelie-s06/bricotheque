@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 import db from '@adonisjs/lucid/services/db'
+import { translationIssues } from '#services/translation/translation_check'
 import { seedCatalogue } from '#tests/helpers/catalogue'
 import { createUser, resetRateLimits } from '#tests/helpers/auth'
 
@@ -83,6 +84,55 @@ test.group('Translations typed in the site', (group) => {
       .withCsrfToken()
     const cleared = await db.from('sets').where('id', set.id).first()
     assert.isNull(cleared.description_fr)
+  })
+
+  test('the translations with another layout are listed to check', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    const set = await setWithDescription()
+    const english = 'An intro text.\n\n• Title – First point\n\n• Other – Second point'
+    const save = (french: string) =>
+      db.from('sets').where('id', set.id).update({
+        description: english,
+        description_fr: french,
+        description_fr_translated_at: '2026-12-14 03:40:00',
+      })
+    const toCheck = async () => {
+      const page = await client
+        .get('/admin/traductions')
+        .qs({ statut: 'check' })
+        .loginAs(admin)
+        .withInertia()
+      return page.inertiaProps.items as { id: number; issues: string[] }[]
+    }
+
+    await save('Une introduction.\n\n• Titre – Premier point\n\n• Autre – Second point')
+    assert.lengthOf(await toCheck(), 0)
+    const healthy = await client.get('/admin/sante').loginAs(admin).withInertia()
+    assert.equal(healthy.inertiaProps.translations.toCheck, 0)
+    assert.equal(healthy.inertiaProps.translations.latest[0].setNum, set.set_num)
+    assert.isTrue(healthy.inertiaProps.translations.latest[0].ok)
+
+    await save('Une introduction. • Titre – Premier point • Autre – Second point &amp; fin')
+    const [item] = await toCheck()
+    assert.equal(item.id, set.id)
+    assert.sameMembers(item.issues, ['code', 'features'])
+    const warned = await client.get('/admin/sante').loginAs(admin).withInertia()
+    assert.equal(warned.inertiaProps.translations.status, 'warning')
+    assert.isFalse(warned.inertiaProps.translations.latest[0].ok)
+  })
+
+  test('finds each layout problem of a translation', ({ assert }) => {
+    const english = 'First paragraph here.\n\nSecond one.\n\n• Title – Text'
+    assert.deepEqual(translationIssues(english, english), ['same'])
+    assert.deepEqual(
+      translationIssues(english, 'Premier paragraphe. Le second.\n\n• Titre – Texte'),
+      ['paragraphs']
+    )
+    assert.deepEqual(
+      translationIssues(english, 'Premier paragraphe.\n\nLe second.\n\n• Titre : le texte'),
+      ['titles']
+    )
+    assert.include(translationIssues(english, 'Court.'), 'short')
   })
 
   test('without the role, a translation cannot be saved', async ({ client }) => {

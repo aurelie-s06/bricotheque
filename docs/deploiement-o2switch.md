@@ -124,6 +124,8 @@ LIMITER_STORE=database
 BRICKSET_API_KEY="ta_cle_brickset"
 BRICKSET_DAILY_LIMIT=100
 BRICKSET_IMAGES_DAILY_LIMIT=20
+DEEPL_API_KEY="ta_cle_deepl:fx"
+DEEPL_SETS_PER_NIGHT=20
 
 MAIL_MAILER=smtp
 MAIL_FROM_NAME=Bricothèque
@@ -183,7 +185,7 @@ cPanel › **Tâches Cron** › ajoute deux tâches. Remplace le chemin `nodeven
 source /home/USER/nodevenv/bricotheque/24/bin/activate && cd /home/USER/bricotheque && node ace jobs:work >> tmp/jobs.log 2>&1
 ```
 
-**Mise à jour automatique de la nuit**, tous les jours à 3 h 30. Une fois par semaine, elle commence par une sauvegarde de la base. Elle envoie ensuite les alertes wishlist par e-mail aux membres qui les ont activées, vérifie un lot de 5 000 images (les cassées apparaissent dans Administration › Images manquantes), puis récupère les photos supplémentaires des sets les plus collectionnés :
+**Mise à jour automatique de la nuit**, tous les jours à 3 h 30. Une fois par semaine, elle commence par une sauvegarde de la base. Elle envoie ensuite les alertes wishlist par e-mail aux membres qui les ont activées, vérifie un lot de 5 000 images (les cassées apparaissent dans Administration › Images manquantes), puis récupère les photos supplémentaires des sets les plus collectionnés et traduit 20 descriptions avec DeepL (si `DEEPL_API_KEY` est remplie) :
 
 ```
 source /home/USER/nodevenv/bricotheque/24/bin/activate && cd /home/USER/bricotheque && node ace sync:all >> tmp/sync.log 2>&1

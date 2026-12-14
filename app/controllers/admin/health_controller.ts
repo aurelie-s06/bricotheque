@@ -25,6 +25,7 @@ export default class HealthController {
       cron: await SiteHealth.cron(),
       imports: await SiteHealth.imports(),
       database: await SiteHealth.database(),
+      translations: await SiteHealth.translations(),
       environment: SiteHealth.environment(),
       logs: [
         await SiteHealth.readLog('jobs', { showIdle }),

@@ -74,13 +74,37 @@ const en: Record<keyof typeof fr, string> = {
   'admin.image.imported': 'Imported picture:',
   'admin.image.clearHint': 'Empty the field and save to go back to the imported picture.',
   'admin.translations.lead':
-    'Write the French translation of each description. A description without translation is shown in English.',
+    'Each night, a few descriptions are translated automatically (DeepL): the sets of the collections and wishlists first, then the biggest ones of any year. You can correct or write each translation: it is never replaced.',
   'admin.translations.translated': 'Translated descriptions',
   'admin.translations.toTranslate': 'To translate',
   'admin.translations.percent': '{percent} % of the descriptions',
   'admin.translations.filters': 'Filter the descriptions',
   'admin.translations.filter.todo': 'To translate',
   'admin.translations.filter.done': 'Translated',
+  'admin.translations.filter.check': 'To check',
+  'admin.translations.noneToCheck':
+    'No layout problem: every translation is displayed like the English text.',
+  'admin.translations.doneOn': 'translated on {date}',
+  'admin.translations.issues': 'To check against the English text:',
+  'admin.translations.issue.same': 'The text is still in English.',
+  'admin.translations.issue.short': 'The text is much shorter: a part may be missing.',
+  'admin.translations.issue.code': 'Tags or codes are shown in the text.',
+  'admin.translations.issue.paragraphs':
+    'The number of paragraphs is different (an empty line separates two paragraphs).',
+  'admin.translations.issue.features':
+    'The number of highlights is different (each one starts with “•”).',
+  'admin.translations.issue.titles':
+    'The title of a highlight is not shown in bold (write “• Title – text”, with a title of 110 characters at most).',
+  'admin.health.translations': 'Translations',
+  'admin.health.translationsTotal_one': '{count} translated description.',
+  'admin.health.translationsTotal_other': '{count} translated descriptions.',
+  'admin.health.translationsToCheck_one': '{count} to check',
+  'admin.health.translationsToCheck_other': '{count} to check',
+  'admin.health.translationsOk': 'All have the same layout as the English text.',
+  'admin.health.translationsNoKey':
+    'The nightly translation is off: add the DEEPL_API_KEY key to the .env file.',
+  'admin.health.translationsLatest': 'Latest translations',
+  'admin.health.translationsAll': 'See all the translated sets',
   'admin.translations.filter.all': 'All',
   'admin.translations.searchPlaceholder': 'Name or number (e.g. 75192)',
   'admin.translations.count_one': '{count} set',
@@ -90,7 +114,7 @@ const en: Record<keyof typeof fr, string> = {
   'admin.translations.english': 'English text (Brickset)',
   'admin.translations.french': 'French translation',
   'admin.translations.frenchHint':
-    'Leave an empty line between two paragraphs. Empty the field to go back to the English text.',
+    'Leave an empty line between two paragraphs. Empty the field to go back to the English text: the set can be translated again another night.',
   'admin.translations.save': 'Save the translation',
   'admin.translations.copy': 'Copy the English text',
   'admin.translations.copied': 'English text copied',

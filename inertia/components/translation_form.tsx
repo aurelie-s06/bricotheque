@@ -2,7 +2,7 @@ import { Form, Link } from '@adonisjs/inertia/react'
 import { Copy } from 'lucide-react'
 import { displaySetNum } from '~/lib/set_number'
 import { notify } from '~/lib/notify'
-import { useI18n } from '~/i18n'
+import { useI18n, type MessageKey } from '~/i18n'
 
 export type TranslationItem = {
   id: number
@@ -11,6 +11,9 @@ export type TranslationItem = {
   url: string
   description: string
   descriptionFr: string
+  translatedAt: string | null
+  /** Differences of layout with the English text */
+  issues: string[]
 }
 
 /**
@@ -18,7 +21,7 @@ export type TranslationItem = {
  * type on the right, saved with its own button.
  */
 export default function TranslationForm({ item }: { item: TranslationItem }) {
-  const { t } = useI18n()
+  const { t, formatDateTime } = useI18n()
   const fieldId = `translation-${item.id}`
 
   /** Copies the whole English text at once, to paste it into a translator */
@@ -38,9 +41,26 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
           {displaySetNum(item.setNum)} {item.name}
         </Link>
         {item.descriptionFr && (
-          <span className="translation__done"> · {t('admin.translations.isDone')}</span>
+          <span className="translation__done">
+            {' · '}
+            {item.translatedAt
+              ? t('admin.translations.doneOn', { date: formatDateTime(item.translatedAt) ?? '' })
+              : t('admin.translations.isDone')}
+          </span>
         )}
       </h2>
+      {item.issues.length > 0 && (
+        <div className="translation__issues">
+          <p>
+            <strong>{t('admin.translations.issues')}</strong>
+          </p>
+          <ul>
+            {item.issues.map((issue) => (
+              <li key={issue}>{t(`admin.translations.issue.${issue}` as MessageKey)}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="translation__columns">
         <div>
           <div className="translation__label-row">

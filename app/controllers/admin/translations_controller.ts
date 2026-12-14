@@ -5,13 +5,14 @@ import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import CatalogueFilter from '#services/admin/catalogue_filter'
 import { sha1 } from '#services/translation/description_translator'
+import TranslationCheck, { translationIssues } from '#services/translation/translation_check'
 import { nowForSql } from '#services/rebrickable/bulk'
 import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { setPath } from '#helpers/urls'
 
 const PER_PAGE = 20
-const FILTERS = ['todo', 'done', 'all'] as const
+const FILTERS = ['todo', 'done', 'check', 'all'] as const
 type Filter = (typeof FILTERS)[number]
 
 const translationValidator = vine.create({
@@ -28,6 +29,11 @@ export const describeTranslation = (set: BrickSet) => ({
   url: setPath(set),
   description: set.description ?? '',
   descriptionFr: set.descriptionFr ?? '',
+  translatedAt: set.descriptionFr ? (set.descriptionFrTranslatedAt?.toISO() ?? null) : null,
+  issues:
+    set.description && set.descriptionFr
+      ? translationIssues(set.description, set.descriptionFr)
+      : [],
 })
 
 /**
@@ -35,7 +41,7 @@ export const describeTranslation = (set: BrickSet) => ({
  * list of the sets to translate.
  */
 export default class TranslationsController {
-  /** GET /admin/traductions?statut=todo|done|all&theme=slug&q=&page= */
+  /** GET /admin/traductions?statut=todo|done|check|all&theme=slug&q=&page= */
   async index({ inertia, request }: HttpContext) {
     const filter: Filter = FILTERS.includes(request.input('statut'))
       ? request.input('statut')
@@ -43,14 +49,17 @@ export default class TranslationsController {
     const catalogueFilter = await CatalogueFilter.parse(request.qs())
     const page = Math.max(1, Number(request.input('page', 1)) || 1)
 
-    const query = BrickSet.query()
-      .whereNotNull('description')
-      .where('description', '<>', '')
-      .orderBy('year', 'desc')
-      .orderBy('set_num', 'asc')
+    const query = BrickSet.query().whereNotNull('description').where('description', '<>', '')
     if (filter === 'todo')
       query.where((sub) => sub.whereNull('description_fr').orWhere('description_fr', ''))
     if (filter === 'done') query.whereNotNull('description_fr').where('description_fr', '<>', '')
+    const toCheck = await TranslationCheck.setsToCheck()
+    if (filter === 'check') query.whereIn('id', toCheck)
+    // Translated sets: the latest translations first
+    if (filter === 'done' || filter === 'check') {
+      query.orderBy('description_fr_translated_at', 'desc')
+    }
+    query.orderBy('year', 'desc').orderBy('set_num', 'asc')
     catalogueFilter.apply(query, 'sets')
     const result = await query.paginate(page, PER_PAGE)
 
@@ -63,7 +72,11 @@ export default class TranslationsController {
     return inertia.render('admin/translations', {
       filter,
       filters: catalogueFilter.toProps(),
-      counts: { translated, toTranslate: Number(counts.total) - translated },
+      counts: {
+        translated,
+        toTranslate: Number(counts.total) - translated,
+        toCheck: toCheck.length,
+      },
       items: result.all().map(describeTranslation),
       pagination: {
         currentPage: result.currentPage,

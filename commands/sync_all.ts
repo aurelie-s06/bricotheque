@@ -5,12 +5,13 @@ import WishlistAlerts from '#services/wishlist_alerts'
 import NewSetsAlerts from '#services/new_sets_alerts'
 import ImageHealth, { NIGHTLY_LIMIT } from '#services/admin/image_health'
 import DbBackup from '#services/admin/db_backup'
+import NightlyTranslator from '#services/translation/nightly_translator'
 import SetGallery from '#services/brickset/set_gallery'
 
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
  * cron, after the weekly backup of the database, then the wishlist and new sets alerts
- * and a batch of picture checks. It shares the lock of the back office: when an
+ * a batch of picture checks and a few translations. It shares the lock of the back office: when an
  * update is already running, it waits for its end instead of starting another one.
  */
 export default class SyncAll extends BaseCommand {
@@ -73,6 +74,21 @@ export default class SyncAll extends BaseCommand {
     } catch (error) {
       this.logger.error(`Photos supplémentaires en échec : ${(error as Error).message}`)
       this.exitCode = 1
+    }
+
+    // A few descriptions in French, with the free quota of DeepL
+    if (NightlyTranslator.isConfigured()) {
+      try {
+        const stats = await NightlyTranslator.run(undefined, (message) =>
+          this.logger.warning(message)
+        )
+        this.logger.success(
+          `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés ce mois-ci`
+        )
+      } catch (error) {
+        this.logger.error(`Traductions en échec : ${(error as Error).message}`)
+        this.exitCode = 1
+      }
     }
   }
 
