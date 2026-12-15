@@ -1126,6 +1126,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['update']>>>
     }
   }
+  'admin.translations.accept': {
+    methods: ["POST"]
+    pattern: '/admin/traductions/:id/valider'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['accept']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['accept']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['accept']>>>
+    }
+  }
   'admin.updates': {
     methods: ["GET","HEAD"]
     pattern: '/admin/mises-a-jour'

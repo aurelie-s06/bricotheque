@@ -111,11 +111,19 @@ const en: Record<keyof typeof fr, string> = {
   'admin.translations.count_other': '{count} sets',
   'admin.translations.none': 'No set in this list.',
   'admin.translations.isDone': 'translated',
-  'admin.translations.english': 'English text (Brickset)',
+  'admin.translations.english': 'English text',
+  'admin.translations.englishHint':
+    'You can correct it: once changed, the Brickset updates no longer replace it.',
+  'admin.translations.englishLocked':
+    'Corrected by hand: the Brickset updates no longer replace it.',
+  'admin.translations.accept': 'Accept the layout',
+  'admin.translations.acceptHint':
+    'If it looks right as it is (e.g. a paragraph merged on purpose), accept it: it will no longer be reported, unless one of the two texts changes.',
+  'admin.translations.acceptedNote': 'Layout accepted by hand.',
   'admin.translations.french': 'French translation',
   'admin.translations.frenchHint':
     'Leave an empty line between two paragraphs. Empty the field to go back to the English text: the set can be translated again another night.',
-  'admin.translations.save': 'Save the translation',
+  'admin.translations.save': 'Save the texts',
   'admin.translations.copy': 'Copy the English text',
   'admin.translations.copied': 'English text copied',
   'admin.translations.copyFailed': 'Copy failed: select the text by hand.',

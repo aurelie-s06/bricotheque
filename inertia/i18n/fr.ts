@@ -111,11 +111,19 @@ const fr = {
   'admin.translations.count_other': '{count} sets',
   'admin.translations.none': 'Aucun set dans cette liste.',
   'admin.translations.isDone': 'traduit',
-  'admin.translations.english': 'Texte anglais (Brickset)',
+  'admin.translations.english': 'Texte anglais',
+  'admin.translations.englishHint':
+    'Tu peux le corriger : une fois modifié, il n’est plus remplacé par les mises à jour Brickset.',
+  'admin.translations.englishLocked':
+    'Corrigé à la main : les mises à jour Brickset ne le remplacent plus.',
+  'admin.translations.accept': 'Valider la mise en forme',
+  'admin.translations.acceptHint':
+    'Si l’affichage te convient tel quel (par exemple un paragraphe regroupé exprès), valide-le : il ne sera plus signalé, sauf si un des deux textes change.',
+  'admin.translations.acceptedNote': 'Mise en forme validée à la main.',
   'admin.translations.french': 'Traduction française',
   'admin.translations.frenchHint':
     'Laisse une ligne vide entre deux paragraphes. Vide le champ pour revenir au texte anglais : le set pourra être traduit de nouveau une prochaine nuit.',
-  'admin.translations.save': 'Enregistrer la traduction',
+  'admin.translations.save': 'Enregistrer les textes',
   'admin.translations.copy': 'Copier le texte anglais',
   'admin.translations.copied': 'Texte anglais copié',
   'admin.translations.copyFailed': 'Copie impossible : sélectionne le texte à la main.',

@@ -1,6 +1,7 @@
 import { test } from '@japa/runner'
 import testUtils from '@adonisjs/core/services/test_utils'
 import db from '@adonisjs/lucid/services/db'
+import { sha1 } from '#services/translation/description_translator'
 import { translationIssues } from '#services/translation/translation_check'
 import { seedCatalogue } from '#tests/helpers/catalogue'
 import { createUser, resetRateLimits } from '#tests/helpers/auth'
@@ -119,6 +120,88 @@ test.group('Translations typed in the site', (group) => {
     const warned = await client.get('/admin/sante').loginAs(admin).withInertia()
     assert.equal(warned.inertiaProps.translations.status, 'warning')
     assert.isFalse(warned.inertiaProps.translations.latest[0].ok)
+  })
+
+  test('a reported layout can be accepted, until a text changes', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    const set = await setWithDescription()
+    await db
+      .from('sets')
+      .where('id', set.id)
+      .update({ description: 'One.\n\nTwo.', description_fr: 'Un. Deux, regroupés exprès.' })
+    const toCheck = async () => {
+      const page = await client
+        .get('/admin/traductions')
+        .qs({ statut: 'check' })
+        .loginAs(admin)
+        .withInertia()
+      return page.inertiaProps.items.length as number
+    }
+    assert.equal(await toCheck(), 1)
+
+    const member = await client
+      .post(`/admin/traductions/${set.id}/valider`)
+      .loginAs(await createUser({ email: 'm@example.com', username: 'member' }))
+      .withCsrfToken()
+    member.assertStatus(404)
+
+    await client.post(`/admin/traductions/${set.id}/valider`).loginAs(admin).withCsrfToken()
+    assert.equal(await toCheck(), 0)
+    const done = await client
+      .get('/admin/traductions')
+      .qs({ statut: 'done' })
+      .loginAs(admin)
+      .withInertia()
+    assert.isTrue(done.inertiaProps.items[0].accepted)
+
+    await db.from('sets').where('id', set.id).update({ description: 'One.\n\nTwo!' })
+    assert.equal(await toCheck(), 1)
+  })
+
+  test('the English text can be corrected and is then kept by the imports', async ({
+    client,
+    assert,
+  }) => {
+    const admin = await createAdmin()
+    const set = await setWithDescription()
+    await client
+      .put(`/admin/traductions/${set.id}`)
+      .loginAs(admin)
+      .form({ description: 'Corrected English.', descriptionFr: 'Anglais corrigé.' })
+      .withCsrfToken()
+    const row = await db.from('sets').where('id', set.id).first()
+    assert.equal(row.description, 'Corrected English.')
+    assert.equal(row.description_fr, 'Anglais corrigé.')
+    assert.include(row.locked_fields, 'description')
+    assert.equal(row.description_fr_source_hash, sha1('Corrected English.'))
+
+    const page = await client
+      .get('/admin/traductions')
+      .qs({ statut: 'done' })
+      .loginAs(admin)
+      .withInertia()
+    assert.isTrue(page.inertiaProps.items[0].englishLocked)
+
+    // Saving the French text alone does not lock the English one
+    const other = await db.from('sets').whereNot('id', set.id).firstOrFail()
+    await db.from('sets').where('id', other.id).update({ description: 'Other.' })
+    await client
+      .put(`/admin/traductions/${other.id}`)
+      .loginAs(admin)
+      .form({ description: 'Other.\r\n', descriptionFr: 'Autre.' })
+      .withCsrfToken()
+    const kept = await db.from('sets').where('id', other.id).first()
+    assert.isNull(kept.locked_fields)
+
+    const empty = await client
+      .put(`/admin/traductions/${set.id}`)
+      .loginAs(admin)
+      .form({ description: '', descriptionFr: 'x' })
+      .withCsrfToken()
+      .redirects(0)
+    empty.assertStatus(302)
+    const unchanged = await db.from('sets').where('id', set.id).first()
+    assert.equal(unchanged.description, 'Corrected English.')
   })
 
   test('finds each layout problem of a translation', ({ assert }) => {

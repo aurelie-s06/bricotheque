@@ -3,19 +3,23 @@ import { Exception } from '@adonisjs/core/exceptions'
 import vine from '@vinejs/vine'
 import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
+import { parseLocked, serializeLocked } from '#services/catalogue/locked_fields'
 import CatalogueFilter from '#services/admin/catalogue_filter'
 import { sha1 } from '#services/translation/description_translator'
-import TranslationCheck, { translationIssues } from '#services/translation/translation_check'
+import TranslationCheck, { checkedHash, setIssues } from '#services/translation/translation_check'
 import { nowForSql } from '#services/rebrickable/bulk'
 import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { setPath } from '#helpers/urls'
+import { validationMessages } from '#validators/messages'
 
 const PER_PAGE = 20
 const FILTERS = ['todo', 'done', 'check', 'all'] as const
 type Filter = (typeof FILTERS)[number]
 
 const translationValidator = vine.create({
+  // Corrected by hand: locked, the imports no longer replace it
+  description: vine.string().trim().minLength(1).maxLength(20000).optional(),
   descriptionFr: vine.string().trim().maxLength(20000).optional(),
 })
 
@@ -32,8 +36,16 @@ export const describeTranslation = (set: BrickSet) => ({
   translatedAt: set.descriptionFr ? (set.descriptionFrTranslatedAt?.toISO() ?? null) : null,
   issues:
     set.description && set.descriptionFr
-      ? translationIssues(set.description, set.descriptionFr)
+      ? setIssues(set.description, set.descriptionFr, set.descriptionFrCheckedHash)
       : [],
+  /** Layout accepted by hand for these exact texts */
+  accepted: Boolean(
+    set.description &&
+    set.descriptionFr &&
+    set.descriptionFrCheckedHash === checkedHash(set.description, set.descriptionFr)
+  ),
+  /** English text corrected by hand (Brickset no longer replaces it) */
+  englishLocked: parseLocked(set.lockedFields).has('description'),
 })
 
 /**
@@ -87,24 +99,35 @@ export default class TranslationsController {
     })
   }
 
-  /** PUT /admin/traductions/:id: saves (or clears) the French description */
+  /** PUT /admin/traductions/:id: saves the English text (if changed) and the French one */
   async update({ params, request, session, response }: HttpContext) {
     const locale = resolveLocale(request)
     const set = await BrickSet.find(params.id)
     if (!set || !set.description) {
       throw new Exception('Set introuvable', { status: 404, code: 'E_NOT_FOUND' })
     }
-    const { descriptionFr } = await request.validateUsing(translationValidator)
-    const french = descriptionFr || null
+    const data = await request.validateUsing(translationValidator, {
+      messagesProvider: validationMessages(locale),
+    })
+    const french = data.descriptionFr || null
+    const english = data.description ?? set.description
+    // Line breaks typed in a form come as \r\n
+    const englishChanged = english.replace(/\r\n/g, '\n') !== set.description.replace(/\r\n/g, '\n')
+    const locked = parseLocked(set.lockedFields)
+    if (englishChanged) locked.add('description')
 
     await db
       .from('sets')
       .where('id', set.id)
       .update({
+        ...(englishChanged && {
+          description: english,
+          locked_fields: serializeLocked(locked),
+        }),
         description_fr: french,
         // Marked up to date with the current English text (the automatic
         // translation command then leaves it alone)
-        description_fr_source_hash: french ? sha1(set.description) : null,
+        description_fr_source_hash: french ? sha1(english) : null,
         description_fr_translated_at: french ? nowForSql() : null,
       })
     session.flash(
@@ -112,6 +135,26 @@ export default class TranslationsController {
       serverMessage(locale, french ? 'admin.translations.saved' : 'admin.translations.cleared', {
         name: set.name,
       })
+    )
+    return response.redirect().back()
+  }
+
+  /**
+   * POST /admin/traductions/:id/valider: the layout is right as it is
+   * (e.g. a paragraph merged on purpose). Asked again if a text changes.
+   */
+  async accept({ params, request, session, response }: HttpContext) {
+    const set = await BrickSet.find(params.id)
+    if (!set?.description || !set.descriptionFr) {
+      throw new Exception('Traduction introuvable', { status: 404, code: 'E_NOT_FOUND' })
+    }
+    await db
+      .from('sets')
+      .where('id', set.id)
+      .update({ description_fr_checked_hash: checkedHash(set.description, set.descriptionFr) })
+    session.flash(
+      'success',
+      serverMessage(resolveLocale(request), 'admin.translations.accepted', { name: set.name })
     )
     return response.redirect().back()
   }

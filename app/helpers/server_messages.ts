@@ -14,6 +14,8 @@ const fr = {
     'Vérification demandée : elle démarre au prochain passage de la tâche planifiée et dure environ une heure.',
   'admin.image.checkRunning': 'Une vérification des images est déjà en attente ou en cours.',
   'admin.translations.saved': 'La traduction de « {name} » est enregistrée.',
+  'admin.translations.accepted':
+    'La mise en forme de « {name} » est validée : elle ne sera plus signalée, sauf si un texte change.',
   'admin.translations.cleared':
     'La traduction de « {name} » est supprimée : la description s’affiche en anglais.',
   'admin.update.queued':
@@ -158,6 +160,8 @@ const en: Record<MessageKey, string> = {
     'Check requested: it starts at the next run of the scheduled task and takes about an hour.',
   'admin.image.checkRunning': 'A picture check is already pending or running.',
   'admin.translations.saved': 'The translation of “{name}” is saved.',
+  'admin.translations.accepted':
+    'The layout of “{name}” is accepted: it will no longer be reported, unless a text changes.',
   'admin.translations.cleared':
     'The translation of “{name}” is removed: the description is shown in English.',
   'admin.update.queued':

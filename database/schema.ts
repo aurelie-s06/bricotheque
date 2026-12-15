@@ -158,7 +158,7 @@ export class SetMinifigSchema extends BaseModel {
 }
 
 export class SetSchema extends BaseModel {
-  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'numMinifigs', 'numParts', 'number', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
+  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'numMinifigs', 'numParts', 'number', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
   $columns = SetSchema.$columns
   @column()
   declare additionalImageCount: number | null
@@ -180,6 +180,8 @@ export class SetSchema extends BaseModel {
   declare description: string | null
   @column()
   declare descriptionFr: string | null
+  @column()
+  declare descriptionFrCheckedHash: string | null
   @column()
   declare descriptionFrSourceHash: string | null
   @column.dateTime()

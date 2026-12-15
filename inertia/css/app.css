@@ -5067,17 +5067,15 @@ a:not([class]):visited {
   gap: var(--space-1);
 }
 
-.translation__english {
-  max-height: 320px;
-  overflow: auto;
-  margin-top: var(--half);
-  padding: var(--space-1) 12px;
-  background: #efede6;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
+.translation__field {
+  display: grid;
+  gap: var(--half);
 }
 
-.translation__english p + p {
+.translation__accept {
+  display: grid;
+  justify-items: start;
+  gap: var(--half);
   margin-top: var(--space-1);
 }
 

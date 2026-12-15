@@ -524,6 +524,12 @@ const routes = {
     tokens: [[0,"admin"],[0,"traductions"],[1,"id"]],
     types: placeholder as Registry['admin.translations.update']['types'],
   },
+  'admin.translations.accept': {
+    methods: ["POST"],
+    pattern: '/admin/traductions/:id/valider',
+    tokens: [[0,"admin"],[0,"traductions"],[1,"id"],[0,"valider"]],
+    types: placeholder as Registry['admin.translations.accept']['types'],
+  },
   'admin.updates': {
     methods: ["GET","HEAD"],
     pattern: '/admin/mises-a-jour',

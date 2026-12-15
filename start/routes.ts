@@ -264,6 +264,9 @@ router
     router
       .put('traductions/:id', [controllers.admin.Translations, 'update'])
       .as('admin.translations.update')
+    router
+      .post('traductions/:id/valider', [controllers.admin.Translations, 'accept'])
+      .as('admin.translations.accept')
     router.get('mises-a-jour', [controllers.admin.Updates, 'index']).as('admin.updates')
     router.post('mises-a-jour', [controllers.admin.Updates, 'store']).as('admin.updates.store')
   })

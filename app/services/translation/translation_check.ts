@@ -1,4 +1,5 @@
 import db from '@adonisjs/lucid/services/db'
+import { sha1 } from '#services/translation/description_translator'
 import { splitDescription } from '#helpers/description_blocks'
 
 export type TranslationIssue = 'same' | 'short' | 'code' | 'paragraphs' | 'features' | 'titles'
@@ -8,6 +9,16 @@ const BATCH = 500
 const MIN_LENGTH_RATIO = 0.6
 /** Tags or entities shown as they are on the page */
 const CODE = /<\/?[a-z][^>]*>|&(?:amp|lt|gt|quot|apos|nbsp|#\d+);/i
+
+/** Fingerprint of a pair of texts accepted by hand */
+export function checkedHash(english: string, french: string) {
+  return sha1(`${english}\u0000${french}`)
+}
+
+/** Issues of a set, or none when an administrator accepted this exact pair */
+export function setIssues(english: string, french: string, accepted: string | null) {
+  return accepted === checkedHash(english, french) ? [] : translationIssues(english, french)
+}
 
 /**
  * What would look wrong on the set page, compared with the English text.
@@ -47,8 +58,9 @@ export default class TranslationCheck {
       'id',
       'updated_at',
       'description_fr_translated_at',
-      db.raw('CHAR_LENGTH(description) as english_length'),
-      db.raw('CHAR_LENGTH(description_fr) as french_length')
+      'description_fr_checked_hash',
+      db.raw('CRC32(description) as english_crc'),
+      db.raw('CRC32(description_fr) as french_crc')
     )
     const versions = new Map<number, string>(
       rows.map((row) => [
@@ -56,8 +68,9 @@ export default class TranslationCheck {
         [
           Number(row.updated_at),
           Number(row.description_fr_translated_at),
-          row.english_length,
-          row.french_length,
+          row.english_crc,
+          row.french_crc,
+          row.description_fr_checked_hash ?? '',
         ].join('-'),
       ])
     )
@@ -67,14 +80,18 @@ export default class TranslationCheck {
       (id) => this.#known.get(id)?.version !== versions.get(id)
     )
     for (let index = 0; index < changed.length; index += BATCH) {
-      const texts: { id: number; description: string; description_fr: string }[] =
-        await this.#translated()
-          .whereIn('id', changed.slice(index, index + BATCH))
-          .select('id', 'description', 'description_fr')
+      const texts: {
+        id: number
+        description: string
+        description_fr: string
+        description_fr_checked_hash: string | null
+      }[] = await this.#translated()
+        .whereIn('id', changed.slice(index, index + BATCH))
+        .select('id', 'description', 'description_fr', 'description_fr_checked_hash')
       for (const row of texts) {
         this.#known.set(Number(row.id), {
           version: versions.get(Number(row.id))!,
-          issues: translationIssues(row.description, row.description_fr),
+          issues: setIssues(row.description, row.description_fr, row.description_fr_checked_hash),
         })
       }
     }

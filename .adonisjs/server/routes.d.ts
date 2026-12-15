@@ -90,6 +90,7 @@ export type ScannedRoutes = {
     'admin.catalogue.release': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'admin.translations': { paramsTuple?: []; params?: {} }
     'admin.translations.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.translations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.updates': { paramsTuple?: []; params?: {} }
     'admin.updates.store': { paramsTuple?: []; params?: {} }
   }
@@ -221,6 +222,7 @@ export type ScannedRoutes = {
     'admin.images.check': { paramsTuple?: []; params?: {} }
     'admin.images.broken': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'admin.catalogue.release': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+    'admin.translations.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.updates.store': { paramsTuple?: []; params?: {} }
   }
   PUT: {
