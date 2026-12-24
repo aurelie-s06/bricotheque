@@ -1,0 +1,115 @@
+import { usePage } from '@inertiajs/react'
+import { Link } from '@adonisjs/inertia/react'
+import { type ReactNode } from 'react'
+import { Blocks, LayoutGrid, LibraryBig, LogIn, Smile, Sparkles } from 'lucide-react'
+import NavLink, { type NavRoute } from '~/components/nav_link'
+import AccountLinks from '~/components/header/account_links'
+import { useDismissableDetails } from '~/components/header/use_dismiss'
+import { urlFor } from '~/client'
+import { useI18n } from '~/i18n'
+
+/**
+ * Small screens: a tab bar fixed at the bottom, within reach of the thumb. The logo leads
+ * home. Members: Sets, Minifigs, New sets, Collection, Account (opens their menu).
+ * Visitors: Sets, Minifigs, Themes, New sets, Log in.
+ */
+export default function TabBar() {
+  const { props } = usePage()
+  const { t } = useI18n()
+
+  return (
+    <nav className="tab-bar" aria-label={t('site.mainMenu')}>
+      <ul className="tab-bar__list">
+        <Tab route="sets.index" href={props.catalogueUrls.sets} icon={<Blocks />}>
+          {t('nav.sets')}
+        </Tab>
+        <Tab route="minifigs.index" href={props.catalogueUrls.minifigs} icon={<Smile />}>
+          {t('nav.minifigs')}
+        </Tab>
+        {!props.user && (
+          <Tab route="themes.index" icon={<LayoutGrid />}>
+            {t('nav.themes')}
+          </Tab>
+        )}
+        <Tab route="news.current" icon={<Sparkles />}>
+          {t('tabs.news')}
+        </Tab>
+        {props.user ? (
+          <>
+            <Tab route="collection.index" icon={<LibraryBig />}>
+              {t('tabs.collection')}
+            </Tab>
+            <li>
+              <AccountTab username={props.user.username} />
+            </li>
+          </>
+        ) : (
+          <li>
+            <Link route="session.create" className="tab-bar__link">
+              <LogIn aria-hidden="true" className="tab-bar__icon" />
+              {t('nav.login')}
+            </Link>
+          </li>
+        )}
+      </ul>
+    </nav>
+  )
+}
+
+function Tab({
+  route,
+  href,
+  icon,
+  children,
+}: {
+  route: NavRoute
+  href?: string
+  icon: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <li>
+      <NavLink route={route} href={href} className="tab-bar__link">
+        <span className="tab-bar__icon" aria-hidden="true">
+          {icon}
+        </span>
+        {children}
+      </NavLink>
+    </li>
+  )
+}
+
+/** The account tab opens the member's menu above the bar; it is also active on their pages. */
+function AccountTab({ username }: { username: string }) {
+  const { t } = useI18n()
+  const { url } = usePage()
+  const menu = useDismissableDetails()
+  const path = url.split('?')[0]
+  const own = ['dashboard', 'year.current', 'wishlist.index', 'account.show'] as const
+  const active = own.some((route) => {
+    const base = urlFor(route)
+    return path === base || path.startsWith(`${base}/`)
+  })
+
+  return (
+    <details className="dropdown tab-bar__account" ref={menu}>
+      <summary className={`tab-bar__link ${active ? 'tab-bar__link--active' : ''}`.trim()}>
+        <span className="tab-bar__icon account-menu__avatar" aria-hidden="true">
+          {username.charAt(0).toUpperCase()}
+        </span>
+        {t('tabs.account')}
+        <span className="visually-hidden"> – {t('nav.accountMenu')}</span>
+      </summary>
+      <div className="dropdown__panel tab-bar__panel">
+        <AccountLinks collection={false}>
+          <li className="dropdown__separator">
+            <Link route="themes.index" className="dropdown__item">
+              <LayoutGrid size={18} aria-hidden="true" />
+              {t('nav.themes')}
+            </Link>
+          </li>
+        </AccountLinks>
+      </div>
+    </details>
+  )
+}

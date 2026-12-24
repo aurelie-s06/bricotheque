@@ -1,20 +1,12 @@
 import { usePage } from '@inertiajs/react'
-import { Form, Link } from '@adonisjs/inertia/react'
-import {
-  CalendarHeart,
-  ChartBar,
-  ChevronDown,
-  Heart,
-  LibraryBig,
-  LogOut,
-  Settings,
-  UserRound,
-} from 'lucide-react'
+import { Link } from '@adonisjs/inertia/react'
+import { ChevronDown } from 'lucide-react'
 import { useI18n } from '~/i18n'
 import { useDismissableDetails } from '~/components/header/use_dismiss'
+import AccountLinks from '~/components/header/account_links'
 
 /**
- * Visitors: one "Log in" button (signing up is offered on the login page).
+ * Large screens. Visitors: one "Log in" button (signing up is offered on the login page).
  * Members: a badge with their initial that opens the account menu.
  */
 export default function AccountMenu() {
@@ -42,54 +34,7 @@ export default function AccountMenu() {
         <ChevronDown size={16} aria-hidden="true" className="dropdown__chevron" />
       </summary>
       <div className="dropdown__panel">
-        <ul className="dropdown__list">
-          <li>
-            <Link route="dashboard" className="dropdown__item">
-              <ChartBar size={18} aria-hidden="true" />
-              {t('nav.dashboard')}
-            </Link>
-          </li>
-          <li>
-            <Link route="year.current" className="dropdown__item">
-              <CalendarHeart size={18} aria-hidden="true" />
-              {t('nav.year')}
-            </Link>
-          </li>
-          <li>
-            <Link route="collection.index" className="dropdown__item">
-              <LibraryBig size={18} aria-hidden="true" />
-              {t('nav.collection')}
-            </Link>
-          </li>
-          <li>
-            <Link route="wishlist.index" className="dropdown__item">
-              <Heart size={18} aria-hidden="true" />
-              {t('nav.wishlist')}
-            </Link>
-          </li>
-          <li>
-            <Link route="account.show" className="dropdown__item">
-              <UserRound size={18} aria-hidden="true" />
-              {t('nav.account')}
-            </Link>
-          </li>
-          {props.user.isAdmin && (
-            <li>
-              <Link route="admin.dashboard" className="dropdown__item">
-                <Settings size={18} aria-hidden="true" />
-                {t('admin.title')}
-              </Link>
-            </li>
-          )}
-          <li>
-            <Form route="session.destroy">
-              <button type="submit" className="dropdown__item">
-                <LogOut size={18} aria-hidden="true" />
-                {t('nav.logout')}
-              </button>
-            </Form>
-          </li>
-        </ul>
+        <AccountLinks />
       </div>
     </details>
   )

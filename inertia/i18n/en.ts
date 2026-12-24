@@ -342,7 +342,9 @@ const en: Record<keyof typeof fr, string> = {
   'nav.themes': 'Themes',
   'nav.login': 'Log in',
   'nav.logout': 'Log out',
-  'nav.menu': 'Menu',
+  'tabs.news': 'New',
+  'tabs.collection': 'Collection',
+  'tabs.account': 'Account',
   'nav.accountMenu': 'Account menu',
 
   // Search

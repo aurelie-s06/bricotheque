@@ -343,7 +343,9 @@ const fr = {
   'nav.themes': 'Thèmes',
   'nav.login': 'Connexion',
   'nav.logout': 'Déconnexion',
-  'nav.menu': 'Menu',
+  'tabs.news': 'Nouveautés',
+  'tabs.collection': 'Collection',
+  'tabs.account': 'Compte',
   'nav.accountMenu': 'Menu du compte',
 
   // Search

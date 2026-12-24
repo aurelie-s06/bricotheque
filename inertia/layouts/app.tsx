@@ -4,8 +4,8 @@ import { Link } from '@adonisjs/inertia/react'
 import Logo from '~/components/logo'
 import PrimaryNav from '~/components/header/primary_nav'
 import AccountMenu from '~/components/header/account_menu'
-import MobileMenu from '~/components/header/mobile_menu'
-import SearchForm from '~/components/search_form'
+import TabBar from '~/components/header/tab_bar'
+import HeaderSearch from '~/components/header/header_search'
 import Toaster from '~/components/toaster'
 import MinifigPrompt from '~/components/minifig_prompt'
 import WishlistAlertsPrompt from '~/components/wishlist_alerts_prompt'
@@ -14,8 +14,8 @@ import LanguageSwitcher from '~/components/language_switcher'
 import { useI18n } from '~/i18n'
 
 /**
- * Main site layout: skip link, header (logo, search, menu, language),
- * main content and footer with the legal notice.
+ * Main site layout: skip link, header (logo, search, menu, language), main content, footer
+ * with the legal notice and, on small screens, the tab bar at the bottom.
  */
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { url } = usePage()
@@ -36,17 +36,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <PrimaryNav className="primary-nav__list" />
           </nav>
 
-          <SearchForm
-            key={currentQuery}
-            defaultValue={currentQuery}
-            className="site-header__search"
-            compact
-          />
+          <HeaderSearch query={currentQuery} />
 
           <div className="site-header__actions">
             <LanguageSwitcher />
             <AccountMenu />
-            <MobileMenu />
           </div>
         </div>
       </header>
@@ -58,6 +52,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
       </main>
+
+      <TabBar />
 
       <InstallBanner />
 
