@@ -713,8 +713,98 @@ a:hover {
 
 /* ---------- Search form ---------- */
 .search {
+  position: relative;
   display: flex;
   gap: var(--space-1);
+}
+
+/* Suggestions while typing, under the field */
+.search__suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 55;
+  display: grid;
+  gap: 2px;
+  min-width: min(340px, calc(100vw - 2 * var(--space-2)));
+  max-height: min(70vh, 520px);
+  margin: 0;
+  padding: var(--half);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 var(--space-1) var(--space-3) rgb(31 35 40 / 0.14);
+}
+
+.search__suggestions[hidden] {
+  display: none;
+}
+
+.search__suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px var(--space-1);
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.search__suggestion:hover,
+.search__suggestion[aria-selected='true'] {
+  background: var(--paper);
+}
+
+/* Keyboard choice: a yellow brick on the left, like the current menu item */
+.search__suggestion[aria-selected='true'] {
+  box-shadow: inset 4px 0 0 var(--brick-yellow);
+}
+
+.search__suggestion-image {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+}
+
+.search__suggestion-text {
+  display: grid;
+  min-width: 0;
+}
+
+.search__suggestion-name {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search__suggestion-meta {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+/* "All the results" stays in sight at the bottom when the list scrolls */
+.search__suggestion--all {
+  position: sticky;
+  bottom: calc(var(--half) * -1);
+  margin: 2px calc(var(--half) * -1) calc(var(--half) * -1);
+  padding: 12px calc(var(--space-1) + var(--half));
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.search__suggestion--all:hover,
+.search__suggestion--all[aria-selected='true'] {
+  background: var(--paper);
 }
 
 .search__input {

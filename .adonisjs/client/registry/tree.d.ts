@@ -32,7 +32,9 @@ export interface ApiDefinition {
     index: typeof routes['sitemap.index']
     show: typeof routes['sitemap.show']
   }
-  search: typeof routes['search']
+  search: typeof routes['search'] & {
+    suggestions: typeof routes['search.suggestions']
+  }
   locale: {
     switch: typeof routes['locale.switch']
   }

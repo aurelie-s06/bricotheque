@@ -354,6 +354,12 @@ const en: Record<keyof typeof fr, string> = {
   'search.label': 'Search for a set or a minifig',
   'search.placeholder': 'Name or number (e.g. 75192)',
   'search.submit': 'Search',
+  'search.suggestions': 'Suggestions',
+  'search.kindSet': 'Set',
+  'search.kindMinifig': 'Minifig',
+  'search.allResults': 'All results for “{q}”',
+  'search.suggestionsCount_one': '{count} suggestion, down arrow to browse',
+  'search.suggestionsCount_other': '{count} suggestions, down arrow to browse',
 
   // Home
   'home.figureSets': 'sets',

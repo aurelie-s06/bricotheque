@@ -23,6 +23,7 @@ export type ScannedRoutes = {
     'sitemap.index': { paramsTuple?: []; params?: {} }
     'sitemap.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'search': { paramsTuple?: []; params?: {} }
+    'search.suggestions': { paramsTuple?: []; params?: {} }
     'locale.switch': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
@@ -114,6 +115,7 @@ export type ScannedRoutes = {
     'sitemap.index': { paramsTuple?: []; params?: {} }
     'sitemap.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'search': { paramsTuple?: []; params?: {} }
+    'search.suggestions': { paramsTuple?: []; params?: {} }
     'locale.switch': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
@@ -165,6 +167,7 @@ export type ScannedRoutes = {
     'sitemap.index': { paramsTuple?: []; params?: {} }
     'sitemap.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'search': { paramsTuple?: []; params?: {} }
+    'search.suggestions': { paramsTuple?: []; params?: {} }
     'locale.switch': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }

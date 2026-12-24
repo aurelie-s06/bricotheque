@@ -122,6 +122,12 @@ const routes = {
     tokens: [[0,"recherche"]],
     types: placeholder as Registry['search']['types'],
   },
+  'search.suggestions': {
+    methods: ["GET","HEAD"],
+    pattern: '/recherche/suggestions',
+    tokens: [[0,"recherche"],[0,"suggestions"]],
+    types: placeholder as Registry['search.suggestions']['types'],
+  },
   'locale.switch': {
     methods: ["GET","HEAD"],
     pattern: '/langue/:locale',

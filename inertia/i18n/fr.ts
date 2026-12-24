@@ -355,6 +355,12 @@ const fr = {
   'search.label': 'Rechercher un set ou une minifig',
   'search.placeholder': 'Nom ou numéro (ex. 75192)',
   'search.submit': 'Rechercher',
+  'search.suggestions': 'Suggestions',
+  'search.kindSet': 'Set',
+  'search.kindMinifig': 'Minifig',
+  'search.allResults': 'Tous les résultats pour « {q} »',
+  'search.suggestionsCount_one': '{count} suggestion, flèche bas pour parcourir',
+  'search.suggestionsCount_other': '{count} suggestions, flèche bas pour parcourir',
 
   // Home
   'home.figureSets': 'sets',

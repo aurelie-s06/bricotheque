@@ -48,6 +48,7 @@ router.get('sitemaps/:name.xml', [controllers.Sitemap, 'show']).as('sitemap.show
  * Global search (header): sets and minifigs
  */
 router.get('recherche', [controllers.Search, 'index']).as('search')
+router.get('recherche/suggestions', [controllers.Search, 'suggestions']).as('search.suggestions')
 
 /**
  * Language switcher: remembers the choice in a cookie for one year, then

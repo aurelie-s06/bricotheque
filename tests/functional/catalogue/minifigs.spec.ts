@@ -175,4 +175,34 @@ test.group('Global search', (group) => {
     response.assertStatus(200)
     assert.deepInclude(response.inertiaProps, { q: '', setsTotal: 0, minifigsTotal: 0 })
   })
+
+  test('suggests sets and minifigs while typing, with their picture and page', async ({
+    client,
+    assert,
+  }) => {
+    const falcon = await client.get('/recherche/suggestions').qs({ q: 'falc' })
+    falcon.assertStatus(200)
+    assert.include(falcon.header('cache-control'), 'max-age=300')
+    const sets = falcon.body().sets as { number: string; url: string; image: string | null }[]
+    assert.sameMembers(
+      sets.map((set) => set.number),
+      ['75192-1', '75192-2']
+    )
+    const ucs = sets.find((set) => set.number === '75192-1')!
+    assert.equal(ucs.image, 'https://cdn.rebrickable.com/media/sets/75192-1.jpg')
+    assert.match(ucs.url, /^\/sets\/75192-1-/)
+    assert.deepEqual(falcon.body().minifigs, [])
+
+    const han = await client.get('/recherche/suggestions').qs({ q: '  solo ' })
+    assert.deepEqual(
+      han.body().minifigs.map((minifig: { number: string }) => minifig.number),
+      ['fig-000001']
+    )
+  })
+
+  test('no suggestion for a single letter', async ({ client, assert }) => {
+    const response = await client.get('/recherche/suggestions').qs({ q: 'a' })
+    response.assertStatus(200)
+    assert.deepEqual(response.body(), { sets: [], minifigs: [] })
+  })
 })

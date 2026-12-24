@@ -255,6 +255,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/search_controller').default['index']>>>
     }
   }
+  'search.suggestions': {
+    methods: ["GET","HEAD"]
+    pattern: '/recherche/suggestions'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/search_controller').default['suggestions']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/search_controller').default['suggestions']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/search_controller').default['suggestions']>>>
+    }
+  }
   'locale.switch': {
     methods: ["GET","HEAD"]
     pattern: '/langue/:locale'
