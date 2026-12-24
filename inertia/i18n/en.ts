@@ -500,6 +500,7 @@ const en: Record<keyof typeof fr, string> = {
   'set.availability': 'Sales period',
   'set.availableFromTo': 'from {from} to {to}',
   'set.availableFrom': 'since {from}',
+  'set.availableFromFuture': 'from {from}',
   'set.availableUntil': 'until {to}',
   'set.onRebrickable': 'View on Rebrickable',
   'set.onBrickset': 'View on Brickset',
@@ -730,6 +731,9 @@ const en: Record<keyof typeof fr, string> = {
   'collection.wantLabel': '({name})',
   'collection.loginToUse': 'Log in to manage your collection and your wishlist',
   'collection.loginRequired': 'login required',
+  'releaseAlert.button': 'Notify me at release',
+  'releaseAlert.hint':
+    'The set goes to your wishlist and you get an email as soon as it comes out.',
   'collection.title': 'My collection',
   'collection.metaDescription': 'The sets and minifigs of my collection.',
   'wishlist.title': 'My wishlist',

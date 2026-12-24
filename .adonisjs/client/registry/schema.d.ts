@@ -697,6 +697,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['undo']>>>
     }
   }
+  'collection.release_alert': {
+    methods: ["POST"]
+    pattern: '/collection/sets/:id/prevenir'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['releaseAlert']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['releaseAlert']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['releaseAlert']>>>
+    }
+  }
   'collection.add_set_minifigs': {
     methods: ["POST"]
     pattern: '/collection/sets/:id/minifigs'

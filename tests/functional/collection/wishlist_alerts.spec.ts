@@ -113,3 +113,76 @@ test.group('Wishlist alerts by email', (group) => {
     assert.isFalse(answered.inertiaProps.wishlistAlertsPrompt)
   })
 })
+
+test.group('"Notify me at release" of an announced set', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => resetRateLimits())
+  group.each.setup(() => seedCatalogue())
+  group.each.teardown(() => mail.restore())
+
+  test('puts the set in the wishlist and turns the emails on, then the email leaves at release', async ({
+    client,
+    assert,
+  }) => {
+    const { mails } = mail.fake()
+    const user = await createUser()
+    user.wishlistAlerts = false
+    await user.save()
+    const supercar = await BrickSet.findByOrFail('set_num', '8880-1')
+    await db.from('sets').where('id', supercar.id).update({
+      availability_status: 'upcoming',
+      date_first_available: '2026-12-01',
+    })
+
+    const response = await client
+      .post(`/collection/sets/${supercar.id}/prevenir`)
+      .loginAs(user)
+      .withCsrfToken()
+      .redirects(0)
+    response.assertStatus(302)
+    await user.refresh()
+    assert.isTrue(user.wishlistAlerts)
+    assert.isTrue(user.wishlistAlertsPromptAnswered)
+    const entry = await UserSet.query().where({ userId: user.id, setId: supercar.id }).firstOrFail()
+    assert.equal(entry.status, 'wanted')
+
+    // Pressed twice: still one entry
+    await client.post(`/collection/sets/${supercar.id}/prevenir`).loginAs(user).withCsrfToken()
+    const [{ total }] = await db.from('user_sets').where('user_id', user.id).count('* as total')
+    assert.equal(Number(total), 1)
+
+    // Nothing before the release; the email the night it comes out
+    assert.equal(
+      await WishlistAlerts.run(DateTime.fromISO('2026-11-25', { zone: 'utc' }) as DateTime<true>),
+      0
+    )
+    await db.from('sets').where('id', supercar.id).update({ availability_status: 'available' })
+    assert.equal(
+      await WishlistAlerts.run(DateTime.fromISO('2026-12-02', { zone: 'utc' }) as DateTime<true>),
+      1
+    )
+    mails.assertSentCount(WishlistAlertMail, 1)
+  })
+
+  test('a set already owned stays in the collection', async ({ client, assert }) => {
+    const user = await createUser()
+    const set = await BrickSet.findByOrFail('set_num', '8880-1')
+    await UserSet.create({ userId: user.id, setId: set.id, status: 'owned' })
+    await client.post(`/collection/sets/${set.id}/prevenir`).loginAs(user).withCsrfToken()
+    const rows = await db.from('user_sets').where('user_id', user.id).select('status')
+    assert.deepEqual(
+      rows.map((row) => row.status),
+      ['owned']
+    )
+  })
+
+  test('visitors are sent to the login page', async ({ client }) => {
+    const set = await BrickSet.findByOrFail('set_num', '8880-1')
+    const response = await client
+      .post(`/collection/sets/${set.id}/prevenir`)
+      .withCsrfToken()
+      .redirects(0)
+    response.assertStatus(302)
+    response.assertHeader('location', '/connexion')
+  })
+})

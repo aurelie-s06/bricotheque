@@ -79,6 +79,32 @@ export default class CollectionActionsController {
   }
 
   /**
+   * POST /collection/sets/:id/prevenir: "notify me at release" of an announced set. The set
+   * goes to the wishlist and the wishlist emails are turned on: the nightly update sends the
+   * email when the set comes out.
+   */
+  async releaseAlert({ params, request, auth, session, response }: HttpContext) {
+    const id = Number(params.id)
+    const locale = resolveLocale(request)
+    const name = await itemName('sets', id)
+    const user = auth.getUserOrFail()
+    const collection = new Collection(user)
+
+    const ids = await collection.ids()
+    if (!ids.wantedSets.includes(id) && !ids.ownedSets.includes(id)) {
+      await collection.add('sets', id, 'wanted')
+    }
+    if (!user.wishlistAlerts) {
+      user.wishlistAlerts = true
+      user.wishlistAlertsPromptAnswered = true
+      user.locale = locale
+      await user.save()
+    }
+    session.flash('success', serverMessage(locale, 'collection.releaseAlertOn', { name }))
+    return response.redirect().back()
+  }
+
+  /**
    * POST /collection/ajout-rapide: adds the sets typed by number to the
    * collection (status=owned) or the wishlist (status=wanted)
    */

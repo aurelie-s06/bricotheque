@@ -7,6 +7,7 @@ import SetGallery, { type GalleryImage } from '~/components/set_gallery'
 import StatusBadge from '~/components/status_badge'
 import Breadcrumb from '~/components/breadcrumb'
 import CollectionButtons from '~/components/collection_buttons'
+import ReleaseAlert from '~/components/release_alert'
 import { SetCollectionPanel, type SetEntry } from '~/components/collection_details'
 import { usePage } from '@inertiajs/react'
 import DescriptionText from '~/components/description_text'
@@ -65,7 +66,13 @@ function Availability({ set }: { set: SetDetail }) {
         {from && to
           ? tn('set.availableFromTo', { from, to })
           : from
-            ? tn('set.availableFrom', { from })
+            ? // Not out yet: "à partir du 1 janvier 2027", not "depuis"
+              tn(
+                set.availabilityStatus === 'upcoming'
+                  ? 'set.availableFromFuture'
+                  : 'set.availableFrom',
+                { from }
+              )
             : tn('set.availableUntil', { to })}
       </dd>
     </div>
@@ -235,6 +242,18 @@ export default function SetShow({
               />
             </div>
           </div>
+
+          {/* Announced set with a release date: an email the day it comes out */}
+          {set.availabilityStatus === 'upcoming' && set.releaseDate && (
+            <div className="set-page__release-alert">
+              <ReleaseAlert
+                setId={set.id}
+                name={`${displaySetNum(set.setNum)} ${set.name}`}
+                reload="page"
+              />
+              <p className="text-muted">{t('releaseAlert.hint')}</p>
+            </div>
+          )}
         </div>
       </article>
 

@@ -11,7 +11,7 @@ type Kind = 'sets' | 'minifigs'
  * `reload: 'ids'` only refreshes the collection state (catalogue cards);
  * `'page'` refreshes the whole page (detail pages, collection lists).
  */
-function ActionForm({
+export function ActionForm({
   action,
   fields,
   reload,

@@ -8,6 +8,8 @@ export default class UserTransformer extends BaseTransformer<User> {
       'username',
       'email',
       'isAdmin',
+      // The "notify me at release" buttons show whether the emails are on
+      'wishlistAlerts',
       'createdAt',
       'updatedAt',
     ])

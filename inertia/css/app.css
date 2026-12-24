@@ -711,6 +711,62 @@ a:hover {
   }
 }
 
+/* ---------- "Notify me at release" (announced sets) ---------- */
+.release-alert {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--half);
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--duration) ease,
+    background-color var(--duration) ease;
+}
+
+.release-alert:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+/* On: a yellow brick, like the pressed collection buttons */
+.release-alert[aria-pressed='true'] {
+  border-color: var(--brick-yellow-dark);
+  background: var(--brick-yellow);
+  box-shadow: inset 0 -3px 0 var(--brick-yellow-dark);
+}
+
+.release-alert__lock {
+  color: var(--ink-muted);
+}
+
+/* Above the link that covers the whole card, like the round buttons */
+.set-card__action {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+}
+
+.set-page__release-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.set-page__release-alert p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
 /* ---------- Search form ---------- */
 .search {
   position: relative;

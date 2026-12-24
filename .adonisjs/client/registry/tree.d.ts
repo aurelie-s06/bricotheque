@@ -83,6 +83,7 @@ export interface ApiDefinition {
     addMissingMinifigs: typeof routes['collection.add_missing_minifigs']
     quickAdd: typeof routes['collection.quick_add']
     undo: typeof routes['collection.undo']
+    releaseAlert: typeof routes['collection.release_alert']
     addSetMinifigs: typeof routes['collection.add_set_minifigs']
     setDetails: typeof routes['collection.set_details']
     setBuild: typeof routes['collection.set_build']

@@ -92,6 +92,8 @@ const fr = {
   'collection.addedOwnedWithMinifigs':
     '« {name} » est dans ta collection, avec {count} minifig(s) du set.',
   'collection.addedWanted': '« {name} » est dans ta wishlist.',
+  'collection.releaseAlertOn':
+    'C’est noté : tu recevras un e-mail à la sortie de « {name} ». Le set est dans ta wishlist.',
   'collection.removedOwned': '« {name} » a été retiré de ta collection.',
   'collection.removedWanted': '« {name} » a été retiré de ta wishlist.',
   'collection.acquired': 'Bravo ! « {name} » passe de ta wishlist à ta collection.',
@@ -233,6 +235,8 @@ const en: Record<MessageKey, string> = {
   'collection.addedOwnedWithMinifigs':
     '“{name}” is in your collection, with {count} minifig(s) from the set.',
   'collection.addedWanted': '“{name}” is in your wishlist.',
+  'collection.releaseAlertOn':
+    'Done: you will get an email when “{name}” comes out. The set is in your wishlist.',
   'collection.removedOwned': '“{name}” was removed from your collection.',
   'collection.removedWanted': '“{name}” was removed from your wishlist.',
   'collection.acquired': 'Well done! “{name}” moves from your wishlist to your collection.',

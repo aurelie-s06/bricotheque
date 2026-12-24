@@ -158,6 +158,10 @@ router
       .as('collection.quick_add')
     router.post('collection/annuler', [controllers.CollectionActions, 'undo']).as('collection.undo')
     router
+      .post('collection/sets/:id/prevenir', [controllers.CollectionActions, 'releaseAlert'])
+      .where('id', router.matchers.number())
+      .as('collection.release_alert')
+    router
       .post('collection/sets/:id/minifigs', [controllers.CollectionActions, 'addSetMinifigs'])
       .where('id', router.matchers.number())
       .as('collection.add_set_minifigs')

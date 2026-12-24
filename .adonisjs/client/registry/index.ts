@@ -326,6 +326,12 @@ const routes = {
     tokens: [[0,"collection"],[0,"annuler"]],
     types: placeholder as Registry['collection.undo']['types'],
   },
+  'collection.release_alert': {
+    methods: ["POST"],
+    pattern: '/collection/sets/:id/prevenir',
+    tokens: [[0,"collection"],[0,"sets"],[1,"id"],[0,"prevenir"]],
+    types: placeholder as Registry['collection.release_alert']['types'],
+  },
   'collection.add_set_minifigs': {
     methods: ["POST"],
     pattern: '/collection/sets/:id/minifigs',

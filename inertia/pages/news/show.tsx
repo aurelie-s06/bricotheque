@@ -5,6 +5,8 @@ import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
 import Breadcrumb from '~/components/breadcrumb'
 import SetCard from '~/components/set_card'
+import ReleaseAlert from '~/components/release_alert'
+import { displaySetNum } from '~/lib/set_number'
 import NewsTabs from '~/components/news_tabs'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
@@ -152,6 +154,7 @@ export default function NewsShow({
       <p className="text-muted results-count" role="status">
         {isFuture ? tc('news.totalFuture', sets.length) : tc('news.total', sets.length)}
       </p>
+      {isFuture && sets.length > 0 && <p className="text-muted">{t('releaseAlert.hint')}</p>}
       {sets.length === 0 ? (
         <p className="empty-state">
           {isFuture
@@ -171,6 +174,14 @@ export default function NewsShow({
                         date: dateNode(set.releaseDate),
                       })
                     : null
+                }
+                action={
+                  isFuture ? (
+                    <ReleaseAlert
+                      setId={set.id}
+                      name={`${displaySetNum(set.setNum)} ${set.name}`}
+                    />
+                  ) : undefined
                 }
               />
             </li>

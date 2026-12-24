@@ -20,6 +20,7 @@ export default function SetCard({
   reload = 'ids',
   showButtons = true,
   note,
+  action,
 }: {
   set: Data.BrickSet
   headingLevel?: 2 | 3
@@ -29,6 +30,8 @@ export default function SetCard({
   showButtons?: boolean
   /** Extra line under the year (e.g. the release date of an announced set) */
   note?: React.ReactNode
+  /** Button under the card (e.g. "notify me at release" of an announced set) */
+  action?: React.ReactNode
 }) {
   const { t, tc, formatSetPrice } = useI18n()
   const Heading = `h${headingLevel}` as const
@@ -79,6 +82,7 @@ export default function SetCard({
           <StatusBadge status={set.availabilityStatus} />
           {formatSetPrice(set) && <p className="set-card__price">{formatSetPrice(set)}</p>}
         </div>
+        {action && <div className="set-card__action">{action}</div>}
         {/* After the name in the reading order; shown over the photo */}
         {showButtons && (
           <div className="set-card__quick round-buttons">
