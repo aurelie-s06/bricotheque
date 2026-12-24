@@ -49,6 +49,7 @@ export default await Env.create(new URL('../', import.meta.url), {
 
   // DeepL API Free: descriptions translated each night (default 20 sets)
   DEEPL_API_KEY: Env.schema.secret.optional(),
+  REBRICKABLE_API_KEY: Env.schema.secret.optional(),
   DEEPL_SETS_PER_NIGHT: Env.schema.number.optional(),
 
   // Claude API (Anthropic): French translation of the Brickset descriptions

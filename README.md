@@ -50,13 +50,14 @@ npm run dev                    # http://localhost:3333
 
 Toutes les clés sont dans `.env` (jamais commité). `.env.example` liste les variables attendues :
 
-| Variable                                                      | Rôle                                                                                         |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE` | Connexion MySQL                                                                              |
-| `LIMITER_STORE`                                               | `database` (recommandé) ou `memory`                                                          |
-| `BRICKSET_API_KEY`                                            | Clé API Brickset v3 ([demande gratuite](https://brickset.com/tools/webservices/requestkey/)) |
-| `BRICKLINK_*`                                                 | Identifiants OAuth BrickLink (optionnels)                                                    |
-| `LEGAL_PUBLISHER`, `CONTACT_EMAIL`, `CONTACT_ISSUES_URL`      | Éditeur et moyens de contact affichés sur les mentions légales et la page À propos           |
+| Variable                                                      | Rôle                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE` | Connexion MySQL                                                                                                                                                                                                                               |
+| `LIMITER_STORE`                                               | `database` (recommandé) ou `memory`                                                                                                                                                                                                           |
+| `BRICKSET_API_KEY`                                            | Clé API Brickset v3 ([demande gratuite](https://brickset.com/tools/webservices/requestkey/))                                                                                                                                                  |
+| `REBRICKABLE_API_KEY`                                         | Clé API Rebrickable, gratuite (rebrickable.com › Settings › API), facultative : retrouve la vraie adresse des images cassées (jusqu'à 500 par vérification). Réparer tout de suite les images déjà cassées : `node ace images:check --broken` |
+| `BRICKLINK_*`                                                 | Identifiants OAuth BrickLink (optionnels)                                                                                                                                                                                                     |
+| `LEGAL_PUBLISHER`, `CONTACT_EMAIL`, `CONTACT_ISSUES_URL`      | Éditeur et moyens de contact affichés sur les mentions légales et la page À propos                                                                                                                                                            |
 
 `.env.test` surcharge quelques valeurs pour les tests (base `briquotheque_test`, sessions et limiter en mémoire).
 

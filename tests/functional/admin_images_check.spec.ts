@@ -6,6 +6,8 @@ import BrickSet from '#models/brick_set'
 import Job from '#models/job'
 import JobsWork from '#commands/jobs_work'
 import ImageHealth from '#services/admin/image_health'
+import Minifig from '#models/minifig'
+import RebrickableApi from '#services/rebrickable/rebrickable_api'
 import SyncJob from '#services/jobs/sync_job'
 import SiteHealth from '#services/admin/site_health'
 import { seedCatalogue } from '#tests/helpers/catalogue'
@@ -35,9 +37,14 @@ test.group('Back office: automatic picture check', (group) => {
   group.each.setup(() => seedCatalogue())
   group.each.setup(async () => {
     SiteHealth.directory = await mkdtemp(join(tmpdir(), 'bricotheque-images-'))
+    // No Rebrickable key unless a test gives one
+    ImageHealth.rebrickableFactory = () => null
   })
   group.each.teardown(() => {
     ImageHealth.fetcher = (input, init) => fetch(input, init)
+    ImageHealth.rebrickableFactory = () => null
+    RebrickableApi.fetcher = (input, init) => fetch(input, init)
+    RebrickableApi.gapMs = 1100
     SiteHealth.directory = undefined
   })
 
@@ -96,6 +103,57 @@ test.group('Back office: automatic picture check', (group) => {
     const falcon = await BrickSet.findByOrFail('set_num', '75192-1')
     assert.equal(falcon.imgUrlManual, 'https://images.brickset.com/sets/images/75192-1.jpg')
     assert.isNull(falcon.imgBrokenAt)
+  })
+
+  test('a broken minifig gets the real address given by the Rebrickable API', async ({
+    assert,
+  }) => {
+    const real = 'https://cdn.rebrickable.com/media/sets/fig-000001/12345.jpg'
+    const calls: string[] = []
+    RebrickableApi.gapMs = 0
+    RebrickableApi.fetcher = (async (input: string | URL | Request, init?: RequestInit) => {
+      calls.push(String(input))
+      assert.equal(new Headers(init?.headers).get('authorization'), 'key test-key')
+      return String(input).includes('fig-000001')
+        ? Response.json({ set_num: 'fig-000001', set_img_url: real })
+        : new Response('', { status: 404 })
+    }) as typeof fetch
+    ImageHealth.rebrickableFactory = () => new RebrickableApi('test-key')
+    // Only the CSV addresses are missing; the real one exists
+    ImageHealth.fetcher = (async (input: string | URL | Request) =>
+      String(input) === real
+        ? new Response('', { status: 200, headers: { 'content-type': 'image/jpeg' } })
+        : new Response('', { status: 404 })) as typeof fetch
+
+    const stats = await ImageHealth.run({ all: true })
+    assert.isAbove(stats.replaced, 0)
+    assert.include(calls, 'https://rebrickable.com/api/v3/lego/minifigs/fig-000001/')
+    const han = await Minifig.findByOrFail('fig_num', 'fig-000001')
+    assert.equal(han.imgUrlManual, real)
+    assert.isNull(han.imgBrokenAt)
+  })
+
+  test('a refused Rebrickable key stops the calls but not the check', async ({ assert }) => {
+    let calls = 0
+    RebrickableApi.gapMs = 0
+    RebrickableApi.fetcher = (async () => {
+      calls++
+      return new Response('', { status: 401 })
+    }) as typeof fetch
+    ImageHealth.rebrickableFactory = () => new RebrickableApi('wrong')
+    ImageHealth.fetcher = (async () => new Response('', { status: 404 })) as typeof fetch
+
+    const stats = await ImageHealth.run({ all: true })
+    assert.isAbove(stats.broken, 1)
+    assert.isAtMost(calls, 8) // one per worker at most, then no more calls
+    assert.equal(stats.checked, stats.total)
+  })
+
+  test('--broken only checks the pictures known as broken', async ({ assert }) => {
+    ImageHealth.fetcher = fakeServers
+    await ImageHealth.run({ limit: 1000 })
+    const stats = await ImageHealth.run({ brokenOnly: true })
+    assert.equal(stats.total, 1) // the Millennium Falcon
   })
 
   test('the list is filtered by state, theme and number', async ({ client, assert }) => {

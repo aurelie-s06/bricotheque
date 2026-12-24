@@ -1,5 +1,10 @@
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
+import env from '#start/env'
+import RebrickableApi, {
+  RebrickableStop,
+  type RebrickablePictures,
+} from '#services/rebrickable/rebrickable_api'
 
 /** Date format of the MySQL DATETIME columns (as Lucid writes them) */
 const SQL_DATETIME = 'yyyy-LL-dd HH:mm:ss'
@@ -13,6 +18,8 @@ export const NIGHTLY_LIMIT = 5000
 /** Requests at the same time (polite with the picture servers) */
 const CONCURRENCY = 8
 const TIMEOUT_MS = 10_000
+/** Rebrickable API calls per check (about one per second): at most ~10 minutes */
+export const REBRICKABLE_LOOKUPS = 500
 
 export type ImageState = 'ok' | 'broken' | 'unknown'
 type Kind = 'sets' | 'minifigs'
@@ -35,6 +42,14 @@ export type ImageCheckStats = {
 export default class ImageHealth {
   /** Replaced in the tests */
   static fetcher: typeof fetch = (input, init) => fetch(input, init)
+  /** Replaced in the tests (null: no key) */
+  static rebrickableFactory?: () => RebrickablePictures | null
+
+  static rebrickableApi(): RebrickablePictures | null {
+    if (this.rebrickableFactory) return this.rebrickableFactory()
+    const key = env.get('REBRICKABLE_API_KEY')?.release()
+    return key ? new RebrickableApi(key) : null
+  }
 
   /** "ok": an image; "broken": not found or not an image; "unknown": no answer */
   static async checkUrl(url: string): Promise<ImageState> {
@@ -72,8 +87,21 @@ export default class ImageHealth {
     return (await this.checkUrl(url)) === 'ok' ? url : null
   }
 
+  /**
+   * Asks Rebrickable the real address of a picture (its CSV gives an address that sometimes
+   * does not exist). Kept only when it differs from the broken one and answers with an image.
+   */
+  static async rebrickablePicture(
+    api: RebrickablePictures,
+    candidate: { kind: Kind; number: string; url: string }
+  ) {
+    const url = await api.picture(candidate.kind, candidate.number)
+    if (!url || url === candidate.url) return null
+    return (await this.checkUrl(url)) === 'ok' ? url : null
+  }
+
   /** Pictures to check: never checked first, then the oldest checks */
-  static async candidates(limit: number, all = false): Promise<Candidate[]> {
+  static async candidates(limit: number, all = false, brokenOnly = false): Promise<Candidate[]> {
     const before = DateTime.now().minus(RECHECK_AFTER).toFormat(SQL_DATETIME)
     const brokenBefore = DateTime.now().minus(RECHECK_BROKEN_AFTER).toFormat(SQL_DATETIME)
     const result: Candidate[] = []
@@ -88,7 +116,9 @@ export default class ImageHealth {
         .orderBy('id', 'asc')
         .limit(limit - result.length)
         .select('id', 'img_url', kind === 'sets' ? 'set_num as number' : 'fig_num as number')
-      if (!all) {
+      if (brokenOnly) {
+        query.whereNotNull('img_broken_at')
+      } else if (!all) {
         query.where((sub) =>
           sub
             .whereNull('img_checked_at')
@@ -128,11 +158,13 @@ export default class ImageHealth {
     options: {
       limit?: number
       all?: boolean
+      /** Only the pictures already known as broken, whatever their last check */
+      brokenOnly?: boolean
       onProgress?: (stats: ImageCheckStats) => Promise<void> | void
     } = {}
   ): Promise<ImageCheckStats> {
     const limit = options.limit ?? Number.MAX_SAFE_INTEGER
-    const candidates = await this.candidates(limit, options.all)
+    const candidates = await this.candidates(limit, options.all, options.brokenOnly)
     const stats: ImageCheckStats = {
       checked: 0,
       broken: 0,
@@ -141,15 +173,31 @@ export default class ImageHealth {
       replaced: 0,
     }
 
+    let rebrickable = this.rebrickableApi()
+    let lookups = 0
+    /** Brickset for the sets, then the address given by the Rebrickable API */
+    const findReplacement = async (candidate: Candidate) => {
+      if (candidate.kind === 'sets') {
+        const brickset = await this.bricksetPicture(candidate.number)
+        if (brickset) return brickset
+      }
+      if (!rebrickable || lookups >= REBRICKABLE_LOOKUPS) return null
+      lookups++
+      try {
+        return await this.rebrickablePicture(rebrickable, candidate)
+      } catch (error) {
+        // Wrong key or quota reached: no more calls during this check
+        if (error instanceof RebrickableStop) rebrickable = null
+        return null
+      }
+    }
+
     let next = 0
     const worker = async () => {
       while (next < candidates.length) {
         const candidate = candidates[next++]
         const state = await this.checkUrl(candidate.url)
-        const replacement =
-          state === 'broken' && candidate.kind === 'sets'
-            ? await this.bricksetPicture(candidate.number)
-            : null
+        const replacement = state === 'broken' ? await findReplacement(candidate) : null
         await this.#save(candidate, state, replacement)
         stats.checked++
         if (replacement) stats.replaced++

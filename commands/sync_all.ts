@@ -60,7 +60,7 @@ export default class SyncAll extends BaseCommand {
     try {
       const stats = await ImageHealth.run({ limit: NIGHTLY_LIMIT })
       this.logger.success(
-        `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.replaced} remplacée(s) par Brickset, ${stats.unknown} sans réponse`
+        `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.replaced} remplacée(s), ${stats.unknown} sans réponse`
       )
     } catch (error) {
       this.logger.error(`Vérification des images en échec : ${(error as Error).message}`)

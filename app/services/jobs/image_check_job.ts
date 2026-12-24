@@ -38,7 +38,7 @@ export default class ImageCheckJob {
         step: stats.checked,
         steps: stats.total,
         label: 'Images',
-        message: `${stats.broken} cassée(s), ${stats.replaced} remplacée(s) par Brickset, ${stats.unknown} sans réponse`,
+        message: `${stats.broken} cassée(s), ${stats.replaced} remplacée(s), ${stats.unknown} sans réponse`,
       }
     } catch (error) {
       job.status = 'failed'

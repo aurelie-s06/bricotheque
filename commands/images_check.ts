@@ -17,10 +17,14 @@ export default class ImagesCheck extends BaseCommand {
   @flags.boolean({ description: 'Check every picture, even the recently checked ones' })
   declare all: boolean
 
+  @flags.boolean({ description: 'Only the pictures known as broken (to repair them now)' })
+  declare broken: boolean
+
   async run() {
     const stats = await ImageHealth.run({
-      limit: this.all ? undefined : this.limit,
+      limit: this.all || this.broken ? undefined : this.limit,
       all: this.all,
+      brokenOnly: this.broken,
       onProgress: (progress) => {
         if (progress.checked % 1000 === 0 && progress.checked > 0) {
           this.logger.info(`${progress.checked} / ${progress.total} images vérifiées`)
@@ -28,7 +32,7 @@ export default class ImagesCheck extends BaseCommand {
       },
     })
     this.logger.success(
-      `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.unknown} sans réponse`
+      `Images : ${stats.checked} vérifiée(s), ${stats.replaced} remplacée(s), ${stats.broken} cassée(s), ${stats.unknown} sans réponse`
     )
   }
 }
