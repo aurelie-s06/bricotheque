@@ -3,6 +3,7 @@ import logger from '@adonisjs/core/services/logger'
 import db from '@adonisjs/lucid/services/db'
 import mail from '@adonisjs/mail/services/main'
 import { signedUrlFor } from '@adonisjs/core/services/url_builder'
+import { routesReady } from '#helpers/routes_ready'
 import env from '#start/env'
 import User from '#models/user'
 import { NewSetsMail } from '#mails/account_mails'
@@ -43,6 +44,7 @@ export function addedSince(since: DateTime) {
  */
 export default class NewSetsAlerts {
   static unsubscribeUrl(user: User) {
+    routesReady()
     const path = signedUrlFor(
       'new_sets_alerts.unsubscribe',
       { id: user.id },

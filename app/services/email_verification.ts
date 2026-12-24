@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon'
 import mail from '@adonisjs/mail/services/main'
 import { signedUrlFor } from '@adonisjs/core/services/url_builder'
+import { routesReady } from '#helpers/routes_ready'
 import env from '#start/env'
 import type User from '#models/user'
 import type { Locale } from '#helpers/locale'
@@ -15,6 +16,7 @@ const PURPOSE = 'email-verification'
  */
 export default class EmailVerification {
   static url(user: User) {
+    routesReady()
     const path = signedUrlFor(
       'email.verify',
       { id: user.id },

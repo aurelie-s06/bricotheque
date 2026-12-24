@@ -2,6 +2,7 @@ import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import mail from '@adonisjs/mail/services/main'
 import { signedUrlFor } from '@adonisjs/core/services/url_builder'
+import { routesReady } from '#helpers/routes_ready'
 import env from '#start/env'
 import User from '#models/user'
 import { WishlistAlertMail, type AlertedSet } from '#mails/account_mails'
@@ -30,6 +31,7 @@ type Row = {
  */
 export default class WishlistAlerts {
   static unsubscribeUrl(user: User) {
+    routesReady()
     const path = signedUrlFor(
       'wishlist_alerts.unsubscribe',
       { id: user.id },
