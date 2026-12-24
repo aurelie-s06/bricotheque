@@ -9,6 +9,8 @@ export type ScannedRoutes = {
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
     'news.added': { paramsTuple?: []; params?: {} }
+    'news.retiring': { paramsTuple?: []; params?: {} }
+    'news.retiring_month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }
@@ -102,6 +104,8 @@ export type ScannedRoutes = {
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
     'news.added': { paramsTuple?: []; params?: {} }
+    'news.retiring': { paramsTuple?: []; params?: {} }
+    'news.retiring_month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }
@@ -154,6 +158,8 @@ export type ScannedRoutes = {
     'sets.show': { paramsTuple: [ParamValue]; params: {'ref': ParamValue} }
     'news.current': { paramsTuple?: []; params?: {} }
     'news.added': { paramsTuple?: []; params?: {} }
+    'news.retiring': { paramsTuple?: []; params?: {} }
+    'news.retiring_month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'news.month': { paramsTuple: [ParamValue]; params: {'month': ParamValue} }
     'themes.index': { paramsTuple?: []; params?: {} }
     'themes.show': { paramsTuple: [ParamValue]; params: {'slug': ParamValue} }

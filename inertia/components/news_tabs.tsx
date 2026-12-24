@@ -1,8 +1,8 @@
 import { Link } from '@adonisjs/inertia/react'
 import { useI18n } from '~/i18n'
 
-/** Two views of the news: releases by month, latest additions to the site */
-export default function NewsTabs({ current }: { current: 'month' | 'added' }) {
+/** Views of the news: releases by month, latest additions to the site, sets leaving soon */
+export default function NewsTabs({ current }: { current: 'month' | 'added' | 'retiring' }) {
   const { t } = useI18n()
   return (
     <nav className="tabs" aria-label={t('news.tabs')}>
@@ -23,6 +23,15 @@ export default function NewsTabs({ current }: { current: 'month' | 'added' }) {
             aria-current={current === 'added' ? 'page' : undefined}
           >
             {t('news.addedTab')}
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/nouveautes/bientot-retires"
+            className="tabs__link"
+            aria-current={current === 'retiring' ? 'page' : undefined}
+          >
+            {t('news.retiringTab')}
           </Link>
         </li>
       </ul>

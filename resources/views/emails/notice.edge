@@ -3,30 +3,176 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>{{ subject }}</title>
   </head>
   <body
-    style="margin:0;padding:24px;background:#FAFAF7;font-family:Arial,Helvetica,sans-serif;color:#1F2328;line-height:1.5;"
+    style="margin:0;padding:24px 12px;background:#FAFAF7;font-family:Arial,Helvetica,sans-serif;color:#1F2328;line-height:1.5;"
   >
+    {{-- Preview text shown by the mailbox next to the subject --}}
+    @if(preheader)
+      <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ preheader }}</div>
+    @end
+
     <table
       role="presentation"
       width="100%"
       cellpadding="0"
       cellspacing="0"
-      style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E2DC;border-radius:6px;"
+      style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E4E2DC;border-radius:8px;border-collapse:separate;overflow:hidden;"
     >
+      {{-- A row of bricks, the colours of the site --}}
       <tr>
-        <td style="padding:32px;">
-          <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">Bricothèque</p>
+        <td style="padding:0;font-size:0;line-height:0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td
+                width="34%"
+                height="10"
+                style="background:#B8381F;border-bottom:3px solid #8F2B17;"
+              ></td>
+              <td
+                width="22%"
+                height="10"
+                style="background:#F2B11F;border-bottom:3px solid #D9961A;"
+              ></td>
+              <td
+                width="26%"
+                height="10"
+                style="background:#2D6CB5;border-bottom:3px solid #22538C;"
+              ></td>
+              <td
+                width="18%"
+                height="10"
+                style="background:#2E7D4A;border-bottom:3px solid #225E38;"
+              ></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:28px 32px 8px;">
+          <table role="presentation" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding-right:12px;vertical-align:middle;">
+                <a href="{{ siteUrl }}" style="text-decoration:none;">
+                  <img
+                    src="{{ siteUrl }}/icons/bricotheque-180.png"
+                    width="40"
+                    height="40"
+                    alt=""
+                    style="display:block;border:0;border-radius:8px;"
+                  />
+                </a>
+              </td>
+              <td style="vertical-align:middle;">
+                <a
+                  href="{{ siteUrl }}"
+                  style="font-size:22px;font-weight:bold;color:#1F2328;text-decoration:none;"
+                >
+                  Bricothèque
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 32px 8px;">
           <p style="margin:0 0 16px;">{{ greeting }}</p>
           @each(paragraph in paragraphs)
+            <p style="margin:0 0 16px;">{{ paragraph }}</p>
+          @end
+        </td>
+      </tr>
+      {{-- Sets with their picture, two by two --}}
+      @each(section in sections)
+        <tr>
+          <td style="padding:8px 32px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 12px;">
+              <tr>
+                <td width="18" valign="top" style="padding-top:4px;">
+                  <div style="width:18px;height:18px;background:{{ section.color }};border-radius:4px;font-size:0;line-height:0;"></div>
+                </td>
+                <td style="padding-left:10px;font-size:18px;font-weight:bold;">
+                  {{ section.title }}
+                </td>
+              </tr>
+            </table>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              @each(row in section.rows)
+                <tr>
+                  @each(set in row)
+                    <td width="50%" valign="top" style="padding:0 6px 12px;">
+                      <table
+                        role="presentation"
+                        width="100%"
+                        cellpadding="0"
+                        cellspacing="0"
+                        style="border:1px solid #E4E2DC;border-radius:8px;border-collapse:separate;"
+                      >
+                        <tr>
+                          <td
+                            align="center"
+                            height="150"
+                            style="padding:12px;background:#FFFFFF;border-radius:8px 8px 0 0;"
+                          >
+                            <a href="{{ set.url }}" style="text-decoration:none;">
+                              @if(set.image)
+                                <img
+                                  src="{{ set.image }}"
+                                  width="200"
+                                  alt="{{ set.name }}"
+                                  style="display:block;width:100%;max-width:200px;max-height:150px;height:auto;border:0;margin:0 auto;"
+                                />
+                              @else
+                                <span
+                                  style="display:block;padding:56px 0;color:#5B6470;font-size:13px;"
+                                >
+                                  {{ noPicture }}
+                                </span>
+                              @end
+                            </a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:10px 12px 12px;border-top:1px solid #E4E2DC;">
+                            <a
+                              href="{{ set.url }}"
+                              style="display:block;color:#1F2328;font-size:15px;font-weight:bold;text-decoration:none;"
+                            >
+                              {{ set.name }}
+                            </a>
+                            <span
+                              style="display:block;margin-top:2px;color:#5B6470;font-size:13px;"
+                            >
+                              {{ set.line }}
+                            </span>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  @end
+                  @if(row.length === 1)
+                    <td width="50%" style="padding:0 6px 12px;"></td>
+                  @end
+                </tr>
+              @end
+            </table>
+          </td>
+        </tr>
+      @end
+
+      <tr>
+        <td style="padding:8px 32px 24px;">
+          @each(paragraph in after)
             <p style="margin:0 0 16px;">{{ paragraph }}</p>
           @end
           @if(button)
             <p style="margin:8px 0 24px;">
               <a
                 href="{{ button.url }}"
-                style="display:inline-block;padding:12px 20px;background:#F2B11F;color:#1F2328;font-weight:bold;text-decoration:none;border-radius:6px;border-bottom:4px solid #D9961A;"
+                style="display:inline-block;padding:12px 22px;background:#F2B11F;color:#1F2328;font-weight:bold;text-decoration:none;border-radius:6px;border-bottom:4px solid #D9961A;"
               >
                 {{ button.label }}
               </a>
@@ -35,13 +181,20 @@
           @each(note in notes)
             <p style="margin:0 0 8px;font-size:14px;color:#5B6470;">{{ note }}</p>
           @end
-          @if(button)
+          @if(button && !sections.length)
             <p style="margin:16px 0 0;font-size:12px;color:#5B6470;word-break:break-all;">
               {{ button.url }}
             </p>
           @end
 
           <hr style="border:0;border-top:1px solid #E4E2DC;margin:24px 0 16px;" />
+          @if(unsubscribe)
+            <p style="margin:0 0 8px;font-size:12px;color:#5B6470;">
+              {{ unsubscribe.reason }}
+              <a href="{{ unsubscribe.url }}" style="color:#22538C;">{{ unsubscribe.label }}</a>
+            </p>
+          @end
+
           <p style="margin:0;font-size:12px;color:#5B6470;">{{ footer }}</p>
         </td>
       </tr>

@@ -813,6 +813,23 @@ const en: Record<keyof typeof fr, string> = {
   'account.newSetsAlertsHint':
     'At most one email a day, after the nightly update, with the list of the sets added. Each email has an unsubscribe link.',
   'news.addedTab': 'Latest additions',
+  'news.retiringTab': 'Leaving soon',
+  'retiring.title': 'Leaving the shops soon',
+  'retiring.titleMonth': 'Sets leaving the shops in {month}',
+  'retiring.metaDescription':
+    'The LEGO® sets leaving the shops soon, month by month: last chance to buy them new.',
+  'retiring.lead':
+    'The sets still on sale that leave the shops in the coming months. These dates come from Brickset and can still change.',
+  'retiring.monthsNav': 'Months of retirement',
+  'retiring.monthCount_one': '{count} set',
+  'retiring.monthCount_other': '{count} sets',
+  'retiring.monthTitle': 'Leaving in {month}',
+  'retiring.total_one': '{count} set leaves the shops that month.',
+  'retiring.total_other': '{count} sets leave the shops that month.',
+  'retiring.empty': 'No known set leaves the shops in the coming months.',
+  'retiring.wishlistHint':
+    'Put a set in your wishlist with the heart: with the wishlist alerts, you get an email a month before it leaves.',
+  'retiring.until': 'On sale until {date}',
   'news.monthTab': 'Releases by month',
   'news.tabs': 'News',
   'news.addedTitle': 'Latest additions to the site',

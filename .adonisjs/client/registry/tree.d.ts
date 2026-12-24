@@ -10,6 +10,8 @@ export interface ApiDefinition {
   news: {
     current: typeof routes['news.current']
     added: typeof routes['news.added']
+    retiring: typeof routes['news.retiring']
+    retiringMonth: typeof routes['news.retiring_month']
     month: typeof routes['news.month']
   }
   themes: {

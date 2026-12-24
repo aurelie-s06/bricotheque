@@ -38,6 +38,18 @@ const routes = {
     tokens: [[0,"nouveautes"],[0,"ajouts"]],
     types: placeholder as Registry['news.added']['types'],
   },
+  'news.retiring': {
+    methods: ["GET","HEAD"],
+    pattern: '/nouveautes/bientot-retires',
+    tokens: [[0,"nouveautes"],[0,"bientot-retires"]],
+    types: placeholder as Registry['news.retiring']['types'],
+  },
+  'news.retiring_month': {
+    methods: ["GET","HEAD"],
+    pattern: '/nouveautes/bientot-retires/:month',
+    tokens: [[0,"nouveautes"],[0,"bientot-retires"],[1,"month"]],
+    types: placeholder as Registry['news.retiring_month']['types'],
+  },
   'news.month': {
     methods: ["GET","HEAD"],
     pattern: '/nouveautes/:month',

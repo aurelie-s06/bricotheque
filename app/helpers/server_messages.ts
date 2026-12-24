@@ -43,8 +43,11 @@ const fr = {
   'mail.newSetsIntroMany': '{count} nouveaux sets viennent d’arriver dans le catalogue :',
   'mail.newSetsMore': 'Et {count} autres à découvrir sur le site.',
   'mail.newSetsButton': 'Voir les derniers ajouts',
-  'mail.newSetsUnsubscribe':
-    'Tu reçois cet e-mail car tu as demandé à être prévenu·e des nouveaux sets. Pour ne plus le recevoir : {url}',
+  'mail.newSetsReason':
+    'Tu reçois cet e-mail car tu as demandé à être prévenu·e des nouveaux sets.',
+  'mail.newSetsSection': 'Les nouveautés',
+  'mail.unsubscribeLink': 'Ne plus recevoir ces e-mails',
+  'mail.noPicture': 'Pas encore de photo',
   'newSetsAlerts.unsubscribed': 'Tu ne recevras plus d’e-mail pour les nouveaux sets.',
   'mail.alertSubject': 'Du nouveau dans ta wishlist Bricothèque',
   'mail.alertReleased': 'Ces sets de ta wishlist sont sortis :',
@@ -52,8 +55,7 @@ const fr = {
   'mail.alertSince': 'en vente depuis le {date}',
   'mail.alertUntil': 'en vente jusqu’au {date}',
   'mail.alertButton': 'Voir ma wishlist',
-  'mail.alertUnsubscribe':
-    'Tu reçois cet e-mail car tu as activé les alertes wishlist. Pour ne plus les recevoir : {url}',
+  'mail.alertReason': 'Tu reçois cet e-mail car tu as activé les alertes wishlist.',
   'wishlistAlerts.unsubscribed': 'Tu ne recevras plus d’alertes wishlist par e-mail.',
   'wishlistAlerts.invalidLink':
     'Ce lien de désinscription n’est pas valide. Désactive les alertes dans Mon compte › Préférences.',
@@ -189,8 +191,10 @@ const en: Record<MessageKey, string> = {
   'mail.newSetsIntroMany': '{count} new sets have just arrived in the catalogue:',
   'mail.newSetsMore': 'And {count} more to discover on the site.',
   'mail.newSetsButton': 'See the latest additions',
-  'mail.newSetsUnsubscribe':
-    'You get this email because you asked to hear about new sets. To stop it: {url}',
+  'mail.newSetsReason': 'You get this email because you asked to hear about new sets.',
+  'mail.newSetsSection': 'New sets',
+  'mail.unsubscribeLink': 'Stop these emails',
+  'mail.noPicture': 'No picture yet',
   'newSetsAlerts.unsubscribed': 'You will no longer get emails about new sets.',
   'mail.alertSubject': 'News about your Bricothèque wishlist',
   'mail.alertReleased': 'These sets of your wishlist came out:',
@@ -198,8 +202,7 @@ const en: Record<MessageKey, string> = {
   'mail.alertSince': 'on sale since {date}',
   'mail.alertUntil': 'on sale until {date}',
   'mail.alertButton': 'See my wishlist',
-  'mail.alertUnsubscribe':
-    'You get this email because you turned the wishlist alerts on. To stop them: {url}',
+  'mail.alertReason': 'You get this email because you turned the wishlist alerts on.',
   'wishlistAlerts.unsubscribed': 'You will no longer get wishlist alerts by email.',
   'wishlistAlerts.invalidLink':
     'This unsubscribe link is not valid. Turn the alerts off in My account › Preferences.',

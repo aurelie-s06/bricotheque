@@ -13,6 +13,7 @@ export const PUBLIC_PAGES = [
   '/themes',
   '/nouveautes',
   '/nouveautes/ajouts',
+  '/nouveautes/bientot-retires',
   '/a-propos',
   '/plan-du-site',
   '/mentions-legales',

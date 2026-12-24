@@ -88,3 +88,67 @@ test.group('News of the month', (group) => {
     )
   })
 })
+
+test.group('Sets retiring soon', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => seedCatalogue())
+
+  test('lists the sets leaving the shops, month by month', async ({ client, assert }) => {
+    const start = DateTime.utc().startOf('month')
+    await db
+      .from('sets')
+      .where('set_num', '75192-1')
+      .update({ date_last_available: start.plus({ months: 2, days: 4 }).toISODate() })
+    await db
+      .from('sets')
+      .where('set_num', '75192-2')
+      .update({
+        availability_status: 'available',
+        date_last_available: start.plus({ months: 5 }).toISODate(),
+      })
+    // Already retired: never listed
+    await db
+      .from('sets')
+      .where('set_num', '8880-1')
+      .update({ date_last_available: start.plus({ months: 2 }).toISODate() })
+
+    const response = await client.get('/nouveautes/bientot-retires').withInertia()
+    response.assertStatus(200)
+    response.assertInertiaComponent('news/retiring')
+    const props = response.inertiaProps
+    const first = start.plus({ months: 2 }).toFormat('yyyy-LL')
+    const later = start.plus({ months: 5 }).toFormat('yyyy-LL')
+    assert.deepEqual(props.months, [
+      { month: first, count: 1 },
+      { month: later, count: 1 },
+    ])
+    assert.equal(props.month, first)
+    assert.deepEqual(
+      props.sets.map((set: { setNum: string }) => set.setNum),
+      ['75192-1']
+    )
+
+    const other = await client.get(`/nouveautes/bientot-retires/${later}`).withInertia()
+    assert.deepEqual(
+      other.inertiaProps.sets.map((set: { setNum: string }) => set.setNum),
+      ['75192-2']
+    )
+    const short = await client.get(`/nouveautes/bientot-retires/${first}`).redirects(0)
+    short.assertStatus(301)
+    short.assertHeader('location', '/nouveautes/bientot-retires')
+  })
+
+  test('months out of range are not found, and the page is in the sitemap', async ({
+    client,
+    assert,
+  }) => {
+    const past = DateTime.utc().minus({ months: 1 }).toFormat('yyyy-LL')
+    const tooFar = DateTime.utc().plus({ months: 13 }).toFormat('yyyy-LL')
+    for (const month of [past, tooFar, '2026-13']) {
+      const response = await client.get(`/nouveautes/bientot-retires/${month}`)
+      response.assertStatus(404)
+    }
+    const sitemap = await client.get('/sitemaps/pages.xml')
+    assert.include(sitemap.text(), '/nouveautes/bientot-retires</loc>')
+  })
+})

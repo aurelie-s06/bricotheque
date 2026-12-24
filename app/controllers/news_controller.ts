@@ -15,6 +15,8 @@ const RECENT_MONTHS = 12
 const MONTHS_AHEAD = 12
 /** A month rarely has more sets; the list stays on one page */
 const MAX_SETS = 300
+/** "Leaving soon": the coming months with a known last day on sale */
+const RETIRING_MONTHS = 12
 
 /** "2026-11" → first day of the month, or null */
 function parseMonth(value: unknown) {
@@ -116,6 +118,68 @@ export default class NewsController {
       comingMonths: await comingMonths(thisMonth),
       firstYear: FIRST_YEAR,
       sets: BrickSetTransformer.transform(sets),
+    })
+  }
+
+  /**
+   * GET /nouveautes/bientot-retires and /nouveautes/bientot-retires/:month: the sets on sale
+   * whose last day in the shops (Brickset date, may still change) falls in the coming months.
+   * Without a month: the first month with such sets.
+   */
+  async retiring({ params, response, inertia }: HttpContext) {
+    const today = DateTime.utc().startOf('day')
+    const thisMonth = today.startOf('month')
+    const until = thisMonth.plus({ months: RETIRING_MONTHS })
+
+    const retiringSets = () =>
+      db
+        .from('sets')
+        .where('kind', 'set')
+        .where('availability_status', 'available')
+        .where('date_last_available', '>=', today.toISODate()!)
+        .where('date_last_available', '<', until.toISODate()!)
+    const rows: { month: string; total: number }[] = await retiringSets()
+      .groupByRaw("DATE_FORMAT(`date_last_available`, '%Y-%m')")
+      .select(db.raw("DATE_FORMAT(`date_last_available`, '%Y-%m') AS month"))
+      .count('* as total')
+    const months = rows
+      .map((row) => ({ month: String(row.month), count: Number(row.total) }))
+      .sort((a, b) => a.month.localeCompare(b.month))
+
+    const month = params.month ? parseMonth(params.month) : null
+    if (params.month && (!month || month < thisMonth || month >= until)) {
+      throw new Exception('Mois introuvable', { status: 404, code: 'E_MONTH_NOT_FOUND' })
+    }
+    const first = months[0]?.month ?? null
+    // The first month has the short address
+    if (month && month.toFormat('yyyy-LL') === first) {
+      return response.redirect().status(301).toPath('/nouveautes/bientot-retires')
+    }
+    const shown = month?.toFormat('yyyy-LL') ?? first
+
+    const ids: { id: number }[] = shown
+      ? await retiringSets()
+          .whereRaw("DATE_FORMAT(`date_last_available`, '%Y-%m') = ?", [shown])
+          .orderBy('date_last_available', 'asc')
+          .orderBy('num_parts', 'desc')
+          .orderBy('set_num', 'asc')
+          .limit(MAX_SETS)
+          .select('id')
+      : []
+    const sets = await BrickSet.query().whereIn(
+      'id',
+      ids.map((row) => row.id)
+    )
+    const byId = new Map(sets.map((set) => [set.id, set]))
+
+    return inertia.render('news/retiring', {
+      month: shown,
+      firstMonth: first,
+      months,
+      sets: BrickSetTransformer.transform(ids.flatMap((row) => byId.get(row.id) ?? [])),
+      lastDays: Object.fromEntries(
+        sets.map((set) => [set.id, set.dateLastAvailable?.toISODate() ?? null])
+      ),
     })
   }
 }

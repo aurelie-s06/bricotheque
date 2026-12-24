@@ -73,6 +73,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['added']>>>
     }
   }
+  'news.retiring': {
+    methods: ["GET","HEAD"]
+    pattern: '/nouveautes/bientot-retires'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+    }
+  }
+  'news.retiring_month': {
+    methods: ["GET","HEAD"]
+    pattern: '/nouveautes/bientot-retires/:month'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { month: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/news_controller').default['retiring']>>>
+    }
+  }
   'news.month': {
     methods: ["GET","HEAD"]
     pattern: '/nouveautes/:month'

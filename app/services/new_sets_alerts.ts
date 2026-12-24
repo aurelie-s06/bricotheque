@@ -9,9 +9,10 @@ import User from '#models/user'
 import { NewSetsMail } from '#mails/account_mails'
 import { isLocale } from '#helpers/locale'
 import { setPath } from '#helpers/urls'
+import { mailImage } from '#helpers/mail_images'
 
 /** Sets written in one email; the others are counted ("and 12 more") */
-export const MAIL_LIMIT = 30
+export const MAIL_LIMIT = 20
 /** The "latest additions" page covers this period */
 export const RECENT_DAYS = 30
 
@@ -90,12 +91,19 @@ export default class NewSetsAlerts {
     const [{ total }] = await addedSince(since).count('* as total')
     const count = Number(total)
     if (count > 0) {
-      const rows: { set_num: string; slug: string; name: string; year: number | null }[] =
-        await addedSince(since)
-          .orderBy('created_at', 'desc')
-          .orderBy('set_num', 'asc')
-          .limit(MAIL_LIMIT)
-          .select('set_num', 'slug', 'name', 'year')
+      const rows: {
+        set_num: string
+        slug: string
+        name: string
+        year: number | null
+        img_url: string | null
+        img_url_manual: string | null
+        img_broken_at: unknown
+      }[] = await addedSince(since)
+        .orderBy('created_at', 'desc')
+        .orderBy('set_num', 'asc')
+        .limit(MAIL_LIMIT)
+        .select('set_num', 'slug', 'name', 'year', 'img_url', 'img_url_manual', 'img_broken_at')
       const locale = isLocale(user.locale) ? user.locale : 'fr'
       await mail.send(
         new NewSetsMail(user, locale, {
@@ -104,6 +112,7 @@ export default class NewSetsAlerts {
             name: row.name,
             url: `${siteUrl()}${setPath({ setNum: row.set_num, slug: row.slug })}`,
             year: row.year,
+            image: mailImage(row),
           })),
           total: count,
           pageUrl: `${siteUrl()}/nouveautes/ajouts`,

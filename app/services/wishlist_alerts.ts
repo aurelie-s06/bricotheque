@@ -8,6 +8,7 @@ import User from '#models/user'
 import { WishlistAlertMail, type AlertedSet } from '#mails/account_mails'
 import { isLocale } from '#helpers/locale'
 import { setPath } from '#helpers/urls'
+import { mailImage } from '#helpers/mail_images'
 
 /** A set "comes out" when its first day on sale is within this delay */
 export const RELEASED_WITHIN = { days: 30 }
@@ -23,6 +24,9 @@ type Row = {
   name: string
   first_day: string | null
   last_day: string | null
+  img_url: string | null
+  img_url_manual: string | null
+  img_broken_at: unknown
 }
 
 /**
@@ -56,6 +60,9 @@ export default class WishlistAlerts {
           'sets.set_num',
           'sets.slug',
           'sets.name',
+          'sets.img_url',
+          'sets.img_url_manual',
+          'sets.img_broken_at',
           db.raw("DATE_FORMAT(sets.date_first_available, '%Y-%m-%d') as first_day"),
           db.raw("DATE_FORMAT(sets.date_last_available, '%Y-%m-%d') as last_day")
         )
@@ -94,6 +101,7 @@ export default class WishlistAlerts {
         name: row.name,
         url: `${env.get('APP_URL').replace(/\/$/, '')}${setPath({ setNum: row.set_num, slug: row.slug })}`,
         date,
+        image: mailImage(row),
       })
       const locale = isLocale(user.locale) ? user.locale : 'fr'
       await mail.send(

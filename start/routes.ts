@@ -22,6 +22,11 @@ router.get('sets', [controllers.Sets, 'index']).as('sets.index')
 router.get('sets/:ref', [controllers.Sets, 'show']).as('sets.show')
 router.get('nouveautes', [controllers.News, 'show']).as('news.current')
 router.get('nouveautes/ajouts', [controllers.News, 'added']).as('news.added')
+router.get('nouveautes/bientot-retires', [controllers.News, 'retiring']).as('news.retiring')
+router
+  .get('nouveautes/bientot-retires/:month', [controllers.News, 'retiring'])
+  .where('month', /^\d{4}-\d{2}$/)
+  .as('news.retiring_month')
 router
   .get('nouveautes/:month', [controllers.News, 'show'])
   .where('month', /^\d{4}-\d{2}$/)

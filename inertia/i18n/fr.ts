@@ -818,6 +818,23 @@ const fr = {
   'account.newSetsAlertsHint':
     'Au plus un e-mail par jour, après la mise à jour de la nuit, avec la liste des sets ajoutés. Chaque e-mail contient un lien de désinscription.',
   'news.addedTab': 'Derniers ajouts',
+  'news.retiringTab': 'Bientôt retirés',
+  'retiring.title': 'Bientôt retirés des magasins',
+  'retiring.titleMonth': 'Sets retirés des magasins en {month}',
+  'retiring.metaDescription':
+    'Les sets LEGO® qui quittent bientôt les magasins, mois par mois : dernière chance de les acheter neufs.',
+  'retiring.lead':
+    'Les sets encore en vente qui quittent les magasins dans les mois qui viennent. Ces dates viennent de Brickset et peuvent encore changer.',
+  'retiring.monthsNav': 'Mois de retrait',
+  'retiring.monthCount_one': '{count} set',
+  'retiring.monthCount_other': '{count} sets',
+  'retiring.monthTitle': 'Retirés en {month}',
+  'retiring.total_one': '{count} set quitte les magasins ce mois-là.',
+  'retiring.total_other': '{count} sets quittent les magasins ce mois-là.',
+  'retiring.empty': 'Aucun set connu ne quitte les magasins dans les mois qui viennent.',
+  'retiring.wishlistHint':
+    'Mets un set dans ta wishlist avec le cœur : avec les alertes wishlist, tu reçois un e-mail un mois avant son retrait.',
+  'retiring.until': 'En vente jusqu’au {date}',
   'news.monthTab': 'Sorties par mois',
   'news.tabs': 'Nouveautés',
   'news.addedTitle': 'Derniers ajouts au site',

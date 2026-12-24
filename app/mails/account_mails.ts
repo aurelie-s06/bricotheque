@@ -2,7 +2,7 @@ import { DateTime } from 'luxon'
 import type User from '#models/user'
 import type { Locale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
-import NoticeMail from '#mails/notice_mail'
+import NoticeMail, { type MailSection, type MailSet } from '#mails/notice_mail'
 
 type Key = Parameters<typeof serverMessage>[1]
 const translator =
@@ -81,7 +81,13 @@ export class TestMail extends NoticeMail {
   }
 }
 
-export type AlertedSet = { setNum: string; name: string; url: string; date: string | null }
+export type AlertedSet = {
+  setNum: string
+  name: string
+  url: string
+  date: string | null
+  image: string | null
+}
 
 /** "26/11/2026" or "11/26/2026": dates of the emails, written in full */
 const mailDate = (date: string | null, locale: Locale) =>
@@ -94,7 +100,8 @@ const mailDate = (date: string | null, locale: Locale) =>
       }).format(new Date(`${date}T12:00:00Z`))
     : '–'
 
-const setLine = (set: AlertedSet) => `${set.setNum.replace(/-1$/, '')} ${set.name}`
+/** "75192" for version 1, "75192-2" otherwise */
+const shortNumber = (setNum: string) => setNum.replace(/-1$/, '')
 
 /** Sets of the wishlist that came out, or leave the shops soon */
 export class WishlistAlertMail extends NoticeMail {
@@ -109,34 +116,52 @@ export class WishlistAlertMail extends NoticeMail {
     }
   ) {
     const t = translator(locale)
-    const paragraphs: string[] = []
+    const toMailSet = (set: AlertedSet, key: 'mail.alertSince' | 'mail.alertUntil'): MailSet => ({
+      number: shortNumber(set.setNum),
+      name: set.name,
+      url: set.url,
+      image: set.image,
+      meta: t(key, { date: mailDate(set.date, locale) }),
+    })
+    const sections: MailSection[] = []
     if (data.released.length) {
-      paragraphs.push(t('mail.alertReleased'))
-      for (const set of data.released) {
-        paragraphs.push(
-          `• ${setLine(set)} – ${t('mail.alertSince', { date: mailDate(set.date, locale) })} : ${set.url}`
-        )
-      }
+      sections.push({
+        title: t('mail.alertReleased'),
+        color: 'green',
+        sets: data.released.map((set) => toMailSet(set, 'mail.alertSince')),
+      })
     }
     if (data.retiring.length) {
-      paragraphs.push(t('mail.alertRetiring'))
-      for (const set of data.retiring) {
-        paragraphs.push(
-          `• ${setLine(set)} – ${t('mail.alertUntil', { date: mailDate(set.date, locale) })} : ${set.url}`
-        )
-      }
+      sections.push({
+        title: t('mail.alertRetiring'),
+        color: 'red',
+        sets: data.retiring.map((set) => toMailSet(set, 'mail.alertUntil')),
+      })
     }
+    const names = [...data.released, ...data.retiring].map((set) => set.name)
     super(user.email, locale, {
       subject: t('mail.alertSubject'),
+      preheader: names.slice(0, 3).join(', '),
       greeting: t('mail.resetGreeting', { username: user.username }),
-      paragraphs,
+      paragraphs: [],
+      sections,
       button: { label: t('mail.alertButton'), url: data.wishlistUrl },
-      notes: [t('mail.alertUnsubscribe', { url: data.unsubscribeUrl })],
+      unsubscribe: {
+        reason: t('mail.alertReason'),
+        label: t('mail.unsubscribeLink'),
+        url: data.unsubscribeUrl,
+      },
     })
   }
 }
 
-export type NewSet = { setNum: string; name: string; url: string; year: number | null }
+export type NewSet = {
+  setNum: string
+  name: string
+  url: string
+  year: number | null
+  image: string | null
+}
 
 /** Sets added to the catalogue since the last email */
 export class NewSetsMail extends NoticeMail {
@@ -147,24 +172,39 @@ export class NewSetsMail extends NoticeMail {
   ) {
     const t = translator(locale)
     const count = String(data.total)
-    const paragraphs = [
-      t(data.total > 1 ? 'mail.newSetsIntroMany' : 'mail.newSetsIntroOne', { count }),
-      ...data.sets.map(
-        (set) =>
-          `• ${set.setNum.replace(/-1$/, '')} ${set.name}${set.year ? ` (${set.year})` : ''} : ${set.url}`
-      ),
-    ]
-    if (data.total > data.sets.length) {
-      paragraphs.push(t('mail.newSetsMore', { count: String(data.total - data.sets.length) }))
-    }
     super(user.email, locale, {
       subject: t(data.total > 1 ? 'mail.newSetsSubjectMany' : 'mail.newSetsSubjectOne', {
         count,
       }),
+      preheader: data.sets
+        .slice(0, 3)
+        .map((set) => set.name)
+        .join(', '),
       greeting: t('mail.resetGreeting', { username: user.username }),
-      paragraphs,
+      paragraphs: [t(data.total > 1 ? 'mail.newSetsIntroMany' : 'mail.newSetsIntroOne', { count })],
+      sections: [
+        {
+          title: t('mail.newSetsSection'),
+          color: 'yellow',
+          sets: data.sets.map((set) => ({
+            number: shortNumber(set.setNum),
+            name: set.name,
+            url: set.url,
+            image: set.image,
+            meta: set.year ? String(set.year) : null,
+          })),
+        },
+      ],
+      after:
+        data.total > data.sets.length
+          ? [t('mail.newSetsMore', { count: String(data.total - data.sets.length) })]
+          : [],
       button: { label: t('mail.newSetsButton'), url: data.pageUrl },
-      notes: [t('mail.newSetsUnsubscribe', { url: data.unsubscribeUrl })],
+      unsubscribe: {
+        reason: t('mail.newSetsReason'),
+        label: t('mail.unsubscribeLink'),
+        url: data.unsubscribeUrl,
+      },
     })
   }
 }
