@@ -363,7 +363,7 @@ const en: Record<keyof typeof fr, string> = {
   'home.allThemes': 'All themes',
   'home.title': 'Every set and minifig, one collection',
   'home.lead':
-    'Find any set or minifig, past or present, and keep track of your collection and your wishlist.',
+    'Bricothèque lists every brick set and minifig, past or present: find any of them and keep track of your collection and your wishlist.',
   'home.announcements': 'Latest announcements',
   'home.allAnnouncements': 'See all announcements',
   'nav.news': 'New sets',

@@ -364,7 +364,7 @@ const fr = {
   'home.allThemes': 'Tous les thèmes',
   'home.title': 'Tous les sets et minifigs, une seule collection',
   'home.lead':
-    'Retrouve n’importe quel set ou minifig, d’hier comme d’aujourd’hui, et garde la trace de ta collection et de tes envies.',
+    'Bricothèque répertorie tous les sets et minifigs de briques, d’hier comme d’aujourd’hui : retrouve n’importe lequel et garde la trace de ta collection et de tes envies.',
   'home.announcements': 'Dernières annonces',
   'home.allAnnouncements': 'Voir toutes les annonces',
   'nav.news': 'Nouveautés',

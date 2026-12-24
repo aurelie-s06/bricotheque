@@ -31,7 +31,16 @@ export default function Home({ showcase, announcements }: Props) {
         data={{
           '@type': 'WebSite',
           'name': 'Bricothèque',
+          'alternateName': ['Bricotheque', 'La Bricothèque'],
+          'description': t('site.defaultDescription'),
+          'inLanguage': ['fr', 'en'],
           'url': `${siteUrl}/`,
+          'publisher': {
+            '@type': 'Organization',
+            'name': 'Bricothèque',
+            'url': `${siteUrl}/`,
+            'logo': `${siteUrl}/icon-512.png`,
+          },
           'potentialAction': {
             '@type': 'SearchAction',
             'target': `${siteUrl}/recherche?q={search_term_string}`,
