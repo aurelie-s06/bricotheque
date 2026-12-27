@@ -7,6 +7,7 @@ import ImageHealth, { NIGHTLY_LIMIT } from '#services/admin/image_health'
 import DbBackup from '#services/admin/db_backup'
 import NightlyTranslator from '#services/translation/nightly_translator'
 import NameFiles from '#services/translation/name_files'
+import DescriptionFiles from '#services/translation/description_files'
 import SetGallery from '#services/brickset/set_gallery'
 
 /**
@@ -74,6 +75,17 @@ export default class SyncAll extends BaseCommand {
       this.logger.success(`Photos supplémentaires : ${fetched} set(s) mis à jour`)
     } catch (error) {
       this.logger.error(`Photos supplémentaires en échec : ${(error as Error).message}`)
+      this.exitCode = 1
+    }
+
+    // French descriptions translated in Claude Code sessions, before DeepL (which then skips them)
+    try {
+      const descriptions = await DescriptionFiles.importAll()
+      this.logger.success(
+        `Descriptions françaises : ${descriptions.saved} description(s) enregistrée(s)`
+      )
+    } catch (error) {
+      this.logger.error(`Descriptions françaises en échec : ${(error as Error).message}`)
       this.exitCode = 1
     }
 
