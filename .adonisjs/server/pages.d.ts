@@ -33,6 +33,7 @@ declare module '@adonisjs/inertia/types' {
     'auth/signup': ExtractProps<(typeof import('../../inertia/pages/auth/signup.tsx'))['default']>
     'collection/list': ExtractProps<(typeof import('../../inertia/pages/collection/list.tsx'))['default']>
     'collection/missing_minifigs': ExtractProps<(typeof import('../../inertia/pages/collection/missing_minifigs.tsx'))['default']>
+    'collection/missing_parts': ExtractProps<(typeof import('../../inertia/pages/collection/missing_parts.tsx'))['default']>
     'dashboard': ExtractProps<(typeof import('../../inertia/pages/dashboard.tsx'))['default']>
     'errors/forbidden': ExtractProps<(typeof import('../../inertia/pages/errors/forbidden.tsx'))['default']>
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.tsx'))['default']>
@@ -50,6 +51,7 @@ declare module '@adonisjs/inertia/types' {
     'pages/terms': ExtractProps<(typeof import('../../inertia/pages/pages/terms.tsx'))['default']>
     'search': ExtractProps<(typeof import('../../inertia/pages/search.tsx'))['default']>
     'sets/index': ExtractProps<(typeof import('../../inertia/pages/sets/index.tsx'))['default']>
+    'sets/parts': ExtractProps<(typeof import('../../inertia/pages/sets/parts.tsx'))['default']>
     'sets/show': ExtractProps<(typeof import('../../inertia/pages/sets/show.tsx'))['default']>
     'themes/index': ExtractProps<(typeof import('../../inertia/pages/themes/index.tsx'))['default']>
     'themes/show': ExtractProps<(typeof import('../../inertia/pages/themes/show.tsx'))['default']>

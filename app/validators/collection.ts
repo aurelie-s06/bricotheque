@@ -37,3 +37,8 @@ export const quickAddValidator = vine.create({
   numbers: vine.string().trim().minLength(1).maxLength(5000),
   status: vine.enum(['owned', 'wanted'] as const),
 })
+
+/** Missing parts of a set: set_part_id → count (0 removes the line) */
+export const missingPartsValidator = vine.create({
+  missing: vine.record(vine.number().withoutDecimals().range([0, 99_999])).optional(),
+})

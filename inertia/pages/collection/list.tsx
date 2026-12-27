@@ -1,6 +1,6 @@
 import { usePage } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
-import { Share2 } from 'lucide-react'
+import { Puzzle, Share2 } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -106,6 +106,11 @@ export default function CollectionList(props: Props) {
                   </summary>
                   <SharePanel shareUrl={props.shareUrl} />
                 </details>
+              )}
+              {mode === 'collection' && (
+                <Link href="/ma-collection/pieces-manquantes" className="btn btn--secondary">
+                  <Puzzle size={18} aria-hidden="true" /> {t('missingParts.link')}
+                </Link>
               )}
               <QuickAdd status={mode === 'collection' ? 'owned' : 'wanted'} />
             </div>

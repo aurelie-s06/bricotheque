@@ -27,6 +27,7 @@ export const controllers = {
   PasswordReset: () => import('#controllers/password_reset_controller'),
   Search: () => import('#controllers/search_controller'),
   Session: () => import('#controllers/session_controller'),
+  SetParts: () => import('#controllers/set_parts_controller'),
   Sets: () => import('#controllers/sets_controller'),
   Sitemap: () => import('#controllers/sitemap_controller'),
   Themes: () => import('#controllers/themes_controller'),

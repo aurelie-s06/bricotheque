@@ -26,6 +26,18 @@ const routes = {
     tokens: [[0,"sets"],[1,"ref"]],
     types: placeholder as Registry['sets.show']['types'],
   },
+  'sets.parts': {
+    methods: ["GET","HEAD"],
+    pattern: '/sets/:ref/pieces',
+    tokens: [[0,"sets"],[1,"ref"],[0,"pieces"]],
+    types: placeholder as Registry['sets.parts']['types'],
+  },
+  'sets.parts_load': {
+    methods: ["POST"],
+    pattern: '/sets/:ref/pieces',
+    tokens: [[0,"sets"],[1,"ref"],[0,"pieces"]],
+    types: placeholder as Registry['sets.parts_load']['types'],
+  },
   'news.current': {
     methods: ["GET","HEAD"],
     pattern: '/nouveautes',
@@ -313,6 +325,30 @@ const routes = {
     pattern: '/ma-collection/minifigs-manquantes',
     tokens: [[0,"ma-collection"],[0,"minifigs-manquantes"]],
     types: placeholder as Registry['collection.add_missing_minifigs']['types'],
+  },
+  'collection.missing_parts': {
+    methods: ["GET","HEAD"],
+    pattern: '/ma-collection/pieces-manquantes',
+    tokens: [[0,"ma-collection"],[0,"pieces-manquantes"]],
+    types: placeholder as Registry['collection.missing_parts']['types'],
+  },
+  'collection.missing_parts_export': {
+    methods: ["GET","HEAD"],
+    pattern: '/ma-collection/pieces-manquantes/bricklink',
+    tokens: [[0,"ma-collection"],[0,"pieces-manquantes"],[0,"bricklink"]],
+    types: placeholder as Registry['collection.missing_parts_export']['types'],
+  },
+  'collection.set_missing_parts': {
+    methods: ["PUT"],
+    pattern: '/collection/sets/:id/pieces-manquantes',
+    tokens: [[0,"collection"],[0,"sets"],[1,"id"],[0,"pieces-manquantes"]],
+    types: placeholder as Registry['collection.set_missing_parts']['types'],
+  },
+  'collection.set_missing_parts_export': {
+    methods: ["GET","HEAD"],
+    pattern: '/collection/sets/:id/pieces-manquantes/bricklink',
+    tokens: [[0,"collection"],[0,"sets"],[1,"id"],[0,"pieces-manquantes"],[0,"bricklink"]],
+    types: placeholder as Registry['collection.set_missing_parts_export']['types'],
   },
   'wishlist.share': {
     methods: ["POST"],

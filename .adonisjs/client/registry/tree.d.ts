@@ -6,6 +6,8 @@ export interface ApiDefinition {
   sets: {
     index: typeof routes['sets.index']
     show: typeof routes['sets.show']
+    parts: typeof routes['sets.parts']
+    partsLoad: typeof routes['sets.parts_load']
   }
   news: {
     current: typeof routes['news.current']
@@ -83,6 +85,10 @@ export interface ApiDefinition {
     index: typeof routes['collection.index']
     missingMinifigs: typeof routes['collection.missing_minifigs']
     addMissingMinifigs: typeof routes['collection.add_missing_minifigs']
+    missingParts: typeof routes['collection.missing_parts']
+    missingPartsExport: typeof routes['collection.missing_parts_export']
+    setMissingParts: typeof routes['collection.set_missing_parts']
+    setMissingPartsExport: typeof routes['collection.set_missing_parts_export']
     quickAdd: typeof routes['collection.quick_add']
     undo: typeof routes['collection.undo']
     releaseAlert: typeof routes['collection.release_alert']

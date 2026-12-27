@@ -5990,3 +5990,237 @@ a:not([class]):visited {
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
+
+/* ---------- Parts list of a set ---------- */
+.parts-empty,
+.parts-owned,
+.missing-parts__summary {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 70ch;
+  margin-bottom: var(--space-3);
+}
+
+.parts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.parts-filters .field {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.parts-filters__check {
+  padding-bottom: var(--space-1);
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.part-card {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--brick-border);
+  border-radius: 8px;
+}
+
+.part-card--missing {
+  border-color: var(--brick-red);
+  box-shadow: inset 4px 0 0 var(--brick-red);
+}
+
+.part-card__image {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.part-card__image--empty {
+  display: block;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.part-card__body {
+  display: grid;
+  gap: var(--half);
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+.part-card__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.part-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--half);
+}
+
+.part-card__swatch {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+}
+
+.part-card__quantity {
+  color: var(--ink);
+}
+
+.part-card__stepper {
+  display: grid;
+  gap: var(--half);
+  margin-top: var(--half);
+}
+
+.part-card__label {
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--half);
+}
+
+.stepper__button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.stepper__button:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.stepper__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stepper__input {
+  width: 56px;
+  height: 32px;
+  padding: 0 var(--half);
+  font: inherit;
+  text-align: center;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius);
+}
+
+/* Stays at the bottom of the screen while scrolling the list */
+.parts-savebar {
+  position: sticky;
+  /* Above the floating tab bar of small screens */
+  bottom: var(--tab-bar-space);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  margin: 0 calc(var(--gutter) * -1) var(--space-2);
+  padding: var(--space-1) var(--gutter);
+  background: var(--surface);
+  border-top: 2px solid var(--brick-yellow);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+}
+
+@media (min-width: 960px) {
+  .parts-savebar {
+    bottom: 0;
+  }
+}
+
+.parts-savebar__count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: baseline;
+}
+
+.parts-savebar__dirty {
+  color: var(--brick-red-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.parts-savebar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.parts-savebar__actions [aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.parts-savebar__hint {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+
+.parts-howto {
+  max-width: 70ch;
+  margin-bottom: var(--space-3);
+}
+
+.missing-parts__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.missing-parts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--brick-border);
+  border-radius: 8px;
+}
+
+.missing-parts__item > div {
+  flex: 1 1 200px;
+}
+
+.missing-parts__image {
+  width: 80px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.missing-parts__name {
+  font-size: 1rem;
+}

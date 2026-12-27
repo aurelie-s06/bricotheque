@@ -11,7 +11,7 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import { isLocale, LOCALE_COOKIE, safeReturnPath } from '#helpers/locale'
-import { forgotPasswordThrottle, signupThrottle } from '#start/limiter'
+import { forgotPasswordThrottle, partsLoadThrottle, signupThrottle } from '#start/limiter'
 
 router.get('/', [controllers.Home, 'index']).as('home')
 
@@ -20,6 +20,11 @@ router.get('/', [controllers.Home, 'index']).as('home')
  */
 router.get('sets', [controllers.Sets, 'index']).as('sets.index')
 router.get('sets/:ref', [controllers.Sets, 'show']).as('sets.show')
+router.get('sets/:ref/pieces', [controllers.SetParts, 'show']).as('sets.parts')
+router
+  .post('sets/:ref/pieces', [controllers.SetParts, 'load'])
+  .use(partsLoadThrottle)
+  .as('sets.parts_load')
 router.get('nouveautes', [controllers.News, 'show']).as('news.current')
 router.get('nouveautes/ajouts', [controllers.News, 'added']).as('news.added')
 router.get('nouveautes/bientot-retires', [controllers.News, 'retiring']).as('news.retiring')
@@ -153,6 +158,20 @@ router
     router
       .post('ma-collection/minifigs-manquantes', [controllers.MyCollection, 'addMissingMinifigs'])
       .as('collection.add_missing_minifigs')
+    router
+      .get('ma-collection/pieces-manquantes', [controllers.SetParts, 'missing'])
+      .as('collection.missing_parts')
+    router
+      .get('ma-collection/pieces-manquantes/bricklink', [controllers.SetParts, 'exportAll'])
+      .as('collection.missing_parts_export')
+    router
+      .put('collection/sets/:id/pieces-manquantes', [controllers.SetParts, 'saveMissing'])
+      .where('id', router.matchers.number())
+      .as('collection.set_missing_parts')
+    router
+      .get('collection/sets/:id/pieces-manquantes/bricklink', [controllers.SetParts, 'exportSet'])
+      .where('id', router.matchers.number())
+      .as('collection.set_missing_parts_export')
     router.post('ma-wishlist/partage', [controllers.MyCollection, 'share']).as('wishlist.share')
     router
       .post('ma-wishlist/partage/desactiver', [controllers.MyCollection, 'unshare'])

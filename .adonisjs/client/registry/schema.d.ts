@@ -47,6 +47,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/sets_controller').default['show']>>>
     }
   }
+  'sets.parts': {
+    methods: ["GET","HEAD"]
+    pattern: '/sets/:ref/pieces'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { ref: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['show']>>>
+    }
+  }
+  'sets.parts_load': {
+    methods: ["POST"]
+    pattern: '/sets/:ref/pieces'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { ref: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['load']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['load']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['load']>>>
+    }
+  }
   'news.current': {
     methods: ["GET","HEAD"]
     pattern: '/nouveautes'
@@ -669,6 +695,58 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['addMissingMinifigs']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['addMissingMinifigs']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['addMissingMinifigs']>>>
+    }
+  }
+  'collection.missing_parts': {
+    methods: ["GET","HEAD"]
+    pattern: '/ma-collection/pieces-manquantes'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['missing']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['missing']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['missing']>>>
+    }
+  }
+  'collection.missing_parts_export': {
+    methods: ["GET","HEAD"]
+    pattern: '/ma-collection/pieces-manquantes/bricklink'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportAll']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportAll']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportAll']>>>
+    }
+  }
+  'collection.set_missing_parts': {
+    methods: ["PUT"]
+    pattern: '/collection/sets/:id/pieces-manquantes'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/collection').missingPartsValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/collection').missingPartsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['saveMissing']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['saveMissing']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['saveMissing']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'collection.set_missing_parts_export': {
+    methods: ["GET","HEAD"]
+    pattern: '/collection/sets/:id/pieces-manquantes/bricklink'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportSet']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportSet']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportSet']>>>
     }
   }
   'wishlist.share': {

@@ -173,7 +173,15 @@ export default function SetShow({
           <dl className="set-rows">
             <div>
               <dt>{t('set.pieces')}</dt>
-              <dd>{formatNumber(set.numParts)}</dd>
+              <dd>
+                {formatNumber(set.numParts)}
+                {set.numParts > 0 && (
+                  <>
+                    {' · '}
+                    <Link href={`${set.url}/pieces`}>{t('parts.seeList')}</Link>
+                  </>
+                )}
+              </dd>
             </div>
             <div>
               <dt>{t('set.minifigs')}</dt>

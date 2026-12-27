@@ -1050,6 +1050,72 @@ const fr = {
   'install.mac2': 'Clique sur « Ajouter » : Bricothèque apparaît dans le Dock.',
   'install.menu1': 'Ouvre le menu du navigateur (les trois points, en haut à droite).',
   'install.menu2': 'Choisis « Installer Bricothèque » ou « Ajouter à l’écran d’accueil ».',
+  'parts.title': 'Pièces du set {name}',
+  'parts.breadcrumb': 'Pièces',
+  'parts.metaDescription': 'Liste des pièces du set LEGO {setNum} {name}, avec leurs couleurs.',
+  'parts.seeList': 'Voir la liste des pièces',
+  'parts.notLoaded':
+    'La liste des pièces de ce set n’est pas encore sur Bricothèque. Elle vient de Rebrickable et ne se charge qu’une fois : ensuite elle s’affiche tout de suite pour tout le monde.',
+  'parts.load': 'Charger la liste des pièces',
+  'parts.loading': 'Chargement…',
+  'parts.noKey': 'La liste des pièces n’est pas disponible pour le moment.',
+  'parts.none': 'Rebrickable n’a pas de liste de pièces pour ce set.',
+  'parts.summary':
+    '{lines} pièces différentes, {total} au total (pièces de rechange non comptées).',
+  'parts.source':
+    'Liste fournie par Rebrickable. Les noms des pièces et des couleurs sont en anglais.',
+  'parts.filters': 'Filtrer les pièces',
+  'parts.search': 'Rechercher une pièce',
+  'parts.searchHint':
+    'Nom, numéro ou couleur (en anglais), par exemple « plate 2 x 2 » ou « red ».',
+  'parts.color': 'Couleur',
+  'parts.allColors': 'Toutes les couleurs',
+  'parts.onlyMissing': 'Seulement les pièces manquantes',
+  'parts.shown_one': '{count} pièce affichée',
+  'parts.shown_other': '{count} pièces affichées',
+  'parts.noMatch': 'Aucune pièce ne correspond à ces filtres.',
+  'parts.number': 'Réf. {partNum}',
+  'parts.quantity': '×{count}',
+  'parts.quantityLabel': 'Quantité dans le set : {count}',
+  'parts.trans': 'transparent',
+  'parts.image': 'Pièce {name}, couleur {color}',
+  'parts.missingLabel': 'Manquantes',
+  'parts.missingFor': 'Pièces manquantes : {name}, {color}',
+  'parts.less': 'Une de moins : {name}, {color}',
+  'parts.more': 'Une de plus : {name}, {color}',
+  'parts.ownedLead':
+    'Ce set est dans ta collection : indique combien il te manque de chaque pièce, enregistre, puis exporte la liste pour la commander sur BrickLink.',
+  'parts.ownedCopies':
+    'Tu as {count} exemplaires de ce set : les quantités sont multipliées d’autant.',
+  'parts.missingTotal_one': '{count} pièce manquante',
+  'parts.missingTotal_other': '{count} pièces manquantes',
+  'parts.unsaved': 'Modifications non enregistrées',
+  'parts.save': 'Enregistrer',
+  'parts.export': 'Exporter pour BrickLink',
+  'parts.exportUnsaved': 'Enregistre d’abord : l’export reprend la dernière liste enregistrée.',
+  'parts.howTo':
+    'Sur BrickLink : menu « Want », puis « Upload ». Choisis le fichier téléchargé (ou colle son contenu), choisis une liste et valide.',
+  'parts.howToLink': 'Ouvrir la page d’import de BrickLink',
+  'parts.backToSet': 'Retour au set',
+  'missingParts.title': 'Pièces manquantes de tes sets',
+  'missingParts.lead':
+    'Les pièces que tu as indiquées comme manquantes, set par set. Exporte-les en une seule liste pour les commander sur BrickLink.',
+  'missingParts.summary_one': '{count} pièce manquante en tout.',
+  'missingParts.summary_other': '{count} pièces manquantes en tout.',
+  'missingParts.lines_one': '{count} ligne dans la liste BrickLink (une par pièce et couleur).',
+  'missingParts.lines_other': '{count} lignes dans la liste BrickLink (une par pièce et couleur).',
+  'missingParts.skipped_one':
+    '{count} pièce n’a pas de couleur connue sur BrickLink : elle n’est pas dans l’export.',
+  'missingParts.skipped_other':
+    '{count} pièces n’ont pas de couleur connue sur BrickLink : elles ne sont pas dans l’export.',
+  'missingParts.exportAll': 'Exporter toutes les pièces pour BrickLink',
+  'missingParts.set_one': '{count} pièce manquante',
+  'missingParts.set_other': '{count} pièces manquantes',
+  'missingParts.edit': 'Modifier',
+  'missingParts.none':
+    'Aucune pièce manquante pour le moment. Ouvre un set de ta collection, puis « Voir la liste des pièces » pour en indiquer.',
+  'missingParts.editLabel': 'Modifier les pièces manquantes de {name}',
+  'missingParts.link': 'Pièces manquantes',
 } as const
 
 export default fr

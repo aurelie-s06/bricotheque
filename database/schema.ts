@@ -180,8 +180,39 @@ export class SetMinifigSchema extends BaseModel {
   declare setId: number
 }
 
+export class SetPartSchema extends BaseModel {
+  static $columns = ['bricklinkColor', 'bricklinkPart', 'colorId', 'colorName', 'colorRgb', 'elementId', 'id', 'imgUrl', 'isTrans', 'partName', 'partNum', 'quantity', 'setId'] as const
+  $columns = SetPartSchema.$columns
+  @column()
+  declare bricklinkColor: number | null
+  @column()
+  declare bricklinkPart: string | null
+  @column()
+  declare colorId: number
+  @column()
+  declare colorName: string
+  @column()
+  declare colorRgb: string | null
+  @column()
+  declare elementId: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imgUrl: string | null
+  @booleanColumn()
+  declare isTrans: boolean
+  @column()
+  declare partName: string
+  @column()
+  declare partNum: string
+  @column()
+  declare quantity: number
+  @column()
+  declare setId: number
+}
+
 export class SetSchema extends BaseModel {
-  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
+  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'partsFetchedAt', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
   $columns = SetSchema.$columns
   @column()
   declare additionalImageCount: number | null
@@ -247,6 +278,8 @@ export class SetSchema extends BaseModel {
   declare numParts: number
   @column()
   declare number: string
+  @column.dateTime()
+  declare partsFetchedAt: DateTime | null
   @decimalColumn()
   declare rrpEur: number | null
   @decimalColumn()
@@ -299,6 +332,19 @@ export class UserMinifigSchema extends BaseModel {
   declare updatedAt: DateTime | null
   @column()
   declare userId: number
+}
+
+export class UserMissingPartSchema extends BaseModel {
+  static $columns = ['id', 'quantity', 'setPartId', 'userSetId'] as const
+  $columns = UserMissingPartSchema.$columns
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare quantity: number
+  @column()
+  declare setPartId: number
+  @column()
+  declare userSetId: number
 }
 
 export class UserSetSchema extends BaseModel {
