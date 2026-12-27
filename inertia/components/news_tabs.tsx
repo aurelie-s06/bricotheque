@@ -5,7 +5,7 @@ import { useI18n } from '~/i18n'
 export default function NewsTabs({ current }: { current: 'month' | 'added' | 'retiring' }) {
   const { t } = useI18n()
   return (
-    <nav className="tabs" aria-label={t('news.tabs')}>
+    <nav className="tabs tabs--segmented" aria-label={t('news.tabs')}>
       <ul className="tabs__list">
         <li>
           <Link

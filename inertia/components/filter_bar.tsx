@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FormEvent, type MouseEvent, type ReactNode } from 'react'
+import { useRef, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { router } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
 import { ArrowUpDown, Search, SlidersHorizontal, X } from 'lucide-react'
@@ -23,10 +23,10 @@ export function urlWithout(action: string, query: Record<string, string>, keys: 
 }
 
 /**
- * Filters of a list. On a computer they stay in a column beside the results and every
- * choice applies at once. On a phone, a "Filters" button opens them in a sheet at the
- * bottom of the screen (a modal <dialog>); the results update behind it and its button
- * shows how many there are.
+ * Filters of a list: the search, then a "Filters" button and the sort. The button opens
+ * the filters in a panel (a modal <dialog>): at the bottom of a phone screen, on the right
+ * of a computer one. Every choice applies at once, the results update behind the panel
+ * and its button shows how many there are.
  *
  * It is a plain GET form, so it still works without JavaScript (the button then leads
  * to the panel). With JavaScript, empty fields are dropped from the URL.
@@ -99,18 +99,15 @@ export default function FilterBar({
     if (event.target === panel.current) closePanel()
   }
 
-  // The sheet is only for phones: close it if the window becomes wide
-  useEffect(() => {
-    const wide = window.matchMedia('(min-width: 960px)')
-    const onWide = () => wide.matches && closePanel()
-    wide.addEventListener('change', onWide)
-    return () => wide.removeEventListener('change', onWide)
-  }, [])
+  // The words searched in the list are a filter like the others
+  const chips: ActiveFilter[] = query.q
+    ? [{ keys: ['q'], label: t('filters.chipQ', { q: query.q }) }, ...active]
+    : active
 
   const clearAll = urlWithout(
     action,
     query,
-    active.flatMap((filter) => filter.keys)
+    chips.flatMap((filter) => filter.keys)
   )
 
   return (
@@ -127,24 +124,6 @@ export default function FilterBar({
       ))}
 
       <div className="filter-bar__main">
-        <div className="filter-bar__search">
-          <label className="visually-hidden" htmlFor="filter-q">
-            {t('filters.q')}
-          </label>
-          <input
-            className="input"
-            id="filter-q"
-            name="q"
-            type="search"
-            defaultValue={query.q ?? ''}
-            placeholder={searchPlaceholder}
-          />
-          <button type="submit" className="filter-bar__search-button" title={t('search.submit')}>
-            <Search size={18} aria-hidden="true" />
-            <span className="visually-hidden">{t('search.submit')}</span>
-          </button>
-        </div>
-
         <div className="filter-bar__tools">
           <a
             href="#filter-panel"
@@ -154,9 +133,9 @@ export default function FilterBar({
           >
             <SlidersHorizontal size={18} aria-hidden="true" />
             {t('filters.more')}
-            {active.length > 0 && (
+            {chips.length > 0 && (
               <span className="filter-bar__badge">
-                {active.length}
+                {chips.length}
                 <span className="visually-hidden"> {t('filters.activeCount')}</span>
               </span>
             )}
@@ -179,11 +158,11 @@ export default function FilterBar({
         </div>
       </div>
 
-      {active.length > 0 && (
+      {chips.length > 0 && (
         <div className="filter-bar__active">
           <p className="visually-hidden">{t('filters.activeTitle')}</p>
           <ul className="chip-list">
-            {active.map((filter) => (
+            {chips.map((filter) => (
               <li key={filter.keys.join()}>
                 <Link
                   href={urlWithout(action, query, filter.keys)}
@@ -196,7 +175,7 @@ export default function FilterBar({
               </li>
             ))}
           </ul>
-          {active.length > 1 && (
+          {chips.length > 1 && (
             <Link href={clearAll} className="filter-bar__clear">
               {t('filters.clearAll')}
             </Link>
@@ -214,7 +193,7 @@ export default function FilterBar({
         <div className="filter-bar__sheet">
           <div className="filter-bar__panel-head">
             <h2 id="filter-panel-title">{t('filters.more')}</h2>
-            {active.length > 0 && (
+            {chips.length > 0 && (
               <Link href={clearAll} className="filter-bar__clear">
                 {t('filters.clearAll')}
               </Link>
@@ -229,7 +208,33 @@ export default function FilterBar({
               <span className="visually-hidden">{t('filters.close')}</span>
             </button>
           </div>
-          <div className="filter-bar__fields">{children}</div>
+          <div className="filter-bar__fields">
+            <div className="field">
+              <label className="field__label" htmlFor="filter-q">
+                {t('filters.qInList')}
+              </label>
+              <div className="filter-bar__search">
+                <input
+                  className="input"
+                  id="filter-q"
+                  name="q"
+                  type="search"
+                  defaultValue={query.q ?? ''}
+                  placeholder={searchPlaceholder}
+                  enterKeyHint="search"
+                />
+                <button
+                  type="submit"
+                  className="filter-bar__search-button"
+                  title={t('search.submit')}
+                >
+                  <Search size={18} aria-hidden="true" />
+                  <span className="visually-hidden">{t('search.submit')}</span>
+                </button>
+              </div>
+            </div>
+            {children}
+          </div>
           <div className="filter-bar__panel-foot">
             <button type="submit" className="btn filter-bar__show">
               {total === undefined ? t('filters.apply') : tc('filters.show', total)}
@@ -308,6 +313,9 @@ export function Range({
   const fieldset = useRef<HTMLFieldSetElement>(null)
   const keyOf = (from?: number | string, to?: number | string) => `${from ?? ''}-${to ?? ''}`
   const current = keyOf(query[`${name}_min`], query[`${name}_max`])
+  // Values typed by hand, which no ready-made choice matches
+  const isCustom =
+    current !== '-' && !presets?.some((preset) => keyOf(preset.min, preset.max) === current)
 
   function fill(preset: RangePreset) {
     for (const bound of ['min', 'max'] as const) {
@@ -344,7 +352,7 @@ export function Range({
           })}
         </div>
       )}
-      <div className="range__inputs">
+      <RangeInputs custom={Boolean(presets)} open={!presets || isCustom}>
         {(['min', 'max'] as const).map((bound) => (
           <span key={bound} className="range__bound">
             <label htmlFor={`filter-${name}-${bound}`}>
@@ -365,8 +373,28 @@ export function Range({
             />
           </span>
         ))}
-      </div>
+      </RangeInputs>
     </fieldset>
+  )
+}
+
+/** The "from / to" inputs; under ready-made choices, folded behind "Other values" */
+function RangeInputs({
+  custom,
+  open,
+  children,
+}: {
+  custom: boolean
+  open: boolean
+  children: ReactNode
+}) {
+  const { t } = useI18n()
+  if (!custom) return <div className="range__inputs">{children}</div>
+  return (
+    <details className="range__custom" open={open}>
+      <summary>{t('filters.custom')}</summary>
+      <div className="range__inputs">{children}</div>
+    </details>
   )
 }
 

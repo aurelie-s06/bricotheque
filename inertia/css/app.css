@@ -249,19 +249,16 @@ a:hover {
 }
 
 /*
- * Small screens: [logo ................ search]
- *                [search field, once opened   ]
+ * Small screens: [B] [search field ..................]
  * The sections and the account are in the tab bar at the bottom, the language in the
  * footer. A thin glass band, like the tab bar.
  */
 .site-header__inner {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    'logo toggle'
-    'search search';
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'logo search';
   align-items: center;
-  gap: 0 var(--space-1);
+  gap: 0 12px;
   padding-block: 8px;
 }
 
@@ -269,18 +266,9 @@ a:hover {
   grid-area: logo;
 }
 
-.search-toggle {
-  grid-area: toggle;
-}
-
 .site-header__search {
   grid-area: search;
-  display: none;
-}
-
-.site-header__search--open {
-  display: block;
-  margin-top: 12px;
+  min-width: 0;
 }
 
 .site-header__actions {
@@ -306,30 +294,19 @@ a:hover {
     backdrop-filter: blur(20px) saturate(1.8);
   }
 
-  .site-header .logo {
-    gap: 8px;
-    font-size: 1.25rem;
+  /* The "B" brick alone: the link keeps its name for screen readers */
+  .site-header .logo__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .site-header .logo__mark {
-    width: 28px;
-    height: 28px;
-  }
-
-  /* The magnifier alone, without a frame */
-  .site-header .search-toggle {
-    border-color: transparent;
-    background: transparent;
-  }
-
-  .site-header .search-toggle:hover,
-  .site-header .search-toggle[aria-expanded='true'] {
-    background: rgb(31 35 40 / 0.06);
-  }
-
-  .site-header__search--open {
-    margin-top: 8px;
-    margin-bottom: 4px;
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -366,10 +343,6 @@ a:hover {
 
   .site-header .account-menu {
     display: block;
-  }
-
-  .site-header .search-toggle {
-    display: none;
   }
 
   .site-header__search {
@@ -1992,18 +1965,10 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 /* ---------- Catalogue layout ---------- */
-/* Phones: the filters above the results. Computers: a column of filters on the left. */
+/* The filters above the results, which take the whole width */
 .catalogue {
   display: grid;
   gap: var(--space-3);
-}
-
-@media (min-width: 960px) {
-  .catalogue {
-    grid-template-columns: 272px minmax(0, 1fr);
-    align-items: start;
-    gap: var(--space-4);
-  }
 }
 
 /* ---------- Filter bar ---------- */
@@ -2220,69 +2185,61 @@ html:has(.filter-bar__panel:modal) {
   width: 100%;
 }
 
-/* Computers: the column on the left, always open, which follows the scroll */
+/* Computers: filters and sort side by side; the panel opens on the right */
 @media (min-width: 960px) {
-  .filter-bar {
-    position: sticky;
-    top: calc(74px + var(--space-2));
-    max-height: calc(100dvh - 74px - var(--space-4));
-    padding: 4px 4px var(--space-2);
-    margin: -4px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-
   .filter-bar__tools {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto minmax(220px, auto);
+    justify-content: start;
   }
 
-  .filter-bar__toggle,
-  .filter-bar__panel-close,
-  .filter-bar__panel-foot,
-  .filter-bar__active .filter-bar__clear {
-    display: none;
+  .filter-bar__toggle {
+    padding-inline: var(--space-3);
   }
 
-  .filter-bar__sort label {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    margin-top: var(--space-1);
+  .filter-bar__panel {
+    inset: 0 0 0 auto;
+    width: min(420px, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 20px 0 0 20px;
+    box-shadow: -12px 0 40px rgb(31 35 40 / 0.2);
   }
 
-  .filter-bar__panel,
-  .filter-bar__panel:target {
-    position: static;
-    display: block;
-    max-height: none;
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
+  .filter-bar__panel[open] {
+    animation-name: drawer-in;
   }
 
   .filter-bar__sheet {
-    max-height: none;
-  }
-
-  .filter-bar__panel-head {
-    padding: var(--space-2) 0 var(--space-1);
+    height: 100%;
+    max-height: 100dvh;
   }
 
   .filter-bar__fields {
-    padding: var(--space-2) 0 0;
-    overflow: visible;
+    flex: 1;
   }
+}
 
-  /* Smaller pills in the narrow column */
-  .filter-bar__fields .pill span {
-    min-height: 34px;
-    padding: 4px 12px;
-    font-size: 0.875rem;
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
   }
+}
+
+/* Ready-made choices first; the "from / to" fields stay folded */
+.range__custom {
+  margin-top: var(--half);
+}
+
+.range__custom > summary {
+  width: fit-content;
+  color: var(--brick-blue-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.range__custom[open] > summary {
+  margin-bottom: var(--space-1);
 }
 
 .chip--active {
@@ -4505,6 +4462,41 @@ textarea.field__input {
   height: 4px;
   border-radius: 2px;
   background: var(--brick-yellow);
+}
+
+/* Phones: a few tabs share the width on a single line, the current one underlined in black */
+@media (max-width: 639px) {
+  .tabs--segmented .tabs__list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0;
+  }
+
+  .tabs--segmented .tabs__link {
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 4px;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    transition: color var(--duration);
+  }
+
+  .tabs--segmented .tabs__link[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .tabs--segmented .tabs__link[aria-current='page']::after {
+    left: 12%;
+    right: 12%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--ink);
+  }
 }
 
 .results-count {

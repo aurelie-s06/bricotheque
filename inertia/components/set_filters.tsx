@@ -20,8 +20,9 @@ const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 const BUILD_STATUSES = ['todo', 'building', 'done'] as const
 
 /**
- * Set filters: search, sort, then product type, theme, year, pieces, price, status
- * (and condition in a collection) in the panel.
+ * Set filters: search, sort, then product type, theme, year, pieces and status (and
+ * condition in a collection) in the panel. The price is no longer offered, but an old
+ * link with a price still shows its chip, to remove it.
  */
 export default function SetFilters({
   query,
@@ -151,16 +152,6 @@ export default function SetFilters({
         presets={partsPresets(t, formatNumber)}
         anyLabel={t('filters.anyParts')}
       />
-      <Range
-        name="price"
-        legend={t('filters.price')}
-        minLabel={t('filters.priceMin')}
-        maxLabel={t('filters.priceMax')}
-        query={query}
-        min={0}
-        step="any"
-      />
-
       <PillGroup
         name="status"
         legend={t('filters.status')}

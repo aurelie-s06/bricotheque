@@ -62,11 +62,23 @@ export default class ImagesController {
     const state = STATES.find((value) => value === request.input('etat')) ?? ''
     const filter = await CatalogueFilter.parse(request.qs())
     const Model = kind === 'sets' ? BrickSet : Minifig
-    const list = Model.query().whereNull('img_url_manual')
-    if (state === 'missing') list.whereNull('img_url')
-    else if (state === 'broken') list.whereNotNull('img_broken_at')
-    else list.where((query) => query.whereNull('img_url').orWhereNotNull('img_broken_at'))
+    // Items without a working picture (in the chosen state)
+    const left = <Q extends { whereNull: Function; whereNotNull: Function; where: Function }>(
+      query: Q
+    ) => {
+      query.whereNull('img_url_manual')
+      if (state === 'missing') query.whereNull('img_url')
+      else if (state === 'broken') query.whereNotNull('img_broken_at')
+      else
+        query.where((sub: Q) => {
+          sub.whereNull('img_url').orWhereNotNull('img_broken_at')
+        })
+      return query
+    }
+    const list = left(Model.query())
     filter.apply(list, kind)
+    // Pictures left to fix in each main theme
+    await filter.countLeft(left(db.from(kind)), kind)
     const result = await list
       .orderByRaw('img_broken_at IS NULL')
       .orderBy(kind === 'sets' ? 'set_num' : 'fig_num')

@@ -39,7 +39,7 @@ export default function MinifigCard({
       </div>
       <div className="set-card__body">
         <Heading className="set-card__title">
-          <Link href={minifig.url} className="set-card__link">
+          <Link href={minifig.url} className="set-card__link" prefetch="click">
             {minifig.name}
           </Link>
         </Heading>

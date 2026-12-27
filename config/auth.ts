@@ -15,9 +15,10 @@ const authConfig = defineConfig({
      */
     web: sessionGuard({
       /**
-       * Enable persistent login using remember-me tokens.
+       * "Stay logged in" (box on the login form): 30 days, renewed on each visit.
        */
-      useRememberMeTokens: false,
+      useRememberMeTokens: true,
+      rememberMeTokensAge: '30d',
 
       provider: new PasswordBoundUserProvider({
         model: () => import('#models/user'),

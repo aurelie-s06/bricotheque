@@ -70,7 +70,7 @@ export default function SetCard({
       </div>
       <div className="set-card__body">
         <Heading className="set-card__title">
-          <Link href={set.url} className="set-card__link">
+          <Link href={set.url} className="set-card__link" prefetch="click">
             {set.name}
           </Link>
         </Heading>

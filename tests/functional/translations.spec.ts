@@ -35,6 +35,12 @@ test.group('Translations typed in the site', (group) => {
     assert.equal(item.description, set.description)
     assert.equal(item.descriptionFr, '')
     assert.isAbove(page.inertiaProps.counts.toTranslate, 0)
+    // Each main theme tells how many sets are left to translate
+    const options: { count: number }[] = page.inertiaProps.filters.themeOptions
+    assert.equal(
+      options.reduce((sum, option) => sum + option.count, 0),
+      page.inertiaProps.counts.toTranslate
+    )
   })
 
   test('the list is filtered by theme', async ({ client, assert }) => {

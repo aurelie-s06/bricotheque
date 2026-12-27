@@ -455,6 +455,9 @@ const fr = {
   'filters.since': 'Depuis {year}',
   'filters.lessThan': 'Moins de {count}',
   'filters.atLeast': '{count} et plus',
+  'filters.custom': 'Préciser',
+  'filters.qInList': 'Nom ou numéro',
+  'filters.chipQ': '« {q} »',
   'filters.clearAll': 'Tout effacer',
   'filters.close': 'Fermer',
   'filters.remove': 'Retirer le filtre « {label} »',
@@ -635,7 +638,8 @@ const fr = {
   'auth.signupConfirmNotice':
     'Après l’inscription, tu recevras un e-mail avec un lien pour activer ton compte.',
   'auth.sessionNotice':
-    'Pour ta sécurité, tu es déconnecté·e automatiquement après 2 heures d’inactivité.',
+    'Pour ta sécurité, tu es déconnecté·e après 2 heures d’inactivité, sauf si tu coches « Rester connecté·e » (30 jours, à éviter sur un appareil partagé).',
+  'auth.remember': 'Rester connecté·e 30 jours',
   'auth.caseSensitive': 'Le mot de passe tient compte des majuscules et minuscules.',
 
   // Minifigs

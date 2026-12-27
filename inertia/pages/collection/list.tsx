@@ -149,7 +149,7 @@ export default function CollectionList(props: Props) {
         </div>
       )}
 
-      <nav className="tabs" aria-label={t('collection.tabs')}>
+      <nav className="tabs tabs--segmented" aria-label={t('collection.tabs')}>
         <ul className="tabs__list">
           <li>
             <Link

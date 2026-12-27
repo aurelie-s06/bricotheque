@@ -4,7 +4,8 @@ import { useI18n } from '~/i18n'
 export type AdminFilterValues = {
   theme: string
   q: string
-  themeOptions: { slug: string; name: string }[]
+  /** With the number of items left to handle, when the page counts them */
+  themeOptions: { slug: string; name: string; count?: number }[]
 }
 
 /**
@@ -69,7 +70,7 @@ export default function AdminFilters({
           <option value="">{t('admin.filters.allThemes')}</option>
           {filters.themeOptions.map((theme) => (
             <option key={theme.slug} value={theme.slug}>
-              {theme.name}
+              {theme.count === undefined ? theme.name : `${theme.name} (${theme.count})`}
             </option>
           ))}
         </select>

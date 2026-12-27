@@ -232,7 +232,7 @@ export default function DashboardPage(props: Props) {
             )}
           </section>
 
-          <nav className="tabs" aria-label={t('dashboard.tabs')}>
+          <nav className="tabs tabs--segmented" aria-label={t('dashboard.tabs')}>
             <ul className="tabs__list">
               {tabs.map((tab) => (
                 <li key={tab}>

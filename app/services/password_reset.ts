@@ -46,5 +46,7 @@ export default class PasswordReset {
   /** Invalidates every token of the user (after a successful reset) */
   static async consumeAll(user: User) {
     await db.from('password_reset_tokens').where('user_id', user.id).delete()
+    // "Stay logged in" on the other devices ends with the old password
+    await db.from('remember_me_tokens').where('tokenable_id', user.id).delete()
   }
 }

@@ -4,6 +4,8 @@ import testUtils from '@adonisjs/core/services/test_utils'
 import mail from '@adonisjs/mail/services/main'
 import User from '#models/user'
 import EmailVerification from '#services/email_verification'
+import PasswordReset from '#services/password_reset'
+import db from '@adonisjs/lucid/services/db'
 import { AccountExistsMail, ConfirmEmailMail } from '#mails/account_mails'
 import { PASSWORD, createUser, firstError, formErrors, resetRateLimits } from '#tests/helpers/auth'
 
@@ -410,5 +412,56 @@ test.group('Private pages', (group) => {
     response.assertStatus(200)
     assert.deepInclude(response.inertiaProps.account, { username: 'fan', email: 'fan@example.com' })
     assert.equal(response.inertiaProps.user.username, 'fan')
+  })
+})
+
+test.group('Stay logged in', (group) => {
+  group.each.setup(() => testUtils.db().withGlobalTransaction())
+  group.each.setup(() => resetRateLimits())
+
+  test('the box keeps the member logged in without a session, until the password changes', async ({
+    client,
+    assert,
+  }) => {
+    const user = await createUser()
+    const plain = await client
+      .post('/connexion')
+      .form({ email: 'fan@example.com', password: PASSWORD })
+      .withCsrfToken()
+      .redirects(0)
+    plain.assertStatus(302)
+    const tokens = async () => {
+      const [row] = await db
+        .from('remember_me_tokens')
+        .where('tokenable_id', user.id)
+        .count('* as total')
+      return Number(row.total)
+    }
+    assert.equal(await tokens(), 0)
+
+    const response = await client
+      .post('/connexion')
+      .form({ email: 'fan@example.com', password: PASSWORD, remember: 'true' })
+      .withCsrfToken()
+      .redirects(0)
+    const cookie = response.cookie('remember_web')
+    assert.exists(cookie)
+    assert.equal(await tokens(), 1)
+
+    // A new visit with the cookie alone (the session has expired)
+    const back = await client
+      .get('/mon-compte')
+      .encryptedCookie('remember_web', cookie!.value)
+      .withInertia()
+    back.assertStatus(200)
+    assert.equal(back.inertiaProps.user.username, 'fan')
+
+    // A new password ends it on the other devices
+    await PasswordReset.consumeAll(user)
+    const later = await client
+      .get('/mon-compte')
+      .encryptedCookie('remember_web', cookie!.value)
+      .redirects(0)
+    later.assertStatus(302)
   })
 })

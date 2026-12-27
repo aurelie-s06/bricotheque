@@ -44,6 +44,9 @@ export default function NavLink({
       href={href ?? routePath}
       className={className}
       aria-current={isActive ? 'page' : undefined}
+      // Loaded as soon as the pointer hovers it or the finger touches it: the page opens at once
+      prefetch={['hover', 'click']}
+      cacheFor="10s"
     >
       {children}
     </Link>

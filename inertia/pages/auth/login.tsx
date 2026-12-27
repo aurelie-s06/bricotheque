@@ -47,6 +47,10 @@ export default function Login({ email }: Props) {
                 required
                 error={errors.password}
               />
+              <div className="field field--checkbox">
+                <input type="checkbox" id="remember" name="remember" value="true" />
+                <label htmlFor="remember">{t('auth.remember')}</label>
+              </div>
               <p>
                 <Link route="password.forgot">{t('auth.forgotLink')}</Link>
               </p>

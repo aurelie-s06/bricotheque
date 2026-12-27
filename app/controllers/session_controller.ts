@@ -34,7 +34,7 @@ export default class SessionController {
   async store(ctx: HttpContext) {
     const { request, auth, response, session } = ctx
     const locale = resolveLocale(request)
-    const { email, password } = await request.validateUsing(loginValidator, {
+    const { email, password, remember } = await request.validateUsing(loginValidator, {
       messagesProvider: validationMessages(locale),
     })
 
@@ -62,7 +62,7 @@ export default class SessionController {
       return backWithErrors(ctx, { form: serverMessage(locale, 'auth.notVerified') })
     }
 
-    await auth.use('web').login(user)
+    await auth.use('web').login(user, remember === true)
     session.flash('success', serverMessage(locale, 'auth.loggedIn', { username: user.username }))
     return response.redirect().toPath(safeReturnPath(session.pull(INTENDED_URL_KEY)))
   }

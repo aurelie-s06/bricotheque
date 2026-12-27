@@ -74,6 +74,13 @@ export default class TranslationsController {
     query.orderBy('year', 'desc').orderBy('set_num', 'asc')
     catalogueFilter.apply(query, 'sets')
     const result = await query.paginate(page, PER_PAGE)
+    // Sets left to translate in each main theme
+    await catalogueFilter.countLeft(
+      hasEnglish(db.from('sets')).where((sub) =>
+        sub.whereNull('description_fr').orWhere('description_fr', '')
+      ),
+      'sets'
+    )
 
     const [counts] = await hasEnglish(db.from('sets')).select(
       db.raw("SUM(description_fr IS NOT NULL AND description_fr <> '') as translated"),

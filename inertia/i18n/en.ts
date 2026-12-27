@@ -454,6 +454,9 @@ const en: Record<keyof typeof fr, string> = {
   'filters.since': '{year} onwards',
   'filters.lessThan': 'Under {count}',
   'filters.atLeast': '{count} and more',
+  'filters.custom': 'Other values',
+  'filters.qInList': 'Name or number',
+  'filters.chipQ': '“{q}”',
   'filters.clearAll': 'Clear all',
   'filters.close': 'Close',
   'filters.remove': 'Remove the “{label}” filter',
@@ -631,7 +634,8 @@ const en: Record<keyof typeof fr, string> = {
   'auth.signupConfirmNotice':
     'After signing up, you will receive an email with a link to activate your account.',
   'auth.sessionNotice':
-    'For your security, you are logged out automatically after 2 hours of inactivity.',
+    'For your security, you are logged out after 2 hours of inactivity, unless you tick “Stay logged in” (30 days, avoid it on a shared device).',
+  'auth.remember': 'Stay logged in for 30 days',
   'auth.caseSensitive': 'The password is case-sensitive.',
   'auth.hasAccount': 'Already have an account?',
 
