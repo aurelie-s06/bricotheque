@@ -1,5 +1,6 @@
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
+import logger from '@adonisjs/core/services/logger'
 import env from '#start/env'
 import type BrickSet from '#models/brick_set'
 import SetPart from '#models/set_part'
@@ -53,7 +54,9 @@ export default class SetInventory {
     let raw: RebrickablePartLine[]
     try {
       raw = await api.setParts(set.setNum)
-    } catch {
+    } catch (error) {
+      // The reason (wrong key, blocked, quota) only goes to the server logs
+      logger.warn({ setNum: set.setNum, err: error }, 'Liste des pièces Rebrickable indisponible')
       return 'unavailable'
     }
     const lines = mergeLines(raw)
