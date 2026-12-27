@@ -88,6 +88,7 @@ export default function SetImage({
       srcSet={srcSet}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
       onLoad={() => setLoading(false)}
       onError={() => {

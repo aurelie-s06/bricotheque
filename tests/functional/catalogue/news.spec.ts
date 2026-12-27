@@ -123,6 +123,7 @@ test.group('Sets retiring soon', (group) => {
       { month: later, count: 1 },
     ])
     assert.equal(props.month, first)
+    assert.deepInclude(props.pagination, { currentPage: 1, lastPage: 1, total: 1, perPage: 48 })
     assert.deepEqual(
       props.sets.map((set: { setNum: string }) => set.setNum),
       ['75192-1']

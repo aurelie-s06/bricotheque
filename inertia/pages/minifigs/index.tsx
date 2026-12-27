@@ -54,9 +54,9 @@ export default function MinifigsIndex({
         <section className="catalogue__results" aria-label={t('sets.resultsLabel')}>
           {minifigs.length ? (
             <ul className="card-grid">
-              {minifigs.map((minifig) => (
+              {minifigs.map((minifig, index) => (
                 <li key={minifig.id}>
-                  <MinifigCard minifig={minifig} headingLevel={2} />
+                  <MinifigCard eager={index < 4} minifig={minifig} headingLevel={2} />
                 </li>
               ))}
             </ul>

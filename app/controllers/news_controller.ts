@@ -15,6 +15,7 @@ const RECENT_MONTHS = 12
 const MONTHS_AHEAD = 12
 /** A month rarely has more sets; the list stays on one page */
 const MAX_SETS = 300
+const RETIRING_PER_PAGE = 48
 /** "Leaving soon": the coming months with a known last day on sale */
 const RETIRING_MONTHS = 12
 
@@ -126,7 +127,7 @@ export default class NewsController {
    * whose last day in the shops (Brickset date, may still change) falls in the coming months.
    * Without a month: the first month with such sets.
    */
-  async retiring({ params, response, inertia }: HttpContext) {
+  async retiring({ params, request, response, inertia }: HttpContext) {
     const today = DateTime.utc().startOf('day')
     const thisMonth = today.startOf('month')
     const until = thisMonth.plus({ months: RETIRING_MONTHS })
@@ -157,13 +158,23 @@ export default class NewsController {
     }
     const shown = month?.toFormat('yyyy-LL') ?? first
 
+    // 48 sets a page, like the catalogue: a month can have hundreds
+    const total = months.find((entry) => entry.month === shown)?.count ?? 0
+    const lastPage = Math.max(1, Math.ceil(total / RETIRING_PER_PAGE))
+    const page = Math.min(lastPage, Math.max(1, Number(request.input('page', 1)) || 1))
     const ids: { id: number }[] = shown
       ? await retiringSets()
-          .whereRaw("DATE_FORMAT(`date_last_available`, '%Y-%m') = ?", [shown])
+          .where('date_last_available', '>=', `${shown}-01`)
+          .where(
+            'date_last_available',
+            '<',
+            DateTime.fromISO(`${shown}-01`).plus({ months: 1 }).toISODate()!
+          )
           .orderBy('date_last_available', 'asc')
           .orderBy('num_parts', 'desc')
           .orderBy('set_num', 'asc')
-          .limit(MAX_SETS)
+          .offset((page - 1) * RETIRING_PER_PAGE)
+          .limit(RETIRING_PER_PAGE)
           .select('id')
       : []
     const sets = await BrickSet.query().whereIn(
@@ -177,6 +188,7 @@ export default class NewsController {
       firstMonth: first,
       months,
       sets: BrickSetTransformer.transform(ids.flatMap((row) => byId.get(row.id) ?? [])),
+      pagination: { currentPage: page, lastPage, total, perPage: RETIRING_PER_PAGE },
       lastDays: Object.fromEntries(
         sets.map((set) => [set.id, set.dateLastAvailable?.toISODate() ?? null])
       ),

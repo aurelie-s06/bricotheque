@@ -47,9 +47,9 @@ export default function SetsIndex({ sets, pagination, query, themeOptions, theme
         <section className="catalogue__results" aria-label={t('sets.resultsLabel')}>
           {sets.length ? (
             <ul className="card-grid">
-              {sets.map((set) => (
+              {sets.map((set, index) => (
                 <li key={set.id}>
-                  <SetCard set={set} headingLevel={2} />
+                  <SetCard eager={index < 4} set={set} headingLevel={2} />
                 </li>
               ))}
             </ul>

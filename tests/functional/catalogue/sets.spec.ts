@@ -25,7 +25,8 @@ test.group('Catalogue: /sets', (group) => {
     response.assertStatus(200)
     response.assertTextIncludes('Catalogue des sets')
     response.assertTextIncludes('href="/sets/75192-1-millennium-falcon"')
-    response.assertTextIncludes('loading="lazy"')
+    // The first cards (seen without scrolling) load their picture at once
+    response.assertTextIncludes('fetchPriority="high"')
   })
 
   test('type=all includes books, gear and parts packs', async ({ client, assert }) => {

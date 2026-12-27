@@ -11,12 +11,15 @@ export default function MinifigCard({
   entry,
   reload = 'ids',
   showButtons = true,
+  eager = false,
 }: {
   minifig: Data.Minifig
   headingLevel?: 2 | 3
   entry?: CollectionEntry
   reload?: 'ids' | 'page'
   showButtons?: boolean
+  /** First cards of a list: the picture loads at once */
+  eager?: boolean
 }) {
   const { t, tc } = useI18n()
   const Heading = `h${headingLevel}` as const
@@ -34,6 +37,7 @@ export default function MinifigCard({
           src={minifig.imgUrl}
           alt={t('image.minifig', { figNum: minifig.figNum, name: minifig.name })}
           thumb
+          eager={eager}
           item={{ kind: 'minifigs', id: minifig.id }}
         />
       </div>

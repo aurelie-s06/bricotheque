@@ -163,9 +163,10 @@ export default function NewsShow({
         </p>
       ) : (
         <ul className="card-grid">
-          {sets.map((set) => (
+          {sets.map((set, index) => (
             <li key={set.id}>
               <SetCard
+                eager={index < 4}
                 set={set}
                 headingLevel={2}
                 note={

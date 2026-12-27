@@ -6,6 +6,7 @@ import Seo from '~/components/seo'
 import Breadcrumb from '~/components/breadcrumb'
 import SetCard from '~/components/set_card'
 import NewsTabs from '~/components/news_tabs'
+import Pagination, { type PaginationData } from '~/components/pagination'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
 
@@ -14,6 +15,7 @@ type Props = InertiaProps<{
   firstMonth: string | null
   months: { month: string; count: number }[]
   sets: Data.BrickSet[]
+  pagination: PaginationData
   /** Last day on sale of each set, by id */
   lastDays: Record<string, string | null>
 }>
@@ -25,7 +27,14 @@ const monthUrl = (month: string, firstMonth: string | null) =>
  * "Leaving soon": the sets on sale whose last day in the shops falls in the coming months,
  * month by month (Brickset dates, which can still change).
  */
-export default function NewsRetiring({ month, firstMonth, months, sets, lastDays }: Props) {
+export default function NewsRetiring({
+  month,
+  firstMonth,
+  months,
+  sets,
+  pagination,
+  lastDays,
+}: Props) {
   const { t, tc, tn, dateNode, locale } = useI18n()
   const intlLocale = locale === 'fr' ? 'fr-FR' : 'en-GB'
   const format = (value: string, options: Intl.DateTimeFormatOptions) =>
@@ -109,7 +118,9 @@ export default function NewsRetiring({ month, firstMonth, months, sets, lastDays
         </h2>
       )}
       <p className="text-muted results-count" role="status">
-        {tc('retiring.total', months.find((entry) => entry.month === month)?.count ?? sets.length)}
+        {tc('retiring.total', pagination.total)}
+        {pagination.lastPage > 1 &&
+          ` · ${t('sets.pageOf', { page: pagination.currentPage, last: pagination.lastPage, perPage: pagination.perPage })}`}
       </p>
       {sets.length === 0 ? (
         <p className="empty-state">{t('retiring.empty')}</p>
@@ -117,11 +128,12 @@ export default function NewsRetiring({ month, firstMonth, months, sets, lastDays
         <>
           <p className="text-muted">{t('retiring.wishlistHint')}</p>
           <ul className="card-grid">
-            {sets.map((set) => {
+            {sets.map((set, index) => {
               const lastDay = lastDays[set.id]
               return (
                 <li key={set.id}>
                   <SetCard
+                    eager={index < 4}
                     set={set}
                     headingLevel={3}
                     note={lastDay ? tn('retiring.until', { date: dateNode(lastDay) }) : null}
@@ -130,6 +142,10 @@ export default function NewsRetiring({ month, firstMonth, months, sets, lastDays
               )
             })}
           </ul>
+          <Pagination
+            pagination={pagination}
+            path={month ? monthUrl(month, firstMonth) : '/nouveautes/bientot-retires'}
+          />
         </>
       )}
     </>

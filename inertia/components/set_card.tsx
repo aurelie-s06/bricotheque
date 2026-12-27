@@ -21,6 +21,7 @@ export default function SetCard({
   showButtons = true,
   note,
   action,
+  eager = false,
 }: {
   set: Data.BrickSet
   headingLevel?: 2 | 3
@@ -32,6 +33,8 @@ export default function SetCard({
   note?: React.ReactNode
   /** Button under the card (e.g. "notify me at release" of an announced set) */
   action?: React.ReactNode
+  /** First cards of a list (seen without scrolling): the picture loads at once */
+  eager?: boolean
 }) {
   const { t, tc, formatSetPrice } = useI18n()
   const Heading = `h${headingLevel}` as const
@@ -65,6 +68,7 @@ export default function SetCard({
           src={set.imgUrl}
           alt={t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })}
           thumb
+          eager={eager}
           item={{ kind: 'sets', id: set.id }}
         />
       </div>

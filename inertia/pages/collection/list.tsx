@@ -225,9 +225,10 @@ export default function CollectionList(props: Props) {
             ) : (
               <ul className="card-grid">
                 {tab === 'sets'
-                  ? sets.map((set) => (
+                  ? sets.map((set, index) => (
                       <li key={set.id}>
                         <SetCard
+                          eager={index < 4}
                           set={set}
                           headingLevel={2}
                           entry={mode === 'collection' ? entries[set.id] : undefined}
@@ -236,9 +237,10 @@ export default function CollectionList(props: Props) {
                         />
                       </li>
                     ))
-                  : minifigs.map((minifig) => (
+                  : minifigs.map((minifig, index) => (
                       <li key={minifig.id}>
                         <MinifigCard
+                          eager={index < 4}
                           minifig={minifig}
                           headingLevel={2}
                           entry={mode === 'collection' ? entries[minifig.id] : undefined}

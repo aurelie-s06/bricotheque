@@ -1609,38 +1609,47 @@ input[type='number'].input::-webkit-outer-spin-button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Wall of the big themes (home): coloured bricks, every other
-   row shifted by half a brick ---------- */
+/* ---------- Wall of the big themes (home): coloured bricks; on a wide screen
+   every other row is shifted by half a brick ---------- */
+/* phone: 2 even bricks a row, no gaps */
 .theme-wall {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2) 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) 8px;
   margin: 0;
   padding: 10px 0 0;
   list-style: none;
 }
 
 .theme-wall > li {
-  grid-column: span 2;
   display: flex;
-}
-
-/* phone: 2 bricks a row, the even rows start half a brick further */
-.theme-wall > li:nth-child(4n + 3) {
-  grid-column: 2 / span 2;
+  min-width: 0;
 }
 
 @media (min-width: 800px) {
   .theme-wall {
     grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: var(--space-2) 6px;
   }
 
-  .theme-wall > li:nth-child(4n + 3) {
+  .theme-wall > li {
     grid-column: span 2;
   }
 
   .theme-wall > li:nth-child(8n + 5) {
     grid-column: 2 / span 2;
+  }
+}
+
+@media (max-width: 799px) {
+  .theme-wall__brick {
+    min-height: 84px;
+    padding-inline: 14px;
+  }
+
+  .theme-wall__name {
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -3906,7 +3915,28 @@ html:has(.filter-bar__panel:modal) {
   }
 
   .brick-wall__figures .brick-wall__value {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  /* Wishlist: three small bricks on one row, the price a little wider */
+  .wishlist-wall .brick-wall__figures {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .wishlist-wall .brick-wall__figures > .brick {
+    padding: 10px 12px;
+  }
+
+  .wishlist-wall .brick-wall__figures dt {
+    font-size: 0.8125rem;
+  }
+
+  .wishlist-wall .brick-wall__figures .brick-wall__value {
+    font-size: clamp(1.0625rem, 5vw, 1.375rem);
+    white-space: nowrap;
   }
 
   .brick-wall .theme-wall__brick {
@@ -4483,11 +4513,20 @@ textarea.field__input {
     line-height: 1.15;
     text-align: center;
     white-space: normal;
+    letter-spacing: -0.01em;
     transition: color var(--duration);
   }
 
   .tabs--segmented .tabs__link[aria-current='page'] {
     color: var(--ink);
+  }
+
+  /* Narrow phones: a slightly smaller text keeps the names on one line */
+  @media (max-width: 419px) {
+    .tabs--segmented .tabs__link {
+      padding-inline: 2px;
+      font-size: 0.8125rem;
+    }
   }
 
   .tabs--segmented .tabs__link[aria-current='page']::after {
