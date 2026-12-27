@@ -32,6 +32,12 @@ type Props = InertiaProps<{
     status: CheckStatus
     configured: boolean
     total: number
+    left: number
+    deepl: { used: number; limit: number } | null
+    names: {
+      sets: { done: number; left: number }
+      minifigs: { done: number; left: number }
+    }
     toCheck: number
     latest: {
       id: number
@@ -167,6 +173,40 @@ export default function AdminHealth({
           {!translations.configured && (
             <p className="text-muted">{t('admin.health.translationsNoKey')}</p>
           )}
+          <h3 className="health-check__subtitle">{t('admin.health.deeplTitle')}</h3>
+          {translations.deepl ? (
+            <>
+              <Meter
+                value={translations.deepl.used}
+                max={translations.deepl.limit}
+                label={t('admin.health.deeplQuota', {
+                  used: formatNumber(translations.deepl.used),
+                  limit: formatNumber(translations.deepl.limit),
+                })}
+              />
+              <p className="text-muted">{tc('admin.health.descriptionsLeft', translations.left)}</p>
+            </>
+          ) : (
+            <p className="text-muted">{t('admin.health.deeplUnknown')}</p>
+          )}
+          <h3 className="health-check__subtitle">{t('admin.health.namesTitle')}</h3>
+          {(['sets', 'minifigs'] as const).map((kind) => {
+            const { done, left } = translations.names[kind]
+            return (
+              <Meter
+                key={kind}
+                value={done}
+                max={done + left}
+                label={t(
+                  kind === 'sets' ? 'admin.health.namesSets' : 'admin.health.namesMinifigs',
+                  {
+                    done: formatNumber(done),
+                    total: formatNumber(done + left),
+                  }
+                )}
+              />
+            )
+          })}
           {translations.latest.length > 0 && (
             <>
               <h3 className="health-check__subtitle">{t('admin.health.translationsLatest')}</h3>
@@ -291,3 +331,18 @@ export default function AdminHealth({
 }
 
 AdminHealth.layout = [AppLayout]
+
+/** A progress bar with its text */
+function Meter({ value, max, label }: { value: number; max: number; label: string }) {
+  const percent = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
+  return (
+    <div className="health-meter">
+      <p className="health-meter__label">
+        {label} <span className="text-muted">({percent} %)</span>
+      </p>
+      <div className="health-meter__track" aria-hidden="true">
+        <div className="health-meter__bar" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  )
+}

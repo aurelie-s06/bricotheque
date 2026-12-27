@@ -31,6 +31,17 @@ export default class NightlyTranslator {
     return Boolean(this.apiFactory ?? env.get('DEEPL_API_KEY')?.release())
   }
 
+  /** Characters used this month on the free quota; null without a key or when DeepL does not answer */
+  static async usage(): Promise<{ used: number; limit: number } | null> {
+    if (!this.isConfigured()) return null
+    try {
+      const api = this.apiFactory?.() ?? new DeeplApi(env.get('DEEPL_API_KEY')?.release() ?? '')
+      return await api.usage()
+    } catch {
+      return null
+    }
+  }
+
   static perNight(): number {
     return env.get('DEEPL_SETS_PER_NIGHT') ?? DEFAULT_PER_NIGHT
   }

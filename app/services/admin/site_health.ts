@@ -6,6 +6,7 @@ import db from '@adonisjs/lucid/services/db'
 import env from '#start/env'
 import TranslationCheck from '#services/translation/translation_check'
 import NightlyTranslator from '#services/translation/nightly_translator'
+import NameFiles from '#services/translation/name_files'
 import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
@@ -143,10 +144,28 @@ export default class SiteHealth {
       .select('id', 'set_num', 'slug', 'name', 'description_fr_translated_at')
     const configured = NightlyTranslator.isConfigured()
     const status: CheckStatus = toCheck.size > 0 || !configured ? 'warning' : 'ok'
+    const [{ left }] = await db
+      .from('sets')
+      .where('description', '<>', '')
+      .where((query) => query.whereNull('description_fr').orWhere('description_fr', ''))
+      .count('* as left')
+    const namesLeft = await NameFiles.count()
+    const namesDone = async (table: 'sets' | 'minifigs') => {
+      const [row] = await db.from(table).whereNotNull('name_fr').count('* as done')
+      return Number(row.done)
+    }
     return {
       status,
       configured,
       total: Number(total),
+      left: Number(left),
+      /** Free DeepL quota of the month (descriptions) */
+      deepl: await NightlyTranslator.usage(),
+      /** French names, translated in Claude Code sessions */
+      names: {
+        sets: { done: await namesDone('sets'), left: namesLeft.sets },
+        minifigs: { done: await namesDone('minifigs'), left: namesLeft.minifigs },
+      },
       toCheck: toCheck.size,
       latest: latest.map((row) => ({
         id: Number(row.id),
