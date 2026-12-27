@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,400-4,Small Wheels with Axles (System),Petites roues avec axes (System)
+set,401-3,Large Wheels with Axles (System),Grandes roues avec axes (System)
+set,7100-1,Samsonite Large Educational Set,Grand set éducatif Samsonite
+set,M20-2110-100,Modulex Box - 100x Tile 1 x 1,Boîte Modulex - 100 tuiles 1 x 1
+set,M20-2111-100,Modulex Box - 100x Brick 1 x 1,Boîte Modulex - 100 briques 1 x 1
+set,M20-2120-100,Modulex Box - 100x Tile 1 x 2,Boîte Modulex - 100 tuiles 1 x 2
+set,M20-2121-100,Modulex Box - 100x Brick 1 x 2,Boîte Modulex - 100 briques 1 x 2
+set,M20-2122-100,Modulex Box - 100x Brick 2 x 2,Boîte Modulex - 100 briques 2 x 2
+set,M20-2130-100,Modulex Box - 100x Tile 1 x 3,Boîte Modulex - 100 tuiles 1 x 3
+set,M20-2131-100,Modulex Box - 100x Brick 1 x 3,Boîte Modulex - 100 briques 1 x 3
+set,M20-2132-100,Modulex Box - 100x Brick 2 x 3,Boîte Modulex - 100 briques 2 x 3
+set,M20-2140-100,Modulex Box - 100x Tile 1 x 4,Boîte Modulex - 100 tuiles 1 x 4
+set,M20-2141-100,Modulex Box - 100x Brick 1 x 4,Boîte Modulex - 100 briques 1 x 4
+set,M20-2142-100,Modulex Box - 100x Brick 2 x 4,Boîte Modulex - 100 briques 2 x 4
+set,M20-2211-100,Modulex Box - 100x Slope 1 x 1,Boîte Modulex - 100 pentes 1 x 1
+set,M20-2221-100,Modulex Box - 100x Slope 1 x 2,Boîte Modulex - 100 pentes 1 x 2
+set,M20-2231-100,Modulex Box - 100x Slope 1 x 3,Boîte Modulex - 100 pentes 1 x 3
+set,M20-2261-100,"Modulex Box - 100x Slope 1 x 4, Slope 1 x 2 - 1:6","Boîte Modulex - 100 pentes 1 x 4, pente 1 x 2 - 1:6"
+set,M20-2314-100,Modulex Box - 100x Brick 1 x 1 x 4 with Vertical Grooves,Boîte Modulex - 100 briques 1 x 1 x 4 à rainures verticales
+set,M20-2315-100,Modulex Box - 100x Brick 1 x 1 x 5 with Vertical Grooves,Boîte Modulex - 100 briques 1 x 1 x 5 à rainures verticales
+set,M20-2341-100,Modulex Box - 100x Brick 1 x 4 with Horizontal Grooves,Boîte Modulex - 100 briques 1 x 4 à rainures horizontales
+set,M20-2348-10,Modulex Box - 10x Door Panel 1 x 4 x 8,Boîte Modulex - 10 panneaux de porte 1 x 4 x 8
+set,M20-2351-100,Modulex Box - 100x Brick 1 x 5 with Horizontal Grooves,Boîte Modulex - 100 briques 1 x 5 à rainures horizontales
+set,M20-2361-100,Modulex Box - 100x Brick 1 x 6 with Horizontal Grooves,Boîte Modulex - 100 briques 1 x 6 à rainures horizontales
+set,M20-2371-100,Modulex Box - 100x Brick 1 x 7 with Horizontal Grooves,Boîte Modulex - 100 briques 1 x 7 à rainures horizontales
+set,M20-2542-10,Modulex Box - 10x Window 1 x 4 x 2,Boîte Modulex - 10 fenêtres 1 x 4 x 2
+set,M20-2544-10,Modulex Box - 10x Window 1 x 4 x 4,Boîte Modulex - 10 fenêtres 1 x 4 x 4
+set,M20-2548-10,Modulex Box - 10x Door Panel 1 x 4 x 8 with Border,Boîte Modulex - 10 panneaux de porte 1 x 4 x 8 avec bordure
+set,M20-2552-10,Modulex Box - 10x Window 1 x 5 x 2,Boîte Modulex - 10 fenêtres 1 x 5 x 2
+set,M20-2553-10,Modulex Box - 10x Window 1 x 5 x 3,Boîte Modulex - 10 fenêtres 1 x 5 x 3
+set,M20-2555-10,Modulex Box - 10x Window 1 x 5 x 5,Boîte Modulex - 10 fenêtres 1 x 5 x 5
+set,M20-2562-10,Modulex Box - 10x Window 1 x 6 x 2,Boîte Modulex - 10 fenêtres 1 x 6 x 2
+set,M20-2563-10,Modulex Box - 10x Window 1 x 6 x 3,Boîte Modulex - 10 fenêtres 1 x 6 x 3
+set,M20-2565-10,Modulex Box - 10x Window 1 x 6 x 5,Boîte Modulex - 10 fenêtres 1 x 6 x 5
+set,M20-2566-10,Modulex Box - 10x Window 1 x 6 x 6,Boîte Modulex - 10 fenêtres 1 x 6 x 6
+set,M20-2575-10,Modulex Box - 10x Window 1 x 7 x 5,Boîte Modulex - 10 fenêtres 1 x 7 x 5
+set,M20-2576-10,Modulex Box - 10x Window 1 x 7 x 6,Boîte Modulex - 10 fenêtres 1 x 7 x 6
+set,M20-2586-10,Modulex Box - 10x Window 1 x 8 x 6,Boîte Modulex - 10 fenêtres 1 x 8 x 6
+set,DATABASE-HO-1,Database Set for 1:87 Mercedes Sport,Set de base de données pour Mercedes Sport au 1:87
+set,LEGO-Modulex-1,Unused Modulex Parts Sold by LEGO,Pièces Modulex non utilisées vendues par LEGO
+set,MODULEX-DBASE-1,Modulex Foil Sheets Database Set,Set de base de données feuilles d'autocollants Modulex
+set,340-4,Railroad Control Tower,La tour de contrôle ferroviaire
+set,450-2,Deluxe Building Set,Set de construction deluxe
+set,605-4,Wheel Toy,Le jouet à roues
+set,905-1,Doll Set,Set de poupées
+set,229.1-1,2 x 8 Plates,Plaques 2 x 8
+set,518-1,2 x 4 Plates (Cardboard Box Version),Plaques 2 x 4 (version boîte en carton)
+set,518-9,2 x 4 Plates (Architectural Hobby und Modelbau Version),Plaques 2 x 4 (version Architectural Hobby und Modelbau)
+set,519-1,2 x 3 Plates (Cardboard Box Version),Plaques 2 x 3 (version boîte en carton)
+set,519-9,2 x 3 Plates (Architectural Hobby und Modelbau Version),Plaques 2 x 3 (version Architectural Hobby und Modelbau)
+set,520-1,2 x 2 Plates (Cardboard Box Version),Plaques 2 x 2 (version boîte en carton)
+set,520-9,2 x 2 Plates (Architectural Hobby und Modelbau Version),Plaques 2 x 2 (version Architectural Hobby und Modelbau)
+set,521-1,1 x 1 and 1 x 2 Plates (Cardboard Box Version),Plaques 1 x 1 et 1 x 2 (version boîte en carton)
+set,521-9,1 x 1 and 1 x 2 Plates (Architectural Hobby und Modelbau Version),Plaques 1 x 1 et 1 x 2 (version Architectural Hobby und Modelbau)
+set,200-5,"LEGO Town Plan Board, UK / Australian Cardboard Version","Plateau du plan de ville LEGO, version carton Royaume-Uni / Australie"
+set,810-4,"Town Plan - UK, Cardboard Box","Plan de ville - Royaume-Uni, boîte en carton"
+set,311-4,Airplanes,Les avions
+set,312-4,Boats,Les bateaux
+set,262-1,1:87 Opel Rekord with Garage,Opel Rekord avec garage au 1:87
+set,263-2,1:87 Ford Taunus 17M de Luxe with Garage,Ford Taunus 17M de Luxe avec garage au 1:87
+set,264-2,1:87 Mercedes 220 with Garage,Mercedes 220 avec garage au 1:87
+set,265-2,1:87 Karmann Ghia with Garage,Karmann Ghia avec garage au 1:87
+set,214.1-1,1 x 6 x 3 Window with Frame,Fenêtre 1 x 6 x 3 avec cadre
+set,214.10-1,"1 x 2 x 4 Glass Door in Frame, Left","Porte vitrée 1 x 2 x 4 dans son cadre, gauche"
+set,214.2-1,1 x 6 x 2 Triple-Pane Window in Frame,Fenêtre à trois vitres 1 x 6 x 2 dans son cadre
+set,214.3-1,1 x 6 x 2 Double-Pane Window in Frame with Shutters,Fenêtre à deux vitres 1 x 6 x 2 dans son cadre avec volets
+set,214.4-1,1 x 4 x 2 Window in Frame,Fenêtre 1 x 4 x 2 dans son cadre
+set,214.5-1,1 x 3 x 2 Window in Frame,Fenêtre 1 x 3 x 2 dans son cadre
+set,214.6-1,1 x 2 x 2 Window in Frame,Fenêtre 1 x 2 x 2 dans son cadre
+set,214.7-1,1 x 1 x 2 Window Frame,Cadre de fenêtre 1 x 1 x 2
+set,214.8-1,1 x 2 x 1 Window Frame,Cadre de fenêtre 1 x 2 x 1
+set,214.9-1,1 x 1 x 1 Window Frame,Cadre de fenêtre 1 x 1 x 1
+set,242A-1,"International Flags - Italy, Switzerland, Belgium, Germany, Netherlands","Drapeaux internationaux - Italie, Suisse, Belgique, Allemagne, Pays-Bas"
+set,242B-1,"International Flags - Britain, France, Austria, Portugal, LEGO","Drapeaux internationaux - Grande-Bretagne, France, Autriche, Portugal, LEGO"
+set,810-2,Town Plan - Continental European,Plan de ville - Europe continentale
+set,700L-1,Empty Kindergarten LEGO Box,Boîte LEGO maternelle vide
+set,215-3,2 x 8 Bricks (USA/CAN),Briques 2 x 8 (USA/CAN)
+set,246-1,Town Plan Board,Plateau du plan de ville
+set,717-1,Junior Constructor,Le jeune constructeur
+set,725-3,Town Plan,Plan de ville
+set,237-1,Number Bricks,Briques chiffres
+set,700K-1,Kindergarten LEGO Set,Set LEGO maternelle
+set,281-1,"1 x 2 and 3 x 2 Sloping Bricks, Red","Briques inclinées 1 x 2 et 3 x 2, rouges"
+set,281-2,"1 x 2 and 3 x 2 Sloping Bricks, Blue","Briques inclinées 1 x 2 et 3 x 2, bleues"
+set,200-4,"LEGO Town Plan Board, Continental European Cardboard Version","Plateau du plan de ville LEGO, version carton Europe continentale"
+set,DATABASE-HO-4,Database Set for 1:87 VW Beetles (Long),Set de base de données pour Coccinelles VW au 1:87 (long)
+set,legobricks-1,Bricks Box,Boîte de briques
+set,1261-2,1:87 VW Beetle,Coccinelle VW au 1:87
+set,253-1,1:87 Bedford Flatbed Truck,Camion plateau Bedford au 1:87
+set,254-2,1:87 Bedford Flatbed Trailer,Remorque plateau Bedford au 1:87
+set,255-1,1:87 Bedford Fire Engine,Camion de pompiers Bedford au 1:87
+set,256-2,1:87 Bedford Tow Truck,Dépanneuse Bedford au 1:87
+set,257-1,1:87 Bedford Delivery Truck,Camion de livraison Bedford au 1:87
+set,258-2,1:87 VW Van,Combi VW au 1:87
+set,259-1,1:87 VW Pickup,Pick-up VW au 1:87
+set,260-2,1:87 VW Beetle,Coccinelle VW au 1:87
+set,261-2,1:87 VW Beetle with Showroom,Coccinelle VW avec salle d'exposition au 1:87
+set,270-1,5 Cyclists / Motorcyclists,5 cyclistes / motards
+set,214-2,"Ten Windows and Doors, Red","Dix fenêtres et portes, rouges"
+set,214-3,"Ten Windows and Doors, White","Dix fenêtres et portes, blanches"
+set,215-2,2 x 8 Bricks (EUR/UK/AUS),Briques 2 x 8 (EUR/UK/AUS)
+set,215-2B,"2 x 8 Bricks, Blue (EUR/UK/AUS)","Briques 2 x 8, bleues (EUR/UK/AUS)"
+set,215-2R,"2 x 8 Bricks, Red (EUR/UK/AUS)","Briques 2 x 8, rouges (EUR/UK/AUS)"
+set,215-2W,"2 x 8 Bricks, White (EUR/UK/AUS)","Briques 2 x 8, blanches (EUR/UK/AUS)"
+set,215-2Y,"2 x 8 Bricks, Yellow (EUR/UK/AUS)","Briques 2 x 8, jaunes (EUR/UK/AUS)"
+set,216-1,2 x 10 Bricks,Briques 2 x 10
+set,217-2,4 x 4 Corner Bricks,Briques d'angle 4 x 4
+set,218-2,2 x 4 Bricks,Briques 2 x 4
+set,219-1,2 x 3 Bricks,Briques 2 x 3
+set,220-1,2 x 2 Bricks,Briques 2 x 2
+set,221-2,1 x 2 Bricks,Briques 1 x 2
+set,222-2,1 x 1 Bricks,Briques 1 x 1
+set,223-2,1 x 1 Round Bricks,Briques rondes 1 x 1
+set,224-3,2 x 2 Curved Bricks,Briques courbes 2 x 2
+set,225-1,1 x 6 and 1 x 8 Bricks,Briques 1 x 6 et 1 x 8
+set,226-1,8 Named Beams,8 poutres à inscription
+set,227-1,4 x 8 Curved & 2 x 8 Plates,Plaques courbes 4 x 8 et plaques 2 x 8
+set,228-1,4 x 8 & 2 x 8 Plates,Plaques 4 x 8 et 2 x 8
+set,229-1,6 x 8 & 2 x 8 Plates,Plaques 6 x 8 et 2 x 8
+set,230-2,Six Trees and Bushes,Six arbres et buissons
+set,232-2,16 Road Signs,16 panneaux de signalisation
+set,233-1,Light Masts,Mâts d'éclairage
+set,234-1,Letter Bricks,Briques lettres
+set,235-1,Garage Plate and Door (White Base and Door Frame),Plaque et porte de garage (base et cadre de porte blancs)
+set,242-1,International Flags,Drapeaux internationaux
+set,242-2,5 Danish Flags,5 drapeaux danois
+set,242I-1,International Flags,Drapeaux internationaux
+set,245-1,Lighting Device Pack,Pack d'éclairage
+set,280-1,"Sloping Roof Bricks, Red","Tuiles de toit inclinées, rouges"
+set,280-2,"Sloping Roof Bricks, Blue","Tuiles de toit inclinées, bleues"
+set,282-1,"2 x 2 Sloping Roof Bricks, Red","Tuiles de toit inclinées 2 x 2, rouges"
+set,282-2,"2 x 2 Sloping Roof Bricks, Blue","Tuiles de toit inclinées 2 x 2, bleues"
+set,210-2,Small Store Set,Set Petite boutique
+set,211-2,Small House Set,Set Petite maison
+set,212-1,Small House - Left Set,Set Petite maison - gauche
+set,213-2,Small House - Right Set,Set Petite maison - droite
+set,271-2,Traffic Police Set,Set Police de la circulation
+set,306-2,VW Garage,Le garage VW
+set,307-2,VW Auto Showroom,La salle d'exposition VW
+set,308-3,Fire Station,La caserne de pompiers
+set,309-2,Church,L'église
+set,310-5,ESSO Filling Station,La station-service ESSO
+set,210-2-DBASE-1,Database Set for 210-2,Set de base de données pour 210-2
+set,226-1-DBASE-1,Database Set for Various 3009 Prints For Set 226-1,Set de base de données pour diverses impressions 3009 du set 226-1
+set,259-1-DBASE-1,Database Set for 259-1,Set de base de données pour 259-1
+set,307-2-DBASE-1,Database Set for 307-2,Set de base de données pour 307-2
+set,308-3-DBASE-1,Database Set for 308-3,Set de base de données pour 308-3
+set,310-5-DBASE-1,Database Set for 310-5,Set de base de données pour 310-5
+set,DATABASE-HO-2,Database Set for 1:87 VW Vans,Set de base de données pour Combis VW au 1:87
+set,DATABASE-HO-3,Database Set for 1:87 VW Beetles (Short),Set de base de données pour Coccinelles VW au 1:87 (court)
+set,DATABASE-HO-6,Database Set for HO Bikes,Set de base de données pour vélos HO
+set,700.2-2,Gift Package,Paquet cadeau
+set,1260-2,1:87 Twenty Four Models,Vingt-quatre modèles au 1:87
+set,1223-3,2 x 2 Curved Bricks,Briques courbes 2 x 2
+set,1242-2,International Flags,Drapeaux internationaux
+set,1242D-1,5 Danish Flags,5 drapeaux danois
+set,1245-2,Lighting Device Pack,Pack d'éclairage
+set,283-1,"Sloping Ridge and Valley Bricks, Red","Briques inclinées de faîtage et de noue, rouges"
+set,283-2,"Sloping Ridge and Valley Bricks, Blue","Briques inclinées de faîtage et de noue, bleues"
+set,1200M-1,LEGO Town Plan Wooden Board,Plateau en bois du plan de ville LEGO
+set,1306-1,VW Garage,Le garage VW
+set,1307-1,VW Auto Showroom,La salle d'exposition VW
+set,1308-1,Fire Station,La caserne de pompiers
+set,1309-1,Church,L'église
+set,200-3,"LEGO Town Plan Board, Plastic","Plateau du plan de ville LEGO, plastique"
+set,200A-1,LEGO Town Plan Wooden Board,Plateau en bois du plan de ville LEGO
+set,200M-1,LEGO Town Plan Wooden Board,Plateau en bois du plan de ville LEGO
+set,236-2,Garage and Van,Le garage et la camionnette
+set,700.0-1,Gift Package,Paquet cadeau
+set,700.3A-2,Gift Package,Paquet cadeau
+set,700GP6-2,Gift Package,Paquet cadeau
+set,1307-1-DBASE-1,Database Set for 1307-1,Set de base de données pour 1307-1
+set,1308-1-DBASE-1,Database Set for 1308-1,Set de base de données pour 1308-1
+set,DATABASE-HO-5,Database Set for 1:38 VW Beetles,Set de base de données pour Coccinelles VW au 1:38
+set,DBASE-6,Database Set for Set 700.0-1,Set de base de données pour le set 700.0-1
+set,250-2,1:87 Esso Bedford Tanker,Camion-citerne Esso Bedford au 1:87
+set,251-2,1:87 Esso Bedford Truck,Camion Esso Bedford au 1:87
+set,252-2,1:87 Esso Bedford Trailer,Remorque Esso Bedford au 1:87
+set,275-2,1:87 VW Van,Combi VW au 1:87
+set,1226-2,6 x 8 & 2 x 8 Plates,Plaques 6 x 8 et 2 x 8
+set,1227-2,4 x 8 & 2 x 8 Plates,Plaques 4 x 8 et 2 x 8
+set,1228-2,4 x 8 Curved & 2 x 8 Plates,Plaques courbes 4 x 8 et plaques 2 x 8
+set,1231-2,"Windows and Door with Glass, Red","Fenêtres et porte vitrées, rouges"
+set,1231-3,"Windows and Door with Glass, White","Fenêtres et porte vitrées, blanches"
+set,215-4,2 x 8 Mursten Bricks (EUR),Briques Mursten 2 x 8 (EUR)
+set,224-1,2 x 2 & 2 x 4 Curved Bricks,Briques courbes 2 x 2 et 2 x 4
+set,231-2,Esso Pumps/Sign,Pompes et panneau Esso
+set,1200-2,"LEGO Town Plan Board, Small Plastic","Plateau du plan de ville LEGO, petit modèle en plastique"
+set,1271-2,Traffic Police Set,Set Police de la circulation
+set,1310-1,ESSO Filling Station,La station-service ESSO
+set,236-1,Garage with Automatic Door (White Base and Door Frame),Le garage à porte automatique (base et cadre de porte blancs)
+set,700.6-1,Gift Package,Paquet cadeau
+set,1300-1,Mosaik Set (Small),Set Mosaïque (petit)
+set,1250-2,1:87 Esso Bedford Tanker,Camion-citerne Esso Bedford au 1:87
+set,1251-2,1:87 Esso Bedford Truck,Camion Esso Bedford au 1:87
+set,1252-2,1:87 Esso Bedford Trailer,Remorque Esso Bedford au 1:87
+set,1253-2,1:87 Bedford Flatbed Truck,Camion plateau Bedford au 1:87
+set,1254-2,1:87 Bedford Flatbed Trailer,Remorque plateau Bedford au 1:87
+set,1255-2,1:87 Bedford Fire Engine,Camion de pompiers Bedford au 1:87
+set,1256-2,1:87 Bedford Tow Truck,Dépanneuse Bedford au 1:87
+set,1257-2,1:87 Bedford Delivery Truck,Camion de livraison Bedford au 1:87
+set,1214-2,Windows and Doors,Fenêtres et portes
+set,1215-2,2 x 8 & 2 x 10 Bricks,Briques 2 x 8 et 2 x 10
+set,1216-2,4 x 4 Corner Bricks,Briques d'angle 4 x 4
+set,1217-2,2 x 4 Bricks,Briques 2 x 4
+set,1218-2,2 x 3 Bricks,Briques 2 x 3
+set,1219-2,2 x 2 Bricks,Briques 2 x 2
+set,1220-2,1 x 2 Bricks,Briques 1 x 2
+set,1221-2,1 x 1 Bricks,Briques 1 x 1
+set,1222-2,1 x 1 Round Bricks,Briques rondes 1 x 1
+set,1223-2,2 x 2 & 2 x 4 Curved Bricks,Briques courbes 2 x 2 et 2 x 4
+set,1224-2,8 Named Beams,8 poutres à inscription
+set,1224.1-1,8 Danish Named Beams,8 poutres à inscription en danois
+set,1224A-1,1 x 6 and 1 x 8 Bricks,Briques 1 x 6 et 1 x 8
+set,1225-2,Mixed Plates Parts Pack,Pack de plaques assorties
+set,1230-2,Windows and Door without Glass,Fenêtres et porte sans vitre
+set,1235-2,Garage Plate and Door,Plaque et porte de garage
+set,1240-2,8 Road Signs,8 panneaux de signalisation
+set,1241-2,8 Road Signs,8 panneaux de signalisation
+set,1247-2,Esso Pumps/Sign,Pompes et panneau Esso
+set,1248-2,Painted Trees and Bushes,Arbres et buissons peints
+set,1200-1,"LEGO Town Plan Board, Large Plastic","Plateau du plan de ville LEGO, grand modèle en plastique"
+set,1210-2,Small Store Set,Set Petite boutique
+set,1211-2,Small House Set,Set Petite maison
+set,1212-2,Small House - Left Set,Set Petite maison - gauche
+set,1213-2,Small House - Right Set,Set Petite maison - droite
+set,1236-2,Garage,Le garage
+set,DBASE-3,Database Set for 1210-2,Set de base de données pour 1210-2
+set,DBASE-4,Database Set for Various 3009 Prints For Set 1224.1-1,Set de base de données pour diverses impressions 3009 du set 1224.1-1
+set,DBASE-5,Database Set for Various Prints For Set 1224-2,Set de base de données pour diverses impressions du set 1224-2
+set,700.16-1,Individual 2 x 8 Bricks,Briques 2 x 8 à l'unité
+set,700.20-1,Individual 2 x 10 Bricks,Briques 2 x 10 à l'unité
+set,700.24-1,Individual 2 x 12 Bricks,Briques 2 x 12 à l'unité
+set,700.28-1,Individual 2 x 14 Bricks,Briques 2 x 14 à l'unité
+set,700.C-1,Tall Classic Windows/Door (with Glass),Grandes fenêtres et porte classiques (vitrées)
+set,700.C.1-1,Individual 1 x 6 x 4 Panorama Window (with Glass),Fenêtre panoramique 1 x 6 x 4 à l'unité (vitrée)
+set,700.C.2-1,Individual 1 x 6 x 3 3-Pane Window (with Glass),Fenêtre à 3 vitres 1 x 6 x 3 à l'unité (vitrée)
+set,700.C.3-1,Individual 1 x 6 x 3 Shutter Window (with Glass),Fenêtre à volets 1 x 6 x 3 à l'unité (vitrée)
+set,700.C.4-1,Individual 1 x 4 x 3 Window (with Glass),Fenêtre 1 x 4 x 3 à l'unité (vitrée)
+set,700.C.5-1,Individual 1 x 3 x 3 Window (with Glass),Fenêtre 1 x 3 x 3 à l'unité (vitrée)
+set,700.C.6-1,Individual 1 x 2 x 4 Door (with Glass),Porte 1 x 2 x 4 à l'unité (vitrée)
+set,700.H-1,Individual 4 x 4 Corner Bricks,Briques d'angle 4 x 4 à l'unité
+set,700E-1,10 x 20 Brickplate,Plaque de briques 10 x 20
+set,700GP5-1,Gift Package (Lego Mursten),Paquet cadeau (LEGO Mursten)
+set,700GP6-1,Gift Package (Lego Mursten),Paquet cadeau (LEGO Mursten)
+set,700.1-2,Extra-Large Gift Set (Mursten),Très grand coffret cadeau (Mursten)
+set,700.1.4-1,Individual 1 x 2 Bricks,Briques 1 x 2 à l'unité
+set,700.3.4-1,Individual 2 x 3 Bricks,Briques 2 x 3 à l'unité
+set,700.F-1,Automatic Binding Bricks - Small Brick Set (Lego Mursten),Briques à assemblage automatique - petit set de briques (LEGO Mursten)
+set,700.1.1-1,Single 2 x 4 Brick (ABB),Brique 2 x 4 à l'unité (ABB)

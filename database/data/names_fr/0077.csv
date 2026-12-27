@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,931-1,White Bricks,Briques blanches
+set,932-1,Blue and Yellow Bricks,Briques bleues et jaunes
+set,933-1,Doors and Windows,Portes et fenêtres
+set,934-1,"Roof Bricks, 45 Degrees","Tuiles de toit, 45 degrés"
+set,935-1,"Roof Bricks, 33 Degrees","Tuiles de toit, 33 degrés"
+set,936-1,Wheels and Tires,Roues et pneus
+set,937-1,Doors and Fences,Portes et clôtures
+set,938-1,"Plates, Hinges and Turntables","Plaques, charnières et plateaux tournants"
+set,940-1,"Flags, Signs and Trees","Drapeaux, panneaux et arbres"
+set,010-2,Pre-School Set,Set préscolaire
+set,030-2,Building Set,Set de construction
+set,515-2,Building Set,Set de construction
+set,7-4,Educational Box - Empty,Boîte éducative - vide
+set,94-1,Therapy I Without Box,Thérapie I sans boîte
+set,95-1,Therapy II Without Box,Thérapie II sans boîte
+set,96-1,Therapy III Without Box,Thérapie III sans boîte
+set,507-2,Kindergarten Set (Duplo),Set maternelle (Duplo)
+set,508-2,Kindergarten Assortment,Assortiment maternelle
+set,724-1,12V Diesel Locomotive with Crane and Tipper Wagon,Locomotive diesel 12 V avec wagon-grue et wagon basculant
+set,128-2,Mobile Crane (Train Base),La grue mobile (base de train)
+set,130-1,Wagon with Double Tippers,Le wagon à double benne
+set,131-1,Passenger Coach,La voiture de passagers
+set,132-2,Port Crane and Flat Waggon,La grue portuaire et le wagon plat
+set,161-1,Battery Wagon with Signal and Direction - Changing,Le wagon à piles avec signal et inversion de sens
+set,170-1,Push Along Play Train,Le train de jeu à pousser
+set,171-1,Complete Train Set Without Motor,Set de train complet sans moteur
+set,180-1,Train with 5 Wagons and Circle of Track,Le train avec 5 wagons et un cercle de rails
+set,181-1,"Complete Train Set with Motor, Signals and Switch","Set de train complet avec moteur, signaux et aiguillage"
+set,262-2,Complete Children's Room Set,Set complet chambre d'enfant
+set,1550-1,Sterling Super Caravelle,La Super Caravelle Sterling
+set,1551-2,Sterling Luggage Carrier,Le chariot à bagages Sterling
+set,609-1,Aeroplane,L'avion
+set,352-1,Windmill and Lorry,Le moulin à vent et le camion
+set,353-1,Terrace House with Car and Garage,La maison mitoyenne avec voiture et garage
+set,355-1,Town Center Set with Roadways,Set centre-ville avec routes
+set,606-2,Tipper Lorry,Le camion benne
+set,649-1,Low-Loader with Excavator,Le porte-engins et la pelleteuse
+set,652-2,Fork Lift Truck and Trailer,Le chariot élévateur et la remorque
+set,684-1,Low-Loader with Fork Lift Truck,Le porte-engins et le chariot élévateur
+set,354-1,Police Heliport,L'héliport de la police
+set,378-1,Tractor,Le tracteur
+set,379-2,Car and Caravan,La voiture et la caravane
+set,650-1,Car with Trailer and Racing Car,La voiture avec remorque et voiture de course
+set,651-1,Tow Truck and Car,La dépanneuse et la voiture
+set,685-1,Truck with Trailer,Le camion avec remorque
+set,685-2,Truck with Trailer (without Stickers),Le camion avec remorque (sans autocollants)
+set,803-2,Gear/Wheel Set,Set engrenages et roues
+set,359-1,Environment Plate,Plaque d'environnement
+set,785-1,Red Box,La boîte rouge
+set,791-1,Storage Box - Red,Boîte de rangement - rouge
+set,792-1,Storage Box - White,Boîte de rangement - blanche
+set,793-1,Storage Box - Blue,Boîte de rangement - bleue
+set,794-1,Storage Box - Yellow,Boîte de rangement - jaune
+set,798-1,"Baseplates, Green",Plaques de base vertes
+set,939-1,"Flags, Trees and Road Signs","Drapeaux, arbres et panneaux de signalisation"
+set,514-1,Pre-School Building Set,Set de construction préscolaire
+set,509-2,Plastic Storage Bag with Duplo Bricks,Sac de rangement en plastique avec briques Duplo
+set,1512-1,Denken mit Lego (Thinking with Lego 250pcs),Penser avec LEGO (250 pièces)
+set,1513-1,Denken mit Lego (Thinking with Lego 900pcs),Penser avec LEGO (900 pièces)
+set,128-3,Mobile Crane (Plate Base),La grue mobile (base plaque)
+set,442A-1,6 International Flags (The Building Toy),6 drapeaux internationaux (The Building Toy)
+set,442B-1,6 International Flags (The Building Toy),6 drapeaux internationaux (The Building Toy)
+set,260-3,Complete Living Room Set,Set complet salon
+set,261-4,Complete Kitchen Set,Set complet cuisine
+set,348-1,Garage with Automatic Doors,Le garage à portes automatiques
+set,349-1,Swiss Chalet,Le chalet suisse
+set,350-1,Spanish Villa,La villa espagnole
+set,380-1,Village Set,Set Village
+set,608-1,Kiosk,Le kiosque
+set,351-1,Loader Hopper with Truck,La trémie de chargement et le camion
+set,371-1,Tipper Truck,Le camion benne
+set,376-1,Low-Loader with Excavator,Le porte-engins et la pelleteuse
+set,377-2,Crane with Float Truck,La grue et le camion plateau
+set,604-2,Excavator,La pelleteuse
+set,642-2,Double Excavator,La double pelleteuse
+set,643-2,Mobile Crane,La grue mobile
+set,647-1,Truck with Girders,Le camion avec poutrelles
+set,680-1,Low-Loader and Crane,Le porte-engins et la grue
+set,681-1,Low-Loader with 4 Wheel Excavator,Le porte-engins et la pelleteuse à 4 roues
+set,682-1,Low-Loader and Tractor,Le porte-engins et le tracteur
+set,374-2,Fire Engine,Le camion de pompiers
+set,640-1,Fire Truck,Le camion de pompiers
+set,644-1,Double Tanker,Le double camion-citerne
+set,648-1,Shell Service Station,La station-service Shell
+set,373-2,Ambulance,L'ambulance
+set,372-2,Tow Truck,La dépanneuse
+set,375-3,Refrigerator Truck and Trailer,Le camion frigorifique et sa remorque
+set,605-2,Taxi,Le taxi
+set,645-2,Milk Float & Trailer,La camionnette du laitier et sa remorque
+set,646-2,Mobile Site Office,Le bureau de chantier mobile
+set,683-1,Articulated Lorry,Le semi-remorque
+set,21-2,Truck,Le camion
+set,22-1,Car,La voiture
+set,23-1,Delivery Truck Set,Set camion de livraison
+set,24-1,Minitalia Train,Le train Minitalia
+set,5-4,Large House Set,Grand set Maison
+set,795-1,"Baseplates, Red and Blue",Plaques de base rouge et bleue
+set,796-1,"Baseplates, Green and Yellow",Plaques de base verte et jaune
+set,797-1,"Baseplates, Gray and White",Plaques de base grise et blanche
+set,990-1,Trees and Signs (1971 Version with Granulated Trees and 4 Bricks),Arbres et panneaux (version 1971 avec arbres granulés et 4 briques)
+set,4-1,Therapy I Without Box,Thérapie I sans boîte
+set,5-1,Therapy II Without Box,Thérapie II sans boîte
+set,6-2,Therapy III Without Box,Thérapie III sans boîte
+set,1-1,Mini-Wheel Model Maker No. 1,Constructeur de modèles Mini-Wheel n° 1
+set,101-2,Imagination Set 1,Set Imagination 1
+set,102-2,Imagination Basic Set 2,Set de base Imagination 2
+set,103-2,Imagination Set 3,Set Imagination 3
+set,104-2,Imagination Set 4,Set Imagination 4
+set,105-3,Imagination Set 5,Set Imagination 5
+set,107-3,4.5V Reversible Power Unit,"Moteur réversible 4,5 V"
+set,112-3,2 40 x 40 Baseplates,2 plaques de base 40 x 40
+set,167-2,House and Garden Extra Parts Kit,Kit de pièces supplémentaires maison et jardin
+set,2-10,Mini-Wheel Model Maker No. 2,Constructeur de modèles Mini-Wheel n° 2
+set,248-2,Factory With Conveyor Belt,L'usine avec tapis roulant
+set,3-8,Mini-Wheel Model Maker No. 3,Constructeur de modèles Mini-Wheel n° 3
+set,349-2,Mini-Wheel Construction Set,Set de construction Mini-Wheel
+set,361-3,Tow Truck Kit,Kit dépanneuse
+set,66-2,Vehicle Extra Parts Kit,Kit de pièces supplémentaires véhicules
+set,DELMONTE-1,Del Monte Building Kit,Kit de construction Del Monte
+set,708-1,12V Extension Cord Pack,Pack de rallonges 12 V
+set,722-2,12V Electric Train with 2 Wagons,Train électrique 12 V avec 2 wagons
+set,723-1,Diesel Locomotive,La locomotive diesel
+set,742-1,12V New Transformer for 110V Pack,Nouveau transformateur 12 V pour pack 110 V
+set,104-1,Replacement 4.5V Motor,"Moteur 4,5 V de rechange"
+set,126-1,Steam Locomotive (Push),La locomotive à vapeur (à pousser)
+set,445A-1,Lighting Device Pack with Improved Plugs (The Building Toy),Pack d'éclairage avec fiches améliorées (The Building Toy)
+set,622-2,Baggage Carts,Les chariots à bagages
+set,WEETABIX1-1,Weetabix Castle,Le château Weetabix
+set,102A-1,Front-End Loader,La chargeuse
+set,102A-2,Front-End Loader,La chargeuse
+set,347-1,Fire Station with Mini Cars,La caserne de pompiers avec mini voitures
+set,602-2,Fire Truck,Le camion de pompiers
+set,620-2,Fire Truck,Le camion de pompiers
+set,621-2,Shell Tanker Truck,Le camion-citerne Shell
+set,338-1,Ambulance,L'ambulance
+set,600-1,Ambulance,L'ambulance
+set,601-2,Tow Truck,La dépanneuse
+set,603-3,Vintage Car,La voiture d'époque
+set,623-2,White Car and Camper,La voiture blanche et le camping-car
+set,1-8,Little House Set,Petit set Maison
+set,2-8,Medium House Set,Set Maison moyen
+set,3-6,Medium House Set,Set Maison moyen
+set,4-4,Large House Set,Grand set Maison
+set,800-1,Gear Set with Motor,Set engrenages avec moteur
+set,801-1,Gear Set,Set engrenages
+set,802-1,Gear Supplementary Set,Set complémentaire engrenages
+set,8-4,Storage Case,Boîte de rangement
+set,512-1,Building Set,Set de construction
+set,513-1,Building Set,Set de construction
+set,14KARATGOLD2X4-1,14 Karat Gold 2x4 Brick,Brique 2x4 en or 14 carats
+set,078-1,Roadway Base Plate,Plaque de base route
+set,157-3,Four Car Auto Transport,Le transport de quatre voitures
+set,271-3,Mini House and Vehicles,La mini maison et les véhicules
+set,311-5,Remote Control Car Set,Set voiture télécommandée
+set,312-1,Remote Control Unit,Unité de télécommande
+set,345-3,House with Mini-Wheel Car,La maison avec voiture Mini-Wheel
+set,346-1,Jumbo Jet,Le jumbo-jet
+set,348-2,Mini-Wheel Car and Truck Set,Set voiture et camion Mini-Wheel
+set,367-2,Mini Airport & Vehicles,Le mini aéroport et les véhicules
+set,702-1,12V Motor with Accessories Pack,Pack moteur 12 V avec accessoires
+set,703-1,12V Replacement Electric Motor,Moteur électrique 12 V de rechange
+set,704-1,12V Sleeper (Track) Contacts for Old Motor Type I and II,Contacts de traverse (rails) 12 V pour ancien moteur types I et II
+set,705-1,Motor Bushings,Bagues de moteur
+set,706-1,12V Rail Contact Wire with Transformer Connector,Fil de contact de rail 12 V avec connecteur de transformateur
+set,720-2,Train with 12V Electric Motor,Train avec moteur électrique 12 V
+set,721-1,Steam Locomotive,La locomotive à vapeur
+set,740-2,12V Transformer for 220V Pack,Transformateur 12 V pour pack 220 V
+set,750-1,8 Straight 12V Conducting Rails,8 rails conducteurs droits 12 V
+set,751-1,8 Curved 12V Conducting Rails,8 rails conducteurs courbes 12 V
+set,753-1,Automatic Right Electric Switch,Aiguillage électrique automatique droit
+set,754-1,Automatic Left Electric Switch,Aiguillage électrique automatique gauche
+set,101-1,4.5V Battery Case,"Boîtier à piles 4,5 V"
+set,118-3,Motorized Freight or Passenger Train (Sears Exclusive),Train de marchandises ou de passagers motorisé (exclusivité Sears)
+set,120-1,Complete Freight Train Set with Tipper Trucks,Set complet de train de marchandises avec wagons basculants
+set,122-1,Loco and Tender,La locomotive et le tender
+set,123-1,Passenger Coach,La voiture de passagers
+set,124-1,Goods Wagon,Le wagon de marchandises
+set,125-1,Tipping Wagon,Le wagon basculant
+set,127-1,Train Set,Set de train
+set,138-1,Electronic Train,Le train électronique
+set,139-1,Electronic Control Unit (Forward/Backward - Stop),Unité de commande électronique (avant/arrière - arrêt)
+set,139A-1,Electronic Control Unit (Forward - Stop),Unité de commande électronique (avant - arrêt)
+set,157-2,Automatic Direction Changer,Inverseur de sens automatique
+set,158-1,Railroad Crossing Gate,La barrière de passage à niveau
+set,337-2,Truck with Crane and Caterpillar Track,Le camion avec grue et chenilles
+set,044-2,Jumbo Bricks,Briques géantes
+set,900-2,4 Small Wheels with Accessories,4 petites roues avec accessoires
+set,901-2,2 Large Wheels with Accessories,2 grandes roues avec accessoires
+set,902-1,5 Turntables,5 plateaux tournants
+set,903-1,Train Wheels and Couplers,Roues de train et attelages
+set,906-1,12 Doors and 5 Hinges,12 portes et 5 charnières
+set,914-1,"Windows, Red",Fenêtres rouges
+set,914-2,"Windows, White",Fenêtres blanches
+set,915-1,6 Bricks with 16 and 20 Studs and 3 Angle Bricks White/Red,6 briques de 16 et 20 tenons et 3 briques d'angle blanc/rouge
+set,918-2,21 8-Stud Bricks,21 briques de 8 tenons
+set,919-1,"31 Bricks with 2, 4 and 6 Studs","31 briques de 2, 4 et 6 tenons"
+set,922-1,"28 Bricks with 1, 2, 4, 6 and 8 Studs [Red/White]","28 briques de 1, 2, 4, 6 et 8 tenons [rouge/blanc]"
+set,923-1,"50 Bricks, Curved and Round",50 briques courbes et rondes
+set,964-1,"10 Building Plates 2 x 8, 4 x 8, 6 x 8","10 plaques de construction 2 x 8, 4 x 8, 6 x 8"
+set,970-2,47 1/3 Elements (Plates),47 éléments 1/3 (plaques)
+set,971-1,52 Flat Tile Bricks,52 tuiles plates
+set,980-1,"23 Sloping Bricks, including Roof Peak Bricks, Red","23 briques inclinées, dont briques de faîtage, rouges"
+set,980-2,"23 Sloping Bricks, including Roof Peak Bricks, Blue","23 briques inclinées, dont briques de faîtage, bleues"
+set,981-1,"34 Sloping Profile Bricks, including Profile Peak Bricks, Red","34 briques de profil inclinées, dont briques de faîtage profilées, rouges"
+set,981-2,"34 Sloping Profile Bricks, including Profile Peak Bricks, Blue","34 briques de profil inclinées, dont briques de faîtage profilées, bleues"
+set,985-1,Lighting Device Parts Pack,Pack de pièces d'éclairage
+set,986-1,One Light Bulb,Une ampoule
+set,987-1,Number Bricks,Briques chiffres
+set,988-1,Alphabet Bricks,Briques alphabet
+set,989-1,10 Traffic Signs,10 panneaux de signalisation
+set,994-1,LEGO Fences with Garden Gates,Clôtures LEGO avec portails de jardin
+set,995-1,Lighting Bricks with Color Filters,Briques lumineuses avec filtres colorés
+set,344-1,Bungalow,Le bungalow
+set,345-1,House with Mini Wheel Car,La maison avec voiture Mini-Wheel
+set,346-2,House with Car,La maison avec voiture
+set,088-1,Super Set,Super set
+set,140-2,Bricks'n Motor Set,Set briques et moteur
+set,103-1,4.5V Motor Set with Rubber Tracks,"Set moteur 4,5 V avec chenilles en caoutchouc"
+set,990-2,Trees and Signs (1969 Version with Old Style Trees and 3 Bricks),Arbres et panneaux (version 1969 avec arbres ancien style et 3 briques)
+set,510-3,Building Set,Set de construction
+set,511-1,Building Set,Set de construction
+set,TerapiI-2,Therapy I with Duplo,Thérapie I avec Duplo
+set,322-4,Educational Gear Set,Set éducatif engrenages
+set,045-2,Assorted Clear Bricks & Plates,Assortiment de briques et plaques transparentes
+set,047-1,Gates and Fences,Portails et clôtures
+set,049-1,Windows / Doors & Trees / Bushes,Fenêtres / portes et arbres / buissons
+set,050-2,Lighting Device Pack,Pack d'éclairage
+set,065-1,Two Garage Door Kits,Deux kits de porte de garage
+set,102-3,Super Value Set,Set super économique
+set,3-7,Set No 3 - Quaker/Life Cereal,Set n° 3 - céréales Quaker/Life
+set,310-1,Motorized Truck Set,Set camion motorisé
+set,347-4,Fire Station with Mini-Wheel Vehicles,La caserne de pompiers avec véhicules Mini-Wheel
+set,842-2,Town Plan,Le plan de la ville
+set,LIFECEREAL-1,Puppet Set,Set de marionnettes
+set,102-1,4.5V Motor Set,"Set moteur 4,5 V"
+set,116-2,Deluxe Motorized Train Set,Set de train motorisé deluxe
+set,118-1,Electronic Train,Le train électronique
+set,118-2,Small Train Set,Petit set de train
+set,119-1,Super Train Set,Super set de train
+set,156-1,2 Signals with Automatic Stop / Go Attachment,2 signaux avec arrêt / départ automatique
+set,160-1,Magnetic Couplings,Attelages magnétiques
+set,010-3,Basic Building Set,Set de construction de base
+set,011-1,Basic Building Set,Set de construction de base
+set,022-1,Basic Building Set,Set de construction de base
+set,033-2,Basic Building Set,Set de construction de base
+set,044-1,Basic Building Set,Set de construction de base
+set,055-2,Basic Building Set,Set de construction de base
+set,066-1,Basic Building Set,Set de construction de base
+set,330-3,Jeep,La jeep
+set,336-1,Fire Engine,Le camion de pompiers

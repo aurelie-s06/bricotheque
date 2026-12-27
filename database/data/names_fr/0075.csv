@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,7856-1,Left and Right Manual Points with Electric Rails,Aiguillages manuels gauche et droit avec rails électriques
+set,7857-1,"Crossing, Electric Rails Gray 12v","Croisement, rails électriques gris 12 V"
+set,7858-1,Remote Controlled Points Right 12v,Aiguillage télécommandé droit 12 V
+set,7859-1,Remote Controlled Points Left 12v,Aiguillage télécommandé gauche 12 V
+set,7860-1,Remote Controlled Signal 12v,Signal télécommandé 12 V
+set,7861-1,Lighting Set Electric 12v,Set d'éclairage électrique 12 V
+set,7863-1,Remote Controlled Point Motor,Moteur d'aiguillage télécommandé
+set,7864-1,Transformer / Controller 12V,Transformateur / régulateur 12 V
+set,7865-1,12V Motor,Moteur 12 V
+set,7710-1,Push-Along Passenger Steam Train,Le train de passagers à vapeur à pousser
+set,7720-1,"Diesel Freight Train Set, Battery","Set de train de marchandises diesel, à piles"
+set,7810-1,Push-Along Steam Engine,La locomotive à vapeur à pousser
+set,7814-1,Crane Wagon with Small Container,Le wagon-grue avec petit conteneur
+set,7816-1,Shell Tanker Wagon,Le wagon-citerne Shell
+set,7818-1,Passenger Carriage,La voiture de passagers
+set,7820-1,Mail Van,Le fourgon postal
+set,7822-1,Railway Station,La gare
+set,7850-1,8 Straight Rails Gray 4.5v,"8 rails droits gris 4,5 V"
+set,7851-1,8 Curved Rails Gray 4.5v,"8 rails courbes gris 4,5 V"
+set,7852-1,Left and Right Points Manual Gray 4.5v,"Aiguillages manuels gauche et droit gris 4,5 V"
+set,7853-1,"Crossing, Gray 4.5v","Croisement gris 4,5 V"
+set,3602-1,Lisa Lamb's Pram,Le landau de Lisa l'agneau
+set,3604-1,Marc Monkey and Wheelbarrow,Marc le singe et la brouette
+set,3605-1,Ricky Racoon and his Scooter,Ricky le raton laveur et son scooter
+set,3634-1,Charlie Crow's Carry-All,Le fourre-tout de Charlie le corbeau
+set,3665-1,Harry Horse and Clara Cow's Ice Cream Shoppe,Le glacier de Harry le cheval et Clara la vache
+set,5233-1,Bedroom,La chambre
+set,722-1,Universal Building Set,Set de construction universel
+set,733-1,Universal Building Set,Set de construction universel
+set,744-1,Universal Building Set,Set de construction universel
+set,1129-1,Storage Cloth,Tapis de rangement
+set,786-1,Storage Cloth,Tapis de rangement
+set,820-1,"Parts Pack, Red Plates","Pack de pièces, plaques rouges"
+set,822-1,"Parts Pack, Blue Plates","Pack de pièces, plaques bleues"
+set,830-1,"Parts Pack, Red Bricks","Pack de pièces, briques rouges"
+set,831-1,"Parts Pack, Black Bricks","Pack de pièces, briques noires"
+set,832-1,"Parts Pack, Blue Bricks","Pack de pièces, briques bleues"
+set,833-1,"Parts Pack, White Bricks","Pack de pièces, briques blanches"
+set,834-1,"Parts Pack, Yellow Bricks","Pack de pièces, briques jaunes"
+set,836-1,Doors and Windows Parts Pack,Pack de pièces portes et fenêtres
+set,837-1,Wheels and Tires Parts Pack,Pack de pièces roues et pneus
+set,838-1,"Red Roof Bricks Parts Pack, 45 Degree","Pack de pièces tuiles de toit rouges, 45 degrés"
+set,839-1,"Red Roof Bricks Parts Pack, 33 Degree","Pack de pièces tuiles de toit rouges, 33 degrés"
+set,840-1,"Baseplate, Green",Plaque de base verte
+set,841-1,"Baseplates, Green and Yellow",Plaques de base verte et jaune
+set,842-1,"Baseplates, Red and Blue",Plaques de base rouge et bleue
+set,843-1,"Baseplate, Gray",Plaque de base grise
+set,2056-1,Rock 'n' Rattle Pull-Toy,Le jouet à tirer hochet roulant
+set,1075-1,LEGO People Supplementary Set,Set complémentaire personnages LEGO
+set,1041-2,Universal Building Set,Set de construction universel
+set,1062-1,Town Vehicles,Les véhicules de la ville
+set,2620-1,Sports Car,La voiture de sport
+set,2623-1,Delivery Truck,Le camion de livraison
+set,2625-1,Car with Boat and Trailer,La voiture avec bateau et remorque
+set,2627-1,Pony Trailer (Rodeo),Le van à poney (rodéo)
+set,2640-1,Grocery Store (Supermarket),L'épicerie (supermarché)
+set,2650-1,Farm,La ferme
+set,2630-1,Family Room,La salle de séjour
+set,2643-2,Playhouse,La maison de jeu
+set,2645-1,Nursery School,L'école maternelle
+set,2053-1,Rock 'n' Roll Pull-Toy,Le jouet à tirer Rock 'n' Roll
+set,4306-1,Rings,Les bagues
+set,4307-1,Rings,Les bagues
+set,4336-1,Picture Frame and Mirror,Cadre photo et miroir
+set,856-1,Bulldozer,Le bulldozer
+set,857-1,Motorbike with Sidecar,La moto avec side-car
+set,874-1,Supplementary Set,Set complémentaire
+set,875-1,Supplementary Set,Set complémentaire
+set,876-1,Supplementary Set,Set complémentaire
+set,877-1,Supplementary Set,Set complémentaire
+set,878-1,Supplementary Set,Set complémentaire
+set,879-1,Supplementary Set,Set complémentaire
+set,880-1,Supplementary Set,Set complémentaire
+set,950-1,Fork Lift,Le chariot élévateur
+set,951-1,Bulldozer,Le bulldozer
+set,955-1,Mobile Crane,La grue mobile
+set,0011-2,Town Mini-Figures,Minifigurines Town
+set,361-2,Garage,Le garage
+set,379-1,Bus Station,La gare routière
+set,381-2,Police Headquarters,Le quartier général de la police
+set,540-2,Police Units,Les unités de police
+set,542-1,Street Crew,L'équipe de voirie
+set,551-1,T Road Plates,Plaques de route en T
+set,552-1,Curved Road Plates,Plaques de route en virage
+set,553-1,Straight Road Plates,Plaques de route droite
+set,554-1,Fuel Pumper,La pompe à carburant
+set,556-1,Fire Emergency Van,La camionnette d'urgence des pompiers
+set,558-1,Road Crane,La grue routière
+set,560-1,Town House with Garden,La maison de ville avec jardin
+set,588-1,Police Headquarters,Le quartier général de la police
+set,607-1,Mini Loader,La mini chargeuse
+set,608-2,Taxi,Le taxi
+set,645-1,Police Helicopter,L'hélicoptère de police
+set,646-1,Auto Service Truck,Le camion de service automobile
+set,675-1,Snack Bar,Le snack-bar
+set,442-1,Space Shuttle,La navette spatiale
+set,452-1,Mobile Ground Tracking Station,La station de suivi mobile au sol
+set,462-1,Rocket Launcher,Le lance-fusée
+set,483-1,Alpha-1 Rocket Base,La base de fusées Alpha-1
+set,487-1,Space Cruiser,Le croiseur spatial
+set,493-1,Space Command Center (Flatplate Version),Le centre de commandement spatial (version plaque plate)
+set,493-3,Space Command Center (Craterplate Version),Le centre de commandement spatial (version plaque à cratères)
+set,497-1,Galaxy Explorer,L'explorateur de la galaxie
+set,885-1,Space Scooter,Le scooter spatial
+set,886-1,Space Buggy,Le buggy spatial
+set,889-1,Radar Truck,Le camion radar
+set,891-1,Two Seater Space Scooter,Le scooter spatial biplace
+set,894-1,Mobile Ground Tracking Station,La station de suivi mobile au sol
+set,897-1,Mobile Rocket Launcher,Le lance-fusée mobile
+set,918-1,Space Transport,Le transport spatial
+set,920-2,Rocket Launch Pad,Le pas de tir de la fusée
+set,924-1,Space Transporter,Le transporteur spatial
+set,926-1,Command Centre,Le centre de commandement
+set,928-1,Space Cruiser and Moonbase,Le croiseur spatial et la base lunaire
+set,0012-1,Space Mini-Figures,Minifigurines Espace
+set,0013-1,Space Mini-Figures,Minifigurines Espace
+set,0015-1,Space Mini-Figures,Minifigurines Espace
+set,305-1,Two Crater Plates,Deux plaques à cratères
+set,306-1,Two Lunar Landing Plates,Deux plaques d'atterrissage lunaire
+set,453-1,Two Crater Plates,Deux plaques à cratères
+set,454-1,Two Lunar Landing Plates,Deux plaques d'atterrissage lunaire
+set,0016-1,Castle Mini Figures,Minifigurines Château
+set,383-2,Knight's Tournament,Le tournoi des chevaliers
+set,677-1,Knight's Procession,La procession des chevaliers
+set,121-1,Roadster,Le roadster
+set,128-1,Taxi Station,La station de taxis
+set,132-1,Cottage,Le cottage
+set,134-2,Service Station,La station-service
+set,137-1,Hospital,L'hôpital
+set,140-1,Town Hall,L'hôtel de ville
+set,324-1,Ricky Racoon on his Scooter,Ricky le raton laveur sur son scooter
+set,325-2,Percy Pig and his Barrow,Percy le cochon et sa brouette
+set,328-1,Michael Mouse and his New Car,Michael la souris et sa nouvelle voiture
+set,329-2,Bernard Bear and his Delivery Lorry,Bernard l'ours et son camion de livraison
+set,338-2,Blondi the Pig and Taxi Station,Blondi le cochon et la station de taxis
+set,341-2,Cathy Cat's & Morty Mouse's Cottage,Le cottage de Cathy le chat et Morty la souris
+set,344-2,Service Station,La station-service
+set,347-3,Doc David's Hospital,L'hôpital du docteur David
+set,350-3,Town Hall,L'hôtel de ville
+set,261-1,Bathroom,La salle de bains
+set,268-1,Family Room,La salle de séjour
+set,269-1,Kitchen,La cuisine
+set,7-2,Universal Building Set,Set de construction universel
+set,8-2,Universal Building Set,Set de construction universel
+set,071-1,Block Box,La boîte de blocs
+set,033-1,Farm Animals,Les animaux de la ferme
+set,045-1,Farm,La ferme
+set,028-1,Nursery Furniture,Les meubles de la chambre d'enfant
+set,032-1,Living Room,Le salon
+set,041-2,Playhouse,La maison de jeu
+set,308-1,Bracelet Sympathy,Bracelet Sympathie
+set,309-1,Bracelet Spring,Bracelet Printemps
+set,310-2,Pendant,Le pendentif
+set,311-2,Pendant,Le pendentif
+set,312-2,Bracelet and Pendant,Bracelet et pendentif
+set,313-2,Bracelet and Pendant,Bracelet et pendentif
+set,854-1,Go-Kart,Le kart
+set,855-1,Mobile Crane,La grue mobile
+set,872-1,Supplementary Set,Set complémentaire
+set,948-1,Go-Kart,Le kart
+set,952-1,Farm Tractor,Le tracteur agricole
+set,954-1,Sky Copter,L'hélicoptère du ciel
+set,956-1,Auto Chassis,Le châssis automobile
+set,960-1,Power Pack,Power Pack
+set,961-1,Expert Builder/Gear Parts,Pièces Expert Builder / engrenages
+set,1589-1,Town Square,La place de la ville
+set,1620-2,Factory,L'usine
+set,300-1,T-Junction Road Plates,Plaques de route en T
+set,301-1,Curved Road Plates,Plaques de route en virage
+set,302-2,Straight Road Plates (with Crosswalk),Plaques de route droite (avec passage piéton)
+set,374-1,Fire Station,La caserne de pompiers
+set,376-2,Town House with Garden,La maison de ville avec jardin
+set,377-1,Shell Service Station,La station-service Shell
+set,575-1,Coast Guard Station,La station des garde-côtes
+set,575-2,Coast Guard Station (Canadian Edition),La station des garde-côtes (édition canadienne)
+set,590-1,Engine Co. No. 9,La caserne de pompiers n° 9
+set,600-2,Police Patrol,La patrouille de police
+set,601-1,Petrol Pump,La pompe à essence
+set,602-1,Fire Chief's Car,La voiture du chef des pompiers
+set,603-1,Motorbike,La moto
+set,604-1,Shell Service Car,La voiture de service Shell
+set,605-1,Street Sweeper,La balayeuse
+set,606-1,Ambulance,L'ambulance
+set,620-1,Fireman's Car,La voiture du pompier
+set,621-1,Police Car,La voiture de police
+set,622-1,Tipper Truck,Le camion benne
+set,623-1,Medic's Car,La voiture du médecin
+set,625-1,Tractor,Le tracteur
+set,626-2,Red Cross Helicopter,L'hélicoptère de la Croix-Rouge
+set,640-2,Fire Truck and Trailer,Le camion de pompiers et sa remorque
+set,641-1,Excavator,La pelleteuse
+set,642-1,Tow Truck and Car,La dépanneuse et la voiture
+set,643-1,Flatbed Truck,Le camion à plateau
+set,644-2,Police Mobile Patrol,La patrouille mobile de police
+set,670-1,Mobile Crane,La grue mobile
+set,671-1,Shell Fuel Tanker,Le camion-citerne Shell
+set,672-1,Fire Emergency Van,La camionnette d'urgence des pompiers
+set,673-1,Rally Repair Crew,L'équipe de réparation du rallye
+set,674-1,Forklift & Truck,Le chariot élévateur et le camion
+set,375-2,Castle,Le château
+set,245-2,Two Santas and Tree,Deux Pères Noël et un sapin
+set,164-1,Passenger Wagon,La voiture de passagers
+set,165-1,Cargo Station,La gare de marchandises
+set,166-1,Flat Wagon,Le wagon plat
+set,167-1,Loading Ramp and Car Transport Wagon,La rampe de chargement et le wagon porte-voitures
+set,316-1,Fire Fighter Ship,Le bateau-pompe
+set,709-1,Police Boat,Le bateau de police
+set,775-1,Fire Fighter Ship,Le bateau-pompe
+set,205-2,Universal Figure Set,Set de figurines universel
+set,208-1,Mother with Baby Carriage,La maman et le landau
+set,330-2,Gas Station,La station-service
+set,340-2,Fire Trucks,Les camions de pompiers
+set,398-1,U.S.S. Constellation,L'U.S.S. Constellation
+set,230-1,Hairdressing Salon,Le salon de coiffure
+set,231-1,Hospital,L'hôpital
+set,232-1,Bungalow,Le bungalow
+set,278-1,Television Room,La salle télé
+set,297-1,Nursery,La chambre d'enfant
+set,1555-2,Sterling Airways Biplane,Le biplan Sterling Airways
+set,1610-2,Martinair Cessna,Le Cessna Martinair
+set,1611-2,Martinair DC-9,Le DC-9 Martinair
+set,9-1,Universal Building Set,Set de construction universel
+set,745-1,"Baseplate, Green",Plaque de base verte
+set,746-1,"Baseplates, Green and Yellow",Plaques de base verte et jaune
+set,747-1,"Baseplates, Red and Blue",Plaques de base rouge et bleue
+set,970-1,Lighting Bricks,Briques lumineuses
+set,063-2,Ducks,Les canards
+set,528-1,Building Set,Set de construction
+set,529-1,Animals,Les animaux
+set,086-1,Tub Boat,Le bateau pour le bain
+set,534-1,Bath-Toy Boat,Le bateau jouet pour le bain
+set,850-1,Fork Lift Truck,Le chariot élévateur
+set,851-1,Tractor,Le tracteur
+set,852-1,Reconnaisance Helicopter,L'hélicoptère de reconnaissance
+set,853-1,Auto Chassis,Le châssis automobile
+set,870-1,4.5V Supplementary Set,"Set complémentaire 4,5 V"
+set,871-1,Supplementary Set,Set complémentaire
+set,98959-1,Motor,Moteur
+set,246-2,Santa with Sleigh and Reindeer,Le Père Noël avec traîneau et renne
+set,727-1,12V Locomotive,Locomotive 12 V
+set,162-1,Locomotive without Motor,Locomotive sans moteur
+set,163-1,Cargo Wagon,Le wagon de marchandises
+set,192-1,Policemen,Les policiers
+set,198-1,Cowboys,Les cow-boys
+set,199-1,Scooter,Le scooter
+set,213-1,Airplane Ride,Le tour en avion
+set,214-1,Road Repair,La réparation de la route
+set,215-1,Red Indians,Les Indiens
+set,217-1,Service Station,La station-service
+set,218-1,Firemen,Les pompiers
