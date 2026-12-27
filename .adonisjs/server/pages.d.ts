@@ -41,6 +41,7 @@ declare module '@adonisjs/inertia/types' {
     'minifigs/index': ExtractProps<(typeof import('../../inertia/pages/minifigs/index.tsx'))['default']>
     'minifigs/show': ExtractProps<(typeof import('../../inertia/pages/minifigs/show.tsx'))['default']>
     'news/added': ExtractProps<(typeof import('../../inertia/pages/news/added.tsx'))['default']>
+    'news/retiring': ExtractProps<(typeof import('../../inertia/pages/news/retiring.tsx'))['default']>
     'news/show': ExtractProps<(typeof import('../../inertia/pages/news/show.tsx'))['default']>
     'pages/about': ExtractProps<(typeof import('../../inertia/pages/pages/about.tsx'))['default']>
     'pages/legal': ExtractProps<(typeof import('../../inertia/pages/pages/legal.tsx'))['default']>
@@ -53,6 +54,5 @@ declare module '@adonisjs/inertia/types' {
     'themes/index': ExtractProps<(typeof import('../../inertia/pages/themes/index.tsx'))['default']>
     'themes/show': ExtractProps<(typeof import('../../inertia/pages/themes/show.tsx'))['default']>
     'year/show': ExtractProps<(typeof import('../../inertia/pages/year/show.tsx'))['default']>
-    'news/retiring': ExtractProps<(typeof import('../../inertia/pages/news/retiring.tsx'))['default']>
   }
 }

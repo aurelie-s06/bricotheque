@@ -9,8 +9,8 @@ import { urlFor } from '~/client'
 import { useI18n } from '~/i18n'
 
 /**
- * Small screens: a tab bar fixed at the bottom, within reach of the thumb. The logo leads
- * home. Members: Sets, Minifigs, New sets, Collection, Account (opens their menu).
+ * Small screens: a floating bubble of icons at the bottom, within reach of the thumb. The
+ * names stay for screen readers. The logo leads home. Members: Sets, Minifigs, New sets, Collection, Account (opens their menu).
  * Visitors: Sets, Minifigs, Themes, New sets, Log in.
  */
 export default function TabBar() {
@@ -46,8 +46,10 @@ export default function TabBar() {
         ) : (
           <li>
             <Link route="session.create" className="tab-bar__link">
-              <LogIn aria-hidden="true" className="tab-bar__icon" />
-              {t('nav.login')}
+              <span className="tab-bar__icon" aria-hidden="true">
+                <LogIn />
+              </span>
+              <span className="visually-hidden">{t('nav.login')}</span>
             </Link>
           </li>
         )}
@@ -73,7 +75,7 @@ function Tab({
         <span className="tab-bar__icon" aria-hidden="true">
           {icon}
         </span>
-        {children}
+        <span className="visually-hidden">{children}</span>
       </NavLink>
     </li>
   )
@@ -97,8 +99,9 @@ function AccountTab({ username }: { username: string }) {
         <span className="tab-bar__icon account-menu__avatar" aria-hidden="true">
           {username.charAt(0).toUpperCase()}
         </span>
-        {t('tabs.account')}
-        <span className="visually-hidden"> – {t('nav.accountMenu')}</span>
+        <span className="visually-hidden">
+          {t('tabs.account')} – {t('nav.accountMenu')}
+        </span>
       </summary>
       <div className="dropdown__panel tab-bar__panel">
         <AccountLinks collection={false}>

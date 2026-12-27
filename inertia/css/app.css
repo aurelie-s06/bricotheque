@@ -523,28 +523,54 @@ a:hover {
 }
 
 /* ---------- Tab bar (small screens) ---------- */
+/* A floating glass bubble with icons only, kept clear of the rounded corners and the
+   home indicator of the phone (needs viewport-fit=cover to know their size). */
 :root {
-  --tab-bar-height: 64px;
+  --tab-bar-height: 60px;
+  --tab-bar-offset: max(12px, calc(env(safe-area-inset-bottom) - 8px));
+  --tab-bar-space: calc(var(--tab-bar-height) + var(--tab-bar-offset) + 12px);
 }
 
 .tab-bar {
   position: fixed;
-  inset: auto 0 0;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: var(--tab-bar-offset);
   z-index: 45;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: rgb(255 255 255 / 0.97);
-  border-top: 1px solid var(--line);
-  backdrop-filter: saturate(1.4) blur(8px);
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.62);
+  box-shadow:
+    0 10px 30px rgb(31 35 40 / 0.16),
+    0 1px 3px rgb(31 35 40 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+
+/* Without the glass effect (or when the user asks for less transparency): solid white */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tab-bar {
+    background: rgb(255 255 255 / 0.97);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tab-bar {
+    background: #fff;
+    border-color: var(--line);
+  }
 }
 
 .tab-bar__list {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  max-width: 600px;
   height: var(--tab-bar-height);
-  margin: 0 auto;
-  padding: 0 var(--half);
+  margin: 0;
+  padding: 6px;
   list-style: none;
 }
 
@@ -561,33 +587,16 @@ a:hover {
   position: relative;
   display: flex;
   flex: 1;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   min-width: 0;
-  padding: 6px 2px;
-  border-radius: var(--radius);
+  border-radius: 999px;
   color: var(--ink-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
-}
-
-@media (max-width: 374px) {
-  .tab-bar__list {
-    padding: 0;
-  }
-
-  .tab-bar__link {
-    padding-inline: 0;
-    font-size: 0.6875rem;
-    letter-spacing: -0.02em;
-  }
+  transition:
+    background-color var(--duration),
+    color var(--duration);
 }
 
 .tab-bar__link:hover {
@@ -603,58 +612,57 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
 }
 
 .tab-bar__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 .tab-bar__icon.account-menu__avatar {
-  width: 26px;
-  height: 26px;
-  font-size: 0.8125rem;
+  width: 28px;
+  height: 28px;
+  font-size: 0.875rem;
   color: var(--ink);
 }
 
-/* Current section: dark label and a small yellow brick above the icon */
+/* Current section: a yellow brick behind the icon */
 .tab-bar__link[aria-current='page'],
 .tab-bar__link--active,
 .tab-bar__account[open] > .tab-bar__link {
   color: var(--ink);
 }
 
-.tab-bar__link[aria-current='page']::before,
-.tab-bar__link--active::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 30%;
-  right: 30%;
-  height: 4px;
-  border-radius: 0 0 2px 2px;
+.tab-bar__link[aria-current='page'],
+.tab-bar__link--active {
   background: var(--brick-yellow);
+  box-shadow: inset 0 -3px 0 var(--brick-yellow-dark);
+}
+
+.tab-bar__link[aria-current='page'] .account-menu__avatar,
+.tab-bar__link--active .account-menu__avatar {
+  background: #fff;
 }
 
 .tab-bar__panel {
   position: fixed;
   top: auto;
   right: var(--space-2);
-  bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-1));
-  max-height: calc(100dvh - var(--tab-bar-height) - 96px);
+  bottom: calc(var(--tab-bar-space) - 4px);
+  max-height: calc(100dvh - var(--tab-bar-space) - 96px);
   overflow-y: auto;
 }
 
 /* Room for the bar under the page; the install banner sits above it */
 @media (max-width: 959px) {
   body {
-    padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+    padding-bottom: var(--tab-bar-space);
   }
 
   .install-banner {
-    bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-2));
+    bottom: var(--tab-bar-space);
   }
 }
 
