@@ -68,11 +68,7 @@ export default function AdminFilters({
           defaultValue={filters.theme}
         >
           <option value="">{t('admin.filters.allThemes')}</option>
-          {filters.themeOptions.map((theme) => (
-            <option key={theme.slug} value={theme.slug}>
-              {theme.count === undefined ? theme.name : `${theme.name} (${theme.count})`}
-            </option>
-          ))}
+          <ThemeOptions options={filters.themeOptions} selected={filters.theme} />
         </select>
       </div>
       {extra && (
@@ -104,4 +100,25 @@ export default function AdminFilters({
       </div>
     </form>
   )
+}
+
+/**
+ * The main themes. When the page counts what is left to handle, only the themes with
+ * something left are offered, with their number (and the chosen one, to see it is done).
+ */
+function ThemeOptions({
+  options,
+  selected,
+}: {
+  options: AdminFilterValues['themeOptions']
+  selected: string
+}) {
+  const counted = options.some((theme) => theme.count !== undefined)
+  return options
+    .filter((theme) => !counted || (theme.count ?? 0) > 0 || theme.slug === selected)
+    .map((theme) => (
+      <option key={theme.slug} value={theme.slug}>
+        {counted ? `${theme.name} (${theme.count ?? 0})` : theme.name}
+      </option>
+    ))
 }
