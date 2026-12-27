@@ -49,7 +49,7 @@ export default function MinifigsIndex({
       </div>
 
       <div className="catalogue">
-        <MinifigFilters query={query} themeOptions={themeOptions} />
+        <MinifigFilters query={query} themeOptions={themeOptions} total={pagination.total} />
 
         <section className="catalogue__results" aria-label={t('sets.resultsLabel')}>
           {minifigs.length ? (

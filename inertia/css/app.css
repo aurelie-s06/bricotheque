@@ -628,22 +628,95 @@ a:hover {
   color: var(--ink);
 }
 
-/* Current section: a yellow brick behind the icon */
+/* Current section: a yellow brick behind the icon, which slides from tab to tab */
+.tab-bar__list {
+  position: relative;
+}
+
+.tab-bar__list > li {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-bar__list::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 5);
+  border-radius: 999px;
+  background: var(--brick-yellow);
+  box-shadow: inset 0 -3px 0 var(--brick-yellow-dark);
+  opacity: 0;
+  translate: calc(var(--tab-index, 0) * 100%) 0;
+  transition:
+    translate 0.4s cubic-bezier(0.3, 1.35, 0.5, 1),
+    opacity 0.2s ease;
+}
+
+.tab-bar__list:has(> li:nth-child(2) :is([aria-current='page'], .tab-bar__link--active)) {
+  --tab-index: 1;
+}
+
+.tab-bar__list:has(> li:nth-child(3) :is([aria-current='page'], .tab-bar__link--active)) {
+  --tab-index: 2;
+}
+
+.tab-bar__list:has(> li:nth-child(4) :is([aria-current='page'], .tab-bar__link--active)) {
+  --tab-index: 3;
+}
+
+.tab-bar__list:has(> li:nth-child(5) :is([aria-current='page'], .tab-bar__link--active)) {
+  --tab-index: 4;
+}
+
+.tab-bar__list:has(:is([aria-current='page'], .tab-bar__link--active))::before,
+.tab-bar__list--pending::before {
+  opacity: 1;
+}
+
 .tab-bar__link[aria-current='page'],
 .tab-bar__link--active,
 .tab-bar__account[open] > .tab-bar__link {
   color: var(--ink);
 }
 
-.tab-bar__link[aria-current='page'],
-.tab-bar__link--active {
-  background: var(--brick-yellow);
-  box-shadow: inset 0 -3px 0 var(--brick-yellow-dark);
-}
-
 .tab-bar__link[aria-current='page'] .account-menu__avatar,
 .tab-bar__link--active .account-menu__avatar {
   background: #fff;
+}
+
+/* The icon of the chosen tab makes a small jump */
+.tab-bar__link[aria-current='page'] .tab-bar__icon,
+.tab-bar__link--active .tab-bar__icon {
+  animation: tab-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.tab-bar__link:active .tab-bar__icon {
+  scale: 0.88;
+}
+
+.tab-bar__icon {
+  transition: scale 0.15s ease;
+}
+
+@keyframes tab-pop {
+  40% {
+    scale: 1.2;
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-bar__list::before {
+    transition: opacity 0.2s ease;
+  }
+
+  .tab-bar__link[aria-current='page'] .tab-bar__icon,
+  .tab-bar__link--active .tab-bar__icon {
+    animation: none;
+  }
 }
 
 .tab-bar__panel {
@@ -669,6 +742,55 @@ a:hover {
 @media (min-width: 960px) {
   .tab-bar {
     display: none;
+  }
+}
+
+/* ---------- Page transitions ---------- */
+/* Changing page: the content fades and rises a little; the header and the tab bar stay
+   put (they are live, so the yellow brick slides during the change). */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.tab-bar {
+  view-transition-name: tab-bar;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(tab-bar) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(tab-bar) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.15s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.28s ease-out both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
 
@@ -1848,9 +1970,18 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 /* ---------- Catalogue layout ---------- */
+/* Phones: the filters above the results. Computers: a column of filters on the left. */
 .catalogue {
   display: grid;
   gap: var(--space-3);
+}
+
+@media (min-width: 960px) {
+  .catalogue {
+    grid-template-columns: 272px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
 }
 
 /* ---------- Filter bar ---------- */
@@ -1860,16 +1991,12 @@ input[type='number'].input::-webkit-outer-spin-button {
 }
 
 .filter-bar__main {
-  position: relative; /* anchors the panel */
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
   gap: var(--space-1);
 }
 
 .filter-bar__search {
   position: relative;
-  flex: 1 1 280px;
 }
 
 .filter-bar__search .input {
@@ -1896,36 +2023,47 @@ input[type='number'].input::-webkit-outer-spin-button {
   background: var(--brick-yellow-dark);
 }
 
-.filter-bar__sort {
-  display: flex;
-  align-items: center;
+/* "Filters" and "Sort" side by side on a phone */
+.filter-bar__tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1);
-  flex: 0 1 auto;
-}
-
-.filter-bar__sort label {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.filter-bar__sort select {
-  width: auto;
-  min-width: 200px;
-}
-
-.filter-bar__more > summary {
-  list-style: none;
-}
-
-.filter-bar__more > summary::-webkit-details-marker {
-  display: none;
 }
 
 .filter-bar__toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
-  cursor: pointer;
+  text-decoration: none;
+}
+
+.filter-bar__sort {
+  position: relative;
+}
+
+.filter-bar__sort label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.filter-bar__sort-icon {
+  position: absolute;
+  bottom: 13px;
+  left: 12px;
+  pointer-events: none;
+  color: var(--ink-muted);
+}
+
+.filter-bar__sort select {
+  width: 100%;
+  height: 44px;
+  padding-left: 38px;
+  font-weight: 600;
 }
 
 /* Every button of the filters has the height of the fields */
@@ -1938,10 +2076,6 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 .filter-bar .btn--secondary {
   border-color: #8a8f98;
-}
-
-.filter-bar__more[open] .filter-bar__toggle {
-  border-color: var(--ink);
 }
 
 .filter-bar__badge {
@@ -1957,44 +2091,6 @@ input[type='number'].input::-webkit-outer-spin-button {
   font-weight: 700;
 }
 
-.filter-bar__panel {
-  position: absolute;
-  top: calc(100% + var(--space-1));
-  left: 0;
-  right: 0;
-  z-index: 20;
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgb(31 35 40 / 0.16);
-}
-
-.filter-bar__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-3);
-}
-
-.filter-bar__fields .field + .field {
-  margin-top: 0;
-}
-
-.filter-bar__wide {
-  grid-column: 1 / -1;
-}
-
-.filter-bar__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--line);
-}
-
 .filter-bar__active {
   display: flex;
   flex-wrap: wrap;
@@ -2004,6 +2100,167 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 .filter-bar__active .chip-list {
   margin: 0;
+}
+
+.filter-bar__clear {
+  font-weight: 600;
+}
+
+/* The panel: a sheet at the bottom of a phone screen */
+.filter-bar__panel {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 -12px 40px rgb(31 35 40 / 0.2);
+}
+
+.filter-bar__panel[open] {
+  animation: sheet-in 0.25s ease-out;
+}
+
+.filter-bar__panel::backdrop {
+  background: rgb(31 35 40 / 0.45);
+}
+
+@keyframes sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-bar__panel[open] {
+    animation: none;
+  }
+}
+
+/* Without JavaScript the "Filters" link leads to the panel, shown in the page */
+.filter-bar__panel:target {
+  position: static;
+  display: block;
+  max-height: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+html:has(.filter-bar__panel:modal) {
+  overflow: hidden;
+}
+
+.filter-bar__sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+.filter-bar__panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-bar__panel-head h2 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.25rem;
+}
+
+.filter-bar__fields {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.filter-bar__fields .field + .field {
+  margin-top: 0;
+}
+
+.filter-bar__panel-foot {
+  padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+.filter-bar__show {
+  width: 100%;
+}
+
+/* Computers: the column on the left, always open, which follows the scroll */
+@media (min-width: 960px) {
+  .filter-bar {
+    position: sticky;
+    top: calc(74px + var(--space-2));
+    max-height: calc(100dvh - 74px - var(--space-4));
+    padding: 4px 4px var(--space-2);
+    margin: -4px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .filter-bar__tools {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar__toggle,
+  .filter-bar__panel-close,
+  .filter-bar__panel-foot,
+  .filter-bar__active .filter-bar__clear {
+    display: none;
+  }
+
+  .filter-bar__sort label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-top: var(--space-1);
+  }
+
+  .filter-bar__panel,
+  .filter-bar__panel:target {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .filter-bar__sheet {
+    max-height: none;
+  }
+
+  .filter-bar__panel-head {
+    padding: var(--space-2) 0 var(--space-1);
+  }
+
+  .filter-bar__fields {
+    padding: var(--space-2) 0 0;
+    overflow: visible;
+  }
+
+  /* Smaller pills in the narrow column */
+  .filter-bar__fields .pill span {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 0.875rem;
+  }
 }
 
 .chip--active {
@@ -2035,16 +2292,6 @@ input[type='number'].input::-webkit-outer-spin-button {
 .pill-group legend {
   padding: 0;
   margin-bottom: var(--space-1);
-}
-
-.filter-bar > .pill-group legend {
-  /* the quick row speaks for itself; the legend stays for screen readers */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .pill-group__options {
@@ -2128,40 +2375,14 @@ input[type='number'].input::-webkit-outer-spin-button {
   min-width: 0;
 }
 
-@media (max-width: 639px) {
-  .filter-bar__sort,
-  .filter-bar__more {
-    flex: 1 1 auto;
-  }
-
-  .filter-bar__sort select {
-    flex: 1;
-  }
-
-  .filter-bar__toggle {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .filter-bar__panel {
-    padding: var(--space-2);
-  }
-
-  .filter-bar > .pill-group .pill-group__options {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: var(--half);
-  }
-
-  .filter-bar > .pill-group .pill {
-    flex: none;
-  }
+.range__presets {
+  margin-bottom: var(--space-1);
 }
 
 /* ---------- Card grid ---------- */
 .card-grid {
   display: grid;
-  /* 5 cards a row on a wide screen, 1 on a phone */
+  /* 5 cards a row on a wide screen, 2 on a phone (below) */
   grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
   gap: var(--space-2);
   list-style: none;
@@ -2170,6 +2391,85 @@ input[type='number'].input::-webkit-outer-spin-button {
 
 .card-grid > li {
   display: flex;
+}
+
+/* Phones: one long card a row, the photo on the left and the details on the right */
+@media (max-width: 559px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .card-grid .set-card {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    min-height: 164px;
+  }
+
+  .card-grid .set-card__media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 162px;
+    padding: 10px;
+    border-radius: 8px 0 0 8px;
+  }
+
+  .card-grid .set-card__body {
+    gap: 2px;
+    padding: 14px 14px 12px 6px;
+  }
+
+  .card-grid .set-card__title {
+    font-size: 1.0625rem;
+  }
+
+  .card-grid .set-card__meta,
+  .card-grid .set-card__note,
+  .card-grid .set-card__entry {
+    font-size: 0.875rem;
+  }
+
+  /* Status and price on the left, the round buttons in the bottom right corner */
+  .card-grid .set-card__footer {
+    justify-content: flex-start;
+    gap: 4px var(--space-1);
+    min-height: 40px;
+    padding-right: 96px;
+  }
+
+  .card-grid .set-card__footer .badge {
+    white-space: nowrap;
+  }
+
+  .card-grid .set-card__footer .set-card__price {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .card-grid .set-card__quick {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .card-grid .set-card__action {
+    margin-top: var(--space-1);
+  }
+}
+
+/* Very narrow phones: a smaller photo, and the buttons under the status */
+@media (max-width: 374px) {
+  .card-grid .set-card {
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+
+  .card-grid .set-card__footer {
+    padding-right: 0;
+  }
+
+  .card-grid .set-card__body {
+    padding-bottom: 58px;
+  }
 }
 
 /* ---------- Set card ---------- */
@@ -4514,13 +4814,6 @@ a:not([class]):visited {
 .info-page dl + p,
 .info-page table + p {
   margin-top: var(--space-2);
-}
-
-.filter-bar__close {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--half);
 }
 
 /* ---------- Themes directory ---------- */

@@ -35,4 +35,14 @@ createInertiaApp({
   progress: {
     color: '#2D6CB5',
   },
+  defaults: {
+    // A short transition when going to another page (not when a filter or a button
+    // updates the same page). Browsers without view transitions just change the page.
+    visitOptions: (href, options) => {
+      const target = new URL(href, window.location.href)
+      const otherPage = target.pathname !== window.location.pathname
+      const plainVisit = options.method === 'get' && !options.preserveState
+      return otherPage && plainVisit ? { ...options, viewTransition: true } : options
+    },
+  },
 })

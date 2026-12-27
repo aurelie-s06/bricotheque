@@ -1,7 +1,8 @@
-import { usePage } from '@inertiajs/react'
+import { router, usePage } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
-import { type ReactNode } from 'react'
-import { Blocks, LayoutGrid, LibraryBig, LogIn, Smile, Sparkles } from 'lucide-react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { Blocks, LayoutGrid, LibraryBig, LogIn, Sparkles } from 'lucide-react'
+import MinifigHeadIcon from '~/components/header/minifig_head_icon'
 import NavLink, { type NavRoute } from '~/components/nav_link'
 import AccountLinks from '~/components/header/account_links'
 import { useDismissableDetails } from '~/components/header/use_dismiss'
@@ -16,27 +17,40 @@ import { useI18n } from '~/i18n'
 export default function TabBar() {
   const { props } = usePage()
   const { t } = useI18n()
+  // The yellow brick slides to the tab as soon as it is tapped, before the page arrives
+  const [pending, setPending] = useState<number | null>(null)
+  useEffect(() => router.on('finish', () => setPending(null)), [])
+  const go = (index: number) => () => setPending(index)
+  const style = pending === null ? undefined : ({ '--tab-index': pending } as CSSProperties)
 
   return (
     <nav className="tab-bar" aria-label={t('site.mainMenu')}>
-      <ul className="tab-bar__list">
-        <Tab route="sets.index" href={props.catalogueUrls.sets} icon={<Blocks />}>
+      <ul
+        className={`tab-bar__list ${pending === null ? '' : 'tab-bar__list--pending'}`.trim()}
+        style={style}
+      >
+        <Tab route="sets.index" href={props.catalogueUrls.sets} icon={<Blocks />} onTap={go(0)}>
           {t('nav.sets')}
         </Tab>
-        <Tab route="minifigs.index" href={props.catalogueUrls.minifigs} icon={<Smile />}>
+        <Tab
+          route="minifigs.index"
+          href={props.catalogueUrls.minifigs}
+          icon={<MinifigHeadIcon />}
+          onTap={go(1)}
+        >
           {t('nav.minifigs')}
         </Tab>
         {!props.user && (
-          <Tab route="themes.index" icon={<LayoutGrid />}>
+          <Tab route="themes.index" icon={<LayoutGrid />} onTap={go(2)}>
             {t('nav.themes')}
           </Tab>
         )}
-        <Tab route="news.current" icon={<Sparkles />}>
+        <Tab route="news.current" icon={<Sparkles />} onTap={go(props.user ? 2 : 3)}>
           {t('tabs.news')}
         </Tab>
         {props.user ? (
           <>
-            <Tab route="collection.index" icon={<LibraryBig />}>
+            <Tab route="collection.index" icon={<LibraryBig />} onTap={go(3)}>
               {t('tabs.collection')}
             </Tab>
             <li>
@@ -44,7 +58,7 @@ export default function TabBar() {
             </li>
           </>
         ) : (
-          <li>
+          <li onClickCapture={go(4)}>
             <Link route="session.create" className="tab-bar__link">
               <span className="tab-bar__icon" aria-hidden="true">
                 <LogIn />
@@ -62,15 +76,17 @@ function Tab({
   route,
   href,
   icon,
+  onTap,
   children,
 }: {
   route: NavRoute
   href?: string
   icon: ReactNode
+  onTap: () => void
   children: ReactNode
 }) {
   return (
-    <li>
+    <li onClickCapture={onTap}>
       <NavLink route={route} href={href} className="tab-bar__link">
         <span className="tab-bar__icon" aria-hidden="true">
           {icon}

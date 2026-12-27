@@ -42,7 +42,7 @@ export default function SetsIndex({ sets, pagination, query, themeOptions, theme
       </div>
 
       <div className="catalogue">
-        <SetFilters query={query} themeOptions={themeOptions} />
+        <SetFilters query={query} themeOptions={themeOptions} total={pagination.total} />
 
         <section className="catalogue__results" aria-label={t('sets.resultsLabel')}>
           {sets.length ? (

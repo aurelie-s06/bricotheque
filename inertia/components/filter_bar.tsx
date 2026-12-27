@@ -1,7 +1,7 @@
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { router } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
-import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowUpDown, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useI18n } from '~/i18n'
 
 export type ActiveFilter = {
@@ -23,12 +23,13 @@ export function urlWithout(action: string, query: Record<string, string>, keys: 
 }
 
 /**
- * Filter bar above a list: search field, sort and a "Filters" button that
- * unfolds the advanced filters, then the active filters as removable chips.
+ * Filters of a list. On a computer they stay in a column beside the results and every
+ * choice applies at once. On a phone, a "Filters" button opens them in a sheet at the
+ * bottom of the screen (a modal <dialog>); the results update behind it and its button
+ * shows how many there are.
  *
- * It is a plain GET form, so it works without JavaScript (the panel is a
- * <details> element). With JavaScript, the sort and the quick choices
- * apply as soon as they change, and empty fields are dropped from the URL.
+ * It is a plain GET form, so it still works without JavaScript (the button then leads
+ * to the panel). With JavaScript, empty fields are dropped from the URL.
  */
 export default function FilterBar({
   action,
@@ -37,8 +38,8 @@ export default function FilterBar({
   defaults = {},
   searchPlaceholder,
   sortOptions,
-  quick,
   active,
+  total,
   children,
 }: {
   action: string
@@ -49,59 +50,72 @@ export default function FilterBar({
   defaults?: Record<string, string>
   searchPlaceholder: string
   sortOptions: SortOption[]
-  /** Choices shown under the bar and applied immediately */
-  quick?: ReactNode
-  /** Active advanced filters, shown as chips */
+  /** Active filters, shown as chips */
   active: ActiveFilter[]
-  /** Fields of the advanced panel */
+  /** Number of results, shown on the button of the phone sheet */
+  total?: number
+  /** Fields of the panel */
   children: ReactNode
 }) {
-  const { t } = useI18n()
-  const panel = useRef<HTMLDetailsElement>(null)
+  const { t, tc } = useI18n()
+  const form = useRef<HTMLFormElement>(null)
+  const panel = useRef<HTMLDialogElement>(null)
 
-  function submit(form: HTMLFormElement) {
+  function submit(live: boolean) {
     const params: Record<string, string> = {}
-    for (const [key, value] of new FormData(form)) {
+    for (const [key, value] of new FormData(form.current!)) {
+      // The ready-made choices only fill the "from" and "to" fields
+      if (key.endsWith('_preset')) continue
       const text = typeof value === 'string' ? value.trim() : ''
       if (text !== '' && defaults[key] !== text) params[key] = text
     }
-    router.get(action, params)
+    router.get(action, params, live ? { preserveState: true, preserveScroll: true } : {})
+  }
+
+  function closePanel() {
+    if (panel.current?.open) panel.current.close()
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    submit(event.currentTarget)
+    closePanel()
+    submit(false)
   }
 
-  // Sort and quick choices apply at once; the panel waits for its button
+  // Every choice applies at once; the search waits for its button (or Enter)
   function onChange(event: FormEvent<HTMLFormElement>) {
     const target = event.target as HTMLInputElement | HTMLSelectElement
-    if (target.dataset.autoApply !== undefined) submit(event.currentTarget)
+    if (target.name !== 'q') submit(true)
   }
 
-  // Close the panel with Escape or a click outside
+  function openPanel(event: MouseEvent<HTMLAnchorElement>) {
+    if (!panel.current?.showModal) return
+    event.preventDefault()
+    panel.current.showModal()
+  }
+
+  // A tap on the dimmed page around the sheet closes it
+  function onPanelClick(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === panel.current) closePanel()
+  }
+
+  // The sheet is only for phones: close it if the window becomes wide
   useEffect(() => {
-    function close(event: MouseEvent | KeyboardEvent) {
-      const details = panel.current
-      if (!details?.open) return
-      if (event instanceof KeyboardEvent) {
-        if (event.key !== 'Escape') return
-        details.open = false
-        details.querySelector('summary')?.focus()
-      } else if (!details.contains(event.target as Node)) {
-        details.open = false
-      }
-    }
-    document.addEventListener('click', close)
-    document.addEventListener('keydown', close)
-    return () => {
-      document.removeEventListener('click', close)
-      document.removeEventListener('keydown', close)
-    }
+    const wide = window.matchMedia('(min-width: 960px)')
+    const onWide = () => wide.matches && closePanel()
+    wide.addEventListener('change', onWide)
+    return () => wide.removeEventListener('change', onWide)
   }, [])
+
+  const clearAll = urlWithout(
+    action,
+    query,
+    active.flatMap((filter) => filter.keys)
+  )
 
   return (
     <form
+      ref={form}
       className="filter-bar"
       action={action}
       method="get"
@@ -131,26 +145,13 @@ export default function FilterBar({
           </button>
         </div>
 
-        <div className="filter-bar__sort">
-          <label htmlFor="filter-sort">{t('filters.sort')}</label>
-          <select
-            className="input"
-            id="filter-sort"
-            name="sort"
-            defaultValue={query.sort ?? ''}
-            data-auto-apply
+        <div className="filter-bar__tools">
+          <a
+            href="#filter-panel"
+            className="btn btn--secondary filter-bar__toggle"
+            aria-haspopup="dialog"
+            onClick={openPanel}
           >
-            <option value="">{query.q ? t('filters.relevance') : t('sort.recent')}</option>
-            {sortOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <details className="filter-bar__more" ref={panel}>
-          <summary className="btn btn--secondary filter-bar__toggle">
             <SlidersHorizontal size={18} aria-hidden="true" />
             {t('filters.more')}
             {active.length > 0 && (
@@ -159,41 +160,24 @@ export default function FilterBar({
                 <span className="visually-hidden"> {t('filters.activeCount')}</span>
               </span>
             )}
-          </summary>
-          <div className="filter-bar__panel">
-            <div className="filter-bar__fields">{children}</div>
-            <div className="filter-bar__actions">
-              <button type="submit" className="btn">
-                {t('filters.apply')}
-              </button>
-              {active.length > 0 && (
-                <Link
-                  href={urlWithout(
-                    action,
-                    query,
-                    active.flatMap((filter) => filter.keys)
-                  )}
-                  className="btn btn--ghost"
-                >
-                  {t('filters.clearAll')}
-                </Link>
-              )}
-              <button
-                type="button"
-                className="btn btn--ghost filter-bar__close"
-                onClick={() => {
-                  panel.current!.open = false
-                  panel.current!.querySelector('summary')?.focus()
-                }}
-              >
-                <X size={18} aria-hidden="true" /> {t('filters.close')}
-              </button>
-            </div>
-          </div>
-        </details>
-      </div>
+          </a>
 
-      {quick}
+          <div className="filter-bar__sort">
+            <label className="field__label" htmlFor="filter-sort">
+              {t('filters.sort')}
+            </label>
+            <ArrowUpDown size={18} aria-hidden="true" className="filter-bar__sort-icon" />
+            <select className="input" id="filter-sort" name="sort" defaultValue={query.sort ?? ''}>
+              <option value="">{query.q ? t('filters.relevance') : t('sort.recent')}</option>
+              {sortOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
 
       {active.length > 0 && (
         <div className="filter-bar__active">
@@ -213,19 +197,46 @@ export default function FilterBar({
             ))}
           </ul>
           {active.length > 1 && (
-            <Link
-              href={urlWithout(
-                action,
-                query,
-                active.flatMap((filter) => filter.keys)
-              )}
-              className="filter-bar__clear"
-            >
+            <Link href={clearAll} className="filter-bar__clear">
               {t('filters.clearAll')}
             </Link>
           )}
         </div>
       )}
+
+      <dialog
+        ref={panel}
+        id="filter-panel"
+        className="filter-bar__panel"
+        aria-labelledby="filter-panel-title"
+        onClick={onPanelClick}
+      >
+        <div className="filter-bar__sheet">
+          <div className="filter-bar__panel-head">
+            <h2 id="filter-panel-title">{t('filters.more')}</h2>
+            {active.length > 0 && (
+              <Link href={clearAll} className="filter-bar__clear">
+                {t('filters.clearAll')}
+              </Link>
+            )}
+            <button
+              type="button"
+              className="icon-button filter-bar__panel-close"
+              onClick={closePanel}
+              title={t('filters.close')}
+            >
+              <X size={20} aria-hidden="true" />
+              <span className="visually-hidden">{t('filters.close')}</span>
+            </button>
+          </div>
+          <div className="filter-bar__fields">{children}</div>
+          <div className="filter-bar__panel-foot">
+            <button type="submit" className="btn filter-bar__show">
+              {total === undefined ? t('filters.apply') : tc('filters.show', total)}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </form>
   )
 }
@@ -236,13 +247,11 @@ export function PillGroup({
   legend,
   options,
   value,
-  autoApply = false,
 }: {
   name: string
   legend: string
   options: { value: string; label: string }[]
   value: string
-  autoApply?: boolean
 }) {
   return (
     <fieldset className="pill-group">
@@ -255,7 +264,6 @@ export function PillGroup({
               name={name}
               value={option.value}
               defaultChecked={option.value === value}
-              data-auto-apply={autoApply ? '' : undefined}
             />
             <span>{option.label}</span>
           </label>
@@ -265,7 +273,13 @@ export function PillGroup({
   )
 }
 
-/** Two number inputs ("from" / "to") under one legend */
+/** A ready-made choice of a range ("2000s", "500 – 999 pieces") */
+export type RangePreset = { label: string; min?: number; max?: number }
+
+/**
+ * Two number inputs ("from" / "to") under one legend, with ready-made choices above
+ * them: a choice fills the two inputs, typing in them unchecks it.
+ */
 export function Range({
   name,
   legend,
@@ -275,6 +289,8 @@ export function Range({
   step,
   min,
   max,
+  presets,
+  anyLabel,
 }: {
   name: 'year' | 'parts' | 'price'
   legend: string
@@ -284,11 +300,50 @@ export function Range({
   step?: string
   min?: number
   max?: number
+  presets?: RangePreset[]
+  /** Label of the choice without a limit ("Any") */
+  anyLabel?: string
 }) {
   const { t } = useI18n()
+  const fieldset = useRef<HTMLFieldSetElement>(null)
+  const keyOf = (from?: number | string, to?: number | string) => `${from ?? ''}-${to ?? ''}`
+  const current = keyOf(query[`${name}_min`], query[`${name}_max`])
+
+  function fill(preset: RangePreset) {
+    for (const bound of ['min', 'max'] as const) {
+      const input = fieldset.current?.querySelector<HTMLInputElement>(`[name="${name}_${bound}"]`)
+      if (input) input.value = String(preset[bound] ?? '')
+    }
+  }
+
+  function uncheck() {
+    fieldset.current
+      ?.querySelectorAll<HTMLInputElement>(`[name="${name}_preset"]`)
+      .forEach((radio) => (radio.checked = false))
+  }
+
   return (
-    <fieldset className="range">
+    <fieldset className="range" ref={fieldset}>
       <legend className="field__label">{legend}</legend>
+      {presets && (
+        <div className="pill-group__options range__presets">
+          {[{ label: anyLabel ?? t('filters.any') } as RangePreset, ...presets].map((preset) => {
+            const key = keyOf(preset.min, preset.max)
+            return (
+              <label key={key} className="pill">
+                <input
+                  type="radio"
+                  name={`${name}_preset`}
+                  value={key}
+                  defaultChecked={key === current}
+                  onChange={() => fill(preset)}
+                />
+                <span>{preset.label}</span>
+              </label>
+            )
+          })}
+        </div>
+      )}
       <div className="range__inputs">
         {(['min', 'max'] as const).map((bound) => (
           <span key={bound} className="range__bound">
@@ -306,12 +361,45 @@ export function Range({
               max={max}
               step={step}
               defaultValue={query[`${name}_${bound}`] ?? ''}
+              onInput={presets ? uncheck : undefined}
             />
           </span>
         ))}
       </div>
     </fieldset>
   )
+}
+
+/** Ready-made years: before 1990, each decade, then since 2020 */
+export function yearPresets(t: ReturnType<typeof useI18n>['t']): RangePreset[] {
+  return [
+    { label: t('filters.before', { year: 1990 }), max: 1989 },
+    ...[1990, 2000, 2010].map((year) => ({
+      label: t('filters.decade', { year }),
+      min: year,
+      max: year + 9,
+    })),
+    { label: t('filters.since', { year: 2020 }), min: 2020 },
+  ]
+}
+
+/** Ready-made numbers of pieces */
+export function partsPresets(
+  t: ReturnType<typeof useI18n>['t'],
+  formatNumber: (value: number) => string
+): RangePreset[] {
+  const between = (from: number, to: number) => ({
+    label: t('filters.chipRange', { min: formatNumber(from), max: formatNumber(to) }),
+    min: from,
+    max: to,
+  })
+  return [
+    { label: t('filters.lessThan', { count: formatNumber(100) }), max: 99 },
+    between(100, 499),
+    between(500, 999),
+    between(1000, 1999),
+    { label: t('filters.atLeast', { count: formatNumber(2000) }), min: 2000 },
+  ]
 }
 
 /** "2010 – 2015", "from 2010", "up to 2015" */

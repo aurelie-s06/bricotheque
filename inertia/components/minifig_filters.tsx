@@ -1,4 +1,9 @@
-import FilterBar, { Range, rangeLabel, type ActiveFilter } from '~/components/filter_bar'
+import FilterBar, {
+  Range,
+  rangeLabel,
+  yearPresets,
+  type ActiveFilter,
+} from '~/components/filter_bar'
 import { type ThemeOption } from '~/components/set_filters'
 import { useI18n, type MessageKey } from '~/i18n'
 
@@ -13,12 +18,15 @@ export default function MinifigFilters({
   themeOptions,
   action = '/minifigs',
   hidden = {},
+  total,
 }: {
   query: Record<string, string>
   themeOptions: ThemeOption[]
   action?: string
   /** Extra fields kept when filtering (e.g. the collection tab) */
   hidden?: Record<string, string>
+  /** Number of results (button of the phone sheet) */
+  total?: number
 }) {
   const { t } = useI18n()
 
@@ -51,6 +59,7 @@ export default function MinifigFilters({
       searchPlaceholder={t('filters.minifigQPlaceholder')}
       sortOptions={SORTS.map((sort) => ({ value: sort, label: t(`sort.${sort}` as MessageKey) }))}
       active={active}
+      total={total}
     >
       <div className="field filter-bar__wide">
         <label className="field__label" htmlFor="filter-theme">
@@ -74,6 +83,8 @@ export default function MinifigFilters({
         query={query}
         min={1949}
         max={2100}
+        presets={yearPresets(t)}
+        anyLabel={t('filters.anyYear')}
       />
     </FilterBar>
   )

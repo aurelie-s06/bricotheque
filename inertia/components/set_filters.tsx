@@ -1,5 +1,12 @@
 import ThemePicker from '~/components/theme_picker'
-import FilterBar, { PillGroup, Range, rangeLabel, type ActiveFilter } from '~/components/filter_bar'
+import FilterBar, {
+  PillGroup,
+  Range,
+  partsPresets,
+  rangeLabel,
+  yearPresets,
+  type ActiveFilter,
+} from '~/components/filter_bar'
 import { useI18n, type MessageKey } from '~/i18n'
 
 export type ThemeOption = { slug: string; name: string; depth: number }
@@ -13,8 +20,8 @@ const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 const BUILD_STATUSES = ['todo', 'building', 'done'] as const
 
 /**
- * Set filters: search, sort, product type (pills) and the advanced filters
- * (theme, year, pieces, price, status, condition) in the "Filters" panel.
+ * Set filters: search, sort, then product type, theme, year, pieces, price, status
+ * (and condition in a collection) in the panel.
  */
 export default function SetFilters({
   query,
@@ -22,6 +29,7 @@ export default function SetFilters({
   action = '/sets',
   defaultType = 'set',
   showCondition = false,
+  total,
 }: {
   query: Record<string, string>
   themeOptions: ThemeOption[]
@@ -30,8 +38,10 @@ export default function SetFilters({
   defaultType?: (typeof TYPES)[number]
   /** Condition of owned sets (collection page) */
   showCondition?: boolean
+  /** Number of results (button of the phone sheet) */
+  total?: number
 }) {
-  const { t, formatPrice, priceCurrency } = useI18n()
+  const { t, formatPrice, formatNumber, priceCurrency } = useI18n()
   const value = (key: string) => query[key] ?? ''
 
   const active: ActiveFilter[] = []
@@ -109,16 +119,15 @@ export default function SetFilters({
       searchPlaceholder={t('filters.qPlaceholder')}
       sortOptions={SORTS.map((sort) => ({ value: sort, label: t(`sort.${sort}` as MessageKey) }))}
       active={active}
-      quick={
-        <PillGroup
-          name="type"
-          legend={t('filters.type')}
-          value={value('type') || defaultType}
-          options={TYPES.map((type) => ({ value: type, label: t(`kind.${type}`) }))}
-          autoApply
-        />
-      }
+      total={total}
     >
+      <PillGroup
+        name="type"
+        legend={t('filters.type')}
+        value={value('type') || defaultType}
+        options={TYPES.map((type) => ({ value: type, label: t(`kind.${type}`) }))}
+      />
+
       <ThemePicker options={themeOptions} value={value('theme')} />
 
       <Range
@@ -129,6 +138,8 @@ export default function SetFilters({
         query={query}
         min={1949}
         max={2100}
+        presets={yearPresets(t)}
+        anyLabel={t('filters.anyYear')}
       />
       <Range
         name="parts"
@@ -137,6 +148,8 @@ export default function SetFilters({
         maxLabel={t('filters.partsMax')}
         query={query}
         min={0}
+        presets={partsPresets(t, formatNumber)}
+        anyLabel={t('filters.anyParts')}
       />
       <Range
         name="price"

@@ -194,6 +194,7 @@ export default function CollectionList(props: Props) {
                   action={path}
                   defaultType="all"
                   showCondition={mode === 'collection'}
+                  total={pagination.total}
                 />
               ) : (
                 <MinifigFilters
@@ -201,6 +202,7 @@ export default function CollectionList(props: Props) {
                   themeOptions={themeOptions}
                   action={path}
                   hidden={{ tab: 'minifigs' }}
+                  total={pagination.total}
                 />
               )}
             </>
