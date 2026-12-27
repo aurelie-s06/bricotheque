@@ -73,12 +73,20 @@ const PartCard = memo(function PartCardItem({
   const names = { name: part.name, color: part.colorName }
   return (
     <li className={`part-card${missing ? ' part-card--missing' : ''}`}>
-      <PartImage src={part.imgUrl} />
+      <div className="part-card__media">
+        <PartImage src={part.imgUrl} />
+        <span
+          className="part-card__quantity"
+          aria-label={t('parts.quantityLabel', { count: formatNumber(part.quantity) })}
+        >
+          {t('parts.quantity', { count: formatNumber(part.quantity) })}
+        </span>
+      </div>
       <div className="part-card__body">
         <p className="part-card__name" lang="en">
           {part.name}
         </p>
-        <p className="part-card__meta">
+        <p className="part-card__color">
           <span
             className="part-card__swatch"
             style={part.colorRgb ? { backgroundColor: `#${part.colorRgb}` } : undefined}
@@ -86,15 +94,7 @@ const PartCard = memo(function PartCardItem({
           />
           <span lang="en">{color}</span>
         </p>
-        <p className="part-card__meta text-muted">
-          {t('parts.number', { partNum: part.partNum })}
-          {' · '}
-          <span aria-label={t('parts.quantityLabel', { count: formatNumber(part.quantity) })}>
-            <strong className="part-card__quantity">
-              {t('parts.quantity', { count: formatNumber(part.quantity) })}
-            </strong>
-          </span>
-        </p>
+        <p className="part-card__ref">{t('parts.number', { partNum: part.partNum })}</p>
         {missing !== null && (
           <div className="part-card__stepper">
             <label htmlFor={inputId} className="part-card__label">
