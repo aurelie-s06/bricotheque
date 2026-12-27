@@ -17,6 +17,7 @@ type Props = InertiaProps<{
     id: number
     number: string
     name: string
+    nameFr: string | null
     url: string
     values: Record<string, Value>
     locked: string[]
@@ -45,7 +46,7 @@ export default function AdminCatalogueEdit({ item }: Props) {
 
   return (
     <AdminShell
-      title={`${isSet ? displaySetNum(item.number) : item.number} ${item.name}`}
+      title={`${isSet ? displaySetNum(item.number) : item.number} ${item.nameFr ?? item.name}`}
       parent={{ name: t('admin.nav.catalogue'), url: `/admin/catalogue?type=${item.kind}` }}
     >
       <p className="text-muted">

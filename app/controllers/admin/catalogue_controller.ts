@@ -113,6 +113,7 @@ function describe(kind: Kind, item: BrickSet | Minifig) {
     id: item.id,
     number: isSet ? (item as BrickSet).setNum : (item as Minifig).figNum,
     name: item.name,
+    nameFr: item.nameFr,
     url: isSet ? setPath(item as BrickSet) : minifigPath(item as Minifig),
     values: currentValues(kind, item),
     /** Form fields corrected by hand (kept by the imports) */

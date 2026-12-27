@@ -63,7 +63,9 @@ export default class CatalogueFilter {
     if (this.themeIds) query.whereIn(kind === 'sets' ? 'theme_id' : 'main_theme_id', this.themeIds)
     if (this.q) {
       const number = kind === 'sets' ? 'set_num' : 'fig_num'
-      query.whereRaw(`(\`name\` LIKE ? OR \`${number}\` LIKE ?)`, [
+      // English or French name
+      query.whereRaw(`(\`name\` LIKE ? OR \`name_fr\` LIKE ? OR \`${number}\` LIKE ?)`, [
+        `%${like(this.q)}%`,
         `%${like(this.q)}%`,
         `${like(this.q)}%`,
       ])

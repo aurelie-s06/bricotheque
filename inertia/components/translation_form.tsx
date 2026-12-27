@@ -9,6 +9,8 @@ export type TranslationItem = {
   id: number
   setNum: string
   name: string
+  /** French name ('' when not translated yet) */
+  nameFr: string
   url: string
   description: string
   descriptionFr: string
@@ -45,7 +47,7 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
     <article className="admin-section translation" aria-labelledby={`${fieldId}-title`}>
       <h2 className="translation__title brick-title" id={`${fieldId}-title`}>
         <Link href={item.url}>
-          {displaySetNum(item.setNum)} {item.name}
+          {displaySetNum(item.setNum)} {item.nameFr || item.name}
         </Link>
         {item.descriptionFr && (
           <span className="translation__done">
@@ -56,6 +58,11 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
           </span>
         )}
       </h2>
+      {item.nameFr && (
+        <p className="translation__original" lang="en">
+          {item.name}
+        </p>
+      )}
 
       {item.issues.length > 0 && (
         <div className="translation__issues">
@@ -97,6 +104,23 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
           const errors = formErrors as Record<string, string | undefined>
           return (
             <>
+              <div className="translation__field translation__name">
+                <label className="field__label" htmlFor={`${fieldId}-name`}>
+                  {t('admin.translations.nameFr')}
+                </label>
+                <p className="field__hint" id={`${fieldId}-name-hint`}>
+                  {t('admin.translations.nameFrHint', { name: item.name })}
+                </p>
+                <input
+                  id={`${fieldId}-name`}
+                  name="nameFr"
+                  type="text"
+                  maxLength={255}
+                  className="field__input"
+                  defaultValue={item.nameFr}
+                  aria-describedby={`${fieldId}-name-hint`}
+                />
+              </div>
               <div className="translation__columns">
                 <div className="translation__field">
                   <div className="translation__label-row">

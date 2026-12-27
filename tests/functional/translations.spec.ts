@@ -53,6 +53,40 @@ test.group('Translations typed in the site', (group) => {
     assert.equal(await total('technic'), 0)
   })
 
+  test('the French name is saved and locked; an empty field releases it', async ({
+    client,
+    assert,
+  }) => {
+    const admin = await createAdmin()
+    const set = await setWithDescription()
+    const save = (nameFr: string) =>
+      client
+        .put(`/admin/traductions/${set.id}`)
+        .loginAs(admin)
+        .form({ nameFr, descriptionFr: '' })
+        .withCsrfToken()
+        .redirects(0)
+
+    await save('  Le nom français  ')
+    let row = await db.from('sets').where('id', set.id).first()
+    assert.equal(row.name_fr, 'Le nom français')
+    assert.equal(row.name_fr_source, set.name)
+    assert.include(row.locked_fields, 'name_fr')
+
+    const page = await client
+      .get('/admin/traductions')
+      .qs({ statut: 'all', q: 'nom français' })
+      .loginAs(admin)
+      .withInertia()
+    assert.equal(page.inertiaProps.items[0].nameFr, 'Le nom français')
+    assert.equal(page.inertiaProps.counts.names, 1)
+
+    await save('')
+    row = await db.from('sets').where('id', set.id).first()
+    assert.isNull(row.name_fr)
+    assert.notInclude(row.locked_fields ?? '', 'name_fr')
+  })
+
   test('saves a translation, shown on the set page; an empty field removes it', async ({
     client,
     assert,

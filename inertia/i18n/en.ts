@@ -74,7 +74,12 @@ const en: Record<keyof typeof fr, string> = {
   'admin.image.imported': 'Imported picture:',
   'admin.image.clearHint': 'Empty the field and save to go back to the imported picture.',
   'admin.translations.lead':
-    'Each night, a few descriptions are translated automatically (DeepL): the sets of the collections and wishlists first, then the biggest ones of any year. You can correct or write each translation: it is never replaced.',
+    'The set names are translated with Claude, little by little. Each night, descriptions are translated automatically (DeepL): the sets of the collections and wishlists first, then the biggest ones. You can correct each name and each translation: they are never replaced.',
+  'admin.translations.names': 'Translated names',
+  'admin.translations.namesOf': 'sets out of {total}',
+  'admin.translations.nameFr': 'French name',
+  'admin.translations.nameFrHint':
+    'English name: {name}. Once corrected here, it is never replaced; empty the field to go back to Claude’s translation.',
   'admin.translations.translated': 'Translated descriptions',
   'admin.translations.toTranslate': 'To translate',
   'admin.translations.percent': '{percent} % of the descriptions',

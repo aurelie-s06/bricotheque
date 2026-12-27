@@ -16,6 +16,7 @@ type Props = InertiaProps<{
     id: number
     number: string
     name: string
+    nameFr: string | null
     url: string
     year: number | null
     locked: string[]
@@ -103,8 +104,14 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
                 <tr key={item.id}>
                   <th scope="row">
                     <Link href={item.url}>
-                      {kind === 'sets' ? displaySetNum(item.number) : item.number} {item.name}
+                      {kind === 'sets' ? displaySetNum(item.number) : item.number}{' '}
+                      {item.nameFr ?? item.name}
                     </Link>
+                    {item.nameFr && (
+                      <span className="admin-catalogue__original" lang="en">
+                        {item.name}
+                      </span>
+                    )}
                   </th>
                   {kind === 'sets' && (
                     <td data-label={t('admin.catalogue.field.year')}>{item.year ?? '–'}</td>
@@ -118,7 +125,7 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
                       className="btn btn--secondary btn--sm"
                     >
                       {t('admin.catalogue.edit')}
-                      <span className="visually-hidden"> {item.name}</span>
+                      <span className="visually-hidden"> {item.nameFr ?? item.name}</span>
                     </Link>
                   </td>
                 </tr>

@@ -73,7 +73,12 @@ const fr = {
   'admin.image.imported': 'Image importée :',
   'admin.image.clearHint': 'Vide le champ et enregistre pour revenir à l’image importée.',
   'admin.translations.lead':
-    'Chaque nuit, quelques descriptions sont traduites automatiquement (DeepL) : d’abord les sets des collections et des wishlists, puis les plus gros, toutes années confondues. Tu peux corriger ou écrire chaque traduction : elle n’est jamais remplacée.',
+    'Les noms des sets sont traduits avec Claude, au fur et à mesure. Chaque nuit, des descriptions sont traduites automatiquement (DeepL) : d’abord les sets des collections et des wishlists, puis les plus gros. Tu peux corriger chaque nom et chaque traduction : ils ne sont jamais remplacés.',
+  'admin.translations.names': 'Noms traduits',
+  'admin.translations.namesOf': 'sets sur {total}',
+  'admin.translations.nameFr': 'Nom français',
+  'admin.translations.nameFrHint':
+    'Nom anglais : {name}. Corrigé ici, il n’est plus jamais remplacé ; vide le champ pour revenir à la traduction de Claude.',
   'admin.translations.translated': 'Descriptions traduites',
   'admin.translations.toTranslate': 'À traduire',
   'admin.translations.percent': '{percent} % des descriptions',
