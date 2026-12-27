@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,31066-1,Space Shuttle Explorer,L'explorateur de la navette spatiale
+set,31067-1,Modular Poolside Holiday,Les vacances modulables au bord de la piscine
+set,31068-1,Modular Modern Home,La maison moderne modulable
+set,31069-1,Modular Family Villa,La villa familiale modulable
+set,31070-1,Turbo Track Racer,Le bolide turbo
+set,40251-1,Mini Piggy Bank,Mini tirelire cochon
+set,10256-1,Taj Mahal,Le Taj Mahal
+set,10257-1,Carousel,Le carrousel
+set,10258-1,London Bus,Le bus londonien
+set,41147-1,Anna's Snow Adventure,L'aventure dans la neige d'Anna
+set,41148-1,Elsa's Magical Ice Palace,Le palais de glace magique d'Elsa
+set,76068-1,Mighty Micros: Superman vs. Bizarro,Mighty Micros : Superman contre Bizarro
+set,76069-1,Mighty Micros: Batman vs. Killer Moth,Mighty Micros : Batman contre Killer Moth
+set,76070-1,Mighty Micros: Wonder Woman vs. Doomsday,Mighty Micros : Wonder Woman contre Doomsday
+set,76075-1,Wonder Woman Warrior Battle,Le combat de la guerrière Wonder Woman
+set,COMCON054-1,Vixen,Vixen
+set,76071-1,Mighty Micros: Spider-Man vs. Scorpion,Mighty Micros : Spider-Man contre le Scorpion
+set,76072-1,Mighty Micros: Iron Man vs. Thanos,Mighty Micros : Iron Man contre Thanos
+set,76073-1,Mighty Micros: Wolverine vs. Magneto,Mighty Micros : Wolverine contre Magnéto
+set,76084-1,The Ultimate Battle for Asgard,La bataille ultime pour Asgard
+set,76088-1,Thor vs. Hulk: Arena Clash,Thor contre Hulk : le combat dans l'arène
+set,COMCON053-1,Deadpool Duck,Deadpool canard
+set,76085-1,Battle of Atlantis,La bataille de l'Atlantide
+set,76086-1,Knightcrawler Tunnel Attack,L'attaque du Knightcrawler dans le tunnel
+set,76087-1,Flying Fox: Batmobile Airlift Attack,Le Flying Fox : l'attaque aérienne de la Batmobile
+set,30610-1,Giant-Man Hank Pym,"Hank Pym, Giant-Man"
+set,76076-1,Captain America Jet Pursuit,La poursuite en jet de Captain America
+set,76077-1,Iron Man: Detroit Steel Strikes,Iron Man : l'attaque de Detroit Steel
+set,76078-1,Hulk vs. Red Hulk,Hulk contre Red Hulk
+set,30449-1,The Milano,Le Milano
+set,76079-1,Ravager Attack,L'attaque des Ravageurs
+set,76080-1,Ayesha's Revenge,La revanche d'Ayesha
+set,76081-1,The Milano vs. The Abilisk,Le Milano contre l'Abilisk
+set,76082-1,ATM Heist Battle,Le combat du braquage du distributeur
+set,76083-1,Beware the Vulture,Méfie-toi du Vautour
+set,211701-1,Batman,Batman
+set,211702-1,The Joker,Le Joker
+set,30521-1,The Mini Batmobile,La mini Batmobile
+set,30522-1,Batman in the Phantom Zone,Batman dans la Zone fantôme
+set,30523-1,The Joker Battle Training,L'entraînement au combat du Joker
+set,30524-1,The Mini Batwing,La mini Batwing
+set,30607-1,Disco Batman - Tears of Batman,Batman disco - les larmes de Batman
+set,30612-1,Batgirl,Batgirl
+set,5004929-1,Batman Battle Pod,La capsule de combat de Batman
+set,5004930-1,Accessory Pack,Pack d'accessoires
+set,5005345-1,The LEGO Batman Movie Ultimate Vehicle Kit,"Kit de véhicules ultime LEGO Batman, le film"
+set,66546-1,The LEGO Batman Movie Super Pack 2 in 1,"Super pack LEGO Batman, le film 2-en-1"
+set,70900-1,The Joker Balloon Escape,L'évasion en ballon du Joker
+set,70901-1,Mr. Freeze Ice Attack,L'attaque glacée de Mr. Freeze
+set,70902-1,Catwoman Catcycle Chase,La poursuite en Catcycle de Catwoman
+set,70903-1,The Riddler Riddle Racer,Le bolide énigmatique de l'Homme-Mystère
+set,70904-1,Clayface Splat Attack,L'attaque de Gueule d'argile
+set,70905-1,The Batmobile,La Batmobile
+set,70906-1,The Joker Notorious Lowrider,Le lowrider du Joker
+set,70907-1,Killer Croc Tail-Gator,Le Tail-Gator de Killer Croc
+set,70908-1,The Scuttler,Le Scuttler
+set,70909-1,Batcave Break-in,L'effraction de la Batcave
+set,70910-1,Scarecrow Special Delivery,La livraison spéciale de l'Épouvantail
+set,70911-1,The Penguin Arctic Roller,L'Arctic Roller du Pingouin
+set,70912-1,Arkham Asylum,L'asile d'Arkham
+set,70913-1,Scarecrow Fearful Face-off,L'affrontement terrifiant avec l'Épouvantail
+set,70914-1,Bane Toxic Truck Attack,L'attaque du camion toxique de Bane
+set,70915-1,Two-Face Double Demolition,La double démolition de Double-Face
+set,70916-1,The Batwing,La Batwing
+set,70917-1,The Ultimate Batmobile,La Batmobile ultime
+set,70922-1,The Joker Manor,Le manoir du Joker
+set,853650-1,Movie Maker Set,Set Créateur de films
+set,853651-1,The Batman Movie Accessory Set,"Ensemble d'accessoires LEGO Batman, le film"
+set,MINIBATMOBILE-1,Mini-Speedwagon,Mini-Speedwagon
+set,TRUBATMOBILE-1,Flying Batmobile,La Batmobile volante
+set,DATABASE-2017,2017 - Unused Parts Database Set,2017 - set de la base de pièces non utilisées
+set,NEXOKNIGHTS-1,Nexo Powers Wave 1 Power Shields,Boucliers des pouvoirs Nexo vague 1
+set,NEXOKNIGHTS-2,Nexo Powers Wave 2 Power Shields,Boucliers des pouvoirs Nexo vague 2
+set,NKTCG-2,Nexo Knights Trading Card Game - Series 2 Database Set,Jeu de cartes Nexo Knights - série 2 - set de la base
+set,NTCG-2,Ninjago Trading Card Game - Series 2 Database Set,Jeu de cartes Ninjago - série 2 - set de la base
+set,TRADINGCARD-1,Create the World Trading Cards,Cartes à collectionner Create the World
+set,TRADINGCARD-12,Create the World Trading Cards (Danish/French Version),Cartes à collectionner Create the World (version danoise/française)
+set,TRADINGCARD-5,Toys R Us Trading Cards,Cartes à collectionner Toys R Us
+set,40234-1,Year of the Rooster,L'année du Coq
+set,MICROROOSTER-1,Micro Rooster,Micro coq
+set,ROOSTER-1,Easy Build Building Happening Rooster,Le coq facile à construire
+set,10837-1,Santa's Winter Holiday,Les vacances d'hiver du Père Noël
+set,42044-1,Display Team Jet,Le jet de voltige
+set,42045-1,Hydroplane Racer,L'hydroglisseur de course
+set,42046-1,Getaway Racer,Le bolide de fuite
+set,42047-1,Police Interceptor,La voiture d'intervention de police
+set,42048-1,Race Kart,Le kart de course
+set,42049-1,Mine Loader,La chargeuse de mine
+set,42050-1,Drag Racer,Le dragster
+set,42052-1,Heavy Lift Helicopter,L'hélicoptère de transport lourd
+set,42053-1,Volvo EW160E,Volvo EW160E
+set,42054-1,CLAAS XERION 5000 TRAC VC,CLAAS XERION 5000 TRAC VC
+set,42055-1,Bucket Wheel Excavator,La pelleteuse à roue-pelle
+set,42056-1,Porsche 911 GT3 RS,Porsche 911 GT3 RS
+set,30471-1,Helicopter,L'hélicoptère
+set,30472-1,Parrot,Le perroquet
+set,40220-1,London Bus,Le bus londonien
+set,40221-1,Fountain,La fontaine
+set,30350-1,Volcano Jackhammer,Le marteau-piqueur du volcan
+set,60113-1,Rally Car,La voiture de rallye
+set,60118-1,Garbage Truck,Le camion poubelle
+set,60120-1,Volcano Starter Set,Set de démarrage du volcan
+set,60121-1,Volcano Exploration Truck,Le camion d'exploration du volcan
+set,60122-1,Volcano Crawler,Le véhicule à chenilles du volcan
+set,60123-1,Volcano Supply Helicopter,L'hélicoptère de ravitaillement du volcan
+set,60124-1,Volcano Exploration Base,La base d'exploration du volcan
+set,60125-1,Volcano Heavy-Lift Helicopter,L'hélicoptère de transport lourd du volcan
+set,60134-1,Fun in the park - City People Pack,Pack de personnages City - le plaisir au parc
+set,66540-1,City Super Pack 3 in 1,Super pack City 3-en-1
+set,60100-1,Airport Starter Set,Set de démarrage de l'aéroport
+set,60101-1,Airport Cargo Plane,L'avion cargo
+set,60102-1,Airport VIP Service,Le service VIP de l'aéroport
+set,60103-1,Airport Air Show,Le spectacle aérien
+set,60104-1,Airport Passenger Terminal,Le terminal passagers de l'aéroport
+set,30348-1,Mini Dumper,Le mini tombereau
+set,30347-1,Fire Car,La voiture des pompiers
+set,60105-1,Fire ATV,Le quad des pompiers
+set,60106-1,Fire Starter Set,Set de démarrage des pompiers
+set,60107-1,Fire Ladder Truck,Le camion de pompiers à échelle
+set,60108-1,Fire Response Unit,L'unité d'intervention des pompiers
+set,60109-1,Fire Boat,Le bateau des pompiers
+set,60110-1,Fire Station,La caserne de pompiers
+set,60111-1,Fire Utility Truck,Le camion utilitaire des pompiers
+set,60112-1,Fire Engine,Le camion de pompiers
+set,66541-1,City Super Pack 3 in 1,Super pack City 3-en-1
+set,60114-1,Race Boat,Le bateau de course
+set,60119-1,Ferry,Le ferry
+set,60116-1,Ambulance Plane,L'avion ambulance
+set,30346-1,Prison Island Helicopter,L'hélicoptère de l'île-prison
+set,5004404-1,Police Chase,La course-poursuite de la police
+set,60126-1,Tire Escape,L'évasion en pneu
+set,60127-1,Prison Island Starter Set,Set de démarrage de l'île-prison
+set,60128-1,Police Pursuit,La course-poursuite de la police
+set,60129-1,Police Patrol Boat,Le bateau de patrouille de la police
+set,60130-1,Prison Island,L'île-prison
+set,60131-1,Crooks Island,L'île des bandits
+set,853570-1,City Prison Island Accessory Pack,Pack d'accessoires de l'île-prison City
+set,30349-1,Sports Car,La voiture de sport
+set,60117-1,Van & Caravan,La camionnette et la caravane
+set,60132-1,Service Station,La station-service
+set,60115-1,4 x 4 Off Roader,Le tout-terrain 4x4
+set,10251-1,Brick Bank,La banque de briques
+set,30277-1,First Order Star Destroyer,Le Destroyer Stellaire du Premier Ordre
+set,30279-1,Kylo Ren's Command Shuttle,La navette de commandement de Kylo Ren
+set,30602-1,First Order Stormtrooper,Stormtrooper du Premier Ordre
+set,30605-1,Finn (FN-2187),Finn (FN-2187)
+set,5004406-1,First Order General,Général du Premier Ordre
+set,5004408-1,Rebel A-wing Pilot,Pilote d'A-wing rebelle
+set,5005217-1,Death Star Ultimate Kit,Kit ultime de l'Étoile de la Mort
+set,6176782-1,Escape the Space Slug,L'évasion de la limace de l'espace
+set,66542-1,Star Wars Microfighters Super Pack 3 in 1,Super pack Microfighters Star Wars 3-en-1
+set,66543-1,Microfighters Super Pack 3 in 1,Super pack Microfighters 3-en-1
+set,75113-1,Rey,Rey
+set,75114-1,First Order Stormtrooper,Stormtrooper du Premier Ordre
+set,75115-1,Poe Dameron,Poe Dameron
+set,75116-1,Finn,Finn
+set,75117-1,Kylo Ren,Kylo Ren
+set,75118-1,Captain Phasma,Capitaine Phasma
+set,75119-1,Sergeant Jyn Erso,Le sergent Jyn Erso
+set,75120-1,K-2SO,K-2SO
+set,75121-1,Imperial Death Trooper,Death Trooper impérial
+set,75125-1,Resistance X-Wing Fighter,Le chasseur X-wing de la Résistance
+set,75126-1,First Order Snowspeeder,Le Snowspeeder du Premier Ordre
+set,75127-1,The Ghost,Le Ghost
+set,75128-1,TIE Advanced Prototype,Le prototype de TIE Advanced
+set,75129-1,Wookiee Gunship,La canonnière wookiee
+set,75130-1,AT-DP,AT-DP
+set,75131-1,Resistance Trooper Battle Pack,Pack de combat des soldats de la Résistance
+set,75132-1,First Order Battle Pack,Pack de combat du Premier Ordre
+set,75133-1,Rebel Alliance Battle Pack,Pack de combat de l'Alliance rebelle
+set,75134-1,Galactic Empire Battle Pack,Pack de combat de l'Empire galactique
+set,75135-1,Obi-Wan's Jedi Interceptor,L'intercepteur Jedi d'Obi-Wan
+set,75136-1,Droid Escape Pod,La capsule de sauvetage des droïdes
+set,75137-1,Carbon-Freezing Chamber,La chambre de congélation carbonique
+set,75138-1,Hoth Attack,L'attaque de Hoth
+set,75139-1,Battle on Takodana,La bataille de Takodana
+set,75140-1,Resistance Troop Transporter,Le transporteur de troupes de la Résistance
+set,75141-1,Kanan's Speeder Bike,Le speeder bike de Kanan
+set,75142-1,Homing Spider Droid,Le droïde araignée à tête chercheuse
+set,75145-1,Eclipse Fighter,Le chasseur Eclipse
+set,75147-1,StarScavenger,Le StarScavenger
+set,75148-1,Encounter on Jakku,La rencontre sur Jakku
+set,75149-1,Resistance X-Wing Fighter,Le chasseur X-wing de la Résistance
+set,75150-1,Vader's TIE Advanced vs. A-Wing Starfighter,Le TIE Advanced de Vador contre le chasseur A-wing
+set,75151-1,Clone Turbo Tank,Le tank turbo clone
+set,75152-1,Imperial Assault Hovertank,Le tank à répulseurs d'assaut impérial
+set,75153-1,AT-ST Walker,Le marcheur AT-ST
+set,75154-1,TIE Striker,Le TIE Striker
+set,75155-1,Rebel U-Wing Fighter,Le chasseur U-wing rebelle
+set,75156-1,Krennic's Imperial Shuttle,La navette impériale de Krennic
+set,75157-1,Captain Rex's AT-TE,L'AT-TE du capitaine Rex
+set,75158-1,Rebel Combat Frigate,La frégate de combat rebelle
+set,911607-1,Millennium Falcon,Faucon Millenium
+set,911608-1,Landspeeder,Landspeeder
+set,911609-1,Naboo Starfighter,Chasseur Naboo
+set,911610-1,Probe Droid,Droïde sonde
+set,911611-1,AAT,AAT
+set,911612-1,Acklay,Acklay
+set,911613-1,TIE Bomber,Bombardier TIE
+set,911614-1,Yoda's Hut,La cabane de Yoda
+set,911615-1,AT-AT,AT-AT
+set,911616-1,MTT,MTT
+set,911617-1,Palpatine's Shuttle,La navette de Palpatine
+set,TRUFALCON-1,Millennium Falcon,Faucon Millenium
+set,75098-1,Assault on Hoth,L'assaut de Hoth
+set,75159-1,Death Star,L'Étoile de la Mort
+set,5004419-1,Classic Knights Minifigure,Minifigurine chevalier classique
+set,40226-1,Birthday Buddy,Le copain d'anniversaire
+set,40222-1,24-in-1 Holiday Countdown,Compte à rebours des fêtes 24-en-1
+set,60133-1,City Advent Calendar 2016,Le calendrier de l'Avent LEGO City 2016
+set,75146-1,Star Wars Advent Calendar 2016,Le calendrier de l'Avent LEGO Star Wars 2016
+set,41131-1,Friends Advent Calendar 2016,Le calendrier de l'Avent LEGO Friends 2016
+set,40205-1,Elves' Workshop,L'atelier des elfes
+set,40206-1,Santa,Le Père Noël
+set,40223-1,Snowglobe,La boule à neige
+set,5004420-1,Toy Soldier,Le soldat de bois
+set,5005156-1,Gingerbread Man,Le bonhomme en pain d'épices
+set,853574-1,Christmas Ornament Reindeer,Décoration de Noël renne
+set,10254-1,Winter Holiday Train,Le train de Noël
+set,30474-1,Reindeer,Le renne
+set,40202-1,Easter Chick,Le poussin de Pâques
+set,5004468-1,Easter Minifigure,Minifigurine de Pâques
+set,40203-1,Vampire and Bat,Le vampire et la chauve-souris
+set,TRUFRANKENSTEIN-1,Frankenstein's Monster,Le monstre de Frankenstein
+set,40204-1,Pilgrim's Feast,Le festin des pèlerins
+set,40201-1,Valentines Cupid Dog,Le chien Cupidon de la Saint-Valentin
+set,21029-1,Buckingham Palace,Le palais de Buckingham
+set,21030-1,United States Capitol Building,Le Capitole des États-Unis
+set,21031-1,Burj Khalifa,Burj Khalifa
+set,21026-1,Venice,Venise
+set,21027-1,Berlin,Berlin
+set,21028-1,New York City,New York
+set,21034-1,London,Londres
+set,40179-1,Personalised Mosaic Portrait,Portrait en mosaïque personnalisé
+set,40161-1,What Am I?,Qui suis-je ?
+set,40165-1,Minifigure Wedding Favor Set,Set de minifigurines cadeau de mariage
+set,5004409-1,Bionicle 2016 Accessory Pack,Pack d'accessoires Bionicle 2016
+set,601601-1,Scorpion,Le scorpion
+set,601602-1,Ekimu Falcon,Le faucon d'Ekimu
+set,71300-1,Uxar Creature of Jungle,"Uxar, créature de la jungle"
+set,71301-1,Ketar Creature of Stone,"Ketar, créature de pierre"
+set,71302-1,Akida Creature of Water,"Akida, créature de l'eau"
+set,71303-1,Ikir Creature of Fire,"Ikir, créature du feu"
+set,71304-1,Terak Creature of Earth,"Terak, créature de la terre"
+set,71305-1,Lewa Uniter of Jungle,"Lewa, unificateur de la jungle"
+set,71306-1,Pohatu Uniter of Stone,"Pohatu, unificateur de pierre"
+set,71307-1,Gali Uniter of Water,"Gali, unificatrice de l'eau"
+set,71308-1,Tahu Uniter of Fire,"Tahu, unificateur du feu"
+set,71309-1,Onua Uniter of Earth,"Onua, unificateur de la terre"
+set,71310-1,Umarak the Hunter,Umarak le chasseur

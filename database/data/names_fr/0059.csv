@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,4731-1,Dobby's Release,La libération de Dobby
+set,4733-1,The Dueling Club,Le club de duel
+set,4735-1,Slytherin,Serpentard
+set,HPG01-1,Harry Potter Gallery 1,Galerie Harry Potter 1
+set,HPG02-1,Harry Potter Gallery 2,Galerie Harry Potter 2
+set,HPG03-1,Harry Potter Gallery 3,Galerie Harry Potter 3
+set,HPG04-1,Harry Potter Gallery 4,Galerie Harry Potter 4
+set,K4701-1,Chamber of Secrets Kit,Kit La Chambre des secrets
+set,K4706-1,Sorcerers Stone Kit,Kit L'école des sorciers
+set,KCCHP-1,Coca Cola Harry Potter Gift Set,Coffret cadeau Harry Potter Coca-Cola
+set,TRU01-1,Harry Potter Quidditch Tower (TRU Event Exclusive),La tour de Quidditch Harry Potter (exclusivité événement TRU)
+set,3805-1,Robotics Invention System Upgrade Kit (2.0),Kit d'amélioration Robotics Invention System (2.0)
+set,1380-1,Werewolf Ambush,L'embuscade du loup-garou
+set,1381-1,Vampire's Crypt,La crypte du vampire
+set,1382-1,Scary Laboratory,Le laboratoire effrayant
+set,1383-1,Curse of the Pharaoh,La malédiction du pharaon
+set,K1383-1,Scary Monster Madness Kit,Kit La folie des monstres effrayants
+set,1435-1,Super Glider (Kabaya Promotional),Le super planeur (promotion Kabaya)
+set,1436-1,Ultralight Flyer (Kabaya Promotional),L'ULM (promotion Kabaya)
+set,1437-1,Turbo Chopper (Kabaya Promotional),L'hélicoptère turbo (promotion Kabaya)
+set,4612-1,Super Glider,Le super planeur
+set,4613-1,Turbo Chopper,L'hélicoptère turbo
+set,4614-1,Ultralight Flyer,L'ULM
+set,4615-1,Red Recon Flyer,L'avion de reconnaissance rouge
+set,4616-1,Rapid Response Tanker,L'avion-citerne d'intervention rapide
+set,4617-1,Dual Turbo Prop,Le bimoteur à hélices
+set,4618-1,Twin Rotor Cargo,L'hélicoptère cargo birotor
+set,4619-1,A.I.R. Patrol Jet,Le jet de patrouille A.I.R.
+set,4620-1,A.I.R. Operations HQ,Le QG des opérations A.I.R.
+set,4621-1,Jack Stone Red Flash Station,La station Red Flash de Jack Stone
+set,4622-1,Res-Q Digger,La pelleteuse Res-Q
+set,K4612-1,Jack Stone Kit,Kit Jack Stone
+set,65118-1,Alpha Team Secret Mission Collector's Pack,Pack collector Mission secrète Alpha Team
+set,1425-1,Dash Jet Sub,Le sous-marin jet de Dash
+set,1426-1,Cam Wing Diver,Le plongeur ailé de Cam
+set,1427-1,Ogel Marine Slizer,Le Slizer marin d'Ogel
+set,4788-1,Ogel Mutant Ray,La raie mutante d'Ogel
+set,4789-1,Alpha Team Aquatic Mech,Le robot aquatique Alpha Team
+set,4790-1,Alpha Team Robot Diver,Le robot plongeur Alpha Team
+set,4791-1,Alpha Team Sub-Surface Scooter,Le scooter sous-marin Alpha Team
+set,4792-1,Alpha Team Navigator and ROV,Le navigateur et ROV Alpha Team
+set,4793-1,Ogel Sub Shark,Le requin sous-marin d'Ogel
+set,4794-1,Alpha Team Command Sub,Le sous-marin de commandement Alpha Team
+set,4795-1,Ogel Underwater Base and AT Sub,La base sous-marine d'Ogel et le sous-marin AT
+set,4796-1,Ogel Mutant Squid,Le calmar mutant d'Ogel
+set,4797-1,Ogel Mutant Killer Whale,L'orque mutante d'Ogel
+set,4798-1,Evil Ogel Attack,L'attaque du maléfique Ogel
+set,4799-1,Ogel Drone Octopus,La pieuvre drone d'Ogel
+set,4800-1,Jet Sub,Le sous-marin jet
+set,5836-1,Beautiful Baby Princess,La belle bébé princesse
+set,5837-1,Flora's Bubbling Bath,Le bain moussant de Flora
+set,5838-1,The Wicked Madam Frost,La méchante Madame Frost
+set,5842-1,Vanilla's Frosty Sleighride,La promenade en traîneau givrée de Vanilla
+set,5843-1,Queen Rose and the Little Prince Charming,La reine Rose et le petit prince charmant
+set,5850-1,The Royal Crystal Palace,Le palais de cristal royal
+set,5871-1,Riding Stables,Le centre équestre
+set,10023-1,Master Builder Set,Set du maître constructeur
+set,1431-1,Tahnok Va (Kabaya Promotional),Tahnok Va (promotion Kabaya)
+set,1432-1,Nuhvok Va (Kabaya Promotional),Nuhvok Va (promotion Kabaya)
+set,1433-1,Gahlok Va (Kabaya Promotional),Gahlok Va (promotion Kabaya)
+set,1434-1,Lehvak Va (Kabaya Promotional),Lehvak Va (promotion Kabaya)
+set,26374-1,Bohrok Swarm Trading Game: Blue Pack,Jeu d'échange Essaim Bohrok : pack bleu
+set,26377-1,Bohrok Swarm Trading Game: Red Pack,Jeu d'échange Essaim Bohrok : pack rouge
+set,26379-1,Bohrok Swarm Trading Game: Green Pack,Jeu d'échange Essaim Bohrok : pack vert
+set,65071-1,Dual Pack: Lehvak & Pahrak,Pack double : Lehvak et Pahrak
+set,65109-1,Pahrak Nuhvok Gahlok Co-Pack,"Pack Pahrak, Nuhvok et Gahlok"
+set,65110-1,Kohrak Lehvak Tahnok Co-Pack,"Pack Kohrak, Lehvak et Tahnok"
+set,65127-1,Bohrok Co-Pack (contains 8560 8561 8563),Pack Bohrok (contient 8560 8561 8563)
+set,65128-1,Bohrok Co-Pack (contains 8562 8564 8565),Pack Bohrok (contient 8562 8564 8565)
+set,65186-1,Bohrok 3-pack (contains 8560 8561 8564),Lot de 3 Bohrok (contient 8560 8561 8564)
+set,8550-1,Gahlok Va,Gahlok Va
+set,8551-1,Kohrak Va,Kohrak Va
+set,8552-1,Lehvak Va,Lehvak Va
+set,8553-1,Pahrak Va,Pahrak Va
+set,8554-1,Tahnok Va,Tahnok Va
+set,8555-1,Nuhvok Va,Nuhvok Va
+set,8556-1,Boxor,Boxor
+set,8557-1,Exo-Toa,Exo-Toa
+set,8558-1,Cahdok and Gahdok,Cahdok et Gahdok
+set,8559-1,Krana,Krana
+set,8560-1,Pahrak,Pahrak
+set,8561-1,Nuhvok,Nuhvok
+set,8562-1,Gahlok,Gahlok
+set,8563-1,Tahnok,Tahnok
+set,8564-1,Lehvak,Lehvak
+set,8565-1,Kohrak,Kohrak
+set,8566-1,Onua Nuva,Onua Nuva
+set,8567-1,Lewa Nuva,Lewa Nuva
+set,8568-1,Pohatu Nuva,Pohatu Nuva
+set,8569-1,Krana,Krana
+set,8570-1,Gali Nuva,Gali Nuva
+set,8571-1,Kopaka Nuva,Kopaka Nuva
+set,8572-1,Tahu Nuva,Tahu Nuva
+set,8597-1,Krana Nuva,Krana Nuva
+set,8598-1,Kanohi Nuva & Krana Pack,Pack Kanohi Nuva et Krana
+set,K8563-1,Bohrok Swarm Kit,Kit Essaim Bohrok
+set,K8564-1,Ultimate Bohrok Swarm Kit,Kit ultime Essaim Bohrok
+set,KABBION2-1,Bionicle Va Kabaya 4-Pack,Lot de 4 Bionicle Va Kabaya
+set,9789-2,City Sights Challenge Kit,Kit Challenge City Sights
+set,6731-1,Skateboarding Pepper,Pepper en skateboard
+set,6732-1,Brickster's Trike,Le tricycle du Brickster
+set,6733-1,Snap's Cruiser,Le cruiser de Snap
+set,6734-1,Beach Cruiser,Le cruiser de plage
+set,6735-1,Air Chase,La poursuite aérienne
+set,6736-1,Beach Lookout,Le poste de surveillance de la plage
+set,6737-1,Wake Rider (Wave Catcher),Le wakeboard (Wave Catcher)
+set,6738-1,Skateboard Challenge,Le défi du skateboard
+set,6739-1,Truck and Stunt Trikes,Le camion et les tricycles de cascade
+set,6740-1,Xtreme Tower,La tour Xtreme
+set,4189224-1,"Dragon Sculpture, Ollie (LEGOLAND Billund Version)",Sculpture du dragon Ollie (version LEGOLAND Billund)
+set,5923-1,Western Picture Frame,Cadre photo Western
+set,5924-1,Castle Picture Frame,Cadre photo Château
+set,5927-1,Racers Picture Frame,Cadre photo Racers
+set,AUDITT-1,Audi TT Roadster (Legoland Deutschland),Audi TT Roadster (LEGOLAND Deutschland)
+set,LLBUS-1,Bus (Legoland Deutschland),Le bus (LEGOLAND Deutschland)
+set,LLOLLI-1,"Dragon Sculpture, Ollie (LEGOLAND Deutschland Version)",Sculpture du dragon Ollie (version LEGOLAND Deutschland)
+set,LLPlane-1,Airplane [Legoland Deutschland],L'avion [LEGOLAND Deutschland]
+set,3650-1,First Rollabout,Mon premier jouet à rouler
+set,3651-1,Friends,Les amis
+set,3652-1,Stack 'n' Learn Smile Collection,Collection empile et apprends Sourire
+set,5420-1,Soft Frog Rattle,Le hochet grenouille doux
+set,5421-1,Star Teether,L'anneau de dentition étoile
+set,5422-1,Caterpillar Teether,L'anneau de dentition chenille
+set,5423-1,Crib and Mirror Adventure,L'aventure du berceau et du miroir
+set,5424-1,Take Along Friend,L'ami à emporter
+set,5425-1,Soft Stacking Hen,La poule à empiler douce
+set,5426-1,Shape and Colour Sorter,Le trieur de formes et couleurs
+set,5427-1,Butterfly,Le papillon
+set,5429-1,Play Plane,L'avion de jeu
+set,5430-1,Squirt Frog,La grenouille arroseuse
+set,5431-1,Roll 'n' Play,Roule et joue
+set,5432-1,Bendy Caterpillar,La chenille flexible
+set,5433-1,Stacking Tower,La tour à empiler
+set,5434-1,Baby Stack 'n Learn (Explore),Bébé empile et apprends (Explore)
+set,5436-1,Stack 'N Learn,Empile et apprends
+set,5438-1,Ladybug Rattle Polybag (Explore),Sachet hochet coccinelle (Explore)
+set,3430-1,Spin & Shoot,Tourne et tire
+set,1428-1,Small Soccer Set 1 (Kabaya Box),Petit set de football 1 (boîte Kabaya)
+set,1428-2,Small Soccer Set 1 (Polybag),Petit set de football 1 (sachet)
+set,1429-1,Small Soccer Set 2 (Kabaya Box),Petit set de football 2 (boîte Kabaya)
+set,1429-2,Small Soccer Set 2 (Polybag),Petit set de football 2 (sachet)
+set,1430-1,Small Soccer Set 3 (Kabaya Box),Petit set de football 3 (boîte Kabaya)
+set,1430-2,Small Soccer Set 3 (Polybag),Petit set de football 3 (sachet)
+set,3404-2,Team Bus with Ball,Le bus de l'équipe avec ballon
+set,3420-1,Championship Challenge II,Le défi du championnat II
+set,3420-3,Championship Challenge II - Equipe de France Promo Edition,Le défi du championnat II - édition promo Équipe de France
+set,3421-1,3 v 3 Shootout,La séance de tirs au but 3 contre 3
+set,3422-1,Shoot 'N Save,Tire et arrête
+set,3423-1,Freekick Frenzy,La frénésie des coups francs
+set,3424-1,Target Practice,L'entraînement aux tirs
+set,3425-1,Grand Championship Cup - U.S. Men's Team Cup Edition,La coupe du grand championnat - édition coupe de l'équipe masculine des États-Unis
+set,3425-2,Grand Championship Cup,La coupe du grand championnat
+set,3426-1,Team Transport Adidas Edition,Le transport de l'équipe édition Adidas
+set,4443-1,Coca-Cola Defender 1,Coca-Cola défenseur 1
+set,4444-1,Coca-Cola Defender 2,Coca-Cola défenseur 2
+set,4445-1,Coca-Cola Middle Fielder 1,Coca-Cola milieu de terrain 1
+set,4446-1,Coca-Cola Forward 1,Coca-Cola attaquant 1
+set,4447-1,Coca-Cola Forward 2,Coca-Cola attaquant 2
+set,4448-1,Coca-Cola Defender 3,Coca-Cola défenseur 3
+set,4449-1,Coca-Cola Defender 4,Coca-Cola défenseur 4
+set,4450-1,Coca-Cola Middle Fielder 2,Coca-Cola milieu de terrain 2
+set,4451-1,Coca-Cola Forward 3,Coca-Cola attaquant 3
+set,4452-1,Coca-Cola Forward 4,Coca-Cola attaquant 4
+set,4453-1,Coca-Cola Goal Keeper,Coca-Cola gardien de but
+set,4454-1,Coca-Cola Referee,Coca-Cola arbitre
+set,4455-1,Coca-Cola Hotdog Girl,Coca-Cola vendeuse de hot-dogs
+set,4456-1,Coca-Cola Doctor,Coca-Cola médecin
+set,4457-1,Coca-Cola TV Cameraman,Coca-Cola caméraman TV
+set,4458-1,Coca-Cola TV Camera,Coca-Cola caméra TV
+set,4459-1,Coca-Cola PK Kicker,Coca-Cola tireur de penalty
+set,4460-1,Coca-Cola Goal,Coca-Cola but
+set,4461-1,Coca-Cola Bench,Coca-Cola banc
+set,4462-1,Coca-Cola Hotdog Trolley,Coca-Cola chariot à hot-dogs
+set,4463-1,Coca-Cola Light,Coca-Cola projecteur
+set,4464-1,Coca-Cola Bottle Case,Coca-Cola caisse de bouteilles
+set,4465-1,Coca-Cola Vending Machine,Coca-Cola distributeur automatique
+set,4466-1,Coca-Cola Sign Board,Coca-Cola panneau publicitaire
+set,4467-1,Coca-Cola Stretcher,Coca-Cola civière
+set,4468-1,Coca-Cola Stand,Coca-Cola tribune
+set,4469-1,Coca-Cola Drink Stand,Coca-Cola stand de boissons
+set,4470-1,Coca-Cola Ball,Coca-Cola ballon
+set,4471-1,Coca-Cola Secret A,Coca-Cola secret A
+set,4472-1,Coca-Cola Secret B,Coca-Cola secret B
+set,COKESOCCER-1,Japanese Coca-Cola Soccer Collection Sets 4443-1 thru 4472-1,"Collection football Coca-Cola japonaise, sets 4443-1 à 4472-1"
+set,KABSOCCER-1,Kabaya Soccer 3-Pack,Lot de 3 football Kabaya
+set,3806-1,Gigamesh G60,Gigamesh G60
+set,3807-1,Snaptrax S45,Snaptrax S45
+set,3808-1,Shadowstrike S70,Shadowstrike S70
+set,3809-1,Technojaw T55,Technojaw T55
+set,3033-2,Basic Bulk Tub (Overseas Version),Bac de briques de base en vrac (version export)
+set,6762-1,Fort Legoredo,Fort Legoredo
+set,6763-1,Rapid River Village,Le village de la rivière rapide
+set,6764-1,Sheriff's Lock-Up,La prison du shérif
+set,K6762-1,Western Kit,Kit Western
+set,3509-1,Brickbuster Super Truck,Le super camion Brickbuster
+set,3615-2,Theatre Stories (Explore),Les histoires du théâtre (Explore)
+set,5993-1,Truck / Car (Explore),Camion / voiture (Explore)
+set,1201-2,Chicken Run,Chicken Run
+set,1384-1,Bird (Pre-School Building Toy) (Explore),L'oiseau (jouet de construction préscolaire) (Explore)
+set,2242-2,Brick Starters (Explore),Briques de démarrage (Explore)
+set,3763-1,35 Year Anniversary Tub,Bac du 35e anniversaire
+set,4080-1,"Brick Bucket, Small (Explore)",Petit seau de briques (Explore)
+set,4080-2,Small Bucket,Le petit seau
+set,4081-1,"Brick Bucket, Small (Explore)",Petit seau de briques (Explore)
+set,4082-1,"Brick Bucket, Small (Explore)",Petit seau de briques (Explore)
+set,4083-1,Small Bucket (Explore),Le petit seau (Explore)
+set,4084-1,Bucket (Explore),Le seau (Explore)
+set,4086-1,Large Bucket (Explore),Le grand seau (Explore)
+set,4087-1,"Basic Flexible Bucket, Large (Explore)",Grand seau souple de base (Explore)
+set,4088-1,Clown Bucket (Explore),Le seau clown (Explore)
+set,4089-1,Orange Bucket XL (Explore),Le seau orange XL (Explore)
+set,4180-1,Animals (Explore),Les animaux (Explore)
+set,9650-1,Scenery Resource Set,Set de ressources Décors
+set,3361-1,Music Twister,Music Twister
+set,3362-1,Music Tapper,Music Tapper
+set,3363-1,Music Roller,Music Roller
+set,3364-1,Music Builder,Music Builder
+set,3370-1,Music Extras,Extras musique
+set,3371-1,Music Extras,Extras musique
+set,4085-1,Brick Bucket Large,Grand seau de briques
+set,9130-1,Around-The-House Set,Set Autour de la maison
+set,9131-1,Theatre Set (Theater),Set Théâtre
+set,9134-1,Life-on-the-Farm,La vie à la ferme
+set,9725-2,ROBOLAB Amusement Park Set,Set Parc d'attractions ROBOLAB
+set,9793-1,ROBOLAB Team Challenge Set Version 2.5 [Serial Transmitter],Set Team Challenge ROBOLAB version 2.5 [émetteur série]
+set,970004-1,Yellow Band (Pack of 25),Élastiques jaunes (lot de 25)
+set,970005-1,9-Volt 1 x 2 Lamp Brick (Pack of 2),Briques lampe 1 x 2 9 V (lot de 2)
+set,970008-1,1 x 2 Red Bricks (Pack of 50),Briques rouges 1 x 2 (lot de 50)
+set,970009-1,1 x 2 Blue Plates (Pack of 100),Plaques bleues 1 x 2 (lot de 100)
+set,970021-1,Red Rover Tires and Hubs (4 Tires 4 Hubs),"Pneus et jantes rouges de rover (4 pneus, 4 jantes)"
+set,970036-1,2 x 2 Angle Plate (Pack of 25),Plaques d'angle 2 x 2 (lot de 25)
+set,970040-1,Caterpillar Hub and Tread (Set of 2 Treads 4 Hubs),"Jantes et chenilles (2 chenilles, 4 jantes)"
+set,970047-1,"Large Tire and Hub (2 Tires, 2 Hubs)","Grand pneu et jante (2 pneus, 2 jantes)"
+set,970111-1,"Large Lawn Tire & Hub (4 Tires, 4 Hubs)","Grands pneus à crampons et jantes (4 pneus, 4 jantes)"
+set,970112-1,"Small Lawn Tire & Hub (4 Tires, 4 Hubs)","Petits pneus à crampons et jantes (4 pneus, 4 jantes)"
+set,970113-1,Tire Pack (Set of 8),Pack de pneus (lot de 8)
+set,970120-1,Black Bands (Pack of 50),Élastiques noirs (lot de 50)
+set,970121-1,Red Bands (Pack of 25),Élastiques rouges (lot de 25)
+set,970122-1,Small White Bands (Pack of 24),Petits élastiques blancs (lot de 24)
+set,970600-1,1 x 2 Plate with Slides (Pack of 100),Plaques 1 x 2 avec glissières (lot de 100)
+set,970639-1,2 x 2 Skid Plates (Pack of 50),Plaques de glissement 2 x 2 (lot de 50)
+set,970661-1,Skeleton and Ghost for Amusement Park Set,Squelette et fantôme pour le set Parc d'attractions
+set,970669-1,Special Elements for Simple Machines Set,Éléments spéciaux pour le set Machines simples
+set,970670-1,Special Elements for Team Challenge Set,Éléments spéciaux pour le set Team Challenge
+set,970671-1,Special Elements for Cities and Transportation Set,Éléments spéciaux pour le set Villes et transports
+set,970672-1,Special Elements for Amusement Park Set,Éléments spéciaux pour le set Parc d'attractions
+set,970673-1,Special Elements for ROBO Technology Set,Éléments spéciaux pour le set ROBO Technology
+set,970674-1,Car Project Set,Set projet Voiture
+set,970675-1,House Project Set,Set projet Maison
+set,970676-1,Bug Project Set,Set projet Insecte

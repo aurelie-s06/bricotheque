@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,40011-1,Thanksgiving Turkey,La dinde de Thanksgiving
+set,40004-1,Heart 2010,Cœur 2010
+set,4736-1,Freeing Dobby,La libération de Dobby
+set,4737-1,Quidditch Match,Le match de Quidditch
+set,4738-1,Hagrid's Hut,La cabane de Hagrid
+set,4840-1,The Burrow,Le Terrier
+set,4841-1,Hogwarts Express,Le Poudlard Express
+set,4842-1,Hogwarts Castle,Le château de Poudlard
+set,21006-1,The White House,La Maison Blanche
+set,21007-1,Rockefeller Center,Le Rockefeller Center
+set,9693-1,"Rechargeable Battery for Lego Mindstorms NXT, DC Plug","Batterie rechargeable pour LEGO Mindstorms NXT, prise DC"
+set,9694-1,NXT Color Sensor,Capteur de couleur NXT
+set,9695-1,Mindstorms Education Resource Set,Set de ressources Mindstorms Education
+set,D100340-1,LogIT Sensor Adapter,Adaptateur de capteur LogIT
+set,MS1032-1,Infrared Receiver Sensor for Mindstorms NXT,Capteur récepteur infrarouge pour Mindstorms NXT
+set,NMS1035-1,NXT Magnetic Sensor,Capteur magnétique NXT
+set,8409-1,Spidermonkey,Spidermonkey
+set,8410-1,Swampfire,Swampfire
+set,8411-1,ChromaStone,ChromaStone
+set,8517-1,Humungousaur,Humungousaur
+set,8518-1,Jet Ray,Jet Ray
+set,8519-1,Big Chill,Big Chill
+set,20017-1,Dagger Trap,Le piège de la dague
+set,7569-1,Desert Attack,L'attaque du désert
+set,7570-1,The Ostrich Race,La course d'autruches
+set,7571-1,The Fight for the Dagger,La lutte pour la dague
+set,7572-1,Quest Against Time,La course contre le temps
+set,7573-1,Battle of Alamut,La bataille d'Alamut
+set,30070-1,Alien Space Ship,Le vaisseau spatial extraterrestre
+set,30071-1,Army Jeep,La jeep militaire
+set,30072-1,Woody's Camp Out,Le camping de Woody
+set,30073-1,Buzz's Mini Ship,Le mini vaisseau de Buzz
+set,7590-1,Woody and Buzz to the Rescue,Woody et Buzz à la rescousse
+set,7591-1,Construct-a-Zurg,Zurg à construire
+set,7592-1,Construct-a-Buzz,Buzz à construire
+set,7593-1,Buzz's Star Command Spaceship,Le vaisseau du Star Command de Buzz
+set,7594-1,Woody's Roundup!,Le rodéo de Woody !
+set,7595-1,Army Men on Patrol,La patrouille des petits soldats
+set,7596-1,Trash Compactor Escape,L'évasion du compacteur à ordures
+set,7597-1,Western Train Chase,La poursuite du train du Far West
+set,7598-1,Pizza Planet Truck Rescue,Le sauvetage du camion Pizza Planet
+set,7599-1,Garbage Truck Getaway,La fuite du camion poubelle
+set,7789-1,Lotso's Dump Truck,Le camion benne de Lotso
+set,8785452-1,MUJI Transparent Set,Set transparent MUJI
+set,8785476-1,MUJI Sea Set,Set mer MUJI
+set,8785483-1,MUJI Circus Set,Set cirque MUJI
+set,8785490-1,MUJI Animals Set,Set animaux MUJI
+set,8785506-1,MUJI Colour Paper Pad and Perforation Grid,Bloc de papier couleur et grille perforée MUJI
+set,lfv1-1,Le Fleuriste Collector Vase - Rapid Flore Pop Color,Vase collector Le Fleuriste - Rapid Flore Pop Color
+set,lfv2-1,Le Fleuriste Collector Vase - Happy,Vase collector Le Fleuriste - Happy
+set,lfv3-1,Le Fleuriste Collector Vase - Monceau Fleurs Blue Chic,Vase collector Le Fleuriste - Monceau Fleurs Blue Chic
+set,20013-1,Mini Neptune Carrier,Mini porte-vaisseaux Neptune
+set,30040-1,Octopus,La pieuvre
+set,30041-1,Piranha,Le piranha
+set,30042-1,Mini Sub,Le mini sous-marin
+set,66365-1,Atlantis 4 in 1 Super Pack,Super pack Atlantis 4-en-1
+set,8056-1,Monster Crab Clash,L'affrontement du crabe géant
+set,8057-1,Wreck Raider,Le pilleur d'épaves
+set,8058-1,Guardian of the Deep,Le gardien des profondeurs
+set,8059-1,Seabed Scavenger,Le récupérateur des fonds marins
+set,8060-1,Typhoon Turbo Sub,Le sous-marin turbo Typhoon
+set,8061-1,Gateway of the Squid,La porte du calmar
+set,8072-1,Sea Jet,Le jet des mers
+set,8073-1,Manta Warrior,Le guerrier manta
+set,8075-1,Neptune Carrier,Le porte-vaisseaux Neptune
+set,8076-1,Deep Sea Striker,L'attaquant des profondeurs
+set,8077-1,Atlantis Exploration HQ,Le QG d'exploration de l'Atlantide
+set,8078-1,Portal of Atlantis,Le portail de l'Atlantide
+set,8079-1,Shadow Snapper,La tortue de l'ombre
+set,8080-1,Undersea Explorer,L'explorateur sous-marin
+set,7116-1,Tahu,Tahu
+set,7117-1,Gresh,Gresh
+set,7135-1,Takanuva,Takanuva
+set,7136-1,Skrall,Skrall
+set,7137-1,Piraka,Piraka
+set,7138-1,Rahkshi,Rahkshi
+set,9696-1,BODY FORWARD Challenge Kit,Kit Challenge BODY FORWARD
+set,7158-1,Furno Bike,La moto de Furno
+set,7160-1,Drop Ship,Le vaisseau de largage
+set,7164-1,Preston Stormer,Preston Stormer
+set,7165-1,Natalie Breez,Natalie Breez
+set,7167-1,William Furno,William Furno
+set,7168-1,Dunkan Bulk,Dunkan Bulk
+set,7169-1,Mark Surge,Mark Surge
+set,7170-2,Jimi Stringer,Jimi Stringer
+set,7179-1,Dunkan Bulk and Vapor,Dunkan Bulk et Vapor
+set,7145-1,Von Nebula,Von Nebula
+set,7147-1,Xplode,Xplode
+set,7148-1,Meltdown,Meltdown
+set,7156-1,Corroder,Corroder
+set,7157-1,Thunder,Thunder
+set,7162-1,Rotor,Rotor
+set,3300000-1,The Brick Apple,La Big Apple en briques
+set,852996-1,Max,Max
+set,AUSTIN-1,"LEGO Store Grand Opening Exclusive Set, Barton Creek Square, Austin, TX","Set exclusif de l'ouverture du LEGO Store de Barton Creek Square, Austin, Texas"
+set,CALGARY-1,"LEGO Store Grand Opening Exclusive Set, Chinook Centre, Calgary, AB, Canada","Set exclusif de l'ouverture du LEGO Store du Chinook Centre, Calgary, Canada"
+set,ELMHURST-1,"LEGO Store Grand Opening Exclusive Set, Queens Center Mall, Elmhurst, NY","Set exclusif de l'ouverture du LEGO Store du Queens Center Mall, Elmhurst, New York"
+set,GARDENCITY-1,"LEGO Store Grand Opening Exclusive Set, Roosevelt Field Mall, Garden City, NY","Set exclusif de l'ouverture du LEGO Store du Roosevelt Field Mall, Garden City, New York"
+set,GLENDALE-1,"LEGO Store Grand Opening Exclusive Commemorative Set, Arrowhead Towne Center, Glendale, AZ","Set commémoratif exclusif de l'ouverture du LEGO Store de l'Arrowhead Towne Center, Glendale, Arizona"
+set,HOUSTON-2,"LEGO Store Grand Opening Exclusive Set, The Galleria, Houston, TX","Set exclusif de l'ouverture du LEGO Store de la Galleria, Houston, Texas"
+set,MIAMI-1,Art Deco Hotel,L'hôtel Art déco
+set,MINNEAPOLIS-2,"LEGO Store Grand Re-opening Exclusive Set, Mall of America, Bloomington, MN","Set exclusif de la réouverture du LEGO Store du Mall of America, Bloomington, Minnesota"
+set,Newark-1,"LEGO Store Grand Opening Exclusive Set, Christiana Mall, Newark, DE","Set exclusif de l'ouverture du LEGO Store du Christiana Mall, Newark, Delaware"
+set,NUREMBERG-1,"LEGO Store Grand Opening Exclusive Set, Nuremberg (Nürnberg), Germany","Set exclusif de l'ouverture du LEGO Store de Nuremberg, Allemagne"
+set,TROY-1,"LEGO Store Grand Opening Exclusive Set, Somerset Collection, Troy, MI","Set exclusif de l'ouverture du LEGO Store de la Somerset Collection, Troy, Michigan"
+set,WIESBADEN-1,"LEGO Store Grand Opening Exclusive Set, Wiesbaden, Germany","Set exclusif de l'ouverture du LEGO Store de Wiesbaden, Allemagne"
+set,MMMB018-1,Snowman,Le bonhomme de neige
+set,MMMB019-1,Groundhog,La marmotte
+set,MMMB020-1,Rose,La rose
+set,MMMB021-1,Birds,Les oiseaux
+set,MMMB022-1,Shamrock,Le trèfle
+set,MMMB023-1,Chick,Le poussin
+set,MMMB024-1,Truck,Le camion
+set,MMMB025-1,Barbecue,Le barbecue
+set,MMMB026-1,Watermelon,La pastèque
+set,MMMB027-1,Seagull,La mouette
+set,MMMB028-1,Boy with Backpack,Le garçon au sac à dos
+set,MMMB029-1,Monster,Le monstre
+set,MMMB030-1,Turkey Dinner,Le dîner de dinde
+set,MMMB031-1,Fire Place,La cheminée
+set,MMMB032-1,Christmas Tree,Le sapin de Noël
+set,LLCA52-1,Sand Castle - Ambassador Class 2010 (LLCA Ambassador Pass Exclusive),Le château de sable - promotion Ambassadeur 2010 (exclusivité Pass ambassadeur LLCA)
+set,8188-1,Fire Blaster,Le Fire Blaster
+set,8189-1,Magma Mech,Le robot de magma
+set,8190-1,Claw Catcher,Le capteur à pinces
+set,8191-1,Lavatraz,Lavatraz
+set,3845-1,Shave a Sheep,Shave a Sheep
+set,3846-1,UFO Attack,UFO Attack
+set,3847-1,Magma Monster,Magma Monster
+set,3848-1,Pirate Plank,Pirate Plank
+set,3849-1,Orient Bazaar,Orient Bazaar
+set,3850-1,Meteor Strike,Meteor Strike
+set,3851-1,Atlantis Treasure,Atlantis Treasure
+set,3862-1,Harry Potter: Hogwarts,Harry Potter : Poudlard
+set,4591715-1,Golden Die [TRU Exclusive],Le dé doré [exclusivité TRU]
+set,66369-1,Duplo Value Pack,Pack économique Duplo
+set,66384-1,Duplo Value Pack,Pack économique Duplo
+set,5506-1,Large Brick Box,La grande boîte de briques
+set,5507-1,Deluxe Brick Box,La boîte de briques deluxe
+set,5509-1,Basic Bricks,Briques de base
+set,5511-1,XXL Box,La boîte XXL
+set,5548-1,Building Fun,Le plaisir de construire
+set,5622-1,Basic Bricks Large,Grande boîte de briques de base
+set,5813-1,Lightning McQueen,Flash McQueen
+set,5814-1,Mater's Yard,La casse de Martin
+set,5815-1,Flo's Cafe,Le café de Flo
+set,5816-1,Mack's Road Trip,Le voyage de Mack
+set,9334-1,Animals,Les animaux
+set,9385-1,Sceneries Set,Set de décors
+set,2000409-1,Window Exploration Bag,Sac d'exploration Fenêtre
+set,2000413-1,Connections Kit,Kit Connexions
+set,2000415-1,Identity and Landscape Kit,Kit Identité et paysage
+set,9091-1,Playhouse Set,Set Maison
+set,9207-1,Community Vehicles Set,Set de véhicules de la communauté
+set,9217-1,Farm Set,Set Ferme
+set,5003420-1,WeDo Amazing Mechanisms Extension Activity Pack,Pack d'activités d'extension WeDo Mécanismes étonnants
+set,5003421-1,WeDo Play Soccer Extension Activity Pack,Pack d'activités d'extension WeDo Jouer au football
+set,5003426-1,WeDo Wild Animals Extension Activity Pack,Pack d'activités d'extension WeDo Animaux sauvages
+set,5003427-1,WeDo Adventure Stories Extension Activity Pack,Pack d'activités d'extension WeDo Histoires d'aventure
+set,5003428-1,WeDo Extension Activities Bundle Pack,Pack combiné d'activités d'extension WeDo
+set,5003440-1,WeDo Extension Activities Pack Bundle,Lot de packs d'activités d'extension WeDo
+set,5003441-1,WeDo Extension Activities Pack Bundle II,Lot de packs d'activités d'extension WeDo II
+set,2000419-1,Green City Replacement Mats,Tapis de remplacement Green City
+set,9384-1,Bricks,Les briques
+set,9386-1,Doors Windows & Roof Tiles,"Portes, fenêtres et tuiles de toit"
+set,9667-1,Solar Panel,Panneau solaire
+set,9668-1,Energy Display,Afficheur d'énergie
+set,9669-1,Electric Battery Box 9V 150 mAh (Rechargeable),Boîtier batterie électrique 9 V 150 mAh (rechargeable)
+set,9670-1,E-Motor with Gear Reduction Ratio 9.5 : 1,"Moteur électrique avec réduction 9,5:1"
+set,9688-1,Renewable Energy Add-On Set,Set complémentaire Énergies renouvelables
+set,9311-1,City Buildings Set,Set Bâtiments de la ville
+set,9314-1,Rescue Service Set,Set Services de secours
+set,9333-1,Vehicles,Les véhicules
+set,9335-1,Space & Airport Set,Set Espace et aéroport
+set,852769-1,Vintage Minifigure Collection Vol. 5,Collection de minifigurines vintage vol. 5
+set,4570178-1,Series 1 - Sealed Box,Série 1 - boîte scellée
+set,8683-0,Series 1 - Random Bag,Série 1 - sachet au hasard
+set,8683-1,Tribal Hunter,Le chasseur de la tribu
+set,8683-10,Super Wrestler,Le super catcheur
+set,8683-11,Nurse,L'infirmière
+set,8683-12,Ninja,Le ninja
+set,8683-13,Spaceman,L'astronaute
+set,8683-14,Forestman,L'homme des bois
+set,8683-15,Deep Sea Diver,Le scaphandrier
+set,8683-16,Cowboy,Le cow-boy
+set,8683-17,Series 1 - Complete - All Sets,Série 1 - complète - tous les sets
+set,8683-2,Cheerleader,La pom-pom girl
+set,8683-3,Caveman,L'homme des cavernes
+set,8683-4,Circus Clown,Le clown du cirque
+set,8683-5,Zombie,Le zombie
+set,8683-6,Skater,Le skateur
+set,8683-7,Robot,Le robot
+set,8683-8,Demolition Dummy,Le mannequin de crash-test
+set,8683-9,Magician,Le magicien
+set,4590556-1,Series 2 - Sealed Box,Série 2 - boîte scellée
+set,8684-0,Series 2 - Random Bag,Série 2 - sachet au hasard
+set,8684-1,Mariachi / Maraca Man,Le mariachi aux maracas
+set,8684-10,Weightlifter,L'haltérophile
+set,8684-11,Pop Star,La pop star
+set,8684-12,Skier,Le skieur
+set,8684-13,Disco Dude,Le danseur disco
+set,8684-14,Karate Master,Le maître de karaté
+set,8684-15,Surfer,Le surfeur
+set,8684-16,Pharaoh,Le pharaon
+set,8684-17,Series 2 - Complete - All Sets,Série 2 - complète - tous les sets
+set,8684-2,Spartan Warrior,Le guerrier spartiate
+set,8684-3,Circus Ringmaster,Le Monsieur Loyal du cirque
+set,8684-4,Witch,La sorcière
+set,8684-5,Vampire,Le vampire
+set,8684-6,Traffic Cop,L'agent de la circulation
+set,8684-7,Explorer,L'explorateur
+set,8684-8,Lifeguard,La sauveteuse
+set,8684-9,Mime,Le mime
+set,2853944-1,Astronaut,L'astronaute
+set,55001-1,LEGO Universe Rocket,La fusée LEGO Universe
+set,LWP03-1,LEGO World Denmark Puzzle Promo 2010,Promo puzzle LEGO World Danemark 2010
+set,2010-2,Happy Holidays - The Christmas Game,Joyeuses fêtes - le jeu de Noël
+set,4000000-1,Cars,Les voitures
+set,30060-1,Farm Set - Farmer,Set Ferme - le fermier
+set,30060-2,Farm Set - Dog,Set Ferme - le chien
+set,30060-3,Farm Set - Sheep,Set Ferme - le mouton
+set,30060-4,Farm Set - Horse,Set Ferme - le cheval
+set,30060-5,Farm Set - Cow,Set Ferme - la vache
+set,30063-1,Vet - Cat,Le vétérinaire - le chat
+set,30063-2,Vet - Vet,Le vétérinaire - la vétérinaire
+set,30063-3,Vet - Boy,Le vétérinaire - le garçon
+set,30063-4,Vet - Rabbit,Le vétérinaire - le lapin
+set,30063-5,Vet - Dog,Le vétérinaire - le chien
+set,5643-1,Little Piggy,Le petit cochon
+set,5644-1,Chicken Coop,Le poulailler
+set,5645-1,Farm Bike,La moto de la ferme
+set,5646-1,Farm Nursery,La nurserie de la ferme
+set,5647-1,Big Tractor,Le gros tracteur
+set,5648-1,Horse Stables,Les écuries
+set,5649-1,Big Farm,La grande ferme
+set,5650-1,Front Loader,La chargeuse
+set,5651-1,Dump Truck,Le tombereau
+set,5652-1,Road Construction,Les travaux routiers
+set,5653-1,Stone Quarry,La carrière
+set,5654-1,Fishing Trip,La partie de pêche
+set,5655-1,Caravan,La caravane
+set,5656-1,Pet Shop,L'animalerie
+set,66344-1,Super Pack 4 in 1,Super pack 4-en-1
+set,66367-1,Farm Super Pack 3 in 1,Super pack Ferme 3-en-1
+set,5657-1,Jessie's Round-Up,Le rodéo de Jessie
+set,5658-1,Pizza Planet Truck,Le camion Pizza Planet
+set,5659-1,The Great Train Chase,La grande poursuite en train
+set,5691-1,Space Crane,La grue spatiale
+set,66361-1,Duplo Super Pack 3 in 1,Super pack Duplo 3-en-1
+set,5864-1,Mini Helicopter,Le mini hélicoptère

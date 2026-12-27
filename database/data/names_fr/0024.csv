@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,70665-1,The Samurai Mech,Le robot samouraï
+set,70666-1,The Golden Dragon,Le dragon d'or
+set,70667-1,Kai's Blade Cycle & Zane's Snowmobile,La moto-lame de Kai et la motoneige de Zane
+set,70668-1,Jay's Storm Fighter,Le chasseur de tempête de Jay
+set,70669-1,Cole's Earth Driller,La foreuse de Cole
+set,70670-1,Monastery of Spinjitzu,Le monastère du Spinjitzu
+set,70671-1,Lloyd's Journey,Le voyage de Lloyd
+set,70672-1,Cole's Dirt Bike,La moto tout-terrain de Cole
+set,70673-1,ShuriCopter,Le ShuriCopter
+set,70674-1,Fire Fang,Le Fire Fang
+set,70675-1,Katana 4x4,Le Katana 4x4
+set,70676-1,Lloyd's Titan Mech,Le robot titan de Lloyd
+set,70677-1,Land Bounty,L'Ultra Rapide terrestre
+set,70678-1,Castle of the Forsaken Emperor,Le château de l'Empereur oublié
+set,70679-1,The Ultra Dragon,L'Ultra Dragon
+set,70680-1,Monastery Training,L'entraînement au monastère
+set,70681-1,Spinjitzu Slam - Lloyd,Spinjitzu Slam - Lloyd
+set,70682-1,Spinjitzu Slam - Jay,Spinjitzu Slam - Jay
+set,70683-1,Spinjitzu Slam - Zane,Spinjitzu Slam - Zane
+set,70684-1,Spinjitzu Slam - Kai vs. Samurai,Spinjitzu Slam - Kai contre Samouraï
+set,853866-1,Oni Villains Accessory Set,Ensemble d'accessoires des méchants Oni
+set,853899-1,Lloyd's Kendo Training Pod,La capsule d'entraînement au kendo de Lloyd
+set,891945-1,Young Wu,Le jeune Wu
+set,891946-1,Jay,Jay
+set,891947-1,Heavy Metal,Heavy Metal
+set,891948-1,Iron Baron,Le Baron de fer
+set,891949-1,Lloyd,Lloyd
+set,891950-1,Daddy No Legs,Daddy No Legs
+set,891951-1,Nya,Nya
+set,891952-1,Blizzard Samurai,Samouraï du blizzard
+set,891953-1,Cole,Cole
+set,891954-1,Pyro Whipper,Pyro Whipper
+set,891955-1,Kai,Kai
+set,891956-1,Blizzard Samurai,Samouraï du blizzard
+set,891957-1,Zane,Zane
+set,891958-1,Jay,Jay
+set,40318-1,MSC Cruises,MSC Croisières
+set,30408-1,Tulips,Les tulipes
+set,30409-1,Emma's Bumper Cars,Les autos tamponneuses d'Emma
+set,30410-1,Mia's Water Fun,Les jeux d'eau de Mia
+set,40360-1,Name Sign,La plaque de prénom
+set,41337-1,Underwater Loop,Le manège sous-marin
+set,41354-1,Andrea's Heart Box,La boîte cœur d'Andréa
+set,41355-1,Emma's Heart Box,La boîte cœur d'Emma
+set,41356-1,Stephanie's Heart Box,La boîte cœur de Stéphanie
+set,41357-1,Olivia's Heart Box,La boîte cœur d'Olivia
+set,41358-1,Mia's Heart Box,La boîte cœur de Mia
+set,41359-1,Heart Box Friendship Pack,Pack de l'amitié boîtes cœur
+set,41360-1,Emma's Mobile Vet Clinic,La clinique vétérinaire mobile d'Emma
+set,41361-1,Mia's Foal Stable,L'écurie du poulain de Mia
+set,41362-1,Heartlake City Supermarket,Le supermarché de Heartlake City
+set,41363-1,Mia's Forest Adventure,L'aventure de Mia dans la forêt
+set,41364-1,Stephanie's Buggy & Trailer,Le buggy et la remorque de Stéphanie
+set,41365-1,Emma's Art Studio,L'atelier d'artiste d'Emma
+set,41366-1,Olivia's Cupcake Cafe,Le café-pâtisserie d'Olivia
+set,41367-1,Stephanie's Horse Jumping,Le saut d'obstacles de Stéphanie
+set,41368-1,Andrea's Talent Show,Le spectacle de talents d'Andréa
+set,41369-1,Mia's House,La maison de Mia
+set,41371-1,Mia's Horse Trailer,La remorque à chevaux de Mia
+set,41372-1,Stephanie's Gymnastics Show,Le spectacle de gymnastique de Stéphanie
+set,41373-1,Funny Octopus Ride,Le manège de la pieuvre
+set,41374-1,Andrea's Pool Party,La fête à la piscine d'Andréa
+set,41375-1,Heartlake City Amusement Pier,La jetée et le parc d'attractions de Heartlake City
+set,41376-1,Turtles Rescue Mission,La mission de sauvetage des tortues
+set,41378-1,Dolphins Rescue Mission,La mission de sauvetage des dauphins
+set,41379-1,Heartlake City Restaurant,Le restaurant de Heartlake City
+set,41380-1,Lighthouse Rescue Center,Le centre de sauvetage du phare
+set,41381-1,Rescue Mission Boat,Le bateau de sauvetage
+set,41383-1,Olivia's Hamster Playground,L'aire de jeux du hamster d'Olivia
+set,41384-1,Andrea's Summer Heart Box,La boîte cœur d'été d'Andréa
+set,41385-1,Emma's Summer Heart Box,La boîte cœur d'été d'Emma
+set,41386-1,Stephanie's Summer Heart Box,La boîte cœur d'été de Stéphanie
+set,41387-1,Olivia's Summer Heart Box,La boîte cœur d'été d'Olivia
+set,41388-1,Mia's Summer Heart Box,La boîte cœur d'été de Mia
+set,471904-1,Diamond's Show Jump,Le saut d'obstacles de Diamond
+set,561901-1,Emma's Studio and Kitty Chico,L'atelier d'Emma et le chaton Chico
+set,561902-1,Andrea's Fancy Dress Stand,Le stand de déguisements d'Andréa
+set,561903-1,Baby's Picnic,Le pique-nique de bébé
+set,561904-1,Biscuit's Cozy Forest Cave,La grotte douillette de Biscuit dans la forêt
+set,561905-1,Andrea's Waffle Booth,Le stand de gaufres d'Andréa
+set,561906-1,Rumble & Zobito's Sea Rescue,Le sauvetage en mer de Rumble et Zobito
+set,561907-1,Olivia's Ice Cream Machine,La machine à glaces d'Olivia
+set,561908-1,Andrea's Stage,La scène d'Andréa
+set,561909-1,Stephanie's Puppy Dash,La course de chiots de Stéphanie
+set,561910-1,Halloween Shop,La boutique d'Halloween
+set,561911-1,Olivia's Brilliant Bakery,La boulangerie brillante d'Olivia
+set,66620-1,Friends Super Pack 3-in-1,Super pack Friends 3-en-1
+set,PUPPY-HOUSE-2,Puppy House,La niche du chiot
+set,10895-1,Emmet and Lucy's Visitors from the DUPLO Planet,Les visiteurs de la planète DUPLO d'Emmet et Lucy
+set,10884-1,My First Balancing Animals,Mes premiers animaux à équilibrer
+set,10885-1,My First Fun Puzzle,Mon premier puzzle amusant
+set,10887-1,Creative Fun,Le fun créatif
+set,30327-1,My First Duck,Mon premier canard
+set,2000456-1,SPIKE Prime Marketing Kit,Kit marketing SPIKE Prime
+set,9090-2,XL Bulk Set,Set de briques XL en vrac
+set,40344-1,Summer Celebration Minifigure Set,Set de minifigurines de la fête d'été
+set,21316-1,The Flintstones,Les Pierrafeu
+set,21317-1,Steamboat Willie,Steamboat Willie
+set,21318-1,Tree House,La cabane dans l'arbre
+set,21319-1,Central Perk,Central Perk
+set,21320-1,Dinosaur Fossils,Les fossiles de dinosaures
+set,40335-1,Space Rocket Ride,Le manège de la fusée spatiale
+set,21148-1,Minecraft Steve BigFig with Parrot,Minecraft BigFig Steve avec perroquet
+set,21149-1,Minecraft Alex BigFig with Chicken,Minecraft BigFig Alex avec poulet
+set,21150-1,Minecraft Skeleton BigFig with Magma Cube,Minecraft BigFig squelette avec cube de magma
+set,21151-1,The End Battle,La bataille de l'End
+set,21152-1,The Pirate Ship Adventure,L'aventure du bateau pirate
+set,21153-1,The Wool Farm,La ferme à laine
+set,21154-1,The Blaze Bridge,Le pont du Blaze
+set,21155-1,The Creeper Mine,La mine du Creeper
+set,30393-1,Steve and Creeper,Steve et le Creeper
+set,41158-1,Jasmine's Petite Tower,La petite tour de Jasmine
+set,41159-1,Cinderella's Carriage Ride,La balade en carrosse de Cendrillon
+set,41160-1,Ariel's Seaside Castle,Le château en bord de mer d'Ariel
+set,41161-1,Aladdin and Jasmine's Palace Adventures,Les aventures au palais d'Aladdin et Jasmine
+set,41162-1,"Ariel, Aurora, and Tiana's Royal Celebration","La fête royale d'Ariel, Aurore et Tiana"
+set,41163-1,Rapunzel's Petite Tower,La petite tour de Raiponce
+set,40432-1,Rebuild the World Minifigure,Minifigurine Reconstruire le monde
+set,5005880-1,Children's Day Lucky Box,Boîte porte-bonheur de la Journée des enfants
+set,5006085-1,Buildable 2x4 Red Brick,Brique 2x4 rouge à construire
+set,5007538-1,Pinball Machine,Le flipper
+set,5007539-1,Idea Generator,Le générateur d'idées
+set,6283497-1,Mr Mystique,M. Mystique
+set,6283498-1,Kamille,Kamille
+set,6294336-1,Junk Boat,La jonque
+set,6381647-1,Billy Bilka,Billy Bilka
+set,AUTOSHOW-1,Chevrolet Silverado Lego Movie Promotional,Chevrolet Silverado promotionnel LEGO Movie
+set,ELEPHANT-1,Elephant,L'éléphant
+set,FLAMINGMOTORBIKE-1,Flaming Motorbike,La moto enflammée
+set,FLOWER-1,Flower,La fleur
+set,FRAME-1,Picture Frame,Le cadre photo
+set,HEDWIG-1,Hedwig,Hedwige
+set,REDSOX2019-1,Wally,Wally
+set,SUMMERFLAMINGO-1,Summer Flamingo,Le flamant rose d'été
+set,4000034-1,The LEGO System House,La maison LEGO System
+set,4000036-1,The Playful 5 Minifigure Set,Set de minifigurines Playful 5
+set,4002019-1,Yuletide Squadron Xmas-Wing Starfighter,Le chasseur stellaire Xmas-wing de l'escadron de Noël
+set,40356-1,LEGO House Mini Chef,Mini chef de la LEGO House
+set,40366-1,LEGO House Dinosaurs,Les dinosaures de la LEGO House
+set,75890-1,Ferrari F40 Competizione,Ferrari F40 Competizione
+set,75891-1,Chevrolet Camaro ZL1 Race Car,La voiture de course Chevrolet Camaro ZL1
+set,75892-1,McLaren Senna,McLaren Senna
+set,75893-1,2018 Dodge Challenger SRT Demon and 1970 Dodge Charger R/T,Dodge Challenger SRT Demon 2018 et Dodge Charger R/T 1970
+set,75894-1,1967 Mini Cooper S Rally and 2018 MINI John Cooper Works Buggy,Mini Cooper S Rally 1967 et MINI John Cooper Works Buggy 2018
+set,75895-1,1974 Porsche 911 Turbo 3.0,Porsche 911 Turbo 3.0 de 1974
+set,121903-1,Raptor Ambush,L'embuscade du raptor
+set,121904-1,Owen with Baby Raptor,Owen et le bébé raptor
+set,75934-1,Dilophosaurus on the Loose,Le dilophosaure en liberté
+set,75935-1,Baryonyx Face-Off: The Treasure Hunt,L'affrontement du baryonyx : la chasse au trésor
+set,75936-1,Jurassic Park: T. rex Rampage,Jurassic Park : la fureur du T. rex
+set,75937-1,Triceratops Rampage,La fureur du tricératops
+set,75938-1,T. rex vs Dino-Mech Battle,Le combat du T. rex contre le robot dino
+set,BLUE-2,Blue,Blue
+set,71044-1,Disney Train and Station,Le train et la gare Disney
+set,40348-1,Birthday Clown,Le clown d'anniversaire
+set,40349-1,Puppy,Le chiot
+set,40350-1,Chick,Le poussin
+set,40351-1,Ghost,Le fantôme
+set,40352-1,Scarecrow,L'épouvantail
+set,40353-1,"Reindeer, Elf & Elfie","Le renne, l'elfe et Elfie"
+set,40354-1,Dragon Dance Guy,Le danseur du dragon
+set,40367-1,Lady Liberty,La statue de la Liberté
+set,41634-1,Emmet,Emmet
+set,41635-1,Wyldstyle,Cool-Tag
+set,41636-1,Benny,Benny
+set,41637-1,Sweet Mayhem,Sweet Mayhem
+set,6278983-1,Beijing Brickheadz,Brickheadz de Pékin
+set,6302766-1,Cologne Brickheadz,Brickheadz de Cologne
+set,6315025-1,Amsterdam Brickheadz,Brickheadz d'Amsterdam
+set,75232-1,Kylo Ren & Sith Trooper,Kylo Ren et le Sith Trooper
+set,11001-1,Bricks and Ideas,Briques et idées
+set,11002-1,Basic Brick Set,Set de briques de base
+set,11003-1,Bricks and Eyes,Briques et yeux
+set,11004-1,Windows of Creativity,Les fenêtres de la créativité
+set,11005-1,Creative Fun,Le fun créatif
+set,10893-1,Spider-Man vs. Electro,Spider-Man contre Electro
+set,10883-1,My First Tow Truck,Ma première dépanneuse
+set,10886-1,My First Car Creations,Mes premières voitures
+set,10900-1,Police Bike,La moto de police
+set,10901-1,Fire Truck,Le camion de pompiers
+set,10902-1,Police Station,Le commissariat de police
+set,10903-1,Fire Station,La caserne de pompiers
+set,10904-1,Baby Animals,Les bébés animaux
+set,10906-1,Tropical Island,L'île tropicale
+set,10907-1,World Animals,Les animaux du monde
+set,10908-1,Plane,L'avion
+set,10910-1,Submarine Adventure,L'aventure en sous-marin
+set,30328-0,Town Rescue (Random Bag),Les secours de la ville (sachet au hasard)
+set,30328-1,Town Rescue (Dog),Les secours de la ville (chien)
+set,30328-2,Town Rescue (Bird),Les secours de la ville (oiseau)
+set,30328-3,Town Rescue (Fireman),Les secours de la ville (pompier)
+set,30328-4,Town Rescue (Cat),Les secours de la ville (chat)
+set,30328-5,Town Rescue (Policewoman),Les secours de la ville (policière)
+set,10894-1,Toy Story Train,Le train de Toy Story
+set,10899-1,Frozen Ice Castle,Le château de glace de La Reine des Neiges
+set,10889-1,Mickey's Vacation House,La maison de vacances de Mickey
+set,10897-1,My First Minnie Build,Ma première Minnie à construire
+set,10898-1,My First Mickey Build,Mon premier Mickey à construire
+set,40341-1,Sea Accessories,Les accessoires de la mer
+set,40368-1,Xmas Accessories,Les accessoires de Noël
+set,853900-1,4x4 Brick Magnets,Aimants briques 4x4
+set,853915-1,4x4 Brick Magnets Classic,Aimants briques 4x4 classiques
+set,853921-1,Brick Stickers,Autocollants briques
+set,88006-1,Move Hub,Hub de mouvement
+set,88007-1,Color & Distance Sensor,Capteur de couleur et de distance
+set,88008-1,Medium Linear Motor,Moteur linéaire moyen
+set,88009-1,Hub (Battery Box),Hub (boîtier à piles)
+set,88010-1,Remote Control,Télécommande
+set,88011-1,Train Motor,Moteur de train
+set,75970-1,Tracer vs. Widowmaker,Tracer contre Fatale
+set,75971-1,Hanzo vs. Genji,Hanzo contre Genji
+set,75972-1,Dorado Showdown,L'affrontement à Dorado
+set,75973-1,D.Va & Reinhardt,D.Va et Reinhardt
+set,75974-1,Bastion,Bastion
+set,75975-1,Watchpoint: Gibraltar,Observatoire : Gibraltar
+set,75976-1,Wrecking Ball,Bouldozer
+set,75977-1,Junkrat & Roadhog,Chacal et Chopper
+set,GANYMEDE-1,Ganymede,Ganymède
+set,GANYMEDE-2,Ganymede,Ganymède
+set,30340-1,Emmet's 'Piece' Offering,L'offrande de « paix » d'Emmet
+set,30460-1,Rex's Plantimal Ambush,L'embuscade plantimale de Rex
+set,30527-1,Lucy vs. Alien Invader,Lucy contre l'envahisseur extraterrestre
+set,30528-1,Mini Master-Building MetalBeard,Mini Barbe d'Acier maître constructeur
+set,30529-1,Mini Master-Building Emmet,Mini Emmet maître constructeur
+set,30620-1,Star-Stuck Emmet,Emmet dans les étoiles
+set,471905-1,Emmet with Tools,Emmet et ses outils
+set,471906-1,Rex with Jetpack,Rex et son jetpack
+set,6278335-1,Emmet Lenticular Mosaic,Mosaïque lenticulaire d'Emmet
+set,6279667-1,Emmet's House,La maison d'Emmet
+set,6279759-1,Emmet's Ship,Le vaisseau d'Emmet
+set,70820-1,Movie Maker,Le créateur de films
+set,70821-1,Emmet and Benny's 'Build and Fix' Workshop!,L'atelier « Construis et répare » d'Emmet et Benny !
+set,70822-1,Unikitty's Sweetest Friends EVER!,Les amis les plus mignons d'Unikitty !
+set,70823-1,Emmet's Thricycle!,Le tricycle d'Emmet !
+set,70824-1,Introducing Queen Watevra Wa'Nabi,La reine Watevra Wa'Nabi
+set,70825-1,Queen Watevra's Build Whatever Box!,La boîte de construction de la reine Watevra !
+set,70826-1,Rex's Rex-treme Offroader!,Le tout-terrain Rex-trême de Rex !
+set,70827-1,Ultrakatty & Warrior Lucy!,Ultrakatty et Lucy la guerrière !
+set,70828-1,Pop-Up Party Bus,Le bus de fête pop-up
+set,70829-1,Emmet and Lucy's Escape Buggy!,Le buggy d'évasion d'Emmet et Lucy !
+set,70830-1,Sweet Mayhem's Systar Starship!,Le vaisseau Systar de Sweet Mayhem !
+set,70831-1,Emmet's Dream House / Rescue Rocket!,La maison de rêve / fusée de sauvetage d'Emmet !
+set,70832-1,Emmet's Builder Box!,La boîte de construction d'Emmet !
+set,70833-1,Lucy's Builder Box!,La boîte de construction de Lucy !
+set,70834-1,MetalBeard's Heavy Metal Motor Trike!,Le tricycle à moteur heavy metal de Barbe d'Acier !
+set,70835-1,Rex's Rexplorer!,Le Rexplorer de Rex !
+set,70836-1,Battle-Ready Batman and MetalBeard,Batman et Barbe d'Acier prêts au combat
+set,70837-1,Shimmer & Shine Sparkle Spa!,Le spa scintillant de Shimmer et Shine !
+set,70838-1,Queen Watevra's 'So-Not-Evil' Space Palace,Le palais spatial « pas si méchant » de la reine Watevra
+set,70839-1,The Rexcelsior!,Le Rexcelsior !

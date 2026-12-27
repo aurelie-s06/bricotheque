@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,KT206-1,Large Train Engine with Tender Brown,Grande locomotive avec tender marron
+set,KT207-1,Large Train Engine with Tender Gray,Grande locomotive avec tender grise
+set,KT303-1,Small Train Engine Blue,Petite locomotive bleue
+set,KT304-1,Small Train Engine Green,Petite locomotive verte
+set,KT305-1,Small Train Engine Black,Petite locomotive noire
+set,KT306-1,Small Train Engine Brown,Petite locomotive marron
+set,KT307-1,Small Train Engine Gray,Petite locomotive grise
+set,KT403-1,Small Train Engine with Tender Blue,Petite locomotive avec tender bleue
+set,KT404-1,Small Train Engine with Tender Green,Petite locomotive avec tender verte
+set,KT405-1,Small Train Engine with Tender Black,Petite locomotive avec tender noire
+set,KT406-1,Small Train Engine with Tender Brown,Petite locomotive avec tender marron
+set,KT407-1,Small Train Engine with Tender Gray,Petite locomotive avec tender grise
+set,KTR01-1,Classic Train Kit,Kit Train classique
+set,KTR02-1,Large Classic Train Kit,Grand kit Train classique
+set,4701-1,Sorting Hat,Le Choixpeau magique
+set,4702-1,The Final Challenge,L'épreuve finale
+set,4704-1,The Chamber of the Winged Keys,La salle des clés volantes
+set,4705-1,Snape's Class,Le cours de Rogue
+set,4706-1,Forbidden Corridor,Le couloir interdit
+set,4707-1,Hagrid's Hut,La cabane de Hagrid
+set,4708-1,Hogwarts Express,Le Poudlard Express
+set,4709-1,Hogwarts Castle,Le château de Poudlard
+set,4721-1,Hogwarts Classroom,La salle de classe de Poudlard
+set,4722-1,Gryffindor,Gryffondor
+set,4723-1,Diagon Alley Shops,Les boutiques du Chemin de Traverse
+set,3800-1,Ultimate Builders Set,Set des constructeurs ultimes
+set,3804-1,"Robotics Invention System, Version 2.0","Robotics Invention System, version 2.0"
+set,1351-1,Movie Backdrop Studio,Le studio des décors de cinéma
+set,1353-1,Car Stunt Studio,Le studio des cascades en voiture
+set,1356-1,Stuntman Catapult,La catapulte du cascadeur
+set,1357-1,Cameraman,Le caméraman
+set,1360-1,Director's Copter,L'hélicoptère du réalisateur
+set,1361-1,Camera Car,La voiture caméra
+set,1362-1,Air Boat,L'hydroglisseur
+set,1363-1,Stunt Go-Cart,Le kart de cascade
+set,1411-1,Pirate's Treasure Hunt (Quaker Oats Promo),La chasse au trésor du pirate (promo Quaker Oats)
+set,1421-1,Director's Copter (Kabaya Promotional),L'hélicoptère du réalisateur (promotion Kabaya)
+set,1422-1,Camera Cart (Kabaya Promotional),Le chariot caméra (promotion Kabaya)
+set,1423-1,Air Boat (Kabaya Promotional),L'hydroglisseur (promotion Kabaya)
+set,1424-1,Stunt Go-Kart (Kabaya Promotional),Le kart de cascade (promotion Kabaya)
+set,4049-1,"Nesquik Promotional Set: Quicky the Bunny, Director, Cameraman and Car","Set promotionnel Nesquik : Quicky le lapin, réalisateur, caméraman et voiture"
+set,4051-1,Quicky the Bunny,Quicky le lapin
+set,4052-1,Director,Le réalisateur
+set,4053-1,Cameraman,Le caméraman
+set,4056-1,Color Light,Projecteur de couleur
+set,4057-1,Spot Light,Projecteur
+set,4058-1,Cameraman 1,Caméraman 1
+set,4059-1,Director,Le réalisateur
+set,4060-1,Grip,Le machiniste
+set,4061-1,Assistant,L'assistant
+set,4062-1,Actress,L'actrice
+set,4063-1,Cameraman 2,Caméraman 2
+set,4064-1,Actor 2,Acteur 2
+set,4065-1,Actor 3,Acteur 3
+set,4066-1,Actor 1,Acteur 1
+set,4067-1,Buggy,Le buggy
+set,4068-1,Handy Camera,La caméra portable
+set,4069-1,Katinco & Megaphone,Clap et mégaphone
+set,4070-1,Stand Camera,La caméra sur pied
+set,4071-1,Bottles,Les bouteilles
+set,4072-1,Skeleton,Le squelette
+set,4073-1,Tree 1,Arbre 1
+set,4074-1,Tree 3,Arbre 3
+set,4075-1,Tree 2,Arbre 2
+set,4076-1,Pteranodon,Le ptéranodon
+set,4077-1,Plesiosaur,Le plésiosaure
+set,4078-1,T-Rex,Le T-Rex
+set,4079-1,Mini Rex,Le mini Rex
+set,COKEJPIII-1,Japanese Coca-Cola Studios Polybag Collection,Collection de sachets Studios Coca-Cola japonaise
+set,kabstud-1,Studios 4-Pack,Lot de 4 Studios
+set,NQSTUDIOS-1,Nesquik Studios Promo 3-Pack,Lot promotionnel de 3 Studios Nesquik
+set,1370-1,Raptor Rumble Studio,Le studio du combat de raptors
+set,1371-1,Spinosaurus Attack Studio,Le studio de l'attaque du spinosaure
+set,3724-1,Lego Dragon,Le dragon LEGO
+set,4600-1,Police Cruiser,La voiture de police
+set,4601-1,Fire Cruiser,La voiture des pompiers
+set,4603-1,Res-Q Wrecker,La dépanneuse Res-Q
+set,4604-1,Police Copter,L'hélicoptère de police
+set,4605-1,Fire Response SUV,Le SUV d'intervention des pompiers
+set,4606-1,Aqua Res-Q Transport,Le transporteur Aqua Res-Q
+set,4607-1,Copter Transport,Le transporteur d'hélicoptère
+set,4608-1,Bank Breakout,L'évasion de la banque
+set,4609-1,Fire Attack Team,L'équipe d'attaque des pompiers
+set,4610-1,Aqua Res-Q Super Station,La super station Aqua Res-Q
+set,4611-1,Police HQ,Le QG de la police
+set,K4609-1,Jack Stone Fire Rescue Kit,Kit Secours des pompiers Jack Stone
+set,K4611-1,Jack Stone Police Rescue Kit,Kit Secours de la police Jack Stone
+set,1024601-1,Adventurers Value Pack,Pack économique Adventurers
+set,iFountain-1,iFountain (Lego / Coca-Cola Employee Exclusive),iFountain (exclusivité employés LEGO / Coca-Cola)
+set,6771-1,Ogel Command Striker,Le Command Striker d'Ogel
+set,6772-1,Alpha Team Cruiser,Le croiseur Alpha Team
+set,6773-1,Alpha Team Helicopter,L'hélicoptère Alpha Team
+set,6774-1,Alpha Team ATV,Le quad Alpha Team
+set,6775-1,Alpha Team Bomb Squad,L'équipe de déminage Alpha Team
+set,6776-1,Ogel Control Center,Le centre de contrôle d'Ogel
+set,5831-1,Adventurous Puppies,Les chiots aventuriers
+set,5832-1,Vanilla's Magic Tea Party,Le goûter magique de Vanilla
+set,5833-1,Rosita's Wonderful Stable,La merveilleuse écurie de Rosita
+set,5834-1,The Enchanted Garden,Le jardin enchanté
+set,5977-1,Bears on the Beach,Les ours à la plage
+set,1388-1,Huki [McDonald's Set #1],Huki [set McDonald's n° 1]
+set,1389-1,Onepu [McDonald's Set #2],Onepu [set McDonald's n° 2]
+set,1390-1,Maku [McDonald's Set #3],Maku [set McDonald's n° 3]
+set,1391-1,Jala [McDonald's Set #4],Jala [set McDonald's n° 4]
+set,1392-1,Kongu [McDonald's Set #5],Kongu [set McDonald's n° 5]
+set,1393-1,Matoro [McDonald's Set #6],Matoro [set McDonald's n° 6]
+set,1417-1,Vakama (Kabaya Version),Vakama (version Kabaya)
+set,1418-1,Matau,Matau
+set,1419-1,Nokama (Kabaya Promotional),Nokama (promotion Kabaya)
+set,1420-1,Nuju,Nuju
+set,4151847-1,Bionicle Trading Card Game 1: Gali & Pohatu,Jeu de cartes à collectionner Bionicle 1 : Gali et Pohatu
+set,4151848-1,Bionicle Trading Card Game 1: Tahu & Kopaka,Jeu de cartes à collectionner Bionicle 1 : Tahu et Kopaka
+set,4151849-1,Bionicle Trading Card Game 1: Onua & Lewa,Jeu de cartes à collectionner Bionicle 1 : Onua et Lewa
+set,8525-1,Kanohi Mask Pack - US Version,Pack de masques Kanohi - version US
+set,8530-1,Kanohi Mask Pack Polybag - Non-US Version,Sachet de masques Kanohi - version hors US
+set,8531-1,Pohatu,Pohatu
+set,8531-2,Pohatu - With 15068p0pCD-ROM,Pohatu - avec mini CD-ROM
+set,8532-1,Onua,Onua
+set,8532-2,Onua - With Mini CD-ROM,Onua - avec mini CD-ROM
+set,8533-1,Gali,Gali
+set,8533-2,Gali - With Mini CD-ROM,Gali - avec mini CD-ROM
+set,8534-1,Tahu,Tahu
+set,8534-2,Tahu - With Mini CD-ROM,Tahu - avec mini CD-ROM
+set,8535-1,Lewa,Lewa
+set,8535-2,Lewa - With Mini CD-ROM,Lewa - avec mini CD-ROM
+set,8536-1,Kopaka,Kopaka
+set,8536-2,Kopaka - With Mini CD-ROM,Kopaka - avec mini CD-ROM
+set,8537-1,Nui-Rama,Nui-Rama
+set,8538-1,Muaka and Kane-ra,Muaka et Kane-ra
+set,8539-1,Manas,Manas
+set,8540-1,Vakama,Vakama
+set,8541-1,Matau,Matau
+set,8542-1,Onewa,Onewa
+set,8543-1,Nokama,Nokama
+set,8544-1,Nuju,Nuju
+set,8545-1,Whenua,Whenua
+set,8546-1,Power Pack,Pack de pouvoir
+set,8548-1,Nui-Jaga,Nui-Jaga
+set,8549-1,Tarakava,Tarakava
+set,bilmasks-1,Special Kanohi Masks (Legoland Billund),Masques Kanohi spéciaux (LEGOLAND Billund)
+set,GOLDBIONICLEMASK-1,14 Karat Gold Golden Kanohi Hau Mask,Masque Kanohi Hau doré en or 14 carats
+set,K8533-1,Find the Power BIONICLE Kit,Kit BIONICLE Trouve le pouvoir
+set,KABBION1-1,Bionicle Turaga Kabaya 4-Pack,Lot de 4 Bionicle Turaga Kabaya
+set,LLCABR1-1,Hau Mask - Green Brick,Masque Hau - brique verte
+set,LLCABR2-1,Hau Mask - Blue Brick,Masque Hau - brique bleue
+set,LLCABR3-1,Hau Mask - Red Brick,Masque Hau - brique rouge
+set,5950-1,Baby Ankylosaurus,Bébé ankylosaure
+set,5951-1,Baby Iguanodon,Bébé iguanodon
+set,5952-1,Baby Brachiosaurus,Bébé brachiosaure
+set,5953-1,Baby Dimetrodon,Bébé dimétrodon
+set,6719-1,Brachiosaurus,Le brachiosaure
+set,6720-1,Tyrannosaurus Rex,Le tyrannosaure
+set,6721-1,Mosasaurus,Le mosasaure
+set,6722-1,Styracosaurus,Le styracosaure
+set,6723-1,Young Ankylosaurus (The Stiff Lizard),Jeune ankylosaure (le lézard raide)
+set,6724-1,Young Iguanodon (The Iguana Tooth),Jeune iguanodon (la dent d'iguane)
+set,6725-1,Young Dimetrodon (The Two-Toothed),Jeune dimétrodon (le deux-dents)
+set,6726-1,Young Brachiosaurus (The Arm Lizard),Jeune brachiosaure (le lézard-bras)
+set,7000-1,Baby Ankylosaurus,Bébé ankylosaure
+set,7001-1,Baby Iguanodon,Bébé iguanodon
+set,7002-1,Baby Brachiosaurus,Bébé brachiosaure
+set,7003-1,Baby Dimetrodon,Bébé dimétrodon
+set,K7000-1,Dinosaurs Kit,Kit Dinosaures
+set,9784-1,ARCTIC IMPACT Challenge Kit,Kit Challenge ARCTIC IMPACT
+set,LLCA07-1,"Holiday Gift Box (Red Box, Yellow Trim With Removable Top) (Legoland California)","Boîte cadeau des fêtes (boîte rouge, bordure jaune, couvercle amovible) (LEGOLAND California)"
+set,1166-1,Baby Gift Item,Cadeau pour bébé
+set,1452-1,Flower,La fleur
+set,1454-1,Stack 'N Learn,Empile et apprends
+set,1456-1,Squirt Frog,La grenouille arroseuse
+set,1457-1,Caterpillar,La chenille
+set,2973-1,Musical Apple,La pomme musicale
+set,2974-1,Play Train,Le train de jeu
+set,3160-1,Play Plane,L'avion de jeu
+set,3161-1,Soft Stacking Hen,La poule à empiler douce
+set,3162-1,Take Along Friend,L'ami à emporter
+set,3169-1,Crib and Mirror Adventure,L'aventure du berceau et du miroir
+set,3170-1,Light and Sound Stacker,La tour à empiler sons et lumières
+set,3172-1,Soft Frog Rattle,Le hochet grenouille doux
+set,3173-1,Caterpillar Teether,L'anneau de dentition chenille
+set,3212-1,Star Teether,L'anneau de dentition étoile
+set,3235-1,Soft Ladybird and Bee,La coccinelle et l'abeille douces
+set,3236-1,Roll 'n' Play,Roule et joue
+set,3237-1,Stacking Tower,La tour à empiler
+set,3238-1,Shape and Colour Sorter,Le trieur de formes et couleurs
+set,3416-1,Women's Team,L'équipe féminine
+set,3418-1,Point Shooting,Le tir au but
+set,3419-1,Precision Shooting,Le tir de précision
+set,DUPLOGAME-1,"Playground, Preschool Counting Game","L'aire de jeux, jeu de calcul préscolaire"
+set,2580-1,Friendly Animal Bus,Le bus des animaux amicaux
+set,2863-1,Box of Bricks,La boîte de briques
+set,3126-1,Green Bucket,Le seau vert
+set,3266-1,Tubes,Les tubes
+set,3267-1,Brick Runner,Le coureur de briques
+set,4827-1,Medium Bucket,Le seau moyen
+set,4830-1,Bucket,Le seau
+set,4836-1,Medium Bucket,Le seau moyen
+set,5322-1,Bucket (Small Idea Bucket),Le seau (petit seau à idées)
+set,5327-1,Small Bucket,Le petit seau
+set,5339-1,Small Bucket with Dog,Le petit seau avec chien
+set,5342-1,Bucket,Le seau
+set,7951-1,XL Bucket,Le seau XL
+set,7969-1,XL Bucket,Le seau XL
+set,9304-1,Fun Park Set,Set Parc de loisirs
+set,9310-1,Dinosaurs Set,Set Dinosaures
+set,9665-1,Mechanical Engineering Set,Set Génie mécanique
+set,2000202-1,Action Wheelers Project Idea Pack,Pack d'idées de projets Action Wheelers
+set,2009119-1,Bob the Builder ACP,Bob le bricoleur ACP
+set,9007-1,Stack 'n' Learn Large Set,Grand set Empile et apprends
+set,9009-1,Stack 'n' Learn Giant Set,Set géant Empile et apprends
+set,9018-1,Stack 'n' Learn Supply Set,Set de fournitures Empile et apprends
+set,9119-1,Bob the Builder Set,Set Bob le bricoleur
+set,9126-1,Dolls Medium Set,Set moyen Poupées
+set,9127-1,Dolls Large Set,Grand set Poupées
+set,9210-1,Wild Animals Set,Set Animaux sauvages
+set,9537-1,Learning Concepts with Numbers,Apprendre les concepts avec les chiffres
+set,9783-1,Infrared Transmitter with USB Cable,Émetteur infrarouge avec câble USB
+set,9795-1,ROBOLAB Intelligent House Building Set,Set de construction Maison intelligente ROBOLAB
+set,970098-1,Special Elements for Control Lab Set,Éléments spéciaux pour le set Control Lab
+set,9954-1,Special Elements for Mini Sets,Éléments spéciaux pour les mini sets
+set,9959-1,Special Elements for Intelligent House Building Set,Éléments spéciaux pour le set de construction Maison intelligente
+set,3271-1,Bob's Workshop,L'atelier de Bob
+set,3272-1,Scoop on the Road,Scoop sur la route
+set,3273-1,"Bob, Lofty and the Mice","Bob, Lofty et les souris"
+set,3274-1,Bob and Muck Repair the Barn,Bob et Muck réparent la grange
+set,3275-1,Bob's Big Building Box,La grande boîte de construction de Bob
+set,3276-1,Muck and Scoop,Muck et Scoop
+set,1403-1,Racing Leopard,Le léopard de course
+set,1404-1,Racing Tiger,Le tigre de course
+set,1405-1,Racing Lion,Le lion de course
+set,2971-1,Action Police Bike,La moto de police en action
+set,3083-1,Flying Action,L'action en vol
+set,3085-1,Racing Action,L'action en course
+set,3087-1,The Circus Princess,La princesse du cirque
+set,3088-1,Growing Garden,Le jardin qui pousse
+set,3089-1,Adventure Trip,L'excursion aventure
+set,3090-1,Forest Picnic,Le pique-nique en forêt
+set,3091-1,Big Gas / Petrol Truck,Le gros camion-citerne
+set,3092-1,Friendly Farm,La ferme amicale
+set,3093-1,Fun Playground,L'aire de jeux amusante
+set,3095-1,Wildlife Park,Le parc animalier
+set,2975-1,Bouncing with Tigger,Les bonds avec Tigrou
+set,2976-1,Acorn Adventure with Piglet,L'aventure du gland avec Porcinet
+set,2977-1,Eeyore and the Little Raincloud,Bourriquet et le petit nuage de pluie
+set,2979-1,Build and Play in the Pop-Up 100 Acre Wood,Construis et joue dans la Forêt des Rêves Bleus
+set,2991-1,Pooh and the Honeybees,Winnie et les abeilles
+set,2993-1,Surprise Birthday Party for Eeyore,La fête d'anniversaire surprise de Bourriquet
+set,1406-1,Nursing the Baby,Soigner le bébé
+set,1407-1,Cooking with Mummy (Mommy),Cuisiner avec maman
+set,1408-1,Walking the Dog with Daddy,Promener le chien avec papa
+set,2946-1,MyBot Expansion Kit,Kit d'extension MyBot

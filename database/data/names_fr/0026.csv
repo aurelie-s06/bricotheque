@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,60171-1,Mountain Fugitives,Les fugitifs de la montagne
+set,60172-1,Dirt Road Pursuit,La course-poursuite sur le chemin de terre
+set,60173-1,Mountain Arrest,L'arrestation à la montagne
+set,60174-1,Mountain Police Headquarters,Le QG de la police de la montagne
+set,60175-1,Mountain River Heist,Le braquage à la rivière de la montagne
+set,60176-1,Wild River Escape,L'évasion sur la rivière sauvage
+set,951805-1,Mountain Ranger & Quad Bike,Le garde forestier et son quad
+set,951808-1,Motorcycle & Rider,La moto et son pilote
+set,60178-1,Speed Record Car,La voiture de record de vitesse
+set,60182-1,Pickup & Caravan,Le pick-up et sa caravane
+set,60183-1,Heavy Cargo Transport,Le transport de charges lourdes
+set,60200-1,Capital City,La capitale
+set,60180-1,Monster Truck,Le monster truck
+set,30360-1,Arctic Ice Saw,La scie à glace arctique
+set,5005749-1,Adventures in the Arctic Collection,Collection Aventures en Arctique
+set,60190-1,Arctic Ice Glider,L'aéroglisseur arctique
+set,60191-1,Arctic Exploration Team,L'équipe d'exploration arctique
+set,60192-1,Arctic Ice Crawler,Le véhicule à chenilles arctique
+set,60193-1,Arctic Air Transport,Le transport aérien arctique
+set,60194-1,Arctic Scout Truck,Le camion d'éclaireur arctique
+set,60195-1,Arctic Mobile Exploration Base,La base mobile d'exploration arctique
+set,60196-1,Arctic Supply Plane,L'avion de ravitaillement arctique
+set,951810-1,Arctic Explorer with Snowmobile,L'explorateur arctique et sa motoneige
+set,60197-1,Passenger Train,Le train de passagers
+set,60198-1,Cargo Train,Le train de marchandises
+set,60205-1,Tracks,Les rails
+set,60238-1,Switch Tracks,Les aiguillages
+set,10260-1,Downtown Diner,Le diner du centre-ville
+set,30380-1,Kylo Ren's Shuttle,La navette de Kylo Ren
+set,30381-1,Imperial TIE Fighter,Le chasseur TIE impérial
+set,30498-1,Imperial AT-Hauler,L'AT-Hauler impérial
+set,40288-1,BB-8,BB-8
+set,40298-1,DJ,DJ
+set,40299-1,Kessel Mine Worker,Le travailleur des mines de Kessel
+set,40300-1,Han Solo Mudtrooper,Han Solo Mudtrooper
+set,5005376-1,Darth Vader,Dark Vador
+set,5005704-1,Star Wars Surprise Box,Boîte surprise Star Wars
+set,5005754-1,Life of Luke Skywalker Collection,Collection La vie de Luke Skywalker
+set,6252808-1,Chewbacca,Chewbacca
+set,6252810-1,Han Solo,Han Solo
+set,6252811-1,Obi-Wan Kenobi,Obi-Wan Kenobi
+set,6252812-1,Luke Skywalker,Luke Skywalker
+set,66596-1,Super Pack 2-in-1,Super pack 2-en-1
+set,66597-1,Super Pack 2-in-1,Super pack 2-en-1
+set,75188-2,Resistance Bomber (Finch Dallow Version),Le bombardier de la Résistance (version Finch Dallow)
+set,75193-1,Millennium Falcon Microfighter,Microfighter Faucon Millenium
+set,75194-1,First Order TIE Fighter Microfighter,Microfighter Chasseur TIE du Premier Ordre
+set,75195-1,Ski Speeder vs First Order Walker Microfighters,Microfighters Ski Speeder contre marcheur du Premier Ordre
+set,75196-1,A-Wing vs. TIE Silencer Microfighters,Microfighters A-wing contre TIE Silencer
+set,75197-1,First Order Specialists Battle Pack,Pack de combat des spécialistes du Premier Ordre
+set,75198-1,Tatooine Battle Pack,Pack de combat de Tatooine
+set,75199-1,General Grievous' Combat Speeder,Le speeder de combat du Général Grievous
+set,75200-1,Ahch-To Island Training,L'entraînement sur l'île d'Ahch-To
+set,75201-1,First Order AT-ST,L'AT-ST du Premier Ordre
+set,75202-1,Defense of Crait,La défense de Crait
+set,75203-1,Hoth Medical Chamber,La salle médicale de Hoth
+set,75204-1,Sandspeeder,Le Sandspeeder
+set,75205-1,Mos Eisley Cantina,La cantina de Mos Eisley
+set,75206-1,Jedi and Clone Troopers Battle Pack,Pack de combat des Jedi et Clone Troopers
+set,75207-1,Imperial Patrol Battle Pack,Pack de combat de la patrouille impériale
+set,75208-1,Yoda's Hut,La cabane de Yoda
+set,75209-1,Han Solo's Landspeeder,Le Landspeeder de Han Solo
+set,75210-1,Moloch's Landspeeder,Le Landspeeder de Moloch
+set,75211-1,Imperial TIE Fighter,Le chasseur TIE impérial
+set,75212-1,Kessel Run Millennium Falcon,Le Faucon Millenium du raid de Kessel
+set,75214-1,Anakin's Jedi Starfighter,Le chasseur stellaire Jedi d'Anakin
+set,75215-1,Cloud-Rider Swoop Bikes,Les swoop bikes des Cloud-Riders
+set,75216-1,Snoke's Throne Room,La salle du trône de Snoke
+set,75217-1,Imperial Conveyex Transport,Le transport impérial Conveyex
+set,75218-1,X-Wing Starfighter,Le chasseur stellaire X-wing
+set,75219-1,Imperial AT-Hauler,L'AT-Hauler impérial
+set,75220-1,Sandcrawler,Le Sandcrawler
+set,75221-1,Imperial Landing Craft,La navette de débarquement impériale
+set,75222-1,Betrayal at Cloud City,La trahison à la Cité des Nuages
+set,75230-1,Porg,Porg
+set,75251-1,Darth Vader's Castle,Le château de Dark Vador
+set,75512-1,Millennium Falcon Cockpit,Le cockpit du Faucon Millenium
+set,75533-1,Boba Fett,Boba Fett
+set,75534-1,Darth Vader,Dark Vador
+set,75535-1,Han Solo,Han Solo
+set,75536-1,Range Trooper,Range Trooper
+set,75537-1,Darth Maul,Dark Maul
+set,911831-1,Kylo Ren's Shuttle,Navette de Kylo Ren
+set,911832-1,Imperial Shuttle Pilot,Pilote de navette impériale
+set,911833-1,Imperial Shuttle,Navette impériale
+set,911834-1,Finn,Finn
+set,911835-1,Dwarf Spider Droid,Droïde araignée nain
+set,911836-1,Quadjumper,Quadjumper
+set,911837-1,AT-ST,AT-ST
+set,911838-1,Probe Droid,Droïde sonde
+set,911839-1,Obi-Wan Kenobi,Obi-Wan Kenobi
+set,911840-1,Droideka,Droïdeka
+set,911841-1,Poe Dameron's X-Wing,X-wing de Poe Dameron
+set,911842-1,Star Destroyer,Destroyer Stellaire
+set,PORG-1,Porg,Porg
+set,TRUSWMF-2,Millennium Falcon,Faucon Millenium
+set,75181-1,Y-Wing Starfighter,Le chasseur stellaire Y-wing
+set,6385444-1,Birthday Cake,Le gâteau d'anniversaire
+set,60201-1,City Advent Calendar 2018,Le calendrier de l'Avent LEGO City 2018
+set,75213-1,Star Wars Advent Calendar 2018,Le calendrier de l'Avent LEGO Star Wars 2018
+set,41353-1,Friends Advent Calendar 2018,Le calendrier de l'Avent LEGO Friends 2018
+set,40292-1,Christmas Gift Box,La boîte cadeau de Noël
+set,40293-1,Christmas Carousel,Le carrousel de Noël
+set,5005253-1,Reindeer Head,La tête de renne
+set,853796-1,Penguin Holiday Ornament,Décoration de fêtes manchot
+set,853810-1,Train Holiday Ornament,Décoration de fêtes train
+set,853815-1,Gifts Holiday Ornament,Décoration de fêtes cadeaux
+set,10263-1,Winter Village Fire Station,La caserne de pompiers du village d'hiver
+set,30543-1,Holiday Train,Le train des fêtes
+set,5005249-1,Easter Bunny Hut,La cabane du lapin de Pâques
+set,MONSTERFRIEND-1,Monster Friend,L'ami monstre
+set,30407-1,Harry's Journey to Hogwarts,Le voyage de Harry vers Poudlard
+set,40289-1,Diagon Alley,Le Chemin de Traverse
+set,6268521-1,Harry Potter Mosaic,Mosaïque Harry Potter
+set,6268522-1,Hermione Granger Mosaic,Mosaïque Hermione Granger
+set,6385434-1,Golden Snitch,Le Vif d'or
+set,6482525-1,Harry Potter Wand,La baguette de Harry Potter
+set,71043-1,Hogwarts Castle,Le château de Poudlard
+set,71247-2,Hogwarts Express,Le Poudlard Express
+set,75950-1,Aragog's Lair,Le repaire d'Aragog
+set,75953-1,Hogwarts Whomping Willow,Le Saule cogneur de Poudlard
+set,75954-1,Hogwarts Great Hall,La Grande Salle de Poudlard
+set,75955-1,Hogwarts Express,Le Poudlard Express
+set,75956-1,Quidditch Match,Le match de Quidditch
+set,HPANGLIA-1,Harry Potter Ford Anglia,La Ford Anglia de Harry Potter
+set,HPEXPRESS-1,Harry Potter Hogwarts Express,Le Poudlard Express de Harry Potter
+set,HPMAGICWAND-1,Harry Potter Magic Wand,La baguette magique de Harry Potter
+set,TRUWEASLEYCAR-1,Mini Flying Ford Anglia,Mini Ford Anglia volante
+set,21041-1,Great Wall of China,La Grande Muraille de Chine
+set,21042-1,Statue of Liberty,La statue de la Liberté
+set,21039-1,Shanghai,Shanghai
+set,21047-1,Las Vegas,Las Vegas
+set,30499-1,Robot/Vehicle Free Builds,Robots et véhicules en construction libre
+set,30541-1,Animal Free Builds - Make It Yours,Animaux en construction libre - à ta façon
+set,4000028-1,House,La maison
+set,4000029-1,Windmill,Le moulin à vent
+set,4000030-1,Truck,Le camion
+set,40187-1,Flowers,Les fleurs
+set,40188-1,Pencil Pot,Le pot à crayons
+set,40197-1,Wedding Favour 2018,Cadeau de mariage 2018
+set,40198-1,Ludo Game,Le jeu des petits chevaux
+set,40305-1,LEGO Brand Store,LEGO Brand Store
+set,40320-1,Plants from Plants,Des plantes à partir de plantes
+set,40358-1,"Bean There, Donut That",Le café et les donuts
+set,45806-1,INTO ORBIT Challenge Kit,Kit Challenge INTO ORBIT
+set,45807-1,Mission MOON Inspire Set,Set Inspire Mission MOON
+set,45808-1,Mission MOON Discovery Set,Set Discovery Mission MOON
+set,FLL2018-1,Mission MOON Engineering Notebook (FLL Jr. Discovery Edition),Cahier d'ingénierie Mission MOON (FLL Jr. édition Discovery)
+set,FLL2018-2,Mission MOON Engineering Notebook (FLL Jr.),Cahier d'ingénierie Mission MOON (FLL Jr.)
+set,40199-1,Billund Airport,L'aéroport de Billund
+set,6270308-1,San Babila Bugatti Chiron Driver,Le pilote de la Bugatti Chiron de San Babila
+set,6277566-1,Frame Make & Take,Cadre à construire et à emporter
+set,BAM2018-3,Halloween Trio,Trio d'Halloween
+set,BAM2018-4,Christmas Trio,Trio de Noël
+set,CANDYBOX-1,Candy Box,La boîte à bonbons
+set,MCALLEN-1,"Grand Opening LEGO Store McAllen, TX","Ouverture du LEGO Store de McAllen, Texas"
+set,MYSTERYBOX-1,Mystery Box 1 - Cars,Boîte mystère 1 - voitures
+set,MYSTERYBOX-2,Mystery Box 2 - Animals,Boîte mystère 2 - animaux
+set,MYSTERYBOX-3,Mystery Box 3 - Space,Boîte mystère 3 - espace
+set,NEWORLEANS-1,"Grand Opening LEGO Store New Orleans, LA","Ouverture du LEGO Store de La Nouvelle-Orléans, Louisiane"
+set,ROSEVILLE-1,"Grand Opening LEGO Store Roseville, CA","Ouverture du LEGO Store de Roseville, Californie"
+set,SHANGHAI-1,I ❤️ Shanghai Standee,Présentoir « I ❤️ Shanghai »
+set,TOUCAN-1,Toucan,Le toucan
+set,40276-1,Walrus,Le morse
+set,40277-1,Car and Petrol Pump,La voiture et la pompe à essence
+set,40278-1,Lamb,L'agneau
+set,40279-1,Frog,La grenouille
+set,40280-1,Tractor,Le tracteur
+set,40281-1,Surfer Dragon,Le dragon surfeur
+set,40282-1,BBQ,Le barbecue
+set,40283-1,Snail,L'escargot
+set,40284-1,Glider,Le planeur
+set,40285-1,Scarecrow,L'épouvantail
+set,40286-1,Ice Dragon,Le dragon de glace
+set,40287-1,Sleigh,Le traîneau
+set,3850065-1,Parisian Guy,Le Parisien
+set,40306-1,LEGOLAND Micro Castle,Micro château LEGOLAND
+set,40389-1,Pirate Picture Frame,Le cadre photo pirate
+set,853607-1,Halloween Trio (LEGOLAND Version),Trio d'Halloween (version LEGOLAND)
+set,LLSHIP-1,Pirate Ship,Le bateau pirate
+set,30530-1,WU-CRU Target Training,L'entraînement au tir de WU-CRU
+set,30531-1,Sons of Garmadon,Les Fils de Garmadon
+set,30532-1,TURBO,TURBO
+set,30547-1,Dragon Hunter,Le chasseur de dragons
+set,40315-1,Ninjago Temple Journey,Le voyage au temple Ninjago
+set,5005230-1,Zane's Kendo Training Pod,La capsule d'entraînement au kendo de Zane
+set,5005231-1,Training Kit,Kit d'entraînement
+set,5005552-1,NINJAGO Easter Bundle,Pack de Pâques NINJAGO
+set,5005752-1,Diesels and Dragons Collection,Collection Diesels et dragons
+set,70633-1,Kai - Spinjitzu Master,Kai - Maître du Spinjitzu
+set,70634-1,Nya - Spinjitzu Master,Nya - Maître du Spinjitzu
+set,70635-1,Jay - Spinjitzu Master,Jay - Maître du Spinjitzu
+set,70636-1,Zane - Spinjitzu Master,Zane - Maître du Spinjitzu
+set,70637-1,Cole - Spinjitzu Master,Cole - Maître du Spinjitzu
+set,70638-1,Katana V11,Le Katana V11
+set,70639-1,Street Race of Snake Jaguar,La course de rue du Jaguar Serpent
+set,70640-1,S.O.G. Headquarters,Le QG des Fils de Garmadon
+set,70641-1,Ninja Nightcrawler,Le Nightcrawler ninja
+set,70642-1,Killow vs. Samurai X,Killow contre Samouraï X
+set,70643-1,Temple of Resurrection,Le temple de la résurrection
+set,70644-1,Golden Dragon Master,Le Maître du dragon d'or
+set,70645-1,Cole - Dragon Master,Cole - Maître du dragon
+set,70646-1,Jay - Dragon Master,Jay - Maître du dragon
+set,70647-1,Kai - Dragon Master,Kai - Maître du dragon
+set,70648-1,Zane - Dragon Master,Zane - Maître du dragon
+set,70650-1,Destiny's Wing,L'aile de la Destinée
+set,70651-1,Throne Room Showdown,L'affrontement dans la salle du trône
+set,70652-1,Stormbringer,Le Porteur de tempête
+set,70653-1,Firstbourne,La Première Née
+set,70654-1,Dieselnaut,Le Dieselnaut
+set,70655-1,Dragon Pit,La fosse aux dragons
+set,70658-1,Oni Titan,Le titan Oni
+set,853758-1,Jay's Kendo Training Pod,La capsule d'entraînement au kendo de Jay
+set,853759-1,Cole's Kendo Training Pod,La capsule d'entraînement au kendo de Cole
+set,891833-1,Jay,Jay
+set,891834-1,Lloyd,Lloyd
+set,891835-1,Sawyer,Sawyer
+set,891836-1,Scooter,Scooter
+set,891837-1,Nya,Nya
+set,891838-1,Buffer,Buffer
+set,891839-1,Cole,Cole
+set,891840-1,Jet Jack,Jet Jack
+set,891841-1,Talon,Talon
+set,891842-1,Kai,Kai
+set,891843-1,Samurai X,Samouraï X
+set,891844-1,Nitro,Nitro
+set,30403-1,Olivia's Remote Control Boat,Le bateau télécommandé d'Olivia
+set,30404-1,Friendship Flower,La fleur de l'amitié
+set,30405-1,Stephanie's Hockey Practice,L'entraînement de hockey de Stéphanie
+set,41327-1,Mia's Bedroom,La chambre de Mia
+set,41328-1,Stephanie's Bedroom,La chambre de Stéphanie
+set,41329-1,Olivia's Deluxe Bedroom,La chambre deluxe d'Olivia
+set,41330-1,Stephanie's Soccer Practice,L'entraînement de football de Stéphanie
+set,41332-1,Emma's Art Stand,Le stand d'art d'Emma
+set,41333-1,Olivia's Mission Vehicle,Le véhicule de mission d'Olivia
+set,41334-1,Andrea's Park Performance,Le spectacle d'Andréa au parc
+set,41335-1,Mia's Tree House,La cabane dans l'arbre de Mia
+set,41336-1,Emma's Art Café,Le café des arts d'Emma
+set,41338-1,Stephanie's Sports Arena,L'arène sportive de Stéphanie
+set,41339-1,Mia's Camper Van,Le camping-car de Mia
+set,41340-1,Friendship House,La maison de l'amitié
+set,41341-1,Andrea's Bedroom,La chambre d'Andréa
+set,41342-1,Emma's Deluxe Bedroom,La chambre deluxe d'Emma
+set,41343-1,Heartlake City Airplane Tour,Le tour en avion de Heartlake City
+set,41344-1,Andrea's Accessories Store,La boutique d'accessoires d'Andréa
+set,41345-1,Heartlake City Pet Center,Le centre pour animaux de Heartlake City
+set,41346-1,Friendship Box,La boîte de l'amitié
+set,41347-1,Heartlake City Resort,Le complexe hôtelier de Heartlake City
+set,41348-1,Service & Care Truck,Le camion de service et de soins
+set,41349-1,Drifting Diner,Le diner flottant
