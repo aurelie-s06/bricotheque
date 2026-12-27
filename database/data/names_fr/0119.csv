@@ -1,0 +1,251 @@
+type,number,name,name_fr
+minifig,fig-018020,Monkey D. Dragon,Monkey D. Dragon
+minifig,fig-018021,Captain Smoker,Capitaine Smoker
+minifig,fig-018022,"Roronoa Zoro, Hair, Stern","Roronoa Zoro, cheveux, sévère"
+minifig,fig-018023,Captain Tashigi,Capitaine Tashigi
+minifig,fig-018024,"Nami, Dark Turquoise Shirt","Nami, chemise turquoise foncé"
+minifig,fig-018025,"Usopp, Lavender Outift","Usopp, tenue lavande"
+minifig,fig-018026,Miss All Sunday / Nico Robin,Miss All Sunday / Nico Robin
+minifig,fig-018040,Dr. Hiriluk,Dr Hiluluk
+minifig,fig-018041,Dr. Kureha,Dr Kureha
+minifig,fig-018042,"Usopp, Dark Green and Olive Green Outfit","Usopp, tenue vert foncé et vert olive"
+minifig,fig-018043,Miss Goldenweek / Marianne,Miss Goldenweek / Marianne
+minifig,fig-018044,Mr. 3,Mr. 3
+minifig,fig-018045,"Roronoa Zoro, Hair, Dark Pink Legs","Roronoa Zoro, cheveux, jambes rose foncé"
+minifig,fig-018046,"Monkey D. Luffy, Neck Bracket, Yellow Shirt","Monkey D. Luffy, support de cou, chemise jaune"
+minifig,fig-018047,"Sanji, White Hoodie","Sanji, sweat à capuche blanc"
+minifig,fig-018048,Nefertari Vivi,Nefertari Vivi
+minifig,fig-018049,"Nami, Dark Purple Outfit","Nami, tenue violet foncé"
+minifig,fig-018050,Wapol,Wapol
+minifig,fig-018051,Miss Friday,Miss Friday
+minifig,fig-018015,Zinnia,Zinnia
+minifig,fig-018166,Red,Red
+minifig,fig-018167,Picnicker,Pique-niqueuse
+minifig,fig-018168,Professor Oak,Professeur Chen
+minifig,fig-017528,"Black/White Nike Outfit, Hood with Cap","Tenue Nike noir/blanc, capuche avec casquette"
+minifig,fig-017511,Football Fan,Supporter de football
+minifig,fig-017574,"USA Soccer Player, Home Shirt","Joueur de football des États-Unis, maillot domicile"
+minifig,fig-017575,"USA Soccer Player, Away Shirt","Joueur de football des États-Unis, maillot extérieur"
+minifig,fig-017576,Vinícius Júnior,Vinícius Júnior
+minifig,fig-017577,Lewis Hamilton,Lewis Hamilton
+minifig,fig-017578,Charles Leclerc,Charles Leclerc
+minifig,fig-017579,Kylian Mbappé,Kylian Mbappé
+minifig,fig-017580,Cristiano Ronaldo,Cristiano Ronaldo
+minifig,fig-017581,Lionel Messi,Lionel Messi
+minifig,fig-017851,Oscar Piastri,Oscar Piastri
+minifig,fig-017852,Lando Norris,Lando Norris
+minifig,fig-017997,"Olivia Rodrigo, Black Outfit","Olivia Rodrigo, tenue noire"
+minifig,fig-017998,"Olivia Rodrigo, Bright Light Blue Outfit","Olivia Rodrigo, tenue bleu clair vif"
+minifig,fig-017999,"Olivia Rodrigo, Cheerleader Outfit","Olivia Rodrigo, tenue de pom-pom girl"
+minifig,fig-018000,"Olivia Rodrigo, Red Outfit","Olivia Rodrigo, tenue rouge"
+minifig,fig-018001,"Olivia Rodrigo, White Skirt","Olivia Rodrigo, jupe blanche"
+minifig,fig-018129,Ayrton Senna,Ayrton Senna
+minifig,fig-018140,Nike Air Force Astronaut,Astronaute Nike Air Force
+minifig,fig-017696,Puss in Boots,Le Chat Potté
+minifig,fig-016595,"Knight, Female, White Tunic, Helmet with Red Plume","Chevalière, tunique blanche, casque à plumet rouge"
+minifig,fig-016596,"Knight, White Tunic, Helmet","Chevalier, tunique blanche, casque"
+minifig,fig-016597,"King, Armor with White Tunic, Crown","Roi, armure avec tunique blanche, couronne"
+minifig,fig-016598,"Black Knight, Black Cape, Helmet with Yellow Plume","Chevalier noir, cape noire, casque à plumet jaune"
+minifig,fig-016599,"Villager, Man, Dark Brown Vest, Blue Legs, Dark Tan Hair","Villageois, gilet marron foncé, jambes bleues, cheveux beige foncé"
+minifig,fig-016600,"Archer, White Tunic, Blue Hood, Quiver","Archer, tunique blanche, capuche bleue, carquois"
+minifig,fig-016671,"Skeleton, Standard Face, Bent Arms, One Vertical and One Horizontal Hand Clips, 78132 Torso","Squelette, visage standard, bras pliés, une pince verticale et une horizontale, torse 78132"
+minifig,fig-016672,Frankenstein's Monster,Le monstre de Frankenstein
+minifig,fig-016673,"Werewolf, Torn Red Flannel Shirt, Sand Blue Legs","Loup-garou, chemise en flanelle rouge déchirée, jambes bleu sable"
+minifig,fig-016674,"Vampire, Dark Red Dress, Black Hair","Vampire, robe rouge foncé, cheveux noirs"
+minifig,fig-016676,"Ghost, Glow in the Dark, Pin Hole","Fantôme phosphorescent, trou pour tenon"
+minifig,fig-015730,"Police Officer, Vibrant Yellow Safety Vest, Dark Blue Legs, Orange Life Vest, White Helmet","Policier, gilet de sécurité jaune vif, jambes bleu foncé, gilet de sauvetage orange, casque blanc"
+minifig,fig-015731,"Girl, White and Blue Plaid Shirt, Short Dark Blue Legs","Fille, chemise à carreaux blanc et bleu, jambes courtes bleu foncé"
+minifig,fig-015732,"Farmer, Sand Green Shirt, Medium Nougat Legs, Dark Blue Cap","Fermier, chemise vert sable, jambes nougat moyen, casquette bleu foncé"
+minifig,fig-015733,"Construction Worker, Reddish Orange Jacket, Black Hair","Ouvrier de chantier, veste orange rougeâtre, cheveux noirs"
+minifig,fig-015734,"Construction Worker, Reddish Orange Jacket, Overall, Red Hard Hat with Hair","Ouvrière de chantier, veste orange rougeâtre, salopette, casque de chantier rouge avec cheveux"
+minifig,fig-015735,"Astronaut, White and Bright Green Spacesuit (Futuron), Reddish Brown Hair","Astronaute, combinaison spatiale blanc et vert vif (Futuron), cheveux brun rougeâtre"
+minifig,fig-015736,"Astronaut, White, Black and Dark Blue Spacesuit (Futuron), Dark Azure Helmet","Astronaute, combinaison spatiale blanc, noir et bleu foncé (Futuron), casque azur foncé"
+minifig,fig-015737,"Astronaut, White and Bright Light Orange Spacesuit (Futuron), Black Hair","Astronaute, combinaison spatiale blanc et orange clair vif (Futuron), cheveux noirs"
+minifig,fig-015738,Driller Robot,Robot foreur
+minifig,fig-015740,"Astronaut, White and Dark Azure Spacesuit, Sand Blue Back Bracket","Astronaute, combinaison spatiale blanc et azur foncé, support dorsal bleu sable"
+minifig,fig-015932,"Astronaut, White Spacesuit, Bright Green Helmet, Beard","Astronaute, combinaison spatiale blanche, casque vert vif, barbe"
+minifig,fig-015933,"F1 Driver, McLaren, Orange Suit","Pilote de F1 McLaren, combinaison orange"
+minifig,fig-015934,"F1 Driver, Ferrari, Red Suit","Pilote de F1 Ferrari, combinaison rouge"
+minifig,fig-015935,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Female, Wink","Mécanicienne de stand, torse orange rougeâtre, jambes gris bleuté foncé, clin d'œil"
+minifig,fig-015936,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Female, Smile","Mécanicienne de stand, torse orange rougeâtre, jambes gris bleuté foncé, sourire"
+minifig,fig-015937,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Male, Black Beard","Mécanicien de stand, torse orange rougeâtre, jambes gris bleuté foncé, barbe noire"
+minifig,fig-015938,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Male, Dark Orange Beard","Mécanicien de stand, torse orange rougeâtre, jambes gris bleuté foncé, barbe orange foncé"
+minifig,fig-015939,"F1 Driver, Mercedes, Black Suit","Pilote de F1 Mercedes, combinaison noire"
+minifig,fig-015940,"F1 Driver, Alpine, Black/Dark Pink Suit","Pilote de F1 Alpine, combinaison noir/rose foncé"
+minifig,fig-015941,"Garage Worker, White/Light Bluish Grey Suit, Dark Brown Hair","Mécanicien, combinaison blanc/gris bleuté clair, cheveux marron foncé"
+minifig,fig-015942,"Garage Worker, White/Light Bluish Grey Suit, Dark Brown Hair, Glasses","Mécanicien, combinaison blanc/gris bleuté clair, cheveux marron foncé, lunettes"
+minifig,fig-015943,"Garage Worker, White/Light Bluish Grey Suit, Black Hair","Mécanicien, combinaison blanc/gris bleuté clair, cheveux noirs"
+minifig,fig-015944,"Garage Worker, White/Light Bluish Grey Suit, Medium Nougat Hair","Mécanicienne, combinaison blanc/gris bleuté clair, cheveux nougat moyen"
+minifig,fig-015945,"F1 Driver, Red Bull, Dark Blue Suit","Pilote de F1 Red Bull, combinaison bleu foncé"
+minifig,fig-015946,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Tan Hair","Mécanicien de stand, torse orange rougeâtre, jambes gris bleuté foncé, cheveux beiges"
+minifig,fig-015947,"Pit Crew, Reddish Orange Torso, Dark Bluish Grey Legs, Female, Reddish Brown Hair","Mécanicienne de stand, torse orange rougeâtre, jambes gris bleuté foncé, cheveux brun rougeâtre"
+minifig,fig-015948,"F1 Driver, Aston Martin, Green Suit","Pilote de F1 Aston Martin, combinaison verte"
+minifig,fig-015949,"Garage Worker, White/Light Bluish Grey Suit, Black Hair","Mécanicienne, combinaison blanc/gris bleuté clair, cheveux noirs"
+minifig,fig-015950,"F1 Driver, Haas, White Suit, Red Helmet","Pilote de F1 Haas, combinaison blanche, casque rouge"
+minifig,fig-015951,"F1 Driver, Williams, White Suit, Dark Blue Helmet","Pilote de F1 Williams, combinaison blanche, casque bleu foncé"
+minifig,fig-015953,"Police Officer Lucy Lawson - Black Torso, Dark Blue Legs, Reddish Brown Hair","Policière Lucy Lawson - torse noir, jambes bleu foncé, cheveux brun rougeâtre"
+minifig,fig-015977,"Explorer, Dark Tan Jacket, Light Bluish Grey Legs","Explorateur, veste beige foncé, jambes gris bleuté clair"
+minifig,fig-015978,"Car Driver, Dark Brown Jacket, Sand Blue Legs","Conducteur, veste marron foncé, jambes bleu sable"
+minifig,fig-015979,"Paramedic, Vibrant Yellow Safety Vest, Dark Turquoise Legs, Black Hair","Ambulancière, gilet de sécurité jaune vif, jambes turquoise foncé, cheveux noirs"
+minifig,fig-015980,"Skateboarder, Dark Purple Torso, Dark Bluish Grey Legs, Reddish Orange Helmet","Skateuse, torse violet foncé, jambes gris bleuté foncé, casque orange rougeâtre"
+minifig,fig-015981,"Donut Vendor, White Torso, Medium Nougat Legs, White Hat","Vendeur de donuts, torse blanc, jambes nougat moyen, chapeau blanc"
+minifig,fig-015982,"Police Officer, Bright Light Blue Torso, Dark Blue Legs, Dark Orange Hair","Policière, torse bleu clair vif, jambes bleu foncé, cheveux orange foncé"
+minifig,fig-015983,"Life Guard, White Torso, Red Shorts, Red Cap","Maître-nageur, torse blanc, short rouge, casquette rouge"
+minifig,fig-015984,"Surfer, Lime/Light Bluish Grey Wetsuit, Reddish Brown Hair","Surfeuse, combinaison vert citron/gris bleuté clair, cheveux brun rougeâtre"
+minifig,fig-015985,"Camper, Dark Brown/Bright Pink Torso, Dark Purple Legs","Campeuse, torse marron foncé/rose vif, jambes violet foncé"
+minifig,fig-015986,"Camper, Dark Turquoise Torso, Tan Legs, Baby Carrier","Campeur, torse turquoise foncé, jambes beiges, porte-bébé"
+minifig,fig-015987,"Chef, White Torso, White Legs, White Hat, White Hat","Chef cuisinier, torse blanc, jambes blanches, toque blanche"
+minifig,fig-015988,"Firefighter, Black Fire Suit, Vibrant Yellow Helmet, Visor","Pompier, tenue de feu noire, casque jaune vif, visière"
+minifig,fig-015989,"Pilot, Dark Brown Jacket, Dark Tan Legs, Aviator Helmet","Pilote, veste marron foncé, jambes beige foncé, casque d'aviateur"
+minifig,fig-015990,"Patient, Bright Light Blue Scrubs, Bandage","Patient, tenue de bloc bleu clair vif, bandage"
+minifig,fig-015991,"Hotdog Vender, Red/White Stripes Shirt, Tan Legs, Red Cap","Vendeur de hot-dogs, chemise rayée rouge/blanc, jambes beiges, casquette rouge"
+minifig,fig-015992,"Plumber, White Shirt, Dark Turquoise Overall, Vibrant Yellow Hat","Plombier, chemise blanche, salopette turquoise foncé, casque jaune vif"
+minifig,fig-015993,"Mech Max, Sand Blue Jacket, Dark Azure Legs, Magenta Hair","Mech Max, veste bleu sable, jambes azur foncé, cheveux magenta"
+minifig,fig-015994,"Just Jason, Vlogger, Orange Jacket, Dark Blue Legs, Reddish Brown Hair","Just Jason, vlogueur, veste orange, jambes bleu foncé, cheveux brun rougeâtre"
+minifig,fig-015995,"Firefighter, Black Fire Suit, Vibrant Yellow Standard Helmet, Visor, Goggles","Pompier, tenue de feu noire, casque standard jaune vif, visière, lunettes de protection"
+minifig,fig-015996,"Diver, Reddish Orange Wetsuit, Black Legs, Black Helmet","Plongeur, combinaison orange rougeâtre, jambes noires, casque noir"
+minifig,fig-015997,"Police Officer, Pilot - Black Torso, Dark Blue Legs, White Helmet","Policier pilote - torse noir, jambes bleu foncé, casque blanc"
+minifig,fig-015998,"Firefighter, Black Fire Suit, Black Hair","Pompier, tenue de feu noire, cheveux noirs"
+minifig,fig-015999,"Firefighter, Black Fire Suit, Dark Brown Hair","Pompière, tenue de feu noire, cheveux marron foncé"
+minifig,fig-016000,"Scrapyard Worker, White Shirt, Sand Blue Legs, Medium Nougat Hair","Employée de la casse, chemise blanche, jambes bleu sable, cheveux nougat moyen"
+minifig,fig-016001,"Scrapyard Worker, Sand Blue Overall, Dark Blue Cap","Employé de la casse, salopette bleu sable, casquette bleu foncé"
+minifig,fig-016002,"Scrapyard Worker, Vibrant Yellow Vest, Sand Blue Legs","Employé de la casse, gilet jaune vif, jambes bleu sable"
+minifig,fig-016003,"Scrapyard Worker, Sand Blue Overall, Dark Orange Hair","Employée de la casse, salopette bleu sable, cheveux orange foncé"
+minifig,fig-016031,"Construction Worker, Dark Orange Shirt, Dark Bluish Gray Legs, Red Hard Hat","Ouvrier de chantier, chemise orange foncé, jambes gris bleuté foncé, casque de chantier rouge"
+minifig,fig-016038,"Hotdog Vender, Red/White Stripes Shirt, Tan Legs, Red Helmet","Vendeur de hot-dogs, chemise rayée rouge/blanc, jambes beiges, casque rouge"
+minifig,fig-016115,"Visa Cash App Racing Bull F1 Driver, Standard Helmet","Pilote de F1 Visa Cash App Racing Bulls, casque standard"
+minifig,fig-016116,"KICK Sauber F1 Driver, Standard Helmet","Pilote de F1 KICK Sauber, casque standard"
+minifig,fig-016118,"Criminal, Orange Jumpsuit, Dark Orange Hair","Bandit, combinaison orange, cheveux orange foncé"
+minifig,fig-016119,"Criminal, Black and White Striped Shirt, Orange Legs, Dark Bluish Gray Hair","Bandit, chemise rayée noir et blanc, jambes orange, cheveux gris bleuté foncé"
+minifig,fig-016120,"Police Officer, Vibrant Yellow Safety Vest, Dark Orange Hair","Policière, gilet de sécurité jaune vif, cheveux orange foncé"
+minifig,fig-016121,"Police Officer, Black Vest, Dark Brown Hair","Policier, gilet noir, cheveux marron foncé"
+minifig,fig-016180,"Aaron Apnea, Diver, Reddish Orange Wetsuit, Black Legs, Black Helmet, Moustache","Aaron Apnea, plongeur, combinaison orange rougeâtre, jambes noires, casque noir, moustache"
+minifig,fig-016261,"Firefighter, Black Fire Suit, Vibrant Yellow Helmet, Orange Life Jacket","Pompier, tenue de feu noire, casque jaune vif, gilet de sauvetage orange"
+minifig,fig-016314,"Police Officer Lina Brickle, Black Safety Vest, White Hair","Policière Lina Brickle, gilet de sécurité noir, cheveux blancs"
+minifig,fig-016315,"Astronaut, Jenny Brickle, White Spacesuit, Dark Azure Backpack, Standard Helmet","Astronaute Jenny Brickle, combinaison spatiale blanche, sac à dos azur foncé, casque standard"
+minifig,fig-016316,"Firefighter, Black Fire Suit, Vibrant Yellow Helmet","Pompier, tenue de feu noire, casque jaune vif"
+minifig,fig-016317,"Train Conductor, Sand Blue Vest, Dark Blue Legs","Contrôleur de train, gilet bleu sable, jambes bleu foncé"
+minifig,fig-016318,"Just Jason, Orange Jacket, Dark Blue Legs, Reddish Brown Hair","Just Jason, veste orange, jambes bleu foncé, cheveux brun rougeâtre"
+minifig,fig-016319,"Drea Brickle, Lavender Jacket, Dark Azure Medium Legs, Black Skirt","Drea Brickle, veste lavande, jambes moyennes azur foncé, jupe noire"
+minifig,fig-016320,"Construction Worker, Ted Brickle, Bright Light Blue Shirt, Reddish Brown Legs, Dark Orange Belt, Red Helmet","Ouvrier de chantier Ted Brickle, chemise bleu clair vif, jambes brun rougeâtre, ceinture orange foncé, casque rouge"
+minifig,fig-016336,"Explorer, Reddish Brown Jacket, Dark Brown Hat, Red Scarf","Explorateur, veste brun rougeâtre, chapeau marron foncé, écharpe rouge"
+minifig,fig-016337,"Arctic Explorer, STEVEGOESNORTH, Orange Suit, Dark Blue Hat and Backpack","Explorateur arctique STEVEGOESNORTH, combinaison orange, bonnet et sac à dos bleu foncé"
+minifig,fig-016338,"Train Driver, Dark Tan Vest, Medium Azure Legs, Dark Blue Hat","Conducteur de train, gilet beige foncé, jambes azur moyen, casquette bleu foncé"
+minifig,fig-016339,"Arctic Explorer, Tina Tarantula, Orange Suit, Dark Orange Hair","Exploratrice arctique Tina Tarantula, combinaison orange, cheveux orange foncé"
+minifig,fig-016340,"Arctic Crane Operator, Red Jacket, Medium Azure Legs, Black Hair","Grutier arctique, veste rouge, jambes azur moyen, cheveux noirs"
+minifig,fig-016345,"Mechanic, Dirty White Vest, Sand Blue Legs, Dark Blue Hat","Mécanicien, gilet blanc sale, jambes bleu sable, casquette bleu foncé"
+minifig,fig-016346,"Construction Worker, Reddish Orange Safety Jacket, Dark Bluish Gray Legs, Red Helmet","Ouvrier de chantier, veste de sécurité orange rougeâtre, jambes gris bleuté foncé, casque rouge"
+minifig,fig-016347,"Mechanic, Sand Blue Overalls, Dark Tan Hair","Mécanicienne, salopette bleu sable, cheveux beige foncé"
+minifig,fig-016362,"Arctic Explorer, Iris Icicle, Dark Azure Jacket, Dark Blue Legs, Orange Ponytail","Exploratrice arctique Iris Icicle, veste azur foncé, jambes bleu foncé, queue de cheval orange"
+minifig,fig-016363,"Arctic Explorer, Captain Nautilus, Medium Azure Jacket, Orange Legs, White Fur Neckwear, Dark Blue Cap","Explorateur arctique capitaine Nautilus, veste azur moyen, jambes orange, col en fourrure blanc, casquette bleu foncé"
+minifig,fig-016383,"Mechanic, Vibrant Yellow Safety Vest and Helmet","Mécanicien, gilet de sécurité et casque jaune vif"
+minifig,fig-016384,"Man, Light Aqua Torso, Dark Tan Legs, Black Hair","Homme, torse aqua clair, jambes beige foncé, cheveux noirs"
+minifig,fig-016385,"Barista, Reddish Brown Apron, Bright Light Yellow Hair","Barista, tablier brun rougeâtre, cheveux jaune clair vif"
+minifig,fig-016386,"Girl, White Torso, Short Lime Legs, Dark Brown Hair","Fille, torse blanc, jambes courtes vert citron, cheveux marron foncé"
+minifig,fig-016387,"Train Operator, Sand Blue Vest, Dark Blue Legs","Conducteur de train, gilet bleu sable, jambes bleu foncé"
+minifig,fig-016388,"Woman, Bright Light Blue Sweater, Dark Pink Legs","Femme, pull bleu clair vif, jambes rose foncé"
+minifig,fig-016389,"Construction Worker, Reddish Orange Safety Jacket, Overalls, Red Helmet, Reddish Brown Hair","Ouvrière de chantier, veste de sécurité orange rougeâtre, salopette, casque rouge, cheveux brun rougeâtre"
+minifig,fig-016390,"Construction Worker, Reddish Orange Safety Jacket, Red Helmet","Ouvrier de chantier, veste de sécurité orange rougeâtre, casque rouge"
+minifig,fig-016394,"Police Mechanic, Bright Light Blue Torso, Dark Blue Legs, Dark Blue Cap","Mécanicien de la police, torse bleu clair vif, jambes bleu foncé, casquette bleu foncé"
+minifig,fig-016395,"Police Mechanic, Bright Light Blue Torso, Dark Blue Legs, Dark Brown Hair","Mécanicienne de la police, torse bleu clair vif, jambes bleu foncé, cheveux marron foncé"
+minifig,fig-016396,"Police Officer, Vibrant Yellow Torso, Dark Blue Legs, Dark Orange Hair","Policière, torse jaune vif, jambes bleu foncé, cheveux orange foncé"
+minifig,fig-016411,"Pilot, Light Aqua Shirt, Dark Blue Legs, Dark Bronw Hair","Pilote, chemise aqua clair, jambes bleu foncé, cheveux marron foncé"
+minifig,fig-016412,"Doctor, White Lab Coat, Medium Azure Legs, Black Hair","Médecin, blouse blanche, jambes azur moyen, cheveux noirs"
+minifig,fig-016413,"Paramedic, Vibrant Yellow Safety Vest, Light Bluish Gray Hair","Ambulancier, gilet de sécurité jaune vif, cheveux gris bleuté clair"
+minifig,fig-016414,"Skier, Dark Red Suit, Tan Hair","Skieuse, combinaison rouge foncé, cheveux beiges"
+minifig,fig-016426,"Police Officer, Bright Light Blue Shirt, Dark Blue Legs, Orange Life Jacket","Policier, chemise bleu clair vif, jambes bleu foncé, gilet de sauvetage orange"
+minifig,fig-016427,"Police Officer, Vibrant Yellow Safety Vest, Dark Blue Legs, Orange Life Jacket","Policier, gilet de sécurité jaune vif, jambes bleu foncé, gilet de sauvetage orange"
+minifig,fig-016447,"Criminal, White Torso, Sand Blue Legs, Light Bluish Gray Hat","Bandit, torse blanc, jambes bleu sable, chapeau gris bleuté clair"
+minifig,fig-016448,"Police Officer, Vibrant Yellow Safety Vest, Dark Blue Legs, White Helmet","Policier, gilet de sécurité jaune vif, jambes bleu foncé, casque blanc"
+minifig,fig-016485,"Firefighter, Black Fire Suit, Vibrant Yellow Helmet","Pompier, tenue de feu noire, casque jaune vif"
+minifig,fig-016577,"Police Officer, Vibrant Yellow Police Vest, White Helmet with Visor, Neck Bracket","Policier, gilet de police jaune vif, casque blanc à visière, support de cou"
+minifig,fig-016849,"Farmer, Blue Overall, Reddish Brown Cap","Fermier, salopette bleue, casquette brun rougeâtre"
+minifig,fig-016943,"Construction Worker, Orange Safety Jacket, Dark Bluish Grey Legs, Red Hard Hat","Ouvrier de chantier, veste de sécurité orange, jambes gris bleuté foncé, casque de chantier rouge"
+minifig,fig-017039,"Arctic Explorer, Orange Suit, Helmet","Explorateur arctique, combinaison orange, casque"
+minifig,fig-015861,"Tudor House Food Critic, Tan Suit","Critique gastronomique de la maison Tudor, costume beige"
+minifig,fig-015862,Haberdashery Store Owner,Propriétaire de la mercerie
+minifig,fig-015863,"Mannequin, Black Tuxedo","Mannequin, smoking noir"
+minifig,fig-015864,Tudor House Chef,Chef de la maison Tudor
+minifig,fig-015865,Clockmaker,Horloger
+minifig,fig-015866,Tudor House Inn Owner,Propriétaire de l'auberge Tudor
+minifig,fig-015867,"Tudor House Resident, Dark Turquoise Torso, Dark Blue Legs","Habitante de la maison Tudor, torse turquoise foncé, jambes bleu foncé"
+minifig,fig-015868,Chimney Sweep,Ramoneur
+minifig,fig-015719,"Ahsoka Tano, Padawan, Medium Legs","Ahsoka Tano, Padawan, jambes moyennes"
+minifig,fig-015720,"Astromech Droid, R7-A7, Dark Bluish Grey Rectangles","Droïde astromécano R7-A7, rectangles gris bleuté foncé"
+minifig,fig-015722,"Anakin Skywalker, Dark Brown Robe","Anakin Skywalker, robe marron foncé"
+minifig,fig-015723,Clone Pilot Odd Ball,Pilote clone Odd Ball
+minifig,fig-015724,Clone Pilot Jag,Pilote clone Jag
+minifig,fig-015726,"Clone Pilot, Open Helmet with Yellow and Red Markings, White Legs","Pilote clone, casque ouvert à marques jaunes et rouges, jambes blanches"
+minifig,fig-015727,"Astromech Droid, R4-P44, Pearl Titanium Print","Droïde astromécano R4-P44, motif titane nacré"
+minifig,fig-015729,"Astromech Droid, R5-D4, Dark Blue Center Panel","Droïde astromécano R5-D4, panneau central bleu foncé"
+minifig,fig-016016,Qui-Gon Jinn,Qui-Gon Jinn
+minifig,fig-016240,Clone Cadet,Cadet clone
+minifig,fig-016241,K-2SO,K-2SO
+minifig,fig-016242,"Cassian Andor, Warm Tan Head","Cassian Andor, tête beige chaud"
+minifig,fig-016243,Dedra Meero,Dedra Meero
+minifig,fig-016244,ISB Tactical Agent,Agent tactique du BSI
+minifig,fig-016249,"Boba Fett, Child, Bright Light Blue Outfit","Boba Fett enfant, tenue bleu clair vif"
+minifig,fig-016251,"Jango Fett, Pearl Titanium Torso with Printed Arms","Jango Fett, torse titane nacré avec bras imprimés"
+minifig,fig-016443,"Night Trooper, Dark Bluish Gray Helmet","Night Trooper, casque gris bleuté foncé"
+minifig,fig-016444,Death Trooper,Death Trooper
+minifig,fig-016445,"Plo Koon, Printed Legs","Plo Koon, jambes imprimées"
+minifig,fig-016487,"Darth Maul, Pearl Titanium Body","Dark Maul, corps titane nacré"
+minifig,fig-016587,"327th Clone Trooper, Range Finder","Clone Trooper de la 327e, télémètre"
+minifig,fig-016588,327th Clone Trooper,Clone Trooper de la 327e
+minifig,fig-016592,"Ki-Adi-Mundi, Printed Legs","Ki-Adi-Mundi, jambes imprimées"
+minifig,fig-016593,Galactic Marine,Marine galactique
+minifig,fig-016594,Commander Bacara,Commandant Bacara
+minifig,fig-016601,Clone Commander Bly,Commandant clone Bly
+minifig,fig-016602,"Aayla Secura, Dark Azure","Aayla Secura, azur foncé"
+minifig,fig-016603,"Commando Droid, Pearl Titanium","Droïde commando, titane nacré"
+minifig,fig-016605,"Obi-Wan Kenobi, Tan General Robes","Obi-Wan Kenobi, robe de général beige"
+minifig,fig-016606,Clone Pilot,Pilote clone
+minifig,fig-016607,"Asajj Ventress, Dark Purple Outfit","Asajj Ventress, tenue violet foncé"
+minifig,fig-016620,"Sig Greebling, Reddish Brown Outfit","Sig Greebling, tenue brun rougeâtre"
+minifig,fig-016621,Darth Dev,Dark Dev
+minifig,fig-016623,Solitus,Solitus
+minifig,fig-016669,Lama Su,Lama Su
+minifig,fig-016689,"AT-ST Driver, Printed Legs and Arms","Pilote d'AT-ST, jambes et bras imprimés"
+minifig,fig-016714,"Wicket, Molded Ewok, Dark Orange Hood, Tan Face, Lines on Hood","Wicket, Ewok moulé, capuche orange foncé, visage beige, lignes sur la capuche"
+minifig,fig-016817,Droideka,Droïdeka
+minifig,fig-016875,"Darth Vader, Gingerbread","Dark Vador, pain d'épices"
+minifig,fig-016889,"Stormtrooper, Umber Brown Head","Stormtrooper, tête brun terre d'ombre"
+minifig,fig-016890,"Stormtrooper, Warm Tan Head, Female","Stormtrooper, tête beige chaud, femme"
+minifig,fig-016892,"Han Solo, Smuggler Outfit","Han Solo, tenue de contrebandier"
+minifig,fig-016893,"Han Solo, Stormtrooper Outfit","Han Solo, tenue de Stormtrooper"
+minifig,fig-016894,"Princess Leia Organa, Ambassador Outfit","Princesse Leia Organa, tenue d'ambassadrice"
+minifig,fig-016896,"Luke Skywalker, Stormtrooper Outfit","Luke Skywalker, tenue de Stormtrooper"
+minifig,fig-016897,"Imperial Crew Member, Tan Hair","Membre d'équipage impérial, cheveux beiges"
+minifig,fig-016899,"Stormtrooper, Sienna Brown Head, Female","Stormtrooper, tête brun sienne, femme"
+minifig,fig-016900,"Imperial Navy Officer, Lieutenant","Officier de la marine impériale, lieutenant"
+minifig,fig-016901,"Astromech Droid, R3-T6",Droïde astromécano R3-T6
+minifig,fig-016903,"Obi-Wan Kenobi, Dark Brown Hood, Cloak","Obi-Wan Kenobi, capuche marron foncé, cape"
+minifig,fig-016906,Admiral Motti,Amiral Motti
+minifig,fig-016907,General Tagge,Général Tagge
+minifig,fig-016908,"Colonel Yularen, White Hair","Colonel Yularen, cheveux blancs"
+minifig,fig-016909,"Grand Moff Tarkin, Plain Legs","Grand Moff Tarkin, jambes unies"
+minifig,fig-016910,"Imperial Gunner, Sienna Brown Head","Artilleur impérial, tête brun sienne"
+minifig,fig-016911,5D6-RA-7,5D6-RA-7
+minifig,fig-016912,"Imperial Gunner, Reddish Brown Head","Artilleur impérial, tête brun rougeâtre"
+minifig,fig-016913,"Imperial Navy Trooper, Reddish Brown Head","Soldat de la marine impériale, tête brun rougeâtre"
+minifig,fig-016915,"Luke Skywalker, Black Outfit","Luke Skywalker, tenue noire"
+minifig,fig-016916,Imperial Dignitary Sim Aloo,Dignitaire impérial Sim Aloo
+minifig,fig-016918,"Royal Guard, Dark Red Hands, 19888 Cape, 28621 Head","Garde royal, mains rouge foncé, cape 19888, tête 28621"
+minifig,fig-016920,Hot Tub Stormtrooper,Stormtrooper au jacuzzi
+minifig,fig-016921,"Imperial Shuttle Pilot, Medium Nougat Head","Pilote de navette impériale, tête nougat moyen"
+minifig,fig-016922,Director Krennic,Directeur Krennic
+minifig,fig-016923,"Luke Skywalker, White Robe","Luke Skywalker, robe blanche"
+minifig,fig-016924,Galen Erso,Galen Erso
+minifig,fig-016925,"Stormtrooper, Medium Nougat Head","Stormtrooper, tête nougat moyen"
+minifig,fig-016926,"Stormtrooper, Light Nougat Head, Female","Stormtrooper, tête nougat clair, femme"
+minifig,fig-016931,Interrogation Droid,Droïde d'interrogatoire
+minifig,fig-016933,"TIE Pilot, Printed Legs, Warm Tan Head","Pilote de TIE, jambes imprimées, tête beige chaud"
+minifig,fig-017888,"Jango Fett, Pearl Titanium Torso with Plain Arms, Black Helmet Print on Left-hand Site","Jango Fett, torse titane nacré avec bras unis, motif de casque noir sur le côté gauche"
+minifig,fig-016004,Birthday Girl,Fille qui fête son anniversaire
+minifig,fig-016455,"Stray Spider Jockey, Dark Azure Armor","Jockey araignée vagabond, armure azur foncé"
+minifig,fig-016586,"Farmer, Medium Nougat Overalls, Dark Brown Hat","Fermier, salopette nougat moyen, chapeau marron foncé"
+minifig,fig-016730,"Olaf - Microdoll, 28621 Body, Stick Hair, Bright Light Blue Mouth","Olaf - micropoupée, corps 28621, cheveux en brindilles, bouche bleu clair vif"
+minifig,fig-016732,"Elsa, Microdoll, Bright Light Blue Dress, Hair in Tail","Elsa, micropoupée, robe bleu clair vif, cheveux en natte"
+minifig,fig-016734,"Anna, Microdoll, Dark Green Dress","Anna, micropoupée, robe vert foncé"
+minifig,fig-016735,Kristoff - Dark Blue Cap,Kristoff - casquette bleu foncé
+minifig,fig-016736,Alex,Alex
