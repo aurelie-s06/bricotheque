@@ -80,6 +80,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               <li>
                 <Link href="/conditions-utilisation">{t('footer.terms')}</Link>
               </li>
+              <li className="site-footer__language">
+                <LanguageSwitcher text />
+              </li>
               <InstallButton
                 className="site-footer__install"
                 wrap={(button) => <li>{button}</li>}

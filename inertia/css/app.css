@@ -249,19 +249,20 @@ a:hover {
 }
 
 /*
- * Small screens: [logo ............ search language]
- *                [search field, once opened         ]
- * The sections and the account are in the tab bar at the bottom.
+ * Small screens: [logo ................ search]
+ *                [search field, once opened   ]
+ * The sections and the account are in the tab bar at the bottom, the language in the
+ * footer. A thin glass band, like the tab bar.
  */
 .site-header__inner {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    'logo toggle actions'
-    'search search search';
+    'logo toggle'
+    'search search';
   align-items: center;
   gap: 0 var(--space-1);
-  padding-block: 12px;
+  padding-block: 8px;
 }
 
 .site-header .logo {
@@ -291,9 +292,51 @@ a:hover {
 }
 
 .primary-nav,
+.site-header__actions,
 .site-header .account-menu,
 .site-header .header-login {
   display: none;
+}
+
+@media (max-width: 959px) {
+  .site-header {
+    background: rgb(255 255 255 / 0.72);
+    border-bottom-color: rgb(31 35 40 / 0.08);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
+  }
+
+  .site-header .logo {
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+
+  .site-header .logo__mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* The magnifier alone, without a frame */
+  .site-header .search-toggle {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .site-header .search-toggle:hover,
+  .site-header .search-toggle[aria-expanded='true'] {
+    background: rgb(31 35 40 / 0.06);
+  }
+
+  .site-header__search--open {
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: #fff;
+  }
 }
 
 /*
@@ -310,6 +353,10 @@ a:hover {
   .primary-nav {
     display: block;
     grid-area: nav;
+  }
+
+  .site-header__actions {
+    display: flex;
   }
 
   .site-header .account-menu,
@@ -814,31 +861,6 @@ a:hover {
 
 .logo__mark {
   flex: none;
-}
-
-/* Small phones: the header keeps room for the language, account and menu */
-@media (max-width: 400px) {
-  .logo {
-    gap: 6px;
-    font-size: 1.125rem;
-  }
-
-  .logo__mark {
-    width: 24px;
-    height: 24px;
-  }
-}
-
-/* Very small phones: the "B" brick alone (the link keeps its name for screen readers) */
-@media (max-width: 359px) {
-  .logo__name {
-    display: none;
-  }
-
-  .logo__mark {
-    width: 32px;
-    height: 32px;
-  }
 }
 
 /* ---------- "Notify me at release" (announced sets) ---------- */
@@ -3272,6 +3294,12 @@ html:has(.filter-bar__panel:modal) {
 }
 
 /* same look as the links next to it */
+@media (min-width: 960px) {
+  .site-footer__language {
+    display: none;
+  }
+}
+
 .site-footer__install {
   display: inline-flex;
   align-items: center;
