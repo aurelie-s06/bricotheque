@@ -1,20 +1,22 @@
 import { test } from '@japa/runner'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
+import { gzipSync } from 'node:zlib'
+import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
 import BrickSet from '#models/brick_set'
 import SetPart from '#models/set_part'
 import UserSet from '#models/user_set'
 import UserMissingPart from '#models/user_missing_part'
-import SetInventory, { brickLinkXml, mergeLines } from '#services/parts/set_inventory'
-import {
-  parsePartLine,
-  RebrickableStop,
-  type RebrickablePartLine,
-  type RebrickableParts,
-} from '#services/rebrickable/rebrickable_api'
+import SetInventory, {
+  brickLinkXml,
+  mergeLines,
+  type PartLine,
+} from '#services/parts/set_inventory'
+import SetPartsImporter, { partsDumps } from '#services/rebrickable/set_parts_importer'
 import { seedCatalogue } from '#tests/helpers/catalogue'
 import { createUser, resetRateLimits } from '#tests/helpers/auth'
 
-const line = (overrides: Partial<RebrickablePartLine>): RebrickablePartLine => ({
+const line = (overrides: Partial<PartLine>): PartLine => ({
   partNum: '3001',
   partName: 'Brick 2 x 4',
   imgUrl: 'https://cdn.rebrickable.com/media/parts/elements/300121.jpg',
@@ -22,99 +24,144 @@ const line = (overrides: Partial<RebrickablePartLine>): RebrickablePartLine => (
   colorName: 'Red',
   colorRgb: 'C91A09',
   isTrans: false,
-  elementId: '300121',
-  bricklinkPart: '3001',
+  elementId: null,
+  bricklinkPart: null,
   bricklinkColor: 5,
   quantity: 2,
   isSpare: false,
   ...overrides,
 })
 
-class FakeParts implements RebrickableParts {
-  calls: string[] = []
-  constructor(
-    private lines: RebrickablePartLine[],
-    private fail = false
-  ) {}
-  async setParts(setNum: string) {
-    this.calls.push(setNum)
-    if (this.fail) throw new RebrickableStop('429')
-    return this.lines
-  }
+/** A stored line of a set inventory */
+const savePart = (setId: number, overrides: Partial<PartLine>) => {
+  const fields: Partial<PartLine> = line(overrides)
+  delete fields.isSpare
+  return SetPart.create({ ...fields, setId })
 }
 
 const FALCON = '/sets/75192-1-millennium-falcon/pieces'
+const IMG = 'https://cdn.rebrickable.com/media/parts/elements/1.jpg'
+
+/** Small Rebrickable files: the Falcon (2 versions, 1 minifig), 8880-1 without inventory */
+async function writeDumps() {
+  const directory = app.makePath('tmp/test-set-parts')
+  await rm(directory, { recursive: true, force: true })
+  await mkdir(directory, { recursive: true })
+  const files = {
+    inventories: 'id,version,set_num\n1,1,75192-1\n2,2,75192-1\n3,1,fig-000001\n4,1,9999-1\n',
+    inventoryMinifigs: 'inventory_id,fig_num,quantity\n2,fig-000001,2\n1,fig-000001,9\n',
+    inventoryParts: [
+      'inventory_id,part_num,color_id,quantity,is_spare,img_url',
+      `1,old,4,50,False,${IMG}`, // first version: ignored
+      `2,3001,4,3,False,${IMG}`,
+      '2,3001,4,1,True,', // spare part
+      `2,3023,0,4,False,${IMG}`,
+      `3,3001,4,1,False,${IMG}`, // in the minifig, ×2
+      '3,973pr1,9998,1,False,not-a-url',
+      `4,9999,4,1,False,${IMG}`, // another set
+    ].join('\n'),
+    colors: 'id,name,rgb,is_trans\n0,Black,05131D,False\n4,Red,C91A09,False\n9998,Odd,zzz,True\n',
+    parts: 'part_num,name\n3001,Brick 2 x 4\n3023,Plate 1 x 2\n973pr1,Torso\n',
+  }
+  const paths = partsDumps(directory)
+  for (const [name, content] of Object.entries(files)) {
+    await writeFile(paths[name as keyof typeof files], gzipSync(content))
+  }
+  return { directory, paths }
+}
 
 test.group('Set parts', (group) => {
   group.each.setup(() => testUtils.db().withGlobalTransaction())
   group.each.setup(() => resetRateLimits())
   group.each.setup(() => seedCatalogue())
+  const original = { directory: SetPartsImporter.directory, download: SetPartsImporter.download }
   group.each.teardown(() => {
-    SetInventory.factory = undefined
+    SetPartsImporter.directory = original.directory
+    SetPartsImporter.download = original.download
   })
 
-  test('loads the list from Rebrickable once, on a button', async ({ client, assert }) => {
-    const fake = new FakeParts([
-      line({}),
-      line({ quantity: 3 }), // same part and colour (a minifig part): added up
-      line({ isSpare: true, quantity: 1 }), // spare part: left out
-      line({ partNum: '3023', partName: 'Plate 1 x 2', colorId: 0, colorName: 'Black' }),
-    ])
-    SetInventory.factory = () => fake
+  test('loads the list right away from the Rebrickable files', async ({ client, assert }) => {
+    const { directory } = await writeDumps()
+    SetPartsImporter.directory = () => directory
+    SetPartsImporter.download = async () => {
+      throw new Error('Fichiers déjà là : pas de téléchargement')
+    }
 
-    // A page view never calls the API (robots)
     const before = await client.get(FALCON).withInertia()
     before.assertStatus(200)
     assert.isNull(before.inertiaProps.parts)
-    assert.isTrue(before.inertiaProps.canLoad)
-    assert.lengthOf(fake.calls, 0)
+    assert.isFalse(before.inertiaProps.requested)
 
     const response = await client.post(FALCON).withCsrfToken().redirects(0)
     response.assertStatus(302)
     response.assertHeader('location', FALCON)
-    assert.deepEqual(fake.calls, ['75192-1'])
-
     const page = await client.get(FALCON).withInertia()
-    const parts = page.inertiaProps.parts as { name: string; quantity: number }[]
-    assert.deepEqual(
-      parts.map((part) => [part.name, part.quantity]),
-      [
-        ['Plate 1 x 2', 2],
-        ['Brick 2 x 4', 5],
-      ]
-    )
-    assert.isNull(page.inertiaProps.owned)
-
-    // Already there: no second call
-    await client.post(FALCON).withCsrfToken().redirects(0)
-    assert.lengthOf(fake.calls, 1)
+    assert.lengthOf(page.inertiaProps.parts, 3)
+    assert.lengthOf(await SetPartsImporter.pending(), 0)
 
     // The set page links to the list
     const setPage = await client.get('/sets/75192-1-millennium-falcon')
     assert.include(setPage.text(), `href="${FALCON}"`)
   })
 
-  test('keeps nothing when Rebrickable does not answer', async ({ client, assert }) => {
-    SetInventory.factory = () => new FakeParts([], true)
+  test('waits for the night when the files cannot be read', async ({ client, assert }) => {
+    SetPartsImporter.directory = () => app.makePath('tmp/test-set-parts-missing')
+    SetPartsImporter.download = async () => {
+      throw new Error('CDN injoignable')
+    }
     await client.post(FALCON).withCsrfToken().redirects(0)
-    const set = await BrickSet.findByOrFail('set_num', '75192-1')
-    assert.isNull(set.partsFetchedAt)
     const page = await client.get(FALCON).withInertia()
     assert.isNull(page.inertiaProps.parts)
+    assert.isTrue(page.inertiaProps.requested)
+    const pending = await SetPartsImporter.pending()
+    assert.deepEqual(
+      pending.map((set) => set.setNum),
+      ['75192-1']
+    )
+  })
+
+  test('fills the lists from the Rebrickable files', async ({ assert }) => {
+    const falcon = await BrickSet.findByOrFail('set_num', '75192-1')
+    const other = await BrickSet.findByOrFail('set_num', '8880-1')
+    await SetInventory.request(falcon)
+    // A set of a collection waits without being asked for
+    const user = await createUser()
+    await UserSet.create({ userId: user.id, setId: other.id, status: 'owned' })
+    assert.lengthOf(await SetPartsImporter.pending(), 2)
+
+    const { paths } = await writeDumps()
+    const stats = await SetPartsImporter.run(paths)
+    assert.equal(stats.created, 1)
+    assert.equal(stats.skipped, 1) // 8880-1 has no inventory in the files
+
+    const lines = await SetInventory.lines(falcon.id)
+    assert.deepEqual(
+      lines.map((row) => [row.partNum, row.colorName, row.quantity, row.bricklinkColor]),
+      [
+        ['3023', 'Black', 4, 11],
+        ['973pr1', 'Odd', 2, null],
+        ['3001', 'Red', 5, 5],
+      ]
+    )
+    const odd = lines.find((row) => row.partNum === '973pr1')!
+    assert.equal(odd.partName, 'Torso')
+    assert.isNull(odd.imgUrl)
+    assert.isNull(odd.colorRgb)
+    assert.isTrue(Boolean(odd.isTrans))
+
+    await falcon.refresh()
+    assert.isNotNull(falcon.partsFetchedAt)
+    assert.isNull(falcon.partsRequestedAt)
+    assert.lengthOf(await SetPartsImporter.pending(), 0)
   })
 
   test('saves the missing parts and exports them for BrickLink', async ({ client, assert }) => {
-    SetInventory.factory = () =>
-      new FakeParts([
-        line({}),
-        line({ partNum: '3023', partName: 'Plate 1 x 2', colorId: 0, colorName: 'Black' }),
-        line({ partNum: 'x99', partName: 'Odd part', colorId: 9999, bricklinkColor: null }),
-      ])
-    await client.post(FALCON).withCsrfToken()
     const set = await BrickSet.findByOrFail('set_num', '75192-1')
-    const rows = await SetInventory.lines(set.id)
-    const byNum = (partNum: string) => rows.find((row) => row.partNum === partNum)!
-    const [red, black, odd] = [byNum('3001'), byNum('3023'), byNum('x99')]
+    const red = await savePart(set.id, {})
+    const black = await savePart(set.id, { partNum: '3023', colorId: 0, bricklinkColor: 11 })
+    const odd = await savePart(set.id, { partNum: 'x99', colorId: 9999, bricklinkColor: null })
+    set.partsFetchedAt = set.createdAt
+    await set.save()
 
     const user = await createUser()
     const entry = await UserSet.create({ userId: user.id, setId: set.id, status: 'owned' })
@@ -185,9 +232,7 @@ test.group('Set parts', (group) => {
   test('removes the counts with the set of the collection', async ({ assert }) => {
     const user = await createUser()
     const set = await BrickSet.findByOrFail('set_num', '75192-1')
-    const { isSpare, ...fields } = line({})
-    assert.isFalse(isSpare)
-    const part = await SetPart.create({ ...fields, setId: set.id })
+    const part = await savePart(set.id, {})
     const entry = await UserSet.create({ userId: user.id, setId: set.id, status: 'owned' })
     await UserMissingPart.create({ userSetId: entry.id, setPartId: part.id, quantity: 1 })
     await entry.delete()
@@ -196,36 +241,6 @@ test.group('Set parts', (group) => {
 })
 
 test.group('Set parts helpers', () => {
-  test('reads a Rebrickable line', ({ assert }) => {
-    const parsed = parsePartLine({
-      part: {
-        part_num: '3022',
-        name: 'Plate 2 x 2',
-        part_img_url: 'https://cdn.rebrickable.com/media/parts/elements/302223.jpg',
-        external_ids: { BrickLink: ['3022'] },
-      },
-      color: {
-        id: 1,
-        name: 'Blue',
-        rgb: '0055bf',
-        is_trans: false,
-        external_ids: { BrickLink: { ext_ids: [7] } },
-      },
-      quantity: 2,
-      is_spare: false,
-      element_id: '4613973',
-    })
-    assert.deepInclude(parsed, {
-      partNum: '3022',
-      colorRgb: '0055BF',
-      bricklinkPart: '3022',
-      bricklinkColor: 7,
-      quantity: 2,
-    })
-    assert.isNull(parsePartLine({ part: {}, color: { id: 1 }, quantity: 1 }))
-    assert.isNull(parsePartLine('nope'))
-  })
-
   test('merges the lines and writes the wanted list', ({ assert }) => {
     assert.lengthOf(mergeLines([line({}), line({ isSpare: true })]), 1)
     const { xml, items, skipped } = brickLinkXml([

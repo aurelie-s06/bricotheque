@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,76262-1,Captain America's Shield,Le bouclier de Captain America
+set,76263-1,Iron Man Hulkbuster vs. Thanos,Iron Man Hulkbuster contre Thanos
+set,76266-1,Endgame Final Battle,Endgame : la bataille finale
+set,10411-1,Learn About Chinese Culture,Découvrir la culture chinoise
+set,30433-1,Volvo Wheel Loader,La chargeuse sur pneus Volvo
+set,42130-1,BMW Motorrad M 1000 RR,BMW Motorrad M 1000 RR
+set,42132-1,Motorcycle,La moto
+set,42133-1,Telehandler,Le chariot télescopique
+set,42134-1,Monster Jam Megalodon,Monster Jam Megalodon
+set,42135-1,Monster Jam El Toro Loco,Monster Jam El Toro Loco
+set,42136-1,John Deere 9620R 4WD Tractor,Le tracteur John Deere 9620R 4WD
+set,42137-1,Formula E Porsche 99X Electric,Formula E Porsche 99X Electric
+set,42138-1,Ford Mustang Shelby GT500,Ford Mustang Shelby GT500
+set,42139-1,All-Terrain Vehicle,Le véhicule tout-terrain
+set,42140-1,App-Controlled Transformation Vehicle,Le véhicule transformable télécommandé
+set,42141-1,McLaren Formula 1 Team 2022 (First Edition),L'écurie McLaren de Formule 1 2022 (première édition)
+set,42141-2,McLaren Formula 1 Team 2022 (Second Edition),L'écurie McLaren de Formule 1 2022 (deuxième édition)
+set,42143-1,Ferrari Daytona SP3,Ferrari Daytona SP3
+set,42144-1,Material Handler,La pelle de manutention
+set,42145-1,Airbus H175 Rescue Helicopter,L'hélicoptère de sauvetage Airbus H175
+set,66712-1,Monster Jam Collection,Collection Monster Jam
+set,11961-1,Helicopter,L'hélicoptère
+set,11962-1,Robot,Le robot
+set,11963-1,Dinosaur,Le dinosaure
+set,11964-1,Submarine,Le sous-marin
+set,11965-1,Excavator,La pelleteuse
+set,11966-1,Pirate Ship,Le bateau pirate
+set,11967-1,Dragon,Le dragon
+set,11968-1,Spider,L'araignée
+set,11969-1,Fire Vehicle,Le véhicule de pompiers
+set,30594-1,Rock Monster Truck,Le monster truck rock
+set,40517-1,Vespa,Vespa
+set,40518-1,High-Speed Train,Le train à grande vitesse
+set,40519-1,New York Postcard,Carte postale de New York
+set,40568-1,Paris Postcard,Carte postale de Paris
+set,40569-1,London Postcard,Carte postale de Londres
+set,40654-1,Beijing Postcard,Carte postale de Pékin
+set,30588-1,Kids' Playground,L'aire de jeux des enfants
+set,30589-1,Go-Kart Racer,Le kart de course
+set,40526-1,Electric Scooters & Charging Dock,Les trottinettes électriques et la borne de recharge
+set,40578-1,Sandwich Shop,La sandwicherie
+set,60313-1,Space Ride Amusement Truck,Le camion de manège spatial
+set,60322-1,Race Car,La voiture de course
+set,60326-1,Picnic in the Park,Le pique-nique au parc
+set,60327-1,Horse Transporter,Le transport de chevaux
+set,60329-1,School Day,La journée d'école
+set,60343-1,Rescue Helicopter Transport,Le transport de l'hélicoptère de secours
+set,60347-1,Grocery Store,L'épicerie
+set,60347-2,ASDA Grocery Store,L'épicerie ASDA
+set,60348-1,Lunar Roving Vehicle,Le véhicule d'exploration lunaire
+set,60349-1,Lunar Space Station,La station spatiale lunaire
+set,60350-1,Lunar Research Base,La base de recherche lunaire
+set,60351-1,Rocket Launch Center,Le centre de lancement de fusée
+set,60353-1,Wild Animal Rescue Missions,Les missions de sauvetage des animaux sauvages
+set,60354-1,Mars Spacecraft Exploration Missions,Les missions d'exploration du vaisseau spatial martien
+set,952205-1,Sally Stardust's Satellite,Le satellite de Sally Stardust
+set,60323-1,Stunt Plane,L'avion de voltige
+set,952212-1,Forklift,Le chariot élévateur
+set,60328-1,Beach Lifeguard Station,Le poste de secours de la plage
+set,60324-1,Mobile Crane,La grue mobile
+set,60325-1,Cement Mixer Truck,La bétonnière
+set,952202-1,Pete's Precise's Drill,La foreuse de Pete Precise
+set,952204-1,Phil Corky's Dump Truck,Le camion-benne de Phil Corky
+set,952210-1,Robbie Rolla's Steamroller,Le rouleau compresseur de Robbie Rolla
+set,30590-1,Farm Garden & Scarecrow,Le potager de la ferme et l'épouvantail
+set,60344-1,Chicken Henhouse,Le poulailler
+set,60345-1,Farmers Market Van,La camionnette du marché fermier
+set,60346-1,Barn & Farm Animals,La grange et les animaux de la ferme
+set,30585-1,Fire Patrol Vehicle,Le véhicule de patrouille des pompiers
+set,60318-1,Fire Helicopter,L'hélicoptère des pompiers
+set,60319-1,Fire Rescue & Police Chase,Le sauvetage des pompiers et la course-poursuite de la police
+set,60320-1,Fire Station,La caserne de pompiers
+set,60321-1,Fire Brigade,Le corps des sapeurs-pompiers
+set,952206-1,Freddy Fresh's Fire Quad,Le quad de pompiers de Freddy Fresh
+set,952209-1,Allie Aires' Firefighter Jet,Le jet de pompiers d'Allie Aires
+set,60330-1,Hospital,L'hôpital
+set,30587-1,Police Robot Unit,L'unité robot de la police
+set,60312-1,Police Car,La voiture de police
+set,60314-1,Ice Cream Truck Police Chase,La course-poursuite du camion de glaces
+set,60315-1,Police Mobile Command Truck,Le camion de commandement mobile de la police
+set,60316-1,Police Station,Le commissariat de police
+set,60317-1,Police Chase at the Bank,La course-poursuite de la police à la banque
+set,60355-1,Water Police Detective Missions,Les missions de détective de la police maritime
+set,952201-1,Justin Justice's Police Car,La voiture de police de Justin Justice
+set,952207-1,Water Police Water Scooter,Le scooter des mers de la police maritime
+set,952208-1,Carl Confidential's Diving Scooter,Le scooter de plongée de Carl Confidential
+set,952211-1,Police Bike,La moto de police
+set,952203-1,Sam Speedster's Motorcycle,La moto de Sam Speedster
+set,60335-1,Train Station,La gare
+set,60336-1,Freight Train,Le train de marchandises
+set,60337-1,Express Passenger Train,Le train de voyageurs express
+set,10297-1,Boutique Hotel,L'hôtel-boutique
+set,5007428-1,Dragon Adventure Ride,Le manège de l'aventure du dragon
+set,55212-1,Pirate Adventure Ride,Le manège de l'aventure des pirates
+set,55239-1,Space Adventure Ride,Le manège de l'aventure spatiale
+set,55242-1,Fantasy Adventure Ride,Le manège de l'aventure fantastique
+set,30495-1,AT-ST,AT-ST
+set,30625-1,Luke Skywalker with Blue Milk,Luke Skywalker avec du lait bleu
+set,40531-1,Lars Family Homestead Kitchen,La cuisine de la ferme des Lars
+set,40557-1,Defense of Hoth,La défense de Hoth
+set,40558-1,Clone Trooper Command Station,Le poste de commandement des Clone Troopers
+set,66708-1,Galactic Adventures Pack,Pack Aventures galactiques
+set,75320-1,Snowtrooper Battle Pack,Pack de combat Snowtroopers
+set,75321-1,The Razor Crest Microfighter,Microfighter Razor Crest
+set,75322-1,Hoth AT-ST,AT-ST de Hoth
+set,75323-1,The Justifier,Le Justifier
+set,75324-1,Dark Trooper Attack,L'attaque des Dark Troopers
+set,75325-1,The Mandalorian's N-1 Starfighter,Le chasseur N-1 du Mandalorien
+set,75326-1,Boba Fett's Throne Room,La salle du trône de Boba Fett
+set,75327-1,Luke Skywalker (Red Five) Helmet,Le casque de Luke Skywalker (Red Five)
+set,75328-1,The Mandalorian Helmet,Le casque du Mandalorien
+set,75329-1,Death Star Trench Run Diorama,Diorama de l'attaque de la tranchée de l'Étoile de la Mort
+set,75330-1,Dagobah Jedi Training Diorama,Diorama de l'entraînement Jedi sur Dagobah
+set,75332-1,AT-ST,AT-ST
+set,75333-1,Obi-Wan Kenobi's Jedi Starfighter,Le chasseur Jedi d'Obi-Wan Kenobi
+set,75334-1,Obi-Wan Kenobi vs. Darth Vader,Obi-Wan Kenobi contre Dark Vador
+set,75335-1,BD-1,BD-1
+set,75336-1,Inquisitor Transport Scythe,La navette Scythe de l'Inquisiteur
+set,75337-1,AT-TE Walker,Le marcheur AT-TE
+set,75338-1,Ambush on Ferrix,L'embuscade sur Ferrix
+set,75339-1,Death Star Trash Compactor Diorama,Diorama du compacteur à déchets de l'Étoile de la Mort
+set,75342-1,Republic Fighter Tank,Le tank de combat de la République
+set,75343-1,Dark Trooper Helmet,Le casque du Dark Trooper
+set,912280-1,Millennium Falcon,Faucon Millenium
+set,912281-1,Clone Trooper,Clone Trooper
+set,912282-1,AT-AT,AT-AT
+set,912283-1,Tusken Raider,Pillard Tusken
+set,912284-1,Razor Crest,Razor Crest
+set,912285-1,Darth Maul,Dark Maul
+set,912286-1,Mandalorian Warrior,Guerrier mandalorien
+set,912287-1,Mandalorian Starfighter,Chasseur mandalorien
+set,912288-1,TIE Whisper,TIE Whisper
+set,912289-1,Princess Leia,Princesse Leia
+set,912290-1,Imperial Light Cruiser,Croiseur léger impérial
+set,912291-1,Luke Skywalker,Luke Skywalker
+set,75331-1,The Razor Crest,Le Razor Crest
+set,75341-1,Luke Skywalker's Landspeeder,Le landspeeder de Luke Skywalker
+set,30582-1,Birthday Bear,L'ours d'anniversaire
+set,RANGOLI-1,Rangoli,Rangoli
+set,60352-1,City Advent Calendar 2022,Le calendrier de l'Avent LEGO City 2022
+set,75340-1,Star Wars Advent Calendar 2022,Le calendrier de l'Avent LEGO Star Wars 2022
+set,41706-1,Friends Advent Calendar 2022,Le calendrier de l'Avent LEGO Friends 2022
+set,10308-1,Holiday Main Street,La rue principale en fête
+set,40564-1,Winter Elves Scene,La scène des lutins d'hiver
+set,40565-1,Santa's Workshop,L'atelier du Père Noël
+set,40571-1,Wintertime Polar Bears,Les ours polaires en hiver
+set,40572-1,Penguin & Snowflake,Le pingouin et le flocon de neige
+set,40573-1,Christmas Tree,Le sapin de Noël
+set,6437694-1,Christmas 4-in-1,Noël 4-en-1
+set,6440028-1,Christmas Sleigh,Le traîneau de Noël
+set,30584-1,Winter Christmas Train,Le train de Noël d'hiver
+set,30583-1,Easter Bunny,Le lapin de Pâques
+set,40523-1,Easter Rabbits Display,La décoration des lapins de Pâques
+set,40527-1,Easter Chicks,Les poussins de Pâques
+set,6401988-1,Easter Bunny,Lapin de Pâques
+set,6412186-1,Egg and Chick,L'œuf et le poussin
+set,6427871-1,Egg Hunt Reward,Récompense de la chasse aux œufs
+set,40570-1,Halloween Cat & Mouse,Le chat et la souris d'Halloween
+set,PUMPKIN2-1,Pumpkin,Citrouille
+set,40522-1,Valentine Lovebirds,Les inséparables de la Saint-Valentin
+set,6328560-1,Rose,Rose
+set,6410992-1,Heart-shaped Jewelry Box,Boîte à bijoux en forme de cœur
+set,HEART-1,Heart,Cœur
+set,30435-1,Build Your Own Hogwarts Castle,Construis ton propre château de Poudlard
+set,40577-1,Hogwarts: Grand Staircase,Poudlard : le grand escalier
+set,76396-1,Hogwarts Moment: Divination Class,Poudlard : le cours de divination
+set,76397-1,Hogwarts Moment: Defence Against the Dark Arts Class,Poudlard : le cours de défense contre les forces du Mal
+set,76398-1,Hogwarts Hospital Wing,L'infirmerie de Poudlard
+set,76399-1,Hogwarts Magical Trunk,La malle magique de Poudlard
+set,76400-1,Hogwarts Carriage and Thestrals,Les diligences et les Sombrals de Poudlard
+set,76401-1,Hogwarts Courtyard: Sirius's Rescue,La cour de Poudlard : le sauvetage de Sirius
+set,76402-1,Hogwarts: Dumbledore's Office,Poudlard : le bureau de Dumbledore
+set,76403-1,The Ministry of Magic,Le ministère de la Magie
+set,76405-1,Hogwarts Express - Collectors' Edition,Le Poudlard Express – édition collector
+set,76406-1,Hungarian Horntail Dragon,Le dragon Magyar à pointes
+set,76407-1,The Shrieking Shack & Whomping Willow,La Cabane hurlante et le Saule cogneur
+set,76408-1,12 Grimmauld Place,"Le 12, square Grimmaurd"
+set,21058-1,Great Pyramid of Giza,La grande pyramide de Gizeh
+set,21057-1,Singapore,Singapour
+set,40574-1,Lego Brand Store,Le LEGO Store
+set,CAKE-1,Cake,Gâteau
+set,CONTROLLER-1,Controller,Manette
+set,LION-1,Lion,Lion
+set,PETTRUCK-1,Pet Truck,Le camion des animaux
+set,PRESENT-1,Present,Cadeau
+set,ROBOT-1,Robot,Robot
+set,SPORTSCAR-1,Sports Car,Voiture de sport
+set,UNICORN-1,Unicorn,Licorne
+set,10777-1,Mickey and Minnie's Camping Trip,Le camping de Mickey et Minnie
+set,10778-1,"Mickey, Minnie and Goofy's Fairground Fun","La fête foraine de Mickey, Minnie et Dingo"
+set,10780-1,Mickey and Friends Castle Defenders,Mickey et ses amis défenseurs du château
+set,45820-1,SUPERPOWERED Challenge Kit,Kit Challenge SUPERPOWERED
+set,45821-1,SUPERPOWERED Explore Set,Set Explore SUPERPOWERED
+set,45822-1,SUPERPOWERED Discover Set,Set Discover SUPERPOWERED
+set,FLL2022-1,SUPERPOWERED Team Meeting Guide (FLL Explore),Guide des réunions d'équipe SUPERPOWERED (FLL Explore)
+set,FLL2022-10,SUPERPOWERED Robot Game Rulebook (FLL Challenge),Règlement du jeu de robots SUPERPOWERED (FLL Challenge)
+set,FLL2022-2,SUPERPOWERED Team Meeting Guide (FLL Challenge),Guide des réunions d'équipe SUPERPOWERED (FLL Challenge)
+set,FLL2022-3,SUPERPOWERED Team Meeting Guide (FLL Discover),Guide des réunions d'équipe SUPERPOWERED (FLL Discover)
+set,FLL2022-4,SUPERPOWERED Engineering Notebook (FLL Challenge),Cahier d'ingénierie SUPERPOWERED (FLL Challenge)
+set,FLL2022-5,SUPERPOWERED Engineering Notebook (FLL Discover),Cahier d'ingénierie SUPERPOWERED (FLL Discover)
+set,FLL2022-6,SUPERPOWERED Engineering Notebook (FLL Explore),Cahier d'ingénierie SUPERPOWERED (FLL Explore)
+set,FLL2022-7,SUPERPOWERED Class Pack (FLL Explore),Pack classe SUPERPOWERED (FLL Explore)
+set,FLL2022-8,SUPERPOWERED Class Pack (FLL Challenge),Pack classe SUPERPOWERED (FLL Challenge)
+set,FLL2022-9,SUPERPOWERED Class Pack (FLL Discover),Pack classe SUPERPOWERED (FLL Discover)
+set,FLLCCLASSGUIDE-1,Class Pack Guide (FLL Challenge),Guide du pack classe (FLL Challenge)
+set,FLLCHINACC-1,CARGO CONNECT China Open Minifigure,Minifigurine CARGO CONNECT de l'Open de Chine
+set,FLLDCLASSGUIDE-1,Class Pack Guide (FLL Discover),Guide du pack classe (FLL Discover)
+set,FLLECLASSGUIDE-1,Class Pack Guide (FLL Explore),Guide du pack classe (FLL Explore)
+set,40528-1,LEGO Store,Le LEGO Store
+set,5007328-1,Explorer,L'explorateur
+set,5007329-1,Town Plan,Le plan de la ville
+set,5007330-1,Barracuda Seas,Les mers de Barracuda
+set,5007377-1,LEGO Delivery Truck,Le camion de livraison LEGO
+set,5007379-1,New York Tile,Plaque New York
+set,5007385-1,Minnesota Tile,Plaque Minnesota
+set,5007386-1,Florida Tile,Plaque Floride
+set,5007387-1,Chicago Tile,Plaque Chicago
+set,5007388-1,California Tile,Plaque Californie
+set,5007389-1,Edmonton Tile,Plaque Edmonton
+set,5007412-1,Milan Tile,Plaque Milan
+set,5007413-1,Rome Tile,Plaque Rome
+set,5007415-1,Dubai Tile,Plaque Dubaï
+set,5007417-1,Mexico City Tile,Plaque Mexico
+set,5007499-1,Anniversary Minifigure Pack,Pack de minifigurines anniversaire
+set,5007591-1,I [Heart] LEGO Store Dublin Tile,Plaque « I [Heart] LEGO Store Dublin »
+set,5007594-1,Anniversary Red Brick,Brique rouge anniversaire
+set,5007599-1,I [Heart] LEGO Store Zurich Tile,Plaque « I [Heart] LEGO Store Zurich »
+set,6397161-1,The LEGO Store (Chengdu) - Minifigures,Le LEGO Store (Chengdu) - minifigurines
+set,6397162-1,The LEGO Store (Chengdu) - Brick,Le LEGO Store (Chengdu) - brique
+set,6397163-1,The LEGO Store (Chengdu) - Tile,Le LEGO Store (Chengdu) - plaque
+set,6399467-1,"Chengdu, China Brand Store Opening Associate","Ouverture du LEGO Store de Chengdu, Chine - employé"
+set,6424685-1,I [Heart] LEGO Store Leicester Square Tile,Plaque « I [Heart] LEGO Store Leicester Square »
+set,6424706-1,London Tile,Plaque Londres
+set,6424708-1,Beijing Tile,Plaque Pékin
+set,6424709-1,Shanghai Tile,Plaque Shanghai
+set,6424710-1,Hangzhou Tile,Plaque Hangzhou
+set,6424711-1,Amsterdam Tile,Plaque Amsterdam
+set,6424712-1,Berlin Tile,Plaque Berlin
+set,6424718-1,Paris Tile,Plaque Paris
+set,6431094-1,Sydney Tile,Plaque Sydney
+set,6431096-1,Singapore Tile,Plaque Singapour
+set,6431476-1,Barcelona Tile,Plaque Barcelone
+set,6432709-1,Summer Wave,La vague d'été
+set,6435039-1,Space Shuttle,La navette spatiale
+set,6435668-1,The LEGO Store (ChongQing) - Minifigures,Le LEGO Store (Chongqing) - minifigurines
+set,6435669-1,The LEGO Store (ChongQing) - Tile,Le LEGO Store (Chongqing) - plaque
+set,6435670-1,LEGO Official Flagship Store 2nd Anniversary Commemorative Minifigure Set,Minifigurines commémoratives du 2e anniversaire du magasin phare officiel LEGO
+set,6435671-1,LEGO Official Flagship Store 2nd Anniversary Commemorative 2 x 4 Tile,Plaque 2 x 4 commémorative du 2e anniversaire du magasin phare officiel LEGO
+set,6437453-1,Frankenstein's Monster,Le monstre de Frankenstein
+set,6446842-1,I [Heart] LEGO Store Prague Tile,Plaque « I [Heart] LEGO Store Prague »

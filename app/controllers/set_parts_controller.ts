@@ -1,6 +1,9 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { Exception } from '@adonisjs/core/exceptions'
+import logger from '@adonisjs/core/services/logger'
 import BrickSet from '#models/brick_set'
+import SetPart from '#models/set_part'
+import SetPartsImporter from '#services/rebrickable/set_parts_importer'
 import Collection from '#services/collection'
 import SetInventory, { brickLinkXml } from '#services/parts/set_inventory'
 import BrickSetTransformer from '#transformers/brick_set_transformer'
@@ -60,7 +63,7 @@ export default class SetPartsController {
           imgUrl: line.imgUrl,
           quantity: line.quantity,
         })) ?? null,
-      canLoad: SetInventory.api() !== null,
+      requested: set.partsRequestedAt !== null,
       owned: entry
         ? {
             userSetId: entry.id,
@@ -71,14 +74,29 @@ export default class SetPartsController {
     })
   }
 
-  /** POST /sets/:ref/pieces: fetches the list from Rebrickable (once) */
+  /**
+   * POST /sets/:ref/pieces: the list right away from the Rebrickable files;
+   * when they cannot be read, the set waits for the next night.
+   */
   async load({ params, request, response, session }: HttpContext) {
+    const locale = resolveLocale(request)
     const set = await findSet(String(params.ref))
-    const result = await SetInventory.load(set)
-    session.flash(
-      result === 'loaded' ? 'success' : 'error',
-      serverMessage(resolveLocale(request), `parts.${result}`)
-    )
+    try {
+      await SetPartsImporter.loadNow({ id: set.id, setNum: set.setNum })
+      const lines = await SetPart.query().where('set_id', set.id).count('* as total')
+      const found = Number(lines[0].$extras.total) > 0
+      session.flash(
+        found ? 'success' : 'info',
+        serverMessage(locale, found ? 'parts.loaded' : 'parts.empty')
+      )
+    } catch (error) {
+      logger.warn(
+        { setNum: set.setNum, err: error },
+        'Liste des pièces : fichiers Rebrickable illisibles'
+      )
+      await SetInventory.request(set)
+      session.flash('success', serverMessage(locale, 'parts.requested'))
+    }
     return response.redirect().toPath(partsPath(set))
   }
 

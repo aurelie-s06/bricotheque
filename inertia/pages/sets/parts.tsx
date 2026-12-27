@@ -27,7 +27,7 @@ type Owned = { userSetId: number; copies: number; missing: Record<string, number
 type Props = InertiaProps<{
   set: Data.BrickSet
   parts: Part[] | null
-  canLoad: boolean
+  requested: boolean
   owned: Owned | null
 }>
 
@@ -143,7 +143,7 @@ const sameCounts = (a: Record<string, number>, b: Record<string, number>) => {
   return [...keys].every((key) => (a[key] ?? 0) === (b[key] ?? 0))
 }
 
-export default function SetParts({ set, parts, canLoad, owned }: Props) {
+export default function SetParts({ set, parts, requested, owned }: Props) {
   const { t, tc, formatNumber, itemName } = useI18n()
   const name = `${displaySetNum(set.setNum)} ${itemName(set)}`
   const title = t('parts.title', { name })
@@ -252,7 +252,9 @@ export default function SetParts({ set, parts, canLoad, owned }: Props) {
 
       {parts === null ? (
         <div className="parts-empty">
-          {canLoad ? (
+          {requested ? (
+            <p>{t('parts.requestedInfo')}</p>
+          ) : (
             <>
               <p>{t('parts.notLoaded')}</p>
               <Form route="sets.parts_load" routeParams={{ ref: set.url.split('/').pop()! }}>
@@ -263,8 +265,6 @@ export default function SetParts({ set, parts, canLoad, owned }: Props) {
                 )}
               </Form>
             </>
-          ) : (
-            <p>{t('parts.noKey')}</p>
           )}
         </div>
       ) : parts.length === 0 ? (

@@ -105,7 +105,8 @@ const fr = {
   'collection.buildSaved': 'Le montage de « {name} » est enregistré.',
   'parts.loaded': 'La liste des pièces est chargée.',
   'parts.empty': 'Rebrickable n’a pas de liste de pièces pour ce set.',
-  'parts.unavailable': 'Rebrickable ne répond pas pour le moment. Réessaie dans quelques minutes.',
+  'parts.requested':
+    'C’est noté : la liste des pièces arrive cette nuit, avec la mise à jour du catalogue.',
   'parts.saved': 'Pièces manquantes de « {name} » enregistrées : {count}.',
   'collection.buildDone': 'Bravo, « {name} » est monté !',
   'collection.preferencesSaved': 'Tes préférences sont enregistrées.',
@@ -253,7 +254,7 @@ const en: Record<MessageKey, string> = {
   'collection.buildSaved': 'The build of “{name}” is saved.',
   'parts.loaded': 'The parts list is loaded.',
   'parts.empty': 'Rebrickable has no parts list for this set.',
-  'parts.unavailable': 'Rebrickable is not answering right now. Try again in a few minutes.',
+  'parts.requested': 'Noted: the parts list arrives tonight, with the catalogue update.',
   'parts.saved': 'Missing parts of “{name}” saved: {count}.',
   'collection.buildDone': 'Well done, “{name}” is built!',
   'collection.preferencesSaved': 'Your preferences are saved.',

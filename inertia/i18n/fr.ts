@@ -1055,10 +1055,11 @@ const fr = {
   'parts.metaDescription': 'Liste des pièces du set LEGO {setNum} {name}, avec leurs couleurs.',
   'parts.seeList': 'Voir la liste des pièces',
   'parts.notLoaded':
-    'La liste des pièces de ce set n’est pas encore sur Bricothèque. Elle vient de Rebrickable et ne se charge qu’une fois : ensuite elle s’affiche tout de suite pour tout le monde.',
+    'La liste des pièces de ce set n’est pas encore sur Bricothèque. Elle vient des fichiers de Rebrickable : le chargement prend quelques secondes, puis elle reste là pour tout le monde.',
   'parts.load': 'Charger la liste des pièces',
-  'parts.loading': 'Chargement…',
-  'parts.noKey': 'La liste des pièces n’est pas disponible pour le moment.',
+  'parts.loading': 'Chargement… (quelques secondes)',
+  'parts.requestedInfo':
+    'La liste des pièces de ce set est demandée : elle arrive cette nuit, avec la mise à jour du catalogue.',
   'parts.none': 'Rebrickable n’a pas de liste de pièces pour ce set.',
   'parts.summary':
     '{lines} pièces différentes, {total} au total (pièces de rechange non comptées).',

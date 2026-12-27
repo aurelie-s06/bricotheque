@@ -212,7 +212,7 @@ export class SetPartSchema extends BaseModel {
 }
 
 export class SetSchema extends BaseModel {
-  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'partsFetchedAt', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
+  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'partsFetchedAt', 'partsRequestedAt', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
   $columns = SetSchema.$columns
   @column()
   declare additionalImageCount: number | null
@@ -280,6 +280,8 @@ export class SetSchema extends BaseModel {
   declare number: string
   @column.dateTime()
   declare partsFetchedAt: DateTime | null
+  @column.dateTime()
+  declare partsRequestedAt: DateTime | null
   @decimalColumn()
   declare rrpEur: number | null
   @decimalColumn()

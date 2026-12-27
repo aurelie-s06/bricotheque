@@ -1,17 +1,25 @@
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
-import logger from '@adonisjs/core/services/logger'
-import env from '#start/env'
 import type BrickSet from '#models/brick_set'
 import SetPart from '#models/set_part'
 import UserMissingPart from '#models/user_missing_part'
 import type UserSet from '#models/user_set'
-import RebrickableApi, {
-  type RebrickablePartLine,
-  type RebrickableParts,
-} from '#services/rebrickable/rebrickable_api'
 
-export type LoadResult = 'loaded' | 'empty' | 'unavailable'
+/** One line of a set inventory, as the parts list needs it */
+export type PartLine = {
+  partNum: string
+  partName: string
+  imgUrl: string | null
+  colorId: number
+  colorName: string
+  colorRgb: string | null
+  isTrans: boolean
+  elementId: string | null
+  bricklinkPart: string | null
+  bricklinkColor: number | null
+  quantity: number
+  isSpare: boolean
+}
 
 /** One wanted list line: what BrickLink needs to find the part */
 export type WantedLine = {
@@ -21,62 +29,18 @@ export type WantedLine = {
   quantity: number
 }
 
-/** Sets being fetched, so two visitors at once do not call Rebrickable twice */
-const loading = new Map<number, Promise<LoadResult>>()
-
 /**
- * Parts inventory of the sets: fetched from Rebrickable on demand (a button,
- * never a page view, so robots do not use the API quota), then kept.
+ * Parts inventory of the sets. The lists come from the Rebrickable files
+ * of the nightly update (SetPartsImporter): the Rebrickable API does not
+ * answer the server. A set asked for on the site waits for the next night;
+ * the sets of the collections are filled without asking.
  */
 export default class SetInventory {
-  /** Replaced in the tests (null: no key) */
-  static factory?: () => RebrickableParts | null
-
-  static api(): RebrickableParts | null {
-    if (this.factory) return this.factory()
-    const key = env.get('REBRICKABLE_API_KEY')?.release()
-    return key ? new RebrickableApi(key) : null
-  }
-
-  /** Fetches the list once; "unavailable" when Rebrickable cannot answer now */
-  static load(set: BrickSet): Promise<LoadResult> {
-    if (set.partsFetchedAt) return Promise.resolve('loaded')
-    const running = loading.get(set.id)
-    if (running) return running
-    const job = this.#fetch(set).finally(() => loading.delete(set.id))
-    loading.set(set.id, job)
-    return job
-  }
-
-  static async #fetch(set: BrickSet): Promise<LoadResult> {
-    const api = this.api()
-    if (!api) return 'unavailable'
-    let raw: RebrickablePartLine[]
-    try {
-      raw = await api.setParts(set.setNum)
-    } catch (error) {
-      // The reason (wrong key, blocked, quota) only goes to the server logs
-      logger.warn({ setNum: set.setNum, err: error }, 'Liste des pièces Rebrickable indisponible')
-      return 'unavailable'
-    }
-    const lines = mergeLines(raw)
-    await db.transaction(async (trx) => {
-      await SetPart.query({ client: trx }).where('set_id', set.id).delete()
-      for (let start = 0; start < lines.length; start += 500) {
-        await SetPart.createMany(
-          lines.slice(start, start + 500).map(({ isSpare: _, ...line }) => ({
-            ...line,
-            partName: line.partName.slice(0, 255),
-            setId: set.id,
-          })),
-          { client: trx }
-        )
-      }
-      set.useTransaction(trx)
-      set.partsFetchedAt = DateTime.now()
-      await set.save()
-    })
-    return lines.length > 0 ? 'loaded' : 'empty'
+  /** Puts the set on the list of the next night (nothing when already filled) */
+  static async request(set: BrickSet) {
+    if (set.partsFetchedAt || set.partsRequestedAt) return
+    set.partsRequestedAt = DateTime.now()
+    await set.save()
   }
 
   /** The lines of a set, sorted by colour then by name */
@@ -146,8 +110,8 @@ export default class SetInventory {
  * the minifig parts on lines of their own: the spare parts are left out
  * (they are extras) and the rest is added up.
  */
-export function mergeLines(raw: RebrickablePartLine[]) {
-  const merged = new Map<string, RebrickablePartLine>()
+export function mergeLines(raw: PartLine[]) {
+  const merged = new Map<string, PartLine>()
   for (const line of raw) {
     if (line.isSpare) continue
     const key = `${line.partNum}|${line.colorId}`

@@ -1,0 +1,251 @@
+type,number,name,name_fr
+set,CHENGDU-1,The LEGO Store (Chengdu) - Gift Set,Le LEGO Store (Chengdu) - coffret cadeau
+set,40556-1,Mythica,Mythica
+set,112215-1,Cole vs. Ronin,Cole contre Ronin
+set,112216-1,Zane vs. Nindroid,Zane contre le Nindroïde
+set,112217-1,Kai vs. Boa Destructor,Kai contre Boa Destructor
+set,112218-1,Lloyd vs. Overlord,Lloyd contre l'Overlord
+set,112219-1,Jay Vs. Nindroid,Jay contre le Nindroïde
+set,112220-1,Kai vs. Ghoultar,Kai contre Ghoultar
+set,112221-1,Lloyd vs. Cobra Mechanic,Lloyd contre le mécanicien Cobra
+set,30592-1,Mini Thunder Raider,Le mini Thunder Raider
+set,30593-1,Lloyd Suit Mech,Le robot combinaison de Lloyd
+set,66715-1,NINJAGO Gift Set,Coffret cadeau NINJAGO
+set,70688-1,Kai's Spinjitzu Ninja Training,L'entraînement ninja Spinjitzu de Kai
+set,70689-1,Lloyd's Spinjitzu Ninja Training,L'entraînement ninja Spinjitzu de Lloyd
+set,70690-1,Jay's Spinjitzu Ninja Training,L'entraînement ninja Spinjitzu de Jay
+set,71757-1,Lloyd's Ninja Mech,Le robot ninja de Lloyd
+set,71759-1,Ninja Dragon Temple,Le temple du dragon ninja
+set,71760-1,Jay's Thunder Dragon EVO,Le dragon du tonnerre de Jay – Évolution
+set,71761-1,Zane's Power Up Mech EVO,Le robot de puissance de Zane – Évolution
+set,71762-1,Kai's Fire Dragon EVO,Le dragon de feu de Kai – Évolution
+set,71763-1,Lloyd's Race Car EVO,La voiture de course de Lloyd – Évolution
+set,71764-1,Ninja Training Center,Le centre d'entraînement ninja
+set,71765-1,Ninja Ultra Combo Mech,L'ultra robot combiné ninja
+set,71766-1,Lloyd's Legendary Dragon,Le dragon légendaire de Lloyd
+set,71767-1,Ninja Dojo Temple,Le temple dojo ninja
+set,71768-1,Jay's Golden Dragon Motorbike,La moto du dragon d'or de Jay
+set,71769-1,Cole's Dragon Cruiser,Le croiseur dragon de Cole
+set,71770-1,Zane's Golden Dragon Jet,Le jet du dragon d'or de Zane
+set,71771-1,The Crystal King Temple,Le temple du Roi de Cristal
+set,71772-1,The Crystal King,Le Roi de Cristal
+set,71773-1,Kai's Golden Dragon Raider,Le raider du dragon d'or de Kai
+set,71774-1,Lloyd's Golden Ultra Dragon,L'ultra dragon d'or de Lloyd
+set,71775-1,Nya's Samurai X MECH,Le robot Samouraï X de Nya
+set,71776-1,Jay and Nya's Race Car EVO,La voiture de course de Jay et Nya – Évolution
+set,892285-1,Benthomaar,Benthomaar
+set,892286-1,Lloyd,Lloyd
+set,892287-1,Glutinous,Glutinous
+set,892288-1,Scuba Zane,Zane en plongée
+set,892289-1,Jay,Jay
+set,892290-1,Cole,Cole
+set,892291-1,Golden Dragon Kai,Kai Dragon d'or
+set,892292-1,Lloyd,Lloyd
+set,892293-1,Golden Dragon Zane,Zane Dragon d'or
+set,892294-1,Overlord,L'Overlord
+set,892295-1,Golden Cole,Cole doré
+set,892296-1,Vengestone Guard,Garde à la pierre de vengeance
+set,892297-1,Golden Oni Lloyd,Lloyd Oni doré
+set,30416-1,Market Stall,L'étal du marché
+set,30417-1,Garden Flower and Butterfly,Les fleurs du jardin et le papillon
+set,4002022-1,10 Years Of Friendship,10 ans d'amitié
+set,41694-1,Pet Clinic Ambulance,L'ambulance de la clinique vétérinaire
+set,41695-1,Pet Clinic,La clinique vétérinaire
+set,41696-1,Pony-Washing Stable,L'écurie de lavage des poneys
+set,41697-1,Turtle Protection Vehicle,Le véhicule de protection des tortues
+set,41698-1,Pet Playground,L'aire de jeux des animaux
+set,41699-1,Pet Adoption Café,Le café d'adoption des animaux
+set,41700-1,Beach Glamping,Le glamping à la plage
+set,41701-1,Street Food Market,Le marché de street food
+set,41702-1,Canal Houseboat,La péniche sur le canal
+set,41703-1,Friendship Tree House,La cabane de l'amitié dans l'arbre
+set,41704-1,Main Street Building,L'immeuble de la grand-rue
+set,41705-1,Heartlake City Pizzeria,La pizzeria de Heartlake City
+set,41707-1,Tree-Planting Vehicle,Le véhicule de plantation d'arbres
+set,41708-1,Roller Disco Arcade,La salle d'arcade roller disco
+set,41709-1,Vacation Beach House,La maison de vacances sur la plage
+set,41710-1,Surfer Beach Fun,Les joies du surf à la plage
+set,41711-1,Emma's Art School,L'école d'art d'Emma
+set,41712-1,Recycling Truck,Le camion de recyclage
+set,41713-1,Olivia's Space Academy,L'académie de l'espace d'Olivia
+set,41714-1,Andrea's Theater School,L'école de théâtre d'Andrea
+set,41715-1,Ice-Cream Truck,Le camion de glaces
+set,41716-1,Stephanie's Sailing Adventure,L'aventure en voilier de Stéphanie
+set,41717-1,Mia's Wildlife Rescue,Le sauvetage des animaux sauvages de Mia
+set,41718-1,Pet Day-Care Center,La garderie pour animaux
+set,41719-1,Mobile Fashion Boutique,La boutique de mode mobile
+set,41720-1,Water Park,Le parc aquatique
+set,41721-1,Organic Farm,La ferme bio
+set,41722-1,Horse Show Trailer,La remorque du concours hippique
+set,472201-1,Cute Foal with Food and Water Pump,Le joli poulain avec la nourriture et la pompe à eau
+set,562201-1,Hair Salon,Le salon de coiffure
+set,562202-1,Baby Bunny Playpen,L'enclos du bébé lapin
+set,562203-1,Animal Clinic,La clinique vétérinaire
+set,562204-1,Fruit Bar,Le bar à fruits
+set,562205-1,Poodle Puppy at the Dog Groomer,Le chiot caniche chez le toiletteur
+set,562206-1,Pastry Shop,La pâtisserie
+set,66710-1,Friends Gift Set,Coffret cadeau Friends
+set,66732-1,Friends 3-in-1 Bundle Pack,Pack 3-en-1 Friends
+set,10964-1,Bath Time Fun: Floating Red Panda,Le bain amusant : le panda roux flottant
+set,10965-1,Bath Time Fun: Floating Animal Train,Le bain amusant : le train des animaux flottant
+set,10966-1,Bath Time Fun: Floating Animal Island,Le bain amusant : l'île des animaux flottante
+set,10977-1,My First Puppy & Kitten With Sounds,Mon premier chiot et mon premier chaton avec sons
+set,10978-1,Creative Building Time,Le temps de la construction créative
+set,10980-1,Green Building Plate,La plaque de construction verte
+set,30333-1,My First Elephant,Mon premier éléphant
+set,2000480-1,Personal Learning Kit Prime,Kit d'apprentissage personnel Prime
+set,2000481-1,Personal Learning Kit Essential,Kit d'apprentissage personnel Essential
+set,2000727-1,SPIKE Essential Minifigures,Minifigurines SPIKE Essential
+set,5006657-1,SPIKE Prime Hybrid Learning Classroom Pack,Pack classe d'apprentissage hybride SPIKE Prime
+set,5007438-1,SPIKE Essential Class Pack,Pack classe SPIKE Essential
+set,5007439-1,SPIKE Prime Class Pack,Pack classe SPIKE Prime
+set,2000430-2,Identity and Landscape Kit,Kit Identité et paysage
+set,4002503-1,P4P Toolkit,Boîte à outils P4P
+set,21331-1,Sonic the Hedgehog – Green Hill Zone,Sonic the Hedgehog – Green Hill Zone
+set,21332-1,The Globe,Le globe terrestre
+set,21333-1,The Starry Night,La Nuit étoilée
+set,21334-1,Jazz Quartet,Le quartette de jazz
+set,21335-1,Motorized Lighthouse,Le phare motorisé
+set,21336-1,The Office,The Office
+set,21337-1,Table Football,Le baby-foot
+set,40533-1,Cosmic Cardboard Adventures,Les aventures cosmiques en carton
+set,40566-1,Ray the Castaway,Ray le naufragé
+set,21177-1,The Creeper Ambush,L'embuscade du creeper
+set,21178-1,The Fox Lodge,Le refuge du renard
+set,21179-1,The Mushroom House,La maison champignon
+set,21180-1,The Guardian Battle,La bataille contre le gardien
+set,21181-1,The Rabbit Ranch,Le ranch des lapins
+set,21183-1,The Training Grounds,Le terrain d'entraînement
+set,21184-1,The Bakery,La boulangerie
+set,21185-1,The Nether Bastion,Le bastion du Nether
+set,21186-1,The Ice Castle,Le château de glace
+set,21187-1,The Red Barn,La grange rouge
+set,21188-1,The Llama Village,Le village des lamas
+set,21189-1,The Skeleton Dungeon,Le donjon du squelette
+set,21190-1,The Abandoned Village,Le village abandonné
+set,30432-1,The Turtle Beach,La plage des tortues
+set,662102-1,TNT Launcher and Skeleton,Le lanceur de TNT et le squelette
+set,662103-1,Alex with Ocelot and Sheep,Alex avec l'ocelot et le mouton
+set,662203-1,Iron Golem,Golem de fer
+set,662204-1,Miner with Creeper and Ores,Le mineur avec le creeper et les minerais
+set,662205-1,Steve with Boat and Water Zombie,Steve avec le bateau et le zombie noyé
+set,662206-1,Alex with Skeleton and Skeleton Horse,Alex avec le squelette et le cheval squelette
+set,662207-1,Steve and Spider,Steve et l'araignée
+set,43203-1,"Aurora, Merida and Tiana's Enchanted Creations","Les créations enchantées d'Aurore, Merida et Tiana"
+set,43205-1,Ultimate Adventure Castle,Le château des aventures ultimes
+set,43206-1,Cinderella and Prince Charming's Castle,Le château de Cendrillon et du Prince charmant
+set,43207-1,Ariel's Underwater Palace,Le palais sous-marin d'Ariel
+set,43208-1,Jasmine and Mulan's Adventure,L'aventure de Jasmine et Mulan
+set,30503-1,Build Your Own Animals - Make It Yours,Construis tes propres animaux - personnalise-les
+set,40529-1,Children's Amusement Park,Le parc d'attractions pour enfants
+set,40530-1,Jane Goodall Tribute,Hommage à Jane Goodall
+set,40532-1,Vintage Taxi,Le taxi ancien
+set,40563-1,Tribute to LEGO House,Hommage à la LEGO House
+set,40567-1,Forest Hideout,La cachette dans la forêt
+set,40579-1,Eiffel's Apartment,L'appartement d'Eiffel
+set,6411312-1,Grill,Barbecue
+set,6412192-1,Red Rose,Rose rouge
+set,6422232-1,Wooden Duck,Le canard en bois
+set,6422233-1,Royal Coach,Le carrosse royal
+set,6422234-1,Edward Elephant,Edward l'éléphant
+set,6422235-1,Galaxy Explorer,L'explorateur galactique
+set,6422236-1,Police Station,Le commissariat de police
+set,6422237-1,Pineapple Pencil Pot,Le pot à crayons ananas
+set,6426244-1,90th Anniversary Mini Castle,Mini château du 90e anniversaire
+set,6436693-1,Buildable 2 x 2 Red Brick,Brique rouge 2 x 2 à construire
+set,6451545-1,Sewing Machine,Machine à coudre
+set,6451546-1,Thread,Fil
+set,LWP-15,LEGO World Denmark Puzzle Promo 2022,Puzzle promotionnel LEGO World Danemark 2022
+set,RHINO-1,South African Rhino,Rhinocéros d'Afrique du Sud
+set,2022DS-1,Freestyle Design Seminar 2022,Séminaire de création libre 2022
+set,4000037-1,LEGO Factory AGV,Véhicule à guidage automatique de l'usine LEGO
+set,4000038-1,LEGO Campus,Le campus LEGO
+set,40503-1,Dagny Holm - Master Builder,Dagny Holm - maître constructrice
+set,40534-1,LEGO House Mini Chef,Mini chef de la LEGO House
+set,30434-1,Aston Martin Valkyrie AMR Pro,Aston Martin Valkyrie AMR Pro
+set,76906-1,1970 Ferrari 512 M,Ferrari 512 M 1970
+set,76907-1,Lotus Evija,Lotus Evija
+set,76908-1,Lamborghini Countach,Lamborghini Countach
+set,76909-1,Mercedes-AMG F1 W12 E Performance & Mercedes-AMG Project One,Mercedes-AMG F1 W12 E Performance et Mercedes-AMG Project One
+set,76910-1,Aston Martin Valkyrie AMR Pro and Aston Martin Vantage GT3,Aston Martin Valkyrie AMR Pro et Aston Martin Vantage GT3
+set,76911-1,Aston Martin DB5,Aston Martin DB5
+set,76912-1,Fast & Furious 1970 Dodge Charger R/T,Fast & Furious Dodge Charger R/T 1970
+set,122217-1,Raptor and Hideout,Le raptor et la cachette
+set,122218-1,Tyrannosaurus Rex,Tyrannosaurus rex
+set,122219-1,Raptor with Breeding Station,Le raptor et la station d'élevage
+set,122220-1,Owen with Airboat,Owen et l'hydroglisseur
+set,122221-1,Raptor and Nest,Le raptor et le nid
+set,122222-1,Dino-Trap,Le piège à dinosaure
+set,122223-1,Owen and Quad,Owen et le quad
+set,122224-1,Rainn Delacourt with Raptor,Rainn Delacourt et le raptor
+set,122225-1,Blue Raptor,Blue le raptor
+set,30390-1,Dinosaur Market,Le marché aux dinosaures
+set,76943-1,Pteranodon Chase,La poursuite du ptéranodon
+set,76944-1,T. rex Dinosaur Breakout,L'évasion du T. rex
+set,76945-1,Atrociraptor Dinosaur: Bike Chase,L'atrociraptor : la poursuite à moto
+set,76946-1,Blue & Beta Velociraptor Capture,La capture des vélociraptors Blue et Beta
+set,76947-1,Quetzalcoatlus Plane Ambush,L'embuscade en avion du quetzalcoatlus
+set,76948-1,T. rex & Atrociraptor Dinosaur Breakout,L'évasion du T. rex et de l'atrociraptor
+set,76949-1,Giganotosaurus & Therizinosaurus Attack,L'attaque du giganotosaure et du thérizinosaure
+set,76950-1,Triceratops Pickup Truck Ambush,L'embuscade du tricératops au pick-up
+set,76951-1,Pyroraptor & Dilophosaurus Transport,Le transport du pyroraptor et du dilophosaure
+set,76956-1,T. rex Breakout,L'évasion du T. rex
+set,TRUJEEP-1,Jeep,Jeep
+set,TRUTRICERATOPS-2,Triceratops,Tricératops
+set,40521-1,Mini Disney The Haunted Mansion,Le manoir hanté Mini Disney
+set,40539-1,Ahsoka Tano,Ahsoka Tano
+set,40540-1,Lion Dance Guy,Le danseur du lion
+set,40541-1,Manchester United Go Brick Me,Go Brick Me Manchester United
+set,40542-1,FC Barcelona Go Brick Me,Go Brick Me FC Barcelone
+set,40543-1,St. Bernard,Saint-bernard
+set,40544-1,French Bulldog,Bouledogue français
+set,40545-1,Koi Fish,Carpe koï
+set,40546-1,Poodle,Caniche
+set,40547-1,Obi-Wan Kenobi & Darth Vader,Obi-Wan Kenobi et Dark Vador
+set,40548-1,Spice Girls Tribute,Hommage aux Spice Girls
+set,40549-1,Demogorgon & Eleven,Le Démogorgon et Onze
+set,40550-1,Chip & Dale,Tic et Tac
+set,40552-1,Buzz Lightyear,Buzz l'Éclair
+set,40553-1,Woody and Bo Peep,Woody et la Bergère
+set,40554-1,Jake Sully & his Avatar,Jake Sully et son avatar
+set,40559-1,Road Runner & Wile E. Coyote,Bip Bip et Vil Coyote
+set,40560-1,Professors of Hogwarts,Les professeurs de Poudlard
+set,11017-1,Creative Monsters,Les monstres créatifs
+set,11018-1,Creative Ocean Fun,L'océan créatif
+set,11019-1,Bricks and Functions,Briques et fonctions
+set,11020-1,Build Together,Construire ensemble
+set,11021-1,90 Years of Play,90 ans de jeu
+set,11022-1,Space Mission,La mission spatiale
+set,11023-1,Green Baseplate,La plaque de base verte
+set,11024-1,Gray Baseplate,La plaque de base grise
+set,11025-1,Blue Baseplate,La plaque de base bleue
+set,11026-1,White Baseplate,La plaque de base blanche
+set,30510-1,90 Years of Cars,90 ans de voitures
+set,10963-1,Spider-Man & Friends: Funfair Adventure,Spider-Man et ses amis : l'aventure à la fête foraine
+set,10959-1,Police Station & Helicopter,Le commissariat et l'hélicoptère de police
+set,10967-1,Police Motorcycle,La moto de police
+set,10968-1,Doctor Visit,La visite chez le médecin
+set,10969-1,Fire Truck,Le camion de pompiers
+set,10970-1,Fire Station & Helicopter,La caserne et l'hélicoptère des pompiers
+set,10971-1,Wild Animals of Africa,Les animaux sauvages d'Afrique
+set,10972-1,Wild Animals of the Ocean,Les animaux sauvages de l'océan
+set,10973-1,Wild Animals of South America,Les animaux sauvages d'Amérique du Sud
+set,10974-1,Wild Animals of Asia,Les animaux sauvages d'Asie
+set,10975-1,Wild Animals of the World,Les animaux sauvages du monde
+set,10979-1,Wild Animals Of Europe,Les animaux sauvages d'Europe
+set,10962-1,Buzz Lightyear's Planetary Mission,La mission planétaire de Buzz l'Éclair
+set,10960-1,Belle's Ballroom,La salle de bal de Belle
+set,30581-1,Tropical Parrot,Le perroquet tropical
+set,31123-1,Off-road Buggy,Le buggy tout-terrain
+set,31124-1,Super Robot,Le super robot
+set,31125-1,Fantasy Forest Creatures,Les créatures de la forêt fantastique
+set,31126-1,Supersonic-jet,L'avion supersonique
+set,31127-1,Street Racer,La voiture de course de rue
+set,31128-1,Dolphin and Turtle,Le dauphin et la tortue
+set,31129-1,Majestic Tiger,Le tigre majestueux
+set,31130-1,Sunken Treasure Mission,La mission du trésor englouti
+set,31131-1,Downtown Noodle Shop,Le restaurant de nouilles du centre-ville
+set,31132-1,Viking Ship and the Midgard Serpent,Le bateau viking et le serpent de Midgard
+set,40562-1,Mystic Witch,La sorcière mystique
+set,66706-1,Animals Bundle,Pack animaux
+set,5007587-1,"4in1 Build, Lion Dance","Construction 4-en-1, la danse du lion"

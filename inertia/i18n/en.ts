@@ -1047,10 +1047,11 @@ const en: Record<keyof typeof fr, string> = {
   'parts.metaDescription': 'Parts list of the LEGO set {setNum} {name}, with their colours.',
   'parts.seeList': 'See the parts list',
   'parts.notLoaded':
-    'The parts list of this set is not on Bricothèque yet. It comes from Rebrickable and is loaded only once: then it shows at once for everyone.',
+    'The parts list of this set is not on Bricothèque yet. It comes from the Rebrickable files: loading takes a few seconds, then it stays for everyone.',
   'parts.load': 'Load the parts list',
-  'parts.loading': 'Loading…',
-  'parts.noKey': 'The parts list is not available right now.',
+  'parts.loading': 'Loading… (a few seconds)',
+  'parts.requestedInfo':
+    'The parts list of this set is asked for: it arrives tonight, with the catalogue update.',
   'parts.none': 'Rebrickable has no parts list for this set.',
   'parts.summary': '{lines} different parts, {total} in all (spare parts not counted).',
   'parts.source': 'List provided by Rebrickable.',

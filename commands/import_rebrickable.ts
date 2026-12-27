@@ -4,6 +4,7 @@ import type { CommandOptions } from '@adonisjs/core/types/ace'
 import { trackImportRun } from '#services/import_run_tracker'
 import RebrickableImporter, { type ImportStats } from '#services/rebrickable/rebrickable_importer'
 import SetMinifigLinker, { type AggregateStats } from '#services/rebrickable/set_minifig_linker'
+import SetPartsImporter, { PARTS_DUMPS, partsDumps } from '#services/rebrickable/set_parts_importer'
 import {
   downloadDump,
   dumpExists,
@@ -11,7 +12,7 @@ import {
   type RebrickableDump,
 } from '#services/rebrickable/dumps'
 
-const STEPS = ['themes', 'sets', 'minifigs'] as const
+const STEPS = ['themes', 'sets', 'minifigs', 'parts'] as const
 type Step = (typeof STEPS)[number]
 
 /** CSV files needed by each step */
@@ -19,6 +20,8 @@ const DUMPS: Record<Step, RebrickableDump[]> = {
   themes: ['themes'],
   sets: ['sets'],
   minifigs: ['minifigs', 'inventories', 'inventory_minifigs'],
+  // Parts lists of the sets asked for and of the collections (see SetPartsImporter)
+  parts: PARTS_DUMPS,
 }
 
 /** How many warnings are printed before only counting them */
@@ -32,6 +35,7 @@ export default class ImportRebrickable extends BaseCommand {
     'Import the Rebrickable catalogue (themes, sets, minifigs and their links) from its CSV dumps'
   static help = [
     'Downloads the gzipped CSV files into tmp/rebrickable, then upserts them.',
+    'The "parts" step only runs (and downloads) when sets wait for their parts list.',
     'Running it again updates existing rows and never creates duplicates.',
     '',
     '{{ binaryName }} import:rebrickable',
@@ -62,17 +66,24 @@ export default class ImportRebrickable extends BaseCommand {
     const directory = isAbsolute(this.dir) ? this.dir : this.app.makePath(this.dir)
 
     try {
-      for (const step of steps) {
-        for (const dump of DUMPS[step]) {
-          await this.#prepareDump(directory, dump)
-        }
+      // Nothing to download for the parts when no set waits for its list
+      const waiting = steps.includes('parts') ? await SetPartsImporter.pending() : []
+      const runSteps = steps.filter((step) => step !== 'parts' || waiting.length > 0)
+      const dumps = new Set(runSteps.flatMap((step) => DUMPS[step]))
+      for (const dump of dumps) {
+        await this.#prepareDump(directory, dump)
       }
 
       const results: Result[] = []
       let aggregates: AggregateStats | undefined
-      for (const step of steps) {
+      for (const step of runSteps) {
         this.logger.info(`Import : ${step}`)
-        if (step === 'minifigs') {
+        if (step === 'parts') {
+          const stats = await trackImportRun('rebrickable', 'set_parts', () =>
+            SetPartsImporter.run(partsDumps(directory), waiting)
+          )
+          results.push({ label: 'listes de pièces', stats })
+        } else if (step === 'minifigs') {
           aggregates = await this.#importMinifigs(directory, results)
         } else {
           const stats = await trackImportRun('rebrickable', step, () =>
