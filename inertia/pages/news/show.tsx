@@ -33,7 +33,7 @@ export default function NewsShow({
   firstYear,
   sets,
 }: Props) {
-  const { t, tc, tn, dateNode, locale } = useI18n()
+  const { t, tc, tn, dateNode, locale, itemName } = useI18n()
   const intlLocale = locale === 'fr' ? 'fr-FR' : 'en-GB'
   // Same text on the server and in the browser: fixed time zone
   const format = (value: string, options: Intl.DateTimeFormatOptions) =>
@@ -180,7 +180,7 @@ export default function NewsShow({
                   isFuture ? (
                     <ReleaseAlert
                       setId={set.id}
-                      name={`${displaySetNum(set.setNum)} ${set.name}`}
+                      name={`${displaySetNum(set.setNum)} ${itemName(set)}`}
                     />
                   ) : undefined
                 }

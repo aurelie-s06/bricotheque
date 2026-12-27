@@ -20,6 +20,7 @@ const kindOf = (value: unknown): Kind => (value === 'minifigs' ? 'minifigs' : 's
 /** Form field → database column, for each kind */
 const SET_FIELDS = {
   name: 'name',
+  nameFr: 'name_fr',
   year: 'year',
   numParts: 'num_parts',
   subtheme: 'subtheme',
@@ -31,7 +32,7 @@ const SET_FIELDS = {
   dateLastAvailable: 'date_last_available',
   availabilityStatus: 'availability_status',
 } as const
-const MINIFIG_FIELDS = { name: 'name', numParts: 'num_parts' } as const
+const MINIFIG_FIELDS = { name: 'name', nameFr: 'name_fr', numParts: 'num_parts' } as const
 
 type SetField = keyof typeof SET_FIELDS
 type Values = Record<string, string | number | null>
@@ -43,8 +44,12 @@ const date = () =>
     .nullable()
     .optional()
 
+/** Empty: no French name (the translated name comes back once released) */
+const nameFr = () => vine.string().trim().maxLength(255).nullable().optional()
+
 const setValidator = vine.create({
   name: vine.string().trim().minLength(1).maxLength(255),
+  nameFr: nameFr(),
   year: vine.number().withoutDecimals().range([1949, 2100]).nullable().optional(),
   numParts: vine.number().withoutDecimals().range([0, 100000]),
   subtheme: vine.string().trim().maxLength(255).nullable().optional(),
@@ -60,6 +65,7 @@ const setValidator = vine.create({
 
 const minifigValidator = vine.create({
   name: vine.string().trim().minLength(1).maxLength(255),
+  nameFr: nameFr(),
   numParts: vine.number().withoutDecimals().range([0, 10000]),
 })
 
@@ -78,10 +84,13 @@ const isoDate = (value: DateTime | null) => (value ? value.toISODate() : null)
 
 /** Current values of the editable fields, as the form shows them */
 function currentValues(kind: Kind, item: BrickSet | Minifig): Values {
-  if (kind === 'minifigs') return { name: item.name, numParts: item.numParts }
+  if (kind === 'minifigs') {
+    return { name: item.name, nameFr: item.nameFr, numParts: item.numParts }
+  }
   const set = item as BrickSet
   return {
     name: set.name,
+    nameFr: set.nameFr,
     year: set.year,
     numParts: set.numParts,
     subtheme: set.subtheme,
@@ -143,6 +152,7 @@ export default class CatalogueController {
       query.where((sub) =>
         sub
           .whereRaw('`name` LIKE ?', [`%${q}%`])
+          .orWhereRaw('`name_fr` LIKE ?', [`%${q}%`])
           .orWhereRaw(`\`${numberColumn}\` LIKE ?`, [`${q}%`])
       )
       query.orderBy(numberColumn, 'asc')
@@ -186,9 +196,10 @@ export default class CatalogueController {
 
     if (kind === 'minifigs') {
       const data = await request.validateUsing(minifigValidator, { messagesProvider })
+      const next: Values = { ...data, nameFr: data.nameFr || null }
       for (const field of Object.keys(MINIFIG_FIELDS) as (keyof typeof MINIFIG_FIELDS)[]) {
-        if (before[field] === data[field]) continue
-        ;(item as unknown as Values)[field] = data[field]
+        if (before[field] === next[field]) continue
+        ;(item as unknown as Values)[field] = next[field]
         locked.add(MINIFIG_FIELDS[field])
       }
     } else {
@@ -196,6 +207,7 @@ export default class CatalogueController {
       const data = await request.validateUsing(setValidator, { messagesProvider })
       const next: Values = {
         ...data,
+        nameFr: data.nameFr || null,
         year: data.year ?? null,
         subtheme: data.subtheme || null,
         description: data.description || null,
@@ -249,6 +261,8 @@ export default class CatalogueController {
     for (const field of fields) {
       if (columns[field]) locked.delete(columns[field])
     }
+    // The name of database/data/names_fr comes back the next night
+    if (fields.includes('nameFr')) item.nameFrSource = null
     item.lockedFields = serializeLocked(locked)
     await item.save()
     session.flash('success', serverMessage(locale, 'admin.catalogue.released', { name: item.name }))

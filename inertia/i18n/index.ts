@@ -119,9 +119,22 @@ export function createI18n(locale: Locale) {
     )
   }
 
+  /** Name of a set or minifig: the French one on the French site, once translated */
+  function itemName(item: { name: string; nameFr?: string | null }) {
+    return locale === 'fr' && item.nameFr ? item.nameFr : item.name
+  }
+
+  /** The English name, shown under the French one when they differ */
+  function originalName(item: { name: string; nameFr?: string | null }) {
+    const shown = itemName(item)
+    return shown.toLocaleLowerCase() === item.name.toLocaleLowerCase() ? null : item.name
+  }
+
   return {
     locale,
     t,
+    itemName,
+    originalName,
     tc,
     tn,
     formatNumber,

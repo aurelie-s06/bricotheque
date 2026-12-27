@@ -126,6 +126,11 @@ export default defineConfig({
       pattern: 'public/**',
       reloadServer: false,
     },
+    {
+      // French names translated in Claude Code sessions (see NameFiles)
+      pattern: 'database/data/**',
+      reloadServer: false,
+    },
   ],
 
   hooks: {

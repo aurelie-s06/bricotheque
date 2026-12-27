@@ -36,7 +36,7 @@ export default function SetCard({
   /** First cards of a list (seen without scrolling): the picture loads at once */
   eager?: boolean
 }) {
-  const { t, tc, formatSetPrice } = useI18n()
+  const { t, tc, formatSetPrice, itemName } = useI18n()
   const Heading = `h${headingLevel}` as const
   // Grey line under the name: number · year · pieces
   const meta = [
@@ -66,7 +66,7 @@ export default function SetCard({
       <div className="set-card__media">
         <SetImage
           src={set.imgUrl}
-          alt={t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })}
+          alt={t('image.set', { setNum: displaySetNum(set.setNum), name: itemName(set) })}
           thumb
           eager={eager}
           item={{ kind: 'sets', id: set.id }}
@@ -75,7 +75,7 @@ export default function SetCard({
       <div className="set-card__body">
         <Heading className="set-card__title">
           <Link href={set.url} className="set-card__link" prefetch="click">
-            {set.name}
+            {itemName(set)}
           </Link>
         </Heading>
         <p className="set-card__meta">{meta.join(' · ')}</p>
@@ -93,7 +93,7 @@ export default function SetCard({
             <CollectionButtons
               kind="sets"
               id={set.id}
-              name={`${displaySetNum(set.setNum)} ${set.name}`}
+              name={`${displaySetNum(set.setNum)} ${itemName(set)}`}
               reload={reload}
             />
           </div>

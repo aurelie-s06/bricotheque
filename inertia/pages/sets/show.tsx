@@ -125,20 +125,20 @@ export default function SetShow({
   fallbackDescription,
 }: Props) {
   const { props } = usePage()
-  const { t, formatNumber, formatSetPrice, locale } = useI18n()
+  const { t, formatNumber, formatSetPrice, locale, itemName, originalName } = useI18n()
   const price = formatSetPrice(set)
   const lastTheme = themeChain.at(-1)
   const showSubtheme = set.subtheme && set.subtheme !== lastTheme?.name
-  const imageAlt = t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })
+  const imageAlt = t('image.set', { setNum: displaySetNum(set.setNum), name: itemName(set) })
 
   return (
     <>
       <Seo
-        title={`${displaySetNum(set.setNum)} ${set.name}`}
+        title={`${displaySetNum(set.setNum)} ${itemName(set)}`}
         image={set.imgUrl}
         description={t('set.metaDescription', {
           setNum: displaySetNum(set.setNum),
-          name: set.name,
+          name: itemName(set),
           text: metaText(set, locale, fallbackDescription),
         })}
       />
@@ -147,7 +147,7 @@ export default function SetShow({
           { name: t('breadcrumb.home'), url: '/' },
           { name: t('nav.sets'), url: props.catalogueUrls.sets },
           ...themeChain,
-          { name: `${displaySetNum(set.setNum)} ${set.name}` },
+          { name: `${displaySetNum(set.setNum)} ${itemName(set)}` },
         ]}
       />
 
@@ -162,7 +162,12 @@ export default function SetShow({
               </p>
               <StatusBadge status={set.availabilityStatus} />
             </div>
-            <h1>{set.name}</h1>
+            <h1>{itemName(set)}</h1>
+            {originalName(set) && (
+              <p className="set-page__original" lang="en">
+                {originalName(set)}
+              </p>
+            )}
           </header>
 
           <dl className="set-rows">
@@ -237,7 +242,7 @@ export default function SetShow({
               <CollectionButtons
                 kind="sets"
                 id={set.id}
-                name={`${displaySetNum(set.setNum)} ${set.name}`}
+                name={`${displaySetNum(set.setNum)} ${itemName(set)}`}
                 reload="page"
               />
             </div>
@@ -248,7 +253,7 @@ export default function SetShow({
             <div className="set-page__release-alert">
               <ReleaseAlert
                 setId={set.id}
-                name={`${displaySetNum(set.setNum)} ${set.name}`}
+                name={`${displaySetNum(set.setNum)} ${itemName(set)}`}
                 reload="page"
               />
               <p className="text-muted">{t('releaseAlert.hint')}</p>
@@ -280,13 +285,13 @@ export default function SetShow({
               <li key={minifig.id} className="minifig-card">
                 <SetImage
                   src={minifig.imgUrl}
-                  alt={t('image.minifig', { figNum: minifig.figNum, name: minifig.name })}
+                  alt={t('image.minifig', { figNum: minifig.figNum, name: itemName(minifig) })}
                   className="minifig-card__image"
                   thumb
                 />
                 <div>
                   <Link href={minifig.url} className="minifig-card__link">
-                    {minifig.name}
+                    {itemName(minifig)}
                   </Link>
                   <p className="text-muted minifig-card__meta">
                     {minifig.figNum}

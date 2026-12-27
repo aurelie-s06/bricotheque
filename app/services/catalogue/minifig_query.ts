@@ -85,11 +85,14 @@ export function minifigCatalogueQuery(filters: MinifigFilters, themes: ThemeTree
     const q = filters.q
     query.where((search) => {
       // Raw LIKE with bindings (case and accent insensitive, see set_query.ts)
-      search.where((byName) => {
-        for (const word of q.split(' ')) {
-          byName.whereRaw('`name` LIKE ?', [`%${likeEscape(word)}%`])
-        }
-      })
+      // in the English name or in the French one
+      for (const column of ['name', 'name_fr']) {
+        search.orWhere((byName) => {
+          for (const word of q.split(' ')) {
+            byName.whereRaw(`\`${column}\` LIKE ?`, [`%${likeEscape(word)}%`])
+          }
+        })
+      }
       if (figNum) {
         search.orWhere('fig_num', figNum)
       }

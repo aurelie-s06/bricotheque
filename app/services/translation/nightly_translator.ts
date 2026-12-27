@@ -4,10 +4,13 @@ import { nowForSql } from '#services/rebrickable/bulk'
 import DeeplApi, { DeeplError, type DeeplTranslationApi } from '#services/translation/deepl_api'
 import { sha1 } from '#services/translation/description_translator'
 
-/** Descriptions translated each night (about 1,300 characters each) */
-export const DEFAULT_PER_NIGHT = 20
-/** Characters of the monthly quota never used */
-const SAFETY_MARGIN = 10_000
+/**
+ * Descriptions translated each night at most (about 1,300 characters each):
+ * enough to use the whole free quota, the margin stops the run before it
+ */
+export const DEFAULT_PER_NIGHT = 400
+/** Characters of the monthly quota never used (one long description) */
+const SAFETY_MARGIN = 3_000
 /** The text itself is refused: the next ones can still work */
 const TEXT_ERRORS = [400, 413]
 

@@ -269,6 +269,8 @@ const en: Record<keyof typeof fr, string> = {
     'Only the fields you change are protected from the automatic updates.',
   'admin.catalogue.seePage': 'See the public page',
   'admin.catalogue.fromRebrickable': 'Imported from Rebrickable.',
+  'admin.catalogue.fromClaude':
+    'Translated with Claude. Once corrected here, it is never replaced.',
   'admin.catalogue.fromBrickset': 'Imported from Brickset.',
   'admin.catalogue.lockedHint': 'Fixed by hand: the updates no longer change this field.',
   'admin.catalogue.statusHint':
@@ -281,6 +283,7 @@ const en: Record<keyof typeof fr, string> = {
   'admin.catalogue.releaseLegend': 'Fields fixed by hand',
   'admin.catalogue.releaseButton': 'Stop protecting these fields',
   'admin.catalogue.field.name': 'Name',
+  'admin.catalogue.field.nameFr': 'French name',
   'admin.catalogue.field.year': 'Year',
   'admin.catalogue.field.numParts': 'Number of pieces',
   'admin.catalogue.field.subtheme': 'Subtheme',

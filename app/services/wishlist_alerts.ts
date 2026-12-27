@@ -22,6 +22,7 @@ type Row = {
   set_num: string
   slug: string
   name: string
+  name_fr: string | null
   first_day: string | null
   last_day: string | null
   img_url: string | null
@@ -60,6 +61,7 @@ export default class WishlistAlerts {
           'sets.set_num',
           'sets.slug',
           'sets.name',
+          'sets.name_fr',
           'sets.img_url',
           'sets.img_url_manual',
           'sets.img_broken_at',
@@ -96,14 +98,14 @@ export default class WishlistAlerts {
       const { released, retiring } = await this.pending(user.id, today)
       if (released.length === 0 && retiring.length === 0) continue
 
+      const locale = isLocale(user.locale) ? user.locale : 'fr'
       const toAlert = (row: Row, date: string | null): AlertedSet => ({
         setNum: row.set_num,
-        name: row.name,
+        name: (locale === 'fr' && row.name_fr) || row.name,
         url: `${env.get('APP_URL').replace(/\/$/, '')}${setPath({ setNum: row.set_num, slug: row.slug })}`,
         date,
         image: mailImage(row),
       })
-      const locale = isLocale(user.locale) ? user.locale : 'fr'
       await mail.send(
         new WishlistAlertMail(user, locale, {
           released: released.map((row) => toAlert(row, row.first_day)),

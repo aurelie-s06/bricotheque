@@ -21,7 +21,7 @@ export default function MinifigCard({
   /** First cards of a list: the picture loads at once */
   eager?: boolean
 }) {
-  const { t, tc } = useI18n()
+  const { t, tc, itemName } = useI18n()
   const Heading = `h${headingLevel}` as const
   // Grey line under the name: number · year · pieces
   const meta = [
@@ -35,7 +35,7 @@ export default function MinifigCard({
       <div className="set-card__media">
         <SetImage
           src={minifig.imgUrl}
-          alt={t('image.minifig', { figNum: minifig.figNum, name: minifig.name })}
+          alt={t('image.minifig', { figNum: minifig.figNum, name: itemName(minifig) })}
           thumb
           eager={eager}
           item={{ kind: 'minifigs', id: minifig.id }}
@@ -44,7 +44,7 @@ export default function MinifigCard({
       <div className="set-card__body">
         <Heading className="set-card__title">
           <Link href={minifig.url} className="set-card__link" prefetch="click">
-            {minifig.name}
+            {itemName(minifig)}
           </Link>
         </Heading>
         <p className="set-card__meta">{meta.join(' · ')}</p>
@@ -58,7 +58,7 @@ export default function MinifigCard({
             <CollectionButtons
               kind="minifigs"
               id={minifig.id}
-              name={`${minifig.figNum} ${minifig.name}`}
+              name={`${minifig.figNum} ${itemName(minifig)}`}
               reload={reload}
             />
           </div>

@@ -74,8 +74,9 @@ test.group('Nightly translation with DeepL', (group) => {
     assert.equal(await french('8880-1'), 'Écrit à la main.')
   })
 
-  test('stops before the end of the free quota', async ({ assert }) => {
-    const api = new FakeDeepl(495_000)
+  test('stops just before the end of the free quota', async ({ assert }) => {
+    // 1,500 characters left: under the margin kept, no description fits
+    const api = new FakeDeepl(498_500)
     use(api)
     const warnings: string[] = []
     const stats = await NightlyTranslator.run(10, (message) => warnings.push(message))

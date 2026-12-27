@@ -95,6 +95,7 @@ export default class NewSetsAlerts {
         set_num: string
         slug: string
         name: string
+        name_fr: string | null
         year: number | null
         img_url: string | null
         img_url_manual: string | null
@@ -103,13 +104,22 @@ export default class NewSetsAlerts {
         .orderBy('created_at', 'desc')
         .orderBy('set_num', 'asc')
         .limit(MAIL_LIMIT)
-        .select('set_num', 'slug', 'name', 'year', 'img_url', 'img_url_manual', 'img_broken_at')
+        .select(
+          'set_num',
+          'slug',
+          'name',
+          'name_fr',
+          'year',
+          'img_url',
+          'img_url_manual',
+          'img_broken_at'
+        )
       const locale = isLocale(user.locale) ? user.locale : 'fr'
       await mail.send(
         new NewSetsMail(user, locale, {
           sets: rows.map((row) => ({
             setNum: row.set_num,
-            name: row.name,
+            name: (locale === 'fr' && row.name_fr) || row.name,
             url: `${siteUrl()}${setPath({ setNum: row.set_num, slug: row.slug })}`,
             year: row.year,
             image: mailImage(row),

@@ -6,6 +6,7 @@ import NewSetsAlerts from '#services/new_sets_alerts'
 import ImageHealth, { NIGHTLY_LIMIT } from '#services/admin/image_health'
 import DbBackup from '#services/admin/db_backup'
 import NightlyTranslator from '#services/translation/nightly_translator'
+import NameFiles from '#services/translation/name_files'
 import SetGallery from '#services/brickset/set_gallery'
 
 /**
@@ -89,6 +90,15 @@ export default class SyncAll extends BaseCommand {
         this.logger.error(`Traductions en échec : ${(error as Error).message}`)
         this.exitCode = 1
       }
+    }
+
+    // French names translated in Claude Code sessions, shipped with the site
+    try {
+      const names = await NameFiles.importAll()
+      this.logger.success(`Noms français : ${names.saved} nom(s) enregistré(s)`)
+    } catch (error) {
+      this.logger.error(`Noms français en échec : ${(error as Error).message}`)
+      this.exitCode = 1
     }
   }
 

@@ -74,6 +74,18 @@ export default function AdminCatalogueEdit({ item }: Props) {
                   required
                   error={errors.name}
                 />
+                <FormField
+                  name="nameFr"
+                  label={label('nameFr')}
+                  hint={
+                    locked.has('nameFr')
+                      ? t('admin.catalogue.lockedHint')
+                      : t('admin.catalogue.fromClaude')
+                  }
+                  defaultValue={asText(item.values.nameFr)}
+                  maxLength={255}
+                  error={errors.nameFr}
+                />
                 <div className="admin-edit__row">
                   {isSet && (
                     <FormField

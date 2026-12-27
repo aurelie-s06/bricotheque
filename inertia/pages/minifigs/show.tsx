@@ -50,30 +50,30 @@ function EstimatedValue({ minifig }: { minifig: MinifigDetail }) {
 
 export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) {
   const { props } = usePage()
-  const { t, tc, formatNumber } = useI18n()
+  const { t, tc, formatNumber, itemName, originalName } = useI18n()
   const sets = minifig.sets ?? []
-  const imageAlt = t('image.minifig', { figNum: minifig.figNum, name: minifig.name })
+  const imageAlt = t('image.minifig', { figNum: minifig.figNum, name: itemName(minifig) })
 
   return (
     <>
       <Seo
-        title={`${minifig.figNum} ${minifig.name}`}
+        title={`${minifig.figNum} ${itemName(minifig)}`}
         image={minifig.imgUrl}
         description={
           sets.length
             ? t('minifig.metaDescription', {
                 figNum: minifig.figNum,
-                name: minifig.name,
+                name: itemName(minifig),
                 sets: tc('count.sets', sets.length),
               })
-            : t('minifig.metaDescriptionNoSet', { figNum: minifig.figNum, name: minifig.name })
+            : t('minifig.metaDescriptionNoSet', { figNum: minifig.figNum, name: itemName(minifig) })
         }
       />
       <Breadcrumb
         items={[
           { name: t('breadcrumb.home'), url: '/' },
           { name: t('nav.minifigs'), url: props.catalogueUrls.minifigs },
-          { name: `${minifig.figNum} ${minifig.name}` },
+          { name: `${minifig.figNum} ${itemName(minifig)}` },
         ]}
       />
 
@@ -92,12 +92,17 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
           <p className="number-brick number-brick--red">
             {t('minifig.number', { figNum: minifig.figNum })}
           </p>
-          <h1>{minifig.name}</h1>
+          <h1>{itemName(minifig)}</h1>
+          {originalName(minifig) && (
+            <p className="set-page__original" lang="en">
+              {originalName(minifig)}
+            </p>
+          )}
           <div className="round-buttons">
             <CollectionButtons
               kind="minifigs"
               id={minifig.id}
-              name={`${minifig.figNum} ${minifig.name}`}
+              name={`${minifig.figNum} ${itemName(minifig)}`}
               reload="page"
             />
           </div>
@@ -159,14 +164,17 @@ export default function MinifigShow({ minifig, themeChain, ownedEntry }: Props) 
                   <div className="set-card__media">
                     <SetImage
                       src={set.imgUrl}
-                      alt={t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })}
+                      alt={t('image.set', {
+                        setNum: displaySetNum(set.setNum),
+                        name: itemName(set),
+                      })}
                       thumb
                     />
                   </div>
                   <div className="set-card__body">
                     <h3 className="set-card__title">
                       <Link href={set.url} className="set-card__link">
-                        {set.name}
+                        {itemName(set)}
                       </Link>
                     </h3>
                     <p className="set-card__meta">

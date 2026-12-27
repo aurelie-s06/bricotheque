@@ -77,6 +77,8 @@ export default class SearchController {
       sets: sets.map((set) => ({
         number: set.setNum,
         name: set.name,
+        // chosen on the page: the answer is cached whatever the language
+        nameFr: set.nameFr,
         year: set.year,
         image: set.imgUrlManual ?? set.imgUrl,
         url: setPath(set),
@@ -84,6 +86,7 @@ export default class SearchController {
       minifigs: minifigs.map((minifig) => ({
         number: minifig.figNum,
         name: minifig.name,
+        nameFr: minifig.nameFr,
         year: minifig.yearFirst,
         image: minifig.imgUrlManual ?? minifig.imgUrl,
         url: minifigPath(minifig),

@@ -36,12 +36,15 @@ export function setCatalogueQuery(filters: SetFilters, themes: ThemeTree, locale
     // invalid with utf8mb4. The column collation (utf8mb4_unicode_ci) makes
     // the search case and accent insensitive.
     query.where((search) => {
-      // every word must appear in the name
-      search.where((byName) => {
-        for (const word of q.split(' ')) {
-          byName.whereRaw('`name` LIKE ?', [`%${likeEscape(word)}%`])
-        }
-      })
+      // every word must appear in the name,
+      // in the English name or in the French one
+      for (const column of ['name', 'name_fr']) {
+        search.orWhere((byName) => {
+          for (const word of q.split(' ')) {
+            byName.whereRaw(`\`${column}\` LIKE ?`, [`%${likeEscape(word)}%`])
+          }
+        })
+      }
       if (looksLikeSetNumber(q)) {
         search
           .orWhere('number', q)

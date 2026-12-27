@@ -79,20 +79,20 @@ function SetList({
   sets: Data.BrickSet[]
   detail: (set: Data.BrickSet) => React.ReactNode
 }) {
-  const { t } = useI18n()
+  const { t, itemName } = useI18n()
   return (
     <ol className="set-list">
       {sets.map((set) => (
         <li key={set.id} className="set-list__item">
           <SetImage
             src={set.imgUrl}
-            alt={t('image.set', { setNum: displaySetNum(set.setNum), name: set.name })}
+            alt={t('image.set', { setNum: displaySetNum(set.setNum), name: itemName(set) })}
             className="set-list__image"
             thumb
           />
           <div className="set-list__text">
             <Link href={set.url} className="set-list__name">
-              {set.name}
+              {itemName(set)}
             </Link>
             <span className="text-muted set-list__meta">
               {displaySetNum(set.setNum)} · {detail(set)}
@@ -120,7 +120,7 @@ export default function DashboardPage(props: Props) {
     missingMinifigs,
   } = props
   const missingTotal = missingMinifigs.reduce((total, row) => total + row.count, 0)
-  const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode } = useI18n()
+  const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode, itemName } = useI18n()
   // Value of the collection in the currency of the language
   const currency = priceCurrency
   const worth = figures.value[currency === 'USD' ? 'usd' : 'eur']
@@ -332,14 +332,14 @@ export default function DashboardPage(props: Props) {
                               src={minifig.imgUrl}
                               alt={t('image.minifig', {
                                 figNum: minifig.figNum,
-                                name: minifig.name,
+                                name: itemName(minifig),
                               })}
                               className="set-list__image"
                               thumb
                             />
                             <div className="set-list__text">
                               <Link href={minifig.url} className="set-list__name">
-                                {minifig.name}
+                                {itemName(minifig)}
                               </Link>
                               <span className="text-muted set-list__meta">
                                 {minifig.figNum} ·{' '}

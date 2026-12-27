@@ -8,6 +8,7 @@ import { useI18n } from '~/i18n'
 type Suggestion = {
   number: string
   name: string
+  nameFr: string | null
   year: number | null
   image: string | null
   url: string
@@ -83,7 +84,7 @@ export default function SearchForm({
   /** Header version: rounded field with a magnifier button */
   compact?: boolean
 }) {
-  const { t, tc } = useI18n()
+  const { t, tc, itemName } = useI18n()
   const id = useId()
   const listId = `${id}-suggestions`
   const action = urlFor('search')
@@ -237,7 +238,7 @@ export default function SearchForm({
                 }}
               />
               <span className="search__suggestion-text">
-                <span className="search__suggestion-name">{item.name}</span>
+                <span className="search__suggestion-name">{itemName(item)}</span>
                 <span className="search__suggestion-meta">
                   {item.kind === 'set' ? t('search.kindSet') : t('search.kindMinifig')} ·{' '}
                   {item.number}

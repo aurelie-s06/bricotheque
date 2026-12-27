@@ -2904,6 +2904,13 @@ html:has(.filter-bar__panel:modal) {
   margin-top: var(--half);
 }
 
+/* English name, under the French one */
+.set-page__original {
+  margin: var(--half) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
 .set-rows {
   margin: 0;
   border-bottom: 1px solid var(--line);

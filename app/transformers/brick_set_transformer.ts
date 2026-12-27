@@ -16,6 +16,7 @@ export default class BrickSetTransformer extends BaseTransformer<BrickSet> {
         'number',
         'variant',
         'name',
+        'nameFr',
         'year',
         'kind',
         'numParts',

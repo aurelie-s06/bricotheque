@@ -115,6 +115,7 @@ function Record({
   alt: string
   detail: React.ReactNode
 }) {
+  const { itemName } = useI18n()
   return (
     <li className="brick recap-record">
       <h3 className="recap-record__title">{title}</h3>
@@ -122,7 +123,7 @@ function Record({
         <SetImage src={item.imgUrl} alt={alt} thumb />
       </div>
       <Link href={item.url} className="recap-record__name">
-        {item.name}
+        {itemName(item)}
       </Link>
       <span className="recap-record__detail">{detail}</span>
     </li>
@@ -167,7 +168,7 @@ function ShareButton({ text }: { text: string }) {
 
 export default function YearPage(props: Props) {
   const { year, years, figures, byMonth, themes, biggest, oldest, first, firstDate } = props
-  const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode } = useI18n()
+  const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode, itemName } = useI18n()
   const worth = figures.value[priceCurrency === 'USD' ? 'usd' : 'eur']
   const empty = figures.sets === 0 && figures.minifigs === 0
   const favourite = themes[0]
@@ -344,7 +345,7 @@ export default function YearPage(props: Props) {
                   <Record
                     title={t('recap.rarest')}
                     item={rarest}
-                    alt={t('image.minifig', { figNum: rarest.figNum, name: rarest.name })}
+                    alt={t('image.minifig', { figNum: rarest.figNum, name: itemName(rarest) })}
                     detail={
                       props.rarestSets ? tc('recap.inSets', props.rarestSets) : t('recap.inNoSet')
                     }

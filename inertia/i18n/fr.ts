@@ -270,6 +270,7 @@ const fr = {
     'Seuls les champs que tu modifies sont protégés des mises à jour automatiques.',
   'admin.catalogue.seePage': 'Voir la fiche publique',
   'admin.catalogue.fromRebrickable': 'Donnée importée de Rebrickable.',
+  'admin.catalogue.fromClaude': 'Traduit avec Claude. Corrigé ici, il n’est plus jamais remplacé.',
   'admin.catalogue.fromBrickset': 'Donnée importée de Brickset.',
   'admin.catalogue.lockedHint': 'Corrigé à la main : les mises à jour ne modifient plus ce champ.',
   'admin.catalogue.statusHint':
@@ -282,6 +283,7 @@ const fr = {
   'admin.catalogue.releaseLegend': 'Champs corrigés à la main',
   'admin.catalogue.releaseButton': 'Ne plus protéger ces champs',
   'admin.catalogue.field.name': 'Nom',
+  'admin.catalogue.field.nameFr': 'Nom français',
   'admin.catalogue.field.year': 'Année',
   'admin.catalogue.field.numParts': 'Nombre de pièces',
   'admin.catalogue.field.subtheme': 'Sous-thème',
