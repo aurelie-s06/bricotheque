@@ -246,6 +246,13 @@ const fr = {
   'admin.health.imagesChecked': '{done} images vérifiées ces 30 derniers jours sur {total}',
   'admin.health.imagesLastCheck': 'Dernière vérification : {date}',
   'admin.health.imagesLink': 'Corriger les images',
+  'admin.health.backups': 'Sauvegardes de la base',
+  'admin.health.backupsNone': 'Aucune sauvegarde pour le moment.',
+  'admin.health.backupsLast': 'Dernière sauvegarde · {size}',
+  'admin.health.backupsNext':
+    'Prochaine après le {date}, pendant la mise à jour de la nuit. Les {keep} dernières sont gardées dans storage/backups.',
+  'admin.health.backupsHelp':
+    'La mise à jour de la nuit en fait une chaque semaine, ou lance « node ace db:backup » sur le serveur.',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} traduites sur {total}',
   'admin.health.historyTitle': '30 derniers jours',

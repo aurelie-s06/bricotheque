@@ -5727,6 +5727,23 @@ a:not([class]):visited {
   font-size: 0.875rem;
 }
 
+/* Backups of the database */
+.health-backups {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.health-backups li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--half) 0;
+  border-bottom: 1px solid var(--line);
+}
+
 /* Latest translations */
 .health-latest {
   display: grid;

@@ -26,6 +26,7 @@ export default class HealthController {
       cron: await SiteHealth.cron(),
       imports: await SiteHealth.imports(),
       database: await SiteHealth.database(),
+      backups: await SiteHealth.backups(),
       translations,
       quotas: await SiteHealth.quotas(translations.deepl),
       catalogue: await SiteHealth.catalogue(),

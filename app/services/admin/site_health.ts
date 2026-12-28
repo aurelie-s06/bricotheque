@@ -12,6 +12,7 @@ import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
 import SetGallery from '#services/brickset/set_gallery'
 import ImageHealth from '#services/admin/image_health'
+import DbBackup, { BACKUP_EVERY, KEEP_BACKUPS } from '#services/admin/db_backup'
 import QuotaHistory from '#services/admin/quota_history'
 import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
@@ -31,6 +32,8 @@ const TAIL_BYTES = 64 * 1024
 
 const CRON_LATE_MINUTES = 15
 const SYNC_LATE_HOURS = 36
+/** A weekly backup older than this is late */
+const BACKUP_LATE_DAYS = 8
 /** Latest translations shown */
 const TRANSLATIONS_SHOWN = 10
 
@@ -241,6 +244,21 @@ export default class SiteHealth {
     }
     const status: CheckStatus = broken.sets + broken.minifigs > 0 ? 'warning' : 'ok'
     return { status, broken, missing, check: await ImageHealth.summary() }
+  }
+
+  /** Weekly backups of the database (storage/backups), newest first */
+  static async backups(now: DateTime = DateTime.utc()) {
+    const files = await DbBackup.list()
+    const last = files[0] ?? null
+    const age = last ? now.diff(DateTime.fromISO(last.createdAt)).as('days') : null
+    const status: CheckStatus = age === null || age > BACKUP_LATE_DAYS ? 'warning' : 'ok'
+    return {
+      status,
+      files,
+      keep: KEEP_BACKUPS,
+      /** The nightly update makes the next one once this date is past */
+      next: last ? DateTime.fromISO(last.createdAt).plus(BACKUP_EVERY).toISO() : null,
+    }
   }
 
   /** Figures of the catalogue: sets, minifigs, parts lists, pictures */

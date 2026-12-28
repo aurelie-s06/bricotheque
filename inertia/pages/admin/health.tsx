@@ -31,6 +31,12 @@ type Props = InertiaProps<{
     lastFailure: { source: string; startedAt: string; error: string } | null
   }
   database: { status: CheckStatus; sizeBytes: number | null }
+  backups: {
+    status: CheckStatus
+    files: { name: string; size: number; createdAt: string }[]
+    keep: number
+    next: string | null
+  }
   translations: {
     status: CheckStatus
     configured: boolean
@@ -248,6 +254,7 @@ export default function AdminHealth({
   cron,
   imports,
   database,
+  backups,
   translations,
   quotas,
   catalogue,
@@ -312,6 +319,35 @@ export default function AdminHealth({
                 <p className="text-muted">{t('admin.health.databaseOk')}</p>
               </>
             )}
+          </StatusCard>
+
+          <StatusCard id="backups" title={t('admin.health.backups')} status={backups.status}>
+            {backups.files.length === 0 ? (
+              <p>{t('admin.health.backupsNone')}</p>
+            ) : (
+              <>
+                <p className="health-card__value">{when(backups.files[0].createdAt)}</p>
+                <p className="text-muted">
+                  {t('admin.health.backupsLast', { size: megabytes(backups.files[0].size) })}
+                </p>
+                <ul className="health-backups">
+                  {backups.files.map((file) => (
+                    <li key={file.name}>
+                      <span>{formatDateTime(file.createdAt)}</span>
+                      <span className="text-muted">{megabytes(file.size)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="text-muted">
+              {backups.next
+                ? t('admin.health.backupsNext', {
+                    date: formatDateTime(backups.next) ?? '',
+                    keep: backups.keep,
+                  })
+                : t('admin.health.backupsHelp')}
+            </p>
           </StatusCard>
 
           <section className="health-card" aria-labelledby="server-title">

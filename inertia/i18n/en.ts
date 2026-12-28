@@ -244,6 +244,13 @@ const en: Record<keyof typeof fr, string> = {
   'admin.health.imagesChecked': '{done} pictures checked in the last 30 days out of {total}',
   'admin.health.imagesLastCheck': 'Last check: {date}',
   'admin.health.imagesLink': 'Fix the pictures',
+  'admin.health.backups': 'Database backups',
+  'admin.health.backupsNone': 'No backup yet.',
+  'admin.health.backupsLast': 'Last backup · {size}',
+  'admin.health.backupsNext':
+    'Next one after {date}, during the nightly update. The last {keep} are kept in storage/backups.',
+  'admin.health.backupsHelp':
+    'The nightly update makes one each week, or run “node ace db:backup” on the server.',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} translated out of {total}',
   'admin.health.historyTitle': 'Last 30 days',

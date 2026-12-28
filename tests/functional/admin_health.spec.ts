@@ -8,6 +8,7 @@ import db from '@adonisjs/lucid/services/db'
 import mail from '@adonisjs/mail/services/main'
 import JobsWork from '#commands/jobs_work'
 import SiteHealth from '#services/admin/site_health'
+import DbBackup from '#services/admin/db_backup'
 import { TestMail } from '#mails/account_mails'
 import { FakeBricksetApi } from '#tests/helpers/brickset'
 import { createUser, resetRateLimits } from '#tests/helpers/auth'
@@ -28,6 +29,7 @@ test.group('Back office: site health', (group) => {
   group.each.teardown(() => {
     SiteHealth.directory = undefined
     SiteHealth.bricksetFactory = undefined
+    DbBackup.directory = undefined
     mail.restore()
   })
 
@@ -181,5 +183,25 @@ test.group('Back office: site health', (group) => {
     assert.equal(images.broken.sets - before.inertiaProps.images.broken.sets, 1)
     assert.equal(images.missing.sets - before.inertiaProps.images.missing.sets, 1)
     assert.equal(images.status, 'warning')
+  })
+
+  test('shows the backups of the database', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    DbBackup.directory = await mkdtemp(join(tmpdir(), 'bricotheque-backups-'))
+    const empty = await client.get('/admin/sante').loginAs(admin).withInertia()
+    assert.equal(empty.inertiaProps.backups.status, 'warning')
+    assert.isNull(empty.inertiaProps.backups.next)
+
+    await writeFile(join(DbBackup.directory, 'bricotheque-2026-12-20-0330.sql.gz'), 'old')
+    await writeFile(join(DbBackup.directory, 'bricotheque-2026-12-27-0330.sql.gz'), 'newest')
+    await writeFile(join(DbBackup.directory, 'notes.txt'), 'ignored')
+    const page = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const backups = page.inertiaProps.backups
+    assert.equal(backups.status, 'ok')
+    assert.deepEqual(
+      backups.files.map((file: { name: string }) => file.name),
+      ['bricotheque-2026-12-27-0330.sql.gz', 'bricotheque-2026-12-20-0330.sql.gz']
+    )
+    assert.equal(backups.files[0].size, 6)
   })
 })
