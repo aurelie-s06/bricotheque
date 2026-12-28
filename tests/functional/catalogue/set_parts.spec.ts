@@ -3,6 +3,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
 import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
+import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import SetPart from '#models/set_part'
 import UserSet from '#models/user_set'
@@ -97,7 +98,7 @@ test.group('Set parts', (group) => {
     response.assertHeader('location', FALCON)
     const page = await client.get(FALCON).withInertia()
     assert.lengthOf(page.inertiaProps.parts, 3)
-    assert.lengthOf(await SetPartsImporter.pending(), 0)
+    assert.lengthOf(await SetPartsImporter.pending(undefined, 0), 0)
 
     // The set page links to the list
     const setPage = await client.get('/sets/75192-1-millennium-falcon')
@@ -113,11 +114,26 @@ test.group('Set parts', (group) => {
     const page = await client.get(FALCON).withInertia()
     assert.isNull(page.inertiaProps.parts)
     assert.isTrue(page.inertiaProps.requested)
-    const pending = await SetPartsImporter.pending()
+    const pending = await SetPartsImporter.pending(undefined, 0)
     assert.deepEqual(
       pending.map((set) => set.setNum),
       ['75192-1']
     )
+  })
+
+  test('fills a few lists ahead each night, the wishlists first', async ({ assert }) => {
+    const car = await BrickSet.findByOrFail('set_num', '8880-1')
+    const user = await createUser()
+    await UserSet.create({ userId: user.id, setId: car.id, status: 'wanted' })
+    const ahead = await SetPartsImporter.pending(undefined, 2)
+    assert.lengthOf(ahead, 2)
+    assert.equal(ahead[0].setNum, '8880-1')
+    assert.lengthOf(await SetPartsImporter.pending(undefined, 0), 0)
+
+    // A set with its list is not taken again
+    await db.from('sets').where('id', car.id).update({ parts_fetched_at: '2026-01-01 00:00:00' })
+    const next = await SetPartsImporter.pending(undefined, 10)
+    assert.isFalse(next.some((set) => set.setNum === '8880-1'))
   })
 
   test('fills the lists from the Rebrickable files', async ({ assert }) => {
@@ -127,10 +143,10 @@ test.group('Set parts', (group) => {
     // A set of a collection waits without being asked for
     const user = await createUser()
     await UserSet.create({ userId: user.id, setId: other.id, status: 'owned' })
-    assert.lengthOf(await SetPartsImporter.pending(), 2)
+    assert.lengthOf(await SetPartsImporter.pending(undefined, 0), 2)
 
     const { paths } = await writeDumps()
-    const stats = await SetPartsImporter.run(paths)
+    const stats = await SetPartsImporter.run(paths, await SetPartsImporter.pending(undefined, 0))
     assert.equal(stats.created, 1)
     assert.equal(stats.skipped, 1) // 8880-1 has no inventory in the files
 
@@ -152,7 +168,7 @@ test.group('Set parts', (group) => {
     await falcon.refresh()
     assert.isNotNull(falcon.partsFetchedAt)
     assert.isNull(falcon.partsRequestedAt)
-    assert.lengthOf(await SetPartsImporter.pending(), 0)
+    assert.lengthOf(await SetPartsImporter.pending(undefined, 0), 0)
   })
 
   test('saves the missing parts and exports them for BrickLink', async ({ client, assert }) => {

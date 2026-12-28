@@ -14,6 +14,8 @@ import { mergeLines, type PartLine } from '#services/parts/set_inventory'
 
 /** Sets filled per night at most (the rest waits for the next nights) */
 export const PARTS_PER_NIGHT = 3000
+/** Lists filled ahead each night, before anyone asks for them */
+export const PARTS_AHEAD_PER_NIGHT = 20
 
 export type PartsDumps = {
   inventories: string
@@ -84,8 +86,39 @@ export default class SetPartsImporter {
   /** Replaced in the tests */
   static download = downloadDump
 
-  /** Sets waiting for their list */
-  static pending(limit = PARTS_PER_NIGHT): Promise<Target[]> {
+  /**
+   * Sets waiting for their list (asked for on the site, then in a
+   * collection), plus a few filled ahead so that "See the parts list"
+   * opens at once: the wishlists first, then the latest and biggest sets.
+   */
+  static async pending(limit = PARTS_PER_NIGHT, ahead = PARTS_AHEAD_PER_NIGHT): Promise<Target[]> {
+    const waiting = await this.#waiting(limit)
+    if (ahead <= 0) return waiting
+    const extra: Target[] = await db
+      .from('sets')
+      .whereNull('parts_fetched_at')
+      .where('num_parts', '>', 0)
+      .where('kind', 'set')
+      .whereNotIn(
+        'id',
+        waiting.map((set) => set.id)
+      )
+      .select('id', 'set_num as setNum')
+      .select(
+        db.raw(
+          "(SELECT COUNT(*) FROM user_sets WHERE user_sets.set_id = sets.id AND user_sets.status <> 'owned') as wanted"
+        )
+      )
+      .orderBy('wanted', 'desc')
+      .orderByRaw('`year` IS NULL')
+      .orderBy('year', 'desc')
+      .orderBy('num_parts', 'desc')
+      .orderBy('id')
+      .limit(ahead)
+    return [...waiting, ...extra.map(({ id, setNum }) => ({ id, setNum }))]
+  }
+
+  static #waiting(limit: number): Promise<Target[]> {
     return db
       .from('sets')
       .whereNull('parts_fetched_at')

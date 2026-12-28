@@ -173,15 +173,7 @@ export default function SetShow({
           <dl className="set-rows">
             <div>
               <dt>{t('set.pieces')}</dt>
-              <dd>
-                {formatNumber(set.numParts)}
-                {set.numParts > 0 && (
-                  <>
-                    {' · '}
-                    <Link href={`${set.url}/pieces`}>{t('parts.seeList')}</Link>
-                  </>
-                )}
-              </dd>
+              <dd>{formatNumber(set.numParts)}</dd>
             </div>
             <div>
               <dt>{t('set.minifigs')}</dt>
@@ -219,6 +211,12 @@ export default function SetShow({
               </div>
             )}
           </dl>
+
+          {set.numParts > 0 && (
+            <Link href={`${set.url}/pieces`} className="btn btn--secondary btn--block">
+              {t('parts.seeList')}
+            </Link>
+          )}
 
           {/* Links on the left, the two small round buttons on the right */}
           <div className="set-page__bottom">
