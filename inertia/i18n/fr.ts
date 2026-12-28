@@ -241,6 +241,12 @@ const fr = {
     'Chaque nuit : les listes demandées et celles des collections, plus {count} préparées à l’avance.',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} traduites sur {total}',
+  'admin.health.historyTitle': '30 derniers jours',
+  'admin.health.historyPeak': 'pic : {percent} %',
+  'admin.health.historyEmpty':
+    'L’historique se remplit chaque nuit et à chaque visite de cette page.',
+  'admin.health.historyDay': 'Jour',
+  'admin.health.historyUsed': 'Utilisé',
   'admin.stats.users': 'Membres inscrits',
   'admin.stats.verified': 'Adresses confirmées',
   'admin.stats.newUsers': 'Inscrits ces 30 derniers jours',

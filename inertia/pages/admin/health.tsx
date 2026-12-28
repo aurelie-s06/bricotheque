@@ -10,6 +10,8 @@ import { useI18n, type MessageKey } from '~/i18n'
 
 type CheckStatus = 'ok' | 'warning' | 'error'
 
+type QuotaDay = { day: string; used: number | null; quota: number | null }
+
 type Log = {
   name: 'jobs' | 'sync'
   exists: boolean
@@ -54,6 +56,7 @@ type Props = InertiaProps<{
     pictures: { used: number; limit: number }
     rebrickable: { configured: boolean }
     deeplPerNight: number
+    history: Record<'deepl' | 'brickset' | 'pictures', QuotaDay[]>
   }
   catalogue: {
     sets: number
@@ -128,6 +131,88 @@ function Meter({
         <div className="health-meter__bar" style={{ width: `${percent}%` }} />
       </div>
     </div>
+  )
+}
+
+/** Share of a quota used, 0–100 */
+const share = (used: number, quota: number) =>
+  quota > 0 ? Math.min(100, Math.round((used / quota) * 100)) : 0
+
+const tone = (percent: number) => (percent >= 90 ? 'error' : percent >= 70 ? 'warning' : 'ok')
+
+/**
+ * The last 30 days of a quota: one bar per day, its height the share of
+ * the quota used. The bars are decorative, a hidden table gives the figures.
+ */
+function QuotaChart({ days, title }: { days: QuotaDay[]; title: string }) {
+  const { t, locale, formatNumber } = useI18n()
+  // Same text on the server and in the browser: fixed time zone
+  const dayFormat = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  })
+  const label = (day: string) => dayFormat.format(new Date(`${day}T12:00:00Z`))
+  const recorded = days.filter(
+    (day): day is { day: string; used: number; quota: number } =>
+      day.used !== null && day.quota !== null
+  )
+  if (recorded.length === 0) {
+    return <p className="text-muted quota-chart__empty">{t('admin.health.historyEmpty')}</p>
+  }
+  const peak = Math.max(...recorded.map((day) => share(day.used, day.quota)))
+
+  return (
+    <figure className="quota-chart">
+      <figcaption className="quota-chart__caption">
+        <span>{t('admin.health.historyTitle')}</span>
+        <span>{t('admin.health.historyPeak', { percent: peak })}</span>
+      </figcaption>
+      <div className="quota-chart__bars" aria-hidden="true">
+        {days.map((day) => {
+          if (day.used === null || day.quota === null) {
+            return <span key={day.day} className="quota-chart__slot" />
+          }
+          const percent = share(day.used, day.quota)
+          return (
+            <span
+              key={day.day}
+              className="quota-chart__slot"
+              title={`${label(day.day)} : ${formatNumber(day.used)} / ${formatNumber(day.quota)}`}
+            >
+              <span
+                className={`quota-chart__bar quota-chart__bar--${tone(percent)}`}
+                style={{ height: `${Math.max(3, percent)}%` }}
+              />
+            </span>
+          )
+        })}
+      </div>
+      <div className="quota-chart__axis" aria-hidden="true">
+        <span>{label(days[0].day)}</span>
+        <span>{label(days[days.length - 1].day)}</span>
+      </div>
+      <table className="visually-hidden">
+        <caption>{title}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('admin.health.historyDay')}</th>
+            <th scope="col">{t('admin.health.historyUsed')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {recorded.map((day) => (
+            <tr key={day.day}>
+              <th scope="row">{label(day.day)}</th>
+              <td>
+                {formatNumber(day.used)} / {formatNumber(day.quota)} ({share(day.used, day.quota)}{' '}
+                %)
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
   )
 }
 
@@ -266,6 +351,7 @@ export default function AdminHealth({
             <p className="text-muted">
               {t('admin.health.deeplPerNight', { count: quotas.deeplPerNight })}
             </p>
+            <QuotaChart days={quotas.history.deepl} title={t('admin.health.deeplCard')} />
           </QuotaCard>
 
           <QuotaCard title={t('admin.health.bricksetCard')} period={t('admin.health.perDay')}>
@@ -285,6 +371,7 @@ export default function AdminHealth({
               />
             )}
             <p className="text-muted">{t('admin.health.bricksetHint')}</p>
+            <QuotaChart days={quotas.history.brickset} title={t('admin.health.bricksetCard')} />
           </QuotaCard>
 
           <QuotaCard title={t('admin.health.picturesCard')} period={t('admin.health.perDay')}>
@@ -298,6 +385,7 @@ export default function AdminHealth({
               })}
             />
             <p className="text-muted">{t('admin.health.picturesHint')}</p>
+            <QuotaChart days={quotas.history.pictures} title={t('admin.health.picturesCard')} />
           </QuotaCard>
 
           <QuotaCard title={t('admin.health.rebrickableCard')} period={t('admin.health.noQuota')}>

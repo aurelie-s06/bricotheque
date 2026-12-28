@@ -11,6 +11,7 @@ import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
 import SetGallery from '#services/brickset/set_gallery'
+import QuotaHistory from '#services/admin/quota_history'
 import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
 export type CheckStatus = 'ok' | 'warning' | 'error'
@@ -181,11 +182,11 @@ export default class SiteHealth {
   }
 
   /**
-   * Daily or monthly quotas of the API keys. Brickset is asked how many
-   * calls were used today (that call is not counted); DeepL is read in
-   * translations().
+   * Daily or monthly quotas of the API keys, saved in their history. Brickset
+   * is asked how many calls were used today (that call is not counted);
+   * DeepL is given by translations() or asked here.
    */
-  static async quotas() {
+  static async quotas(deepl?: { used: number; limit: number } | null) {
     const bricksetKey = Boolean(this.bricksetFactory ?? env.get('BRICKSET_API_KEY')?.release())
     let bricksetUsed: number | null = null
     // In the tests, no real call to Brickset
@@ -197,17 +198,23 @@ export default class SiteHealth {
         bricksetUsed = null
       }
     }
+    const bricksetLimit = env.get('BRICKSET_DAILY_LIMIT') ?? 100
+    const pictures = { used: await SetGallery.fetchedToday(), limit: SetGallery.dailyLimit() }
+    const deeplUsage = deepl === undefined ? await NightlyTranslator.usage() : deepl
+
+    if (deeplUsage) await QuotaHistory.record('deepl', deeplUsage.used, deeplUsage.limit)
+    if (bricksetUsed !== null) await QuotaHistory.record('brickset', bricksetUsed, bricksetLimit)
+    await QuotaHistory.record('pictures', pictures.used, pictures.limit)
+
     return {
-      brickset: {
-        configured: bricksetKey,
-        used: bricksetUsed,
-        limit: env.get('BRICKSET_DAILY_LIMIT') ?? 100,
-      },
+      brickset: { configured: bricksetKey, used: bricksetUsed, limit: bricksetLimit },
       /** Additional pictures: part of the Brickset quota kept for them */
-      pictures: { used: await SetGallery.fetchedToday(), limit: SetGallery.dailyLimit() },
+      pictures,
       /** No quota: the public files of the CDN each night (the API is blocked on the server) */
       rebrickable: { configured: Boolean(env.get('REBRICKABLE_API_KEY')?.release()) },
       deeplPerNight: NightlyTranslator.perNight(),
+      /** The last 30 days of each key */
+      history: await QuotaHistory.history(),
     }
   }
 

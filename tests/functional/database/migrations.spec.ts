@@ -7,6 +7,7 @@ const APP_TABLES = [
   'jobs',
   'minifigs',
   'password_reset_tokens',
+  'quota_usages',
   'rate_limits',
   'remember_me_tokens',
   'set_images',

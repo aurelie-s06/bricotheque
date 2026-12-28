@@ -5674,6 +5674,59 @@ a:not([class]):visited {
   background: var(--brick-red);
 }
 
+/* History of a quota: 30 small bars */
+.quota-chart {
+  display: grid;
+  gap: var(--half);
+  margin: var(--space-1) 0 0;
+  padding-top: var(--space-1);
+  border-top: 1px dashed var(--line);
+}
+
+.quota-chart__caption,
+.quota-chart__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.quota-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 56px;
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.quota-chart__slot {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  height: 100%;
+}
+
+.quota-chart__bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--brick-green);
+}
+
+.quota-chart__bar--warning {
+  background: var(--brick-yellow);
+}
+
+.quota-chart__bar--error {
+  background: var(--brick-red);
+}
+
+.quota-chart__empty {
+  font-size: 0.875rem;
+}
+
 /* Latest translations */
 .health-latest {
   display: grid;

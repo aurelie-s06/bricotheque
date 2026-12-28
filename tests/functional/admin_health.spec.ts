@@ -128,4 +128,21 @@ test.group('Back office: site health', (group) => {
     assert.equal(parts.ready - old.ready, 1)
     assert.equal(parts.waiting - old.waiting, 1)
   })
+
+  test('keeps the history of the quotas, the highest use of each day', async ({
+    client,
+    assert,
+  }) => {
+    const admin = await createAdmin()
+    SiteHealth.bricksetFactory = () => new FakeBricksetApi([], 12)
+    await client.get('/admin/sante').loginAs(admin).withInertia()
+    SiteHealth.bricksetFactory = () => new FakeBricksetApi([], 5)
+    const page = await client.get('/admin/sante').loginAs(admin).withInertia()
+
+    const brickset = page.inertiaProps.quotas.history.brickset
+    assert.lengthOf(brickset, 30)
+    assert.deepInclude(brickset.at(-1), { used: 12, quota: 100 })
+    assert.isNull(brickset[0].used)
+    assert.equal(page.inertiaProps.quotas.history.pictures.at(-1).used, 0)
+  })
 })

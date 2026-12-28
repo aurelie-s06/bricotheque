@@ -20,13 +20,14 @@ export default class HealthController {
   /** GET /admin/sante?tout=1 (shows the idle lines of the logs too) */
   async index({ inertia, request }: HttpContext) {
     const showIdle = request.input('tout') === '1'
+    const translations = await SiteHealth.translations()
     return inertia.render('admin/health', {
       showIdle,
       cron: await SiteHealth.cron(),
       imports: await SiteHealth.imports(),
       database: await SiteHealth.database(),
-      translations: await SiteHealth.translations(),
-      quotas: await SiteHealth.quotas(),
+      translations,
+      quotas: await SiteHealth.quotas(translations.deepl),
       catalogue: await SiteHealth.catalogue(),
       environment: SiteHealth.environment(),
       logs: [

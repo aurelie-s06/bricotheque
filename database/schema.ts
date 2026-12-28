@@ -126,6 +126,21 @@ export class PasswordResetTokenSchema extends BaseModel {
   declare userId: number
 }
 
+export class QuotaUsageSchema extends BaseModel {
+  static $columns = ['day', 'id', 'quota', 'source', 'used'] as const
+  $columns = QuotaUsageSchema.$columns
+  @column.date()
+  declare day: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare quota: number
+  @column()
+  declare source: string
+  @column()
+  declare used: number
+}
+
 export class RateLimitSchema extends BaseModel {
   static $columns = ['expire', 'key', 'points'] as const
   $columns = RateLimitSchema.$columns

@@ -9,6 +9,7 @@ import NightlyTranslator from '#services/translation/nightly_translator'
 import NameFiles from '#services/translation/name_files'
 import DescriptionFiles from '#services/translation/description_files'
 import SetGallery from '#services/brickset/set_gallery'
+import SiteHealth from '#services/admin/site_health'
 
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
@@ -111,6 +112,14 @@ export default class SyncAll extends BaseCommand {
     } catch (error) {
       this.logger.error(`Noms français en échec : ${(error as Error).message}`)
       this.exitCode = 1
+    }
+
+    // What the keys used today, for the history of the health page
+    try {
+      await SiteHealth.quotas()
+      this.logger.success('Quotas du jour enregistrés')
+    } catch (error) {
+      this.logger.error(`Quotas du jour en échec : ${(error as Error).message}`)
     }
   }
 
