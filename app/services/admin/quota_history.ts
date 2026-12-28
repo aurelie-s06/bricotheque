@@ -16,7 +16,12 @@ export type QuotaDay = { day: string; used: number | null; quota: number | null 
  * health page.
  */
 export default class QuotaHistory {
-  static async record(source: QuotaSource, used: number, quota: number, now = DateTime.utc()) {
+  static async record(
+    source: QuotaSource,
+    used: number,
+    quota: number,
+    now: DateTime = DateTime.utc()
+  ) {
     const day = now.toISODate()
     await db.rawQuery(
       'INSERT INTO quota_usages (day, source, used, quota) VALUES (?, ?, ?, ?) ' +
@@ -28,9 +33,9 @@ export default class QuotaHistory {
   /** The last days of each key, oldest first, every day present */
   static async history(
     days = HISTORY_DAYS,
-    now = DateTime.utc()
+    now: DateTime = DateTime.utc()
   ): Promise<Record<QuotaSource, QuotaDay[]>> {
-    const since = now.minus({ days: days - 1 }).toISODate()
+    const since = now.minus({ days: days - 1 }).toISODate()!
     const rows = await db
       .from('quota_usages')
       .where('day', '>=', since)

@@ -10,6 +10,7 @@ import NameFiles from '#services/translation/name_files'
 import DescriptionFiles from '#services/translation/description_files'
 import SetGallery from '#services/brickset/set_gallery'
 import SiteHealth from '#services/admin/site_health'
+import SiteAlerts from '#services/admin/site_alerts'
 
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
@@ -22,6 +23,15 @@ export default class SyncAll extends BaseCommand {
   static description = 'Update all the data now (Rebrickable, then Brickset)'
   static options: CommandOptions = { startApp: true }
 
+  /** What failed tonight, sent to the administrators at the end */
+  #failures: string[] = []
+
+  #fail(message: string) {
+    this.logger.error(message)
+    this.#failures.push(message.split('\n')[0].slice(0, 300))
+    this.exitCode = 1
+  }
+
   async run() {
     // Once a week, a backup of the database first (before anything changes)
     try {
@@ -30,8 +40,7 @@ export default class SyncAll extends BaseCommand {
         this.logger.success(`Sauvegarde de la base : storage/backups/${backup.name}`)
       }
     } catch (error) {
-      this.logger.error(`Sauvegarde de la base en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Sauvegarde de la base en échec : ${(error as Error).message}`)
     }
 
     await this.#update()
@@ -43,8 +52,7 @@ export default class SyncAll extends BaseCommand {
       const sent = await WishlistAlerts.run()
       this.logger.success(`Alertes wishlist : ${sent} e-mail(s) envoyé(s)`)
     } catch (error) {
-      this.logger.error(`Alertes wishlist en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Alertes wishlist en échec : ${(error as Error).message}`)
     }
 
     // The sets added tonight, to the members who asked for them
@@ -55,8 +63,7 @@ export default class SyncAll extends BaseCommand {
         `Alertes nouveaux sets : ${members} inscrit(s), ${sent} e-mail(s) envoyé(s)`
       )
     } catch (error) {
-      this.logger.error(`Alertes nouveaux sets en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Alertes nouveaux sets en échec : ${(error as Error).message}`)
     }
 
     // A batch of pictures: all are checked within a few nights, then monthly
@@ -66,8 +73,7 @@ export default class SyncAll extends BaseCommand {
         `Images : ${stats.checked} vérifiée(s), ${stats.broken} cassée(s), ${stats.replaced} remplacée(s), ${stats.unknown} sans réponse`
       )
     } catch (error) {
-      this.logger.error(`Vérification des images en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Vérification des images en échec : ${(error as Error).message}`)
     }
 
     // Additional pictures of the most collected sets, with the quota kept for them
@@ -75,8 +81,7 @@ export default class SyncAll extends BaseCommand {
       const fetched = await SetGallery.prefetch((message) => this.logger.warning(message))
       this.logger.success(`Photos supplémentaires : ${fetched} set(s) mis à jour`)
     } catch (error) {
-      this.logger.error(`Photos supplémentaires en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Photos supplémentaires en échec : ${(error as Error).message}`)
     }
 
     // French descriptions translated in Claude Code sessions, before DeepL (which then skips them)
@@ -86,8 +91,7 @@ export default class SyncAll extends BaseCommand {
         `Descriptions françaises : ${descriptions.saved} description(s) enregistrée(s)`
       )
     } catch (error) {
-      this.logger.error(`Descriptions françaises en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Descriptions françaises en échec : ${(error as Error).message}`)
     }
 
     // A few descriptions in French, with the free quota of DeepL
@@ -100,8 +104,7 @@ export default class SyncAll extends BaseCommand {
           `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés ce mois-ci`
         )
       } catch (error) {
-        this.logger.error(`Traductions en échec : ${(error as Error).message}`)
-        this.exitCode = 1
+        this.#fail(`Traductions en échec : ${(error as Error).message}`)
       }
     }
 
@@ -110,8 +113,7 @@ export default class SyncAll extends BaseCommand {
       const names = await NameFiles.importAll()
       this.logger.success(`Noms français : ${names.saved} nom(s) enregistré(s)`)
     } catch (error) {
-      this.logger.error(`Noms français en échec : ${(error as Error).message}`)
-      this.exitCode = 1
+      this.#fail(`Noms français en échec : ${(error as Error).message}`)
     }
 
     // What the keys used today, for the history of the health page
@@ -120,6 +122,14 @@ export default class SyncAll extends BaseCommand {
       this.logger.success('Quotas du jour enregistrés')
     } catch (error) {
       this.logger.error(`Quotas du jour en échec : ${(error as Error).message}`)
+    }
+
+    // An email to the administrators when something failed or a quota is nearly used up
+    try {
+      const sent = await SiteAlerts.notify(this.#failures)
+      if (sent > 0) this.logger.warning(`Alerte envoyée à ${sent} administrateur(s)`)
+    } catch (error) {
+      this.logger.error(`Alerte aux administrateurs en échec : ${(error as Error).message}`)
     }
   }
 
@@ -135,8 +145,7 @@ export default class SyncAll extends BaseCommand {
     }
     const done = await SyncJob.run(claimed, (line) => this.logger.log(line))
     if (done.status === 'failed') {
-      this.logger.error(done.error ?? 'Échec')
-      this.exitCode = 1
+      this.#fail(`Mise à jour des données en échec : ${done.error ?? 'erreur inconnue'}`)
       return
     }
     const { newSets = [], newMinifigs = [] } = done.result ?? {}

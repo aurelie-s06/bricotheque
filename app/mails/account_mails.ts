@@ -81,6 +81,44 @@ export class TestMail extends NoticeMail {
   }
 }
 
+export type SiteProblems = {
+  failures: string[]
+  quotas: { source: string; used: number; quota: number; percent: number }[]
+}
+
+/** To the administrators: the nightly update failed somewhere, or a quota is nearly used up */
+export class SiteAlertMail extends NoticeMail {
+  constructor(user: User, locale: Locale, problems: SiteProblems, healthUrl: string) {
+    const t = translator(locale)
+    const number = (value: number) => value.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-GB')
+    const paragraphs = [t('mail.siteAlertIntro')]
+    if (problems.failures.length > 0) {
+      paragraphs.push(t('mail.siteAlertFailures'), ...problems.failures.map((line) => `• ${line}`))
+    }
+    if (problems.quotas.length > 0) {
+      paragraphs.push(
+        t('mail.siteAlertQuotas'),
+        ...problems.quotas.map(
+          (quota) =>
+            `• ${t('mail.siteAlertQuota', {
+              source: quota.source,
+              used: number(quota.used),
+              quota: number(quota.quota),
+              percent: String(quota.percent),
+            })}`
+        )
+      )
+    }
+    super(user.email, locale, {
+      subject: t('mail.siteAlertSubject'),
+      greeting: t('mail.resetGreeting', { username: user.username }),
+      paragraphs,
+      button: { label: t('mail.siteAlertButton'), url: healthUrl },
+      notes: [t('mail.siteAlertNote')],
+    })
+  }
+}
+
 export type AlertedSet = {
   setNum: string
   name: string
