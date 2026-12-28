@@ -29,6 +29,7 @@ export default class HealthController {
       translations,
       quotas: await SiteHealth.quotas(translations.deepl),
       catalogue: await SiteHealth.catalogue(),
+      images: await SiteHealth.images(),
       environment: SiteHealth.environment(),
       logs: [
         await SiteHealth.readLog('jobs', { showIdle }),

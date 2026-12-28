@@ -237,6 +237,13 @@ const en: Record<keyof typeof fr, string> = {
   'admin.health.partsMeter': '{done} lists ready out of {total} sets',
   'admin.health.partsHint':
     'Each night: the lists asked for and those of the collections, plus {count} prepared ahead.',
+  'admin.health.imagesTitle': 'Pictures',
+  'admin.health.imagesBrokenSets': 'Sets with a broken picture',
+  'admin.health.imagesBrokenMinifigs': 'Minifigs with a broken picture',
+  'admin.health.imagesMissing': 'Without a picture',
+  'admin.health.imagesChecked': '{done} pictures checked in the last 30 days out of {total}',
+  'admin.health.imagesLastCheck': 'Last check: {date}',
+  'admin.health.imagesLink': 'Fix the pictures',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} translated out of {total}',
   'admin.health.historyTitle': 'Last 30 days',

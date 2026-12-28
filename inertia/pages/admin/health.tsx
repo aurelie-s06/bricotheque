@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import { CircleAlert, CircleCheck, CircleX, Server } from 'lucide-react'
 import AppLayout from '~/layouts/app'
@@ -64,6 +64,12 @@ type Props = InertiaProps<{
     parts: { possible: number; ready: number; waiting: number; aheadPerNight: number }
     pictures: number
     descriptions: number
+  }
+  images: {
+    status: CheckStatus
+    broken: { sets: number; minifigs: number }
+    missing: { sets: number; minifigs: number }
+    check: { total: number; checked: number; lastCheck: string | null }
   }
   environment: {
     node: string
@@ -245,6 +251,7 @@ export default function AdminHealth({
   translations,
   quotas,
   catalogue,
+  images,
   environment,
   logs,
 }: Props) {
@@ -409,19 +416,71 @@ export default function AdminHealth({
             { label: t('admin.health.figures.descriptions'), value: catalogue.descriptions },
           ]}
         />
-        <div className="health-card">
-          <h3 className="health-card__title">{t('admin.health.partsTitle')}</h3>
-          <Meter
-            value={catalogue.parts.ready}
-            max={catalogue.parts.possible}
-            label={t('admin.health.partsMeter', {
-              done: formatNumber(catalogue.parts.ready),
-              total: formatNumber(catalogue.parts.possible),
-            })}
-          />
-          <p className="text-muted">
-            {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
-          </p>
+        <div className="health-grid health-grid--two">
+          <div className="health-card">
+            <h3 className="health-card__title">{t('admin.health.partsTitle')}</h3>
+            <Meter
+              value={catalogue.parts.ready}
+              max={catalogue.parts.possible}
+              label={t('admin.health.partsMeter', {
+                done: formatNumber(catalogue.parts.ready),
+                total: formatNumber(catalogue.parts.possible),
+              })}
+            />
+            <p className="text-muted">
+              {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
+            </p>
+          </div>
+          <StatusCard id="images" title={t('admin.health.imagesTitle')} status={images.status}>
+            <dl className="health-card__facts">
+              {(['sets', 'minifigs'] as const).map((kind) => (
+                <Fragment key={kind}>
+                  <dt>
+                    {t(
+                      kind === 'sets'
+                        ? 'admin.health.imagesBrokenSets'
+                        : 'admin.health.imagesBrokenMinifigs'
+                    )}
+                  </dt>
+                  <dd>
+                    {images.broken[kind] > 0 ? (
+                      <Link href={`/admin/images?type=${kind}&etat=broken`}>
+                        {formatNumber(images.broken[kind])}
+                      </Link>
+                    ) : (
+                      0
+                    )}
+                  </dd>
+                </Fragment>
+              ))}
+              <dt>{t('admin.health.imagesMissing')}</dt>
+              <dd>
+                {images.missing.sets + images.missing.minifigs > 0 ? (
+                  <Link
+                    href={`/admin/images?type=${images.missing.sets > 0 ? 'sets' : 'minifigs'}&etat=missing`}
+                  >
+                    {formatNumber(images.missing.sets + images.missing.minifigs)}
+                  </Link>
+                ) : (
+                  0
+                )}
+              </dd>
+            </dl>
+            <Meter
+              value={images.check.checked}
+              max={images.check.total}
+              label={t('admin.health.imagesChecked', {
+                done: formatNumber(images.check.checked),
+                total: formatNumber(images.check.total),
+              })}
+            />
+            <p className="text-muted">
+              {t('admin.health.imagesLastCheck', { date: when(images.check.lastCheck) })}
+            </p>
+            <p className="health-card__link">
+              <Link href="/admin/images">{t('admin.health.imagesLink')}</Link>
+            </p>
+          </StatusCard>
         </div>
       </section>
 

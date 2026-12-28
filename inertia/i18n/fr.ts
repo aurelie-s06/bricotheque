@@ -239,6 +239,13 @@ const fr = {
   'admin.health.partsMeter': '{done} listes prêtes sur {total} sets',
   'admin.health.partsHint':
     'Chaque nuit : les listes demandées et celles des collections, plus {count} préparées à l’avance.',
+  'admin.health.imagesTitle': 'Images',
+  'admin.health.imagesBrokenSets': 'Sets à l’image cassée',
+  'admin.health.imagesBrokenMinifigs': 'Minifigs à l’image cassée',
+  'admin.health.imagesMissing': 'Sans image',
+  'admin.health.imagesChecked': '{done} images vérifiées ces 30 derniers jours sur {total}',
+  'admin.health.imagesLastCheck': 'Dernière vérification : {date}',
+  'admin.health.imagesLink': 'Corriger les images',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} traduites sur {total}',
   'admin.health.historyTitle': '30 derniers jours',

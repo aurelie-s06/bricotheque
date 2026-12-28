@@ -145,4 +145,41 @@ test.group('Back office: site health', (group) => {
     assert.isNull(brickset[0].used)
     assert.equal(page.inertiaProps.quotas.history.pictures.at(-1).used, 0)
   })
+
+  test('counts the broken and missing pictures', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    const before = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const theme = 999_002
+    await db.table('themes').insert({ id: theme, name: 'Pictures', slug: 'pictures' })
+    const now = '2026-01-01 00:00:00'
+    const set = (number: string, extra: Record<string, unknown>) => ({
+      set_num: `${number}-1`,
+      number,
+      variant: 1,
+      name: `Set ${number}`,
+      slug: `set-${number}`,
+      year: 2026,
+      theme_id: theme,
+      kind: 'set',
+      num_parts: 10,
+      created_at: now,
+      ...extra,
+    })
+    await db.table('sets').multiInsert([
+      set('99201', { img_url: 'https://example.com/a.jpg', img_broken_at: now }),
+      set('99202', { img_url: null }),
+      // Repaired by hand: not counted
+      set('99203', {
+        img_url: 'https://example.com/c.jpg',
+        img_broken_at: now,
+        img_url_manual: 'https://example.com/d.jpg',
+      }),
+    ])
+
+    const after = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const images = after.inertiaProps.images
+    assert.equal(images.broken.sets - before.inertiaProps.images.broken.sets, 1)
+    assert.equal(images.missing.sets - before.inertiaProps.images.missing.sets, 1)
+    assert.equal(images.status, 'warning')
+  })
 })

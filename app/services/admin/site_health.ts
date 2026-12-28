@@ -11,6 +11,7 @@ import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
 import SetGallery from '#services/brickset/set_gallery'
+import ImageHealth from '#services/admin/image_health'
 import QuotaHistory from '#services/admin/quota_history'
 import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
@@ -216,6 +217,30 @@ export default class SiteHealth {
       /** The last 30 days of each key */
       history: await QuotaHistory.history(),
     }
+  }
+
+  /**
+   * Pictures of the catalogue: broken (found by the nightly check or
+   * reported) and missing, without a manual picture to replace them.
+   */
+  static async images() {
+    const count = async (kind: 'sets' | 'minifigs', state: 'broken' | 'missing') => {
+      const query = db.from(kind).whereNull('img_url_manual')
+      if (state === 'broken') query.whereNotNull('img_broken_at')
+      else query.whereNull('img_url')
+      const [row] = await query.count('* as total')
+      return Number(row.total)
+    }
+    const broken = {
+      sets: await count('sets', 'broken'),
+      minifigs: await count('minifigs', 'broken'),
+    }
+    const missing = {
+      sets: await count('sets', 'missing'),
+      minifigs: await count('minifigs', 'missing'),
+    }
+    const status: CheckStatus = broken.sets + broken.minifigs > 0 ? 'warning' : 'ok'
+    return { status, broken, missing, check: await ImageHealth.summary() }
   }
 
   /** Figures of the catalogue: sets, minifigs, parts lists, pictures */
