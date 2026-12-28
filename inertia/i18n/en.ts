@@ -251,6 +251,11 @@ const en: Record<keyof typeof fr, string> = {
     'Next one after {date}, during the nightly update. The last {keep} are kept in storage/backups.',
   'admin.health.backupsHelp':
     'The nightly update makes one each week, or run “node ace db:backup” on the server.',
+  'admin.health.disk': 'Disk space',
+  'admin.health.diskOk':
+    'Files written by the site (code and database aside). All fine under {limit}.',
+  'admin.health.diskWarning':
+    'More than {limit}: look at the biggest folder in the cPanel File Manager.',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} translated out of {total}',
   'admin.health.historyTitle': 'Last 30 days',

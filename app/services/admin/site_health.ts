@@ -1,4 +1,4 @@
-import { open, readFile, stat, truncate, writeFile } from 'node:fs/promises'
+import { open, readdir, readFile, stat, truncate, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { DateTime } from 'luxon'
 import app from '@adonisjs/core/services/app'
@@ -34,6 +34,8 @@ const CRON_LATE_MINUTES = 15
 const SYNC_LATE_HOURS = 36
 /** A weekly backup older than this is late */
 const BACKUP_LATE_DAYS = 8
+/** Above this, the files of the site deserve a look (o2switch counts them in the space) */
+const DISK_WARNING_BYTES = 2 * 1024 ** 3
 /** Latest translations shown */
 const TRANSLATIONS_SHOWN = 10
 
@@ -244,6 +246,47 @@ export default class SiteHealth {
     }
     const status: CheckStatus = broken.sets + broken.minifigs > 0 ? 'warning' : 'ok'
     return { status, broken, missing, check: await ImageHealth.summary() }
+  }
+
+  /** Size of a file or of a folder and all it contains (0 when missing) */
+  static async #sizeOf(path: string): Promise<number> {
+    let info
+    try {
+      info = await stat(path)
+    } catch {
+      return 0
+    }
+    if (!info.isDirectory()) return info.size
+    let total = 0
+    for (const entry of await readdir(path)) total += await this.#sizeOf(join(path, entry))
+    return total
+  }
+
+  /**
+   * Space used by the files the site writes itself: each folder of tmp
+   * (Rebrickable files, Brickset cache…), the logs, the backups.
+   */
+  static async disk() {
+    const tmp = this.directory ?? app.makePath('tmp')
+    const folders: { path: string; size: number }[] = []
+    let logs = 0
+    let entries: import('node:fs').Dirent[] = []
+    try {
+      entries = await readdir(tmp, { withFileTypes: true })
+    } catch {
+      entries = []
+    }
+    for (const entry of entries) {
+      const size = await this.#sizeOf(join(tmp, entry.name))
+      if (entry.isDirectory()) folders.push({ path: `tmp/${entry.name}`, size })
+      else logs += size
+    }
+    folders.push({ path: 'tmp/*.log', size: logs })
+    folders.push({ path: 'storage/backups', size: await this.#sizeOf(DbBackup.folder()) })
+    folders.sort((a, b) => b.size - a.size)
+    const total = folders.reduce((sum, folder) => sum + folder.size, 0)
+    const status: CheckStatus = total > DISK_WARNING_BYTES ? 'warning' : 'ok'
+    return { status, total, warningBytes: DISK_WARNING_BYTES, folders }
   }
 
   /** Weekly backups of the database (storage/backups), newest first */

@@ -31,6 +31,12 @@ type Props = InertiaProps<{
     lastFailure: { source: string; startedAt: string; error: string } | null
   }
   database: { status: CheckStatus; sizeBytes: number | null }
+  disk: {
+    status: CheckStatus
+    total: number
+    warningBytes: number
+    folders: { path: string; size: number }[]
+  }
   backups: {
     status: CheckStatus
     files: { name: string; size: number; createdAt: string }[]
@@ -255,6 +261,7 @@ export default function AdminHealth({
   imports,
   database,
   backups,
+  disk,
   translations,
   quotas,
   catalogue,
@@ -347,6 +354,23 @@ export default function AdminHealth({
                     keep: backups.keep,
                   })
                 : t('admin.health.backupsHelp')}
+            </p>
+          </StatusCard>
+
+          <StatusCard id="disk" title={t('admin.health.disk')} status={disk.status}>
+            <p className="health-card__value">{megabytes(disk.total)}</p>
+            <ul className="health-backups">
+              {disk.folders.map((folder) => (
+                <li key={folder.path}>
+                  <code>{folder.path}</code>
+                  <span className="text-muted">{megabytes(folder.size)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted">
+              {t(disk.status === 'ok' ? 'admin.health.diskOk' : 'admin.health.diskWarning', {
+                limit: megabytes(disk.warningBytes),
+              })}
             </p>
           </StatusCard>
 

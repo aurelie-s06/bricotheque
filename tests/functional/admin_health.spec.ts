@@ -1,5 +1,5 @@
 import { test } from '@japa/runner'
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import ace from '@adonisjs/core/services/ace'
@@ -203,5 +203,22 @@ test.group('Back office: site health', (group) => {
       ['bricotheque-2026-12-27-0330.sql.gz', 'bricotheque-2026-12-20-0330.sql.gz']
     )
     assert.equal(backups.files[0].size, 6)
+  })
+
+  test('shows the space used by the files of the site', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    DbBackup.directory = await mkdtemp(join(tmpdir(), 'bricotheque-backups-'))
+    await mkdir(join(SiteHealth.directory!, 'rebrickable', 'old'), { recursive: true })
+    await writeFile(join(SiteHealth.directory!, 'rebrickable', 'sets.csv.gz'), '1234567890')
+    await writeFile(join(SiteHealth.directory!, 'rebrickable', 'old', 'parts.csv.gz'), '12345')
+    await writeFile(SiteHealth.logPath('sync'), 'abc')
+    await writeFile(join(DbBackup.directory, 'bricotheque-2026-12-27-0330.sql.gz'), '12')
+
+    const page = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const disk = page.inertiaProps.disk
+    assert.equal(disk.status, 'ok')
+    assert.equal(disk.total, 20)
+    assert.deepEqual(disk.folders[0], { path: 'tmp/rebrickable', size: 15 })
+    assert.deepInclude(disk.folders, { path: 'storage/backups', size: 2 })
   })
 })

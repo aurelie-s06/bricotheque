@@ -27,6 +27,7 @@ export default class HealthController {
       imports: await SiteHealth.imports(),
       database: await SiteHealth.database(),
       backups: await SiteHealth.backups(),
+      disk: await SiteHealth.disk(),
       translations,
       quotas: await SiteHealth.quotas(translations.deepl),
       catalogue: await SiteHealth.catalogue(),

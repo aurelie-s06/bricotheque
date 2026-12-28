@@ -253,6 +253,11 @@ const fr = {
     'Prochaine après le {date}, pendant la mise à jour de la nuit. Les {keep} dernières sont gardées dans storage/backups.',
   'admin.health.backupsHelp':
     'La mise à jour de la nuit en fait une chaque semaine, ou lance « node ace db:backup » sur le serveur.',
+  'admin.health.disk': 'Espace disque',
+  'admin.health.diskOk':
+    'Fichiers écrits par le site (hors code et base). Tout va bien sous {limit}.',
+  'admin.health.diskWarning':
+    'Plus de {limit} : regarde le dossier le plus gros dans le Gestionnaire de fichiers de cPanel.',
   'admin.health.descriptionsTitle': 'Descriptions',
   'admin.health.descriptionsMeter': '{done} traduites sur {total}',
   'admin.health.historyTitle': '30 derniers jours',
