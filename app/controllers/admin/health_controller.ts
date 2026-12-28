@@ -26,6 +26,8 @@ export default class HealthController {
       imports: await SiteHealth.imports(),
       database: await SiteHealth.database(),
       translations: await SiteHealth.translations(),
+      quotas: await SiteHealth.quotas(),
+      catalogue: await SiteHealth.catalogue(),
       environment: SiteHealth.environment(),
       logs: [
         await SiteHealth.readLog('jobs', { showIdle }),

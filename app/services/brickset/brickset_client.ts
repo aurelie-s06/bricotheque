@@ -41,7 +41,7 @@ export default class BricksetClient implements BricksetApi {
   }
 
   async getSetsCallsToday() {
-    const body = await this.#call<{ apiKeyUsage: KeyUsage[] }>('getKeyUsageStats')
+    const body = await this.#call<{ apiKeyUsage: KeyUsage[] }>('getKeyUsageStats', {}, 10_000)
     const today = new Date().toISOString().slice(0, 10)
     const entry = body.apiKeyUsage.find((usage) => usage.dateStamp.startsWith(today))
     return entry?.count ?? 0

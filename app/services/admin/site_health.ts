@@ -10,6 +10,8 @@ import NameFiles from '#services/translation/name_files'
 import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
 import type { BricksetApi } from '#services/brickset/types'
+import SetGallery from '#services/brickset/set_gallery'
+import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
 export type CheckStatus = 'ok' | 'warning' | 'error'
 
@@ -175,6 +177,65 @@ export default class SiteHealth {
         translatedAt: new Date(row.description_fr_translated_at).toISOString(),
         ok: !toCheck.has(Number(row.id)),
       })),
+    }
+  }
+
+  /**
+   * Daily or monthly quotas of the API keys. Brickset is asked how many
+   * calls were used today (that call is not counted); DeepL is read in
+   * translations().
+   */
+  static async quotas() {
+    const bricksetKey = Boolean(this.bricksetFactory ?? env.get('BRICKSET_API_KEY')?.release())
+    let bricksetUsed: number | null = null
+    // In the tests, no real call to Brickset
+    if (bricksetKey && (this.bricksetFactory || !app.inTest)) {
+      try {
+        const { used } = await this.bricksetCallsToday()
+        bricksetUsed = used
+      } catch {
+        bricksetUsed = null
+      }
+    }
+    return {
+      brickset: {
+        configured: bricksetKey,
+        used: bricksetUsed,
+        limit: env.get('BRICKSET_DAILY_LIMIT') ?? 100,
+      },
+      /** Additional pictures: part of the Brickset quota kept for them */
+      pictures: { used: await SetGallery.fetchedToday(), limit: SetGallery.dailyLimit() },
+      /** No quota: the public files of the CDN each night (the API is blocked on the server) */
+      rebrickable: { configured: Boolean(env.get('REBRICKABLE_API_KEY')?.release()) },
+      deeplPerNight: NightlyTranslator.perNight(),
+    }
+  }
+
+  /** Figures of the catalogue: sets, minifigs, parts lists, pictures */
+  static async catalogue() {
+    const count = async (query: ReturnType<typeof db.from>) => {
+      const [row] = await query.count('* as total')
+      return Number(row.total)
+    }
+    const owned = db.from('user_sets').where('status', 'owned').select('set_id')
+    return {
+      sets: await count(db.from('sets').where('kind', 'set')),
+      minifigs: await count(db.from('minifigs')),
+      parts: {
+        /** Sets that can have a list (a set with parts) */
+        possible: await count(db.from('sets').where('kind', 'set').where('num_parts', '>', 0)),
+        ready: await count(db.from('sets').whereNotNull('parts_fetched_at')),
+        /** Asked for on the site or in a collection, filled next night */
+        waiting: await count(
+          db
+            .from('sets')
+            .whereNull('parts_fetched_at')
+            .where((query) => query.whereNotNull('parts_requested_at').orWhereIn('id', owned))
+        ),
+        aheadPerNight: PARTS_AHEAD_PER_NIGHT,
+      },
+      pictures: await count(db.from('sets').whereNotNull('additional_images_fetched_at')),
+      descriptions: await count(db.from('sets').where('description', '<>', '')),
     }
   }
 

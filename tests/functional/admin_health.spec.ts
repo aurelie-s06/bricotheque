@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import ace from '@adonisjs/core/services/ace'
 import testUtils from '@adonisjs/core/services/test_utils'
+import db from '@adonisjs/lucid/services/db'
 import mail from '@adonisjs/mail/services/main'
 import JobsWork from '#commands/jobs_work'
 import SiteHealth from '#services/admin/site_health'
@@ -86,5 +87,45 @@ test.group('Back office: site health', (group) => {
       .redirects(0)
     assert.include(quota.flashMessages().info, '42')
     assert.include(quota.flashMessages().info, '58')
+  })
+
+  test('shows the quotas of the keys and the parts lists', async ({ client, assert }) => {
+    const admin = await createAdmin()
+    SiteHealth.bricksetFactory = () => new FakeBricksetApi([], 37)
+    const before = await client.get('/admin/sante').loginAs(admin).withInertia()
+    assert.equal(before.inertiaProps.quotas.brickset.used, 37)
+    assert.isTrue(before.inertiaProps.quotas.brickset.configured)
+
+    const theme = 999_001
+    await db.table('themes').insert({ id: theme, name: 'Health', slug: 'health' })
+    const now = '2026-01-01 00:00:00'
+    const set = (number: string, extra: Record<string, unknown>) => ({
+      set_num: `${number}-1`,
+      number,
+      variant: 1,
+      name: `Set ${number}`,
+      slug: `set-${number}`,
+      year: 2026,
+      theme_id: theme,
+      kind: 'set',
+      num_parts: 100,
+      created_at: now,
+      ...extra,
+    })
+    await db
+      .table('sets')
+      .multiInsert([
+        set('99101', { parts_fetched_at: now }),
+        set('99102', { parts_requested_at: now }),
+        set('99103', {}),
+      ])
+
+    const after = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const parts = after.inertiaProps.catalogue.parts
+    const old = before.inertiaProps.catalogue.parts
+    assert.equal(after.inertiaProps.catalogue.sets - before.inertiaProps.catalogue.sets, 3)
+    assert.equal(parts.possible - old.possible, 3)
+    assert.equal(parts.ready - old.ready, 1)
+    assert.equal(parts.waiting - old.waiting, 1)
   })
 })

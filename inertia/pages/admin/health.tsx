@@ -1,8 +1,9 @@
 import { type ReactNode } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
-import { CircleAlert, CircleCheck, CircleX, Server, Wrench } from 'lucide-react'
+import { CircleAlert, CircleCheck, CircleX, Server } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import AdminFigures from '~/components/admin_figures'
 import { displaySetNum } from '~/lib/set_number'
 import { type InertiaProps } from '~/types'
 import { useI18n, type MessageKey } from '~/i18n'
@@ -48,6 +49,19 @@ type Props = InertiaProps<{
       ok: boolean
     }[]
   }
+  quotas: {
+    brickset: { configured: boolean; used: number | null; limit: number }
+    pictures: { used: number; limit: number }
+    rebrickable: { configured: boolean }
+    deeplPerNight: number
+  }
+  catalogue: {
+    sets: number
+    minifigs: number
+    parts: { possible: number; ready: number; waiting: number; aheadPerNight: number }
+    pictures: number
+    descriptions: number
+  }
   environment: {
     node: string
     mode: string
@@ -60,8 +74,8 @@ type Props = InertiaProps<{
 
 const ICONS = { ok: CircleCheck, warning: CircleAlert, error: CircleX }
 
-/** One check: an icon and a word for the state (never the color alone) */
-function Check({
+/** A card of the overview: an icon and a word for the state (never the color alone) */
+function StatusCard({
   id,
   title,
   status,
@@ -75,22 +89,66 @@ function Check({
   const { t } = useI18n()
   const Icon = ICONS[status]
   return (
-    <section
-      className={`admin-section health-check health-check--${status}`}
-      aria-labelledby={`${id}-title`}
-    >
-      <h2 id={`${id}-title`} className="health-check__title">
-        <Icon size={22} aria-hidden="true" className="health-check__icon" />
-        <span>
+    <section className={`health-card health-card--${status}`} aria-labelledby={`${id}-title`}>
+      <div className="health-card__head">
+        <Icon size={20} aria-hidden="true" className="health-card__icon" />
+        <h3 id={`${id}-title`} className="health-card__title">
           {title}
-          <span className="health-check__state">
-            {' · '}
-            {t(`admin.health.status.${status}` as MessageKey)}
-          </span>
+        </h3>
+        <span className="health-card__state">
+          {t(`admin.health.status.${status}` as MessageKey)}
         </span>
-      </h2>
+      </div>
       {children}
     </section>
+  )
+}
+
+/** A quota (or a progress): label, bar, percentage; a quota bar turns yellow then red near the end */
+function Meter({
+  value,
+  max,
+  label,
+  quota = false,
+}: {
+  value: number
+  max: number
+  label: string
+  quota?: boolean
+}) {
+  const percent = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
+  const tone = !quota ? 'progress' : percent >= 90 ? 'error' : percent >= 70 ? 'warning' : 'ok'
+  return (
+    <div className={`health-meter health-meter--${tone}`}>
+      <p className="health-meter__label">
+        <span>{label}</span>
+        <strong className="health-meter__percent">{percent} %</strong>
+      </p>
+      <div className="health-meter__track" aria-hidden="true">
+        <div className="health-meter__bar" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
+  )
+}
+
+/** One API key: its quota and what it is used for */
+function QuotaCard({
+  title,
+  period,
+  children,
+}: {
+  title: string
+  period: string
+  children: ReactNode
+}) {
+  return (
+    <div className="health-card">
+      <div className="health-card__head">
+        <h3 className="health-card__title">{title}</h3>
+        <span className="health-card__tag">{period}</span>
+      </div>
+      {children}
+    </div>
   )
 }
 
@@ -100,6 +158,8 @@ export default function AdminHealth({
   imports,
   database,
   translations,
+  quotas,
+  catalogue,
   environment,
   logs,
 }: Props) {
@@ -109,74 +169,90 @@ export default function AdminHealth({
     t('admin.health.megabytes', { size: formatNumber(Math.round((bytes / 1024 / 1024) * 10) / 10) })
   const hours = Math.floor(environment.uptimeSeconds / 3600)
   const minutes = Math.floor((environment.uptimeSeconds % 3600) / 60)
+  const descriptionsAll = translations.total + translations.left
 
   return (
     <AdminShell title={t('admin.nav.health')}>
       <p className="text-muted">{t('admin.health.lead')}</p>
 
-      <div className="admin-sections">
-        <Check id="cron" title={t('admin.health.cron')} status={cron.status}>
-          <p>
-            {t('admin.health.cronLast')} <strong>{when(cron.lastRun)}</strong>
-          </p>
-          {cron.status !== 'ok' && <p className="text-muted">{t('admin.health.cronHelp')}</p>}
-        </Check>
-
-        <Check id="imports" title={t('admin.health.imports')} status={imports.status}>
-          <ul className="health-check__list">
-            <li>
-              Rebrickable : <strong>{when(imports.rebrickable)}</strong>
-            </li>
-            <li>
-              Brickset : <strong>{when(imports.brickset)}</strong>
-            </li>
-          </ul>
-          {imports.lastFailure && (
+      <section className="health-block" aria-labelledby="overview-title">
+        <h2 id="overview-title" className="brick-title brick-title--green">
+          {t('admin.health.overview')}
+        </h2>
+        <div className="health-grid">
+          <StatusCard id="cron" title={t('admin.health.cron')} status={cron.status}>
+            <p className="health-card__value">{when(cron.lastRun)}</p>
             <p className="text-muted">
-              {t('admin.health.lastFailure', {
-                source: imports.lastFailure.source,
-                date: formatDateTime(imports.lastFailure.startedAt) ?? '',
-              })}{' '}
-              <code>{imports.lastFailure.error}</code>
+              {cron.status === 'ok' ? t('admin.health.cronOk') : t('admin.health.cronHelp')}
             </p>
-          )}
-          {imports.status !== 'ok' && <p className="text-muted">{t('admin.health.importsHelp')}</p>}
-          <p>
-            <Link href="/admin/mises-a-jour">{t('admin.nav.updates')}</Link>
-          </p>
-        </Check>
+          </StatusCard>
 
-        <Check id="database" title={t('admin.health.database')} status={database.status}>
-          <p>
-            {database.sizeBytes === null
-              ? t('admin.health.databaseDown')
-              : t('admin.health.databaseSize', { size: megabytes(database.sizeBytes) })}
-          </p>
-        </Check>
+          <StatusCard id="imports" title={t('admin.health.imports')} status={imports.status}>
+            <dl className="health-card__facts">
+              <dt>Rebrickable</dt>
+              <dd>{when(imports.rebrickable)}</dd>
+              <dt>Brickset</dt>
+              <dd>{when(imports.brickset)}</dd>
+            </dl>
+            {imports.lastFailure && (
+              <p className="health-card__error">
+                {t('admin.health.lastFailure', {
+                  source: imports.lastFailure.source,
+                  date: formatDateTime(imports.lastFailure.startedAt) ?? '',
+                })}{' '}
+                <code>{imports.lastFailure.error}</code>
+              </p>
+            )}
+            {imports.status !== 'ok' && (
+              <p className="text-muted">{t('admin.health.importsHelp')}</p>
+            )}
+            <p className="health-card__link">
+              <Link href="/admin/mises-a-jour">{t('admin.nav.updates')}</Link>
+            </p>
+          </StatusCard>
 
-        <Check
-          id="translations"
-          title={t('admin.health.translations')}
-          status={translations.status}
-        >
-          <p>
-            {tc('admin.health.translationsTotal', translations.total)}{' '}
-            {translations.total > 0 &&
-              (translations.toCheck > 0 ? (
-                <Link href="/admin/traductions?statut=check">
-                  {tc('admin.health.translationsToCheck', translations.toCheck)}
-                </Link>
-              ) : (
-                t('admin.health.translationsOk')
-              ))}
-          </p>
-          {!translations.configured && (
-            <p className="text-muted">{t('admin.health.translationsNoKey')}</p>
-          )}
-          <h3 className="health-check__subtitle">{t('admin.health.deeplTitle')}</h3>
-          {translations.deepl ? (
-            <>
+          <StatusCard id="database" title={t('admin.health.database')} status={database.status}>
+            {database.sizeBytes === null ? (
+              <p>{t('admin.health.databaseDown')}</p>
+            ) : (
+              <>
+                <p className="health-card__value">{megabytes(database.sizeBytes)}</p>
+                <p className="text-muted">{t('admin.health.databaseOk')}</p>
+              </>
+            )}
+          </StatusCard>
+
+          <section className="health-card" aria-labelledby="server-title">
+            <div className="health-card__head">
+              <Server size={20} aria-hidden="true" className="health-card__icon" />
+              <h3 id="server-title" className="health-card__title">
+                {t('admin.health.server')}
+              </h3>
+            </div>
+            <dl className="health-card__facts">
+              <dt>Node.js</dt>
+              <dd>{environment.node}</dd>
+              <dt>{t('admin.health.mode')}</dt>
+              <dd>{environment.mode}</dd>
+              <dt>{t('admin.health.uptimeLabel')}</dt>
+              <dd>{t('admin.health.uptime', { hours, minutes })}</dd>
+              <dt>{t('admin.health.mailer')}</dt>
+              <dd>{environment.mailer}</dd>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <section className="health-block" aria-labelledby="quotas-title">
+        <h2 id="quotas-title" className="brick-title brick-title--yellow">
+          {t('admin.health.quotas')}
+        </h2>
+        <p className="text-muted">{t('admin.health.quotasLead')}</p>
+        <div className="health-grid">
+          <QuotaCard title={t('admin.health.deeplCard')} period={t('admin.health.perMonth')}>
+            {translations.deepl ? (
               <Meter
+                quota
                 value={translations.deepl.used}
                 max={translations.deepl.limit}
                 label={t('admin.health.deeplQuota', {
@@ -184,165 +260,246 @@ export default function AdminHealth({
                   limit: formatNumber(translations.deepl.limit),
                 })}
               />
-              <p className="text-muted">{tc('admin.health.descriptionsLeft', translations.left)}</p>
-            </>
-          ) : (
-            <p className="text-muted">{t('admin.health.deeplUnknown')}</p>
-          )}
-          <h3 className="health-check__subtitle">{t('admin.health.namesTitle')}</h3>
-          {(['sets', 'minifigs'] as const).map((kind) => {
-            const { done, left } = translations.names[kind]
-            return (
+            ) : (
+              <p className="text-muted">{t('admin.health.deeplUnknown')}</p>
+            )}
+            <p className="text-muted">
+              {t('admin.health.deeplPerNight', { count: quotas.deeplPerNight })}
+            </p>
+          </QuotaCard>
+
+          <QuotaCard title={t('admin.health.bricksetCard')} period={t('admin.health.perDay')}>
+            {!quotas.brickset.configured ? (
+              <p className="text-muted">{t('admin.health.noBricksetKey')}</p>
+            ) : quotas.brickset.used === null ? (
+              <p className="text-muted">{t('admin.health.bricksetUnknown')}</p>
+            ) : (
               <Meter
-                key={kind}
-                value={done}
-                max={done + left}
-                label={t(
-                  kind === 'sets' ? 'admin.health.namesSets' : 'admin.health.namesMinifigs',
-                  {
-                    done: formatNumber(done),
-                    total: formatNumber(done + left),
-                  }
-                )}
+                quota
+                value={quotas.brickset.used}
+                max={quotas.brickset.limit}
+                label={t('admin.health.bricksetCalls', {
+                  used: formatNumber(quotas.brickset.used),
+                  limit: formatNumber(quotas.brickset.limit),
+                })}
               />
-            )
-          })}
+            )}
+            <p className="text-muted">{t('admin.health.bricksetHint')}</p>
+          </QuotaCard>
+
+          <QuotaCard title={t('admin.health.picturesCard')} period={t('admin.health.perDay')}>
+            <Meter
+              quota
+              value={quotas.pictures.used}
+              max={quotas.pictures.limit}
+              label={t('admin.health.picturesCalls', {
+                used: formatNumber(quotas.pictures.used),
+                limit: formatNumber(quotas.pictures.limit),
+              })}
+            />
+            <p className="text-muted">{t('admin.health.picturesHint')}</p>
+          </QuotaCard>
+
+          <QuotaCard title={t('admin.health.rebrickableCard')} period={t('admin.health.noQuota')}>
+            <p className="health-card__value">{t('admin.health.rebrickableValue')}</p>
+            <p className="text-muted">{t('admin.health.rebrickableHint')}</p>
+          </QuotaCard>
+        </div>
+      </section>
+
+      <section className="health-block" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title" className="brick-title">
+          {t('admin.health.catalogue')}
+        </h2>
+        <AdminFigures
+          figures={[
+            { label: t('admin.health.figures.sets'), value: catalogue.sets },
+            { label: t('admin.health.figures.minifigs'), value: catalogue.minifigs },
+            { label: t('admin.health.figures.partsReady'), value: catalogue.parts.ready },
+            { label: t('admin.health.figures.partsWaiting'), value: catalogue.parts.waiting },
+            { label: t('admin.health.figures.pictures'), value: catalogue.pictures },
+            { label: t('admin.health.figures.descriptions'), value: catalogue.descriptions },
+          ]}
+        />
+        <div className="health-card">
+          <h3 className="health-card__title">{t('admin.health.partsTitle')}</h3>
+          <Meter
+            value={catalogue.parts.ready}
+            max={catalogue.parts.possible}
+            label={t('admin.health.partsMeter', {
+              done: formatNumber(catalogue.parts.ready),
+              total: formatNumber(catalogue.parts.possible),
+            })}
+          />
+          <p className="text-muted">
+            {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
+          </p>
+        </div>
+      </section>
+
+      <section className="health-block" aria-labelledby="translations-title">
+        <h2 id="translations-title" className="brick-title brick-title--red">
+          <span>
+            {t('admin.health.translations')}
+            <span className="health-block__state">
+              {' · '}
+              {t(`admin.health.status.${translations.status}` as MessageKey)}
+            </span>
+          </span>
+        </h2>
+        {!translations.configured && (
+          <p className="text-muted">{t('admin.health.translationsNoKey')}</p>
+        )}
+        <div className="health-grid health-grid--two">
+          <div className="health-card">
+            <h3 className="health-card__title">{t('admin.health.descriptionsTitle')}</h3>
+            <Meter
+              value={translations.total}
+              max={descriptionsAll}
+              label={t('admin.health.descriptionsMeter', {
+                done: formatNumber(translations.total),
+                total: formatNumber(descriptionsAll),
+              })}
+            />
+            {translations.total > 0 && (
+              <p className="text-muted">
+                {translations.toCheck > 0 ? (
+                  <Link href="/admin/traductions?statut=check">
+                    {tc('admin.health.translationsToCheck', translations.toCheck)}
+                  </Link>
+                ) : (
+                  t('admin.health.translationsOk')
+                )}
+              </p>
+            )}
+          </div>
+
+          <div className="health-card">
+            <h3 className="health-card__title">{t('admin.health.namesTitle')}</h3>
+            {(['sets', 'minifigs'] as const).map((kind) => {
+              const { done, left } = translations.names[kind]
+              return (
+                <Meter
+                  key={kind}
+                  value={done}
+                  max={done + left}
+                  label={t(
+                    kind === 'sets' ? 'admin.health.namesSets' : 'admin.health.namesMinifigs',
+                    { done: formatNumber(done), total: formatNumber(done + left) }
+                  )}
+                />
+              )
+            })}
+          </div>
+
           {translations.latest.length > 0 && (
-            <>
-              <h3 className="health-check__subtitle">{t('admin.health.translationsLatest')}</h3>
-              <ul className="health-check__list">
+            <div className="health-card health-card--span">
+              <h3 className="health-card__title">{t('admin.health.translationsLatest')}</h3>
+              <ul className="health-latest">
                 {translations.latest.map((set) => (
                   <li key={set.id}>
                     <Link href={set.url}>
-                      {displaySetNum(set.setNum)} {set.name}
+                      <span className="health-latest__number">{displaySetNum(set.setNum)}</span>{' '}
+                      {set.name}
                     </Link>
-                    <span className="text-muted"> · {formatDateTime(set.translatedAt)}</span>
-                    {!set.ok && <strong> · {t('admin.translations.filter.check')}</strong>}
+                    <span className="text-muted">
+                      {formatDateTime(set.translatedAt)}
+                      {!set.ok && <strong> · {t('admin.translations.filter.check')}</strong>}
+                    </span>
                   </li>
                 ))}
               </ul>
-              <p>
+              <p className="health-card__link">
                 <Link href="/admin/traductions?statut=done">
                   {t('admin.health.translationsAll')}
                 </Link>
               </p>
-            </>
+            </div>
           )}
-        </Check>
+        </div>
+      </section>
 
-        <section className="admin-section health-check" aria-labelledby="server-title">
-          <h2 id="server-title" className="health-check__title">
-            <Server size={22} aria-hidden="true" className="health-check__icon" />
-            {t('admin.health.server')}
-          </h2>
-          <ul className="health-check__list">
-            <li>
-              Node.js <strong>{environment.node}</strong> · {t('admin.health.mode')}{' '}
-              <strong>{environment.mode}</strong>
-            </li>
-            <li>{t('admin.health.uptime', { hours, minutes })}</li>
-            <li>
-              {t('admin.health.mailer')} <strong>{environment.mailer}</strong>
-            </li>
-          </ul>
-        </section>
-
-        <section className="admin-section health-check" aria-labelledby="tools-title">
-          <h2 id="tools-title" className="health-check__title">
-            <Wrench size={22} aria-hidden="true" className="health-check__icon" />
-            {t('admin.health.tools')}
-          </h2>
-          <p className="text-muted">{t('admin.health.toolsLead')}</p>
-          <div className="health-check__actions">
-            <Form route="admin.health.email">
+      <section className="health-block" aria-labelledby="tools-title">
+        <h2 id="tools-title" className="brick-title brick-title--yellow">
+          {t('admin.health.tools')}
+        </h2>
+        <p className="text-muted">{t('admin.health.toolsLead')}</p>
+        <div className="health-actions">
+          <Form route="admin.health.email">
+            {({ processing }) => (
+              <button type="submit" className="btn btn--secondary" disabled={processing}>
+                {t('admin.health.sendTestMail')}
+              </button>
+            )}
+          </Form>
+          {environment.bricksetKey && (
+            <Form route="admin.health.brickset">
               {({ processing }) => (
                 <button type="submit" className="btn btn--secondary" disabled={processing}>
-                  {t('admin.health.sendTestMail')}
+                  {t('admin.health.checkQuota')}
                 </button>
               )}
             </Form>
-            {environment.bricksetKey ? (
-              <Form route="admin.health.brickset">
-                {({ processing }) => (
-                  <button type="submit" className="btn btn--secondary" disabled={processing}>
-                    {t('admin.health.checkQuota')}
-                  </button>
-                )}
-              </Form>
-            ) : (
-              <p className="text-muted">{t('admin.health.noBricksetKey')}</p>
-            )}
-          </div>
-        </section>
-      </div>
+          )}
+        </div>
+      </section>
 
-      <h2 className="admin__subtitle">{t('admin.health.logs')}</h2>
-      <p className="text-muted">
-        {showIdle ? (
-          <Link href="/admin/sante">{t('admin.health.hideIdle')}</Link>
-        ) : (
-          <Link href="/admin/sante?tout=1">{t('admin.health.showIdle')}</Link>
-        )}
-      </p>
-      {logs.map((log) => (
-        <section
-          key={log.name}
-          className="admin-section health-log"
-          aria-labelledby={`log-${log.name}-title`}
-        >
-          <div className="translation__label-row">
-            <h3 id={`log-${log.name}-title`}>
-              tmp/{log.name}.log
-              <span className="text-muted health-log__meta">
-                {' · '}
-                {log.exists
-                  ? t('admin.health.logMeta', {
-                      size: megabytes(log.size),
-                      date: (log.modifiedAt && formatDateTime(log.modifiedAt)) || '–',
-                    })
-                  : t('admin.health.logMissing')}
-              </span>
-            </h3>
-            {log.exists && log.size > 0 && (
-              <Form route="admin.health.clearLog" routeParams={{ name: log.name }}>
-                {({ processing }) => (
-                  <button type="submit" className="btn btn--ghost btn--sm" disabled={processing}>
-                    {t('admin.health.clearLog')}
-                    <span className="visually-hidden"> tmp/{log.name}.log</span>
-                  </button>
-                )}
-              </Form>
-            )}
-          </div>
-          {log.lines.length > 0 ? (
-            <pre className="health-log__content" tabIndex={0} aria-label={`tmp/${log.name}.log`}>
-              {log.lines.join('\n')}
-            </pre>
+      <section className="health-block" aria-labelledby="logs-title">
+        <h2 id="logs-title" className="brick-title">
+          {t('admin.health.logs')}
+        </h2>
+        <p className="text-muted">
+          {showIdle ? (
+            <Link href="/admin/sante">{t('admin.health.hideIdle')}</Link>
           ) : (
-            <p className="text-muted">{t('admin.health.logEmpty')}</p>
+            <Link href="/admin/sante?tout=1">{t('admin.health.showIdle')}</Link>
           )}
-          {log.hiddenIdle > 0 && (
-            <p className="text-muted">{tc('admin.health.hiddenIdle', log.hiddenIdle)}</p>
-          )}
-        </section>
-      ))}
+        </p>
+        {logs.map((log) => (
+          <section
+            key={log.name}
+            className="health-card health-log"
+            aria-labelledby={`log-${log.name}-title`}
+          >
+            <div className="translation__label-row">
+              <h3 id={`log-${log.name}-title`} className="health-card__title">
+                tmp/{log.name}.log
+                <span className="text-muted health-log__meta">
+                  {' · '}
+                  {log.exists
+                    ? t('admin.health.logMeta', {
+                        size: megabytes(log.size),
+                        date: (log.modifiedAt && formatDateTime(log.modifiedAt)) || '–',
+                      })
+                    : t('admin.health.logMissing')}
+                </span>
+              </h3>
+              {log.exists && log.size > 0 && (
+                <Form route="admin.health.clearLog" routeParams={{ name: log.name }}>
+                  {({ processing }) => (
+                    <button type="submit" className="btn btn--ghost btn--sm" disabled={processing}>
+                      {t('admin.health.clearLog')}
+                      <span className="visually-hidden"> tmp/{log.name}.log</span>
+                    </button>
+                  )}
+                </Form>
+              )}
+            </div>
+            {log.lines.length > 0 ? (
+              <pre className="health-log__content" tabIndex={0} aria-label={`tmp/${log.name}.log`}>
+                {log.lines.join('\n')}
+              </pre>
+            ) : (
+              <p className="text-muted">{t('admin.health.logEmpty')}</p>
+            )}
+            {log.hiddenIdle > 0 && (
+              <p className="text-muted">{tc('admin.health.hiddenIdle', log.hiddenIdle)}</p>
+            )}
+          </section>
+        ))}
+      </section>
     </AdminShell>
   )
 }
 
 AdminHealth.layout = [AppLayout]
-
-/** A progress bar with its text */
-function Meter({ value, max, label }: { value: number; max: number; label: string }) {
-  const percent = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
-  return (
-    <div className="health-meter">
-      <p className="health-meter__label">
-        {label} <span className="text-muted">({percent} %)</span>
-      </p>
-      <div className="health-meter__track" aria-hidden="true">
-        <div className="health-meter__bar" style={{ width: `${percent}%` }} />
-      </div>
-    </div>
-  )
-}
