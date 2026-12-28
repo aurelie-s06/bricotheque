@@ -11,12 +11,16 @@ type Kind = 'sets' | 'minifigs'
 type Props = InertiaProps<{
   kind: Kind
   q: string
+  /** Only the French names to check */
+  check: boolean
+  toCheck: Record<Kind, number>
   items: {
     kind: Kind
     id: number
     number: string
     name: string
     nameFr: string | null
+    nameFrCheck: string | null
     url: string
     year: number | null
     locked: string[]
@@ -24,9 +28,14 @@ type Props = InertiaProps<{
   pagination: PaginationData
 }>
 
-export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
+export default function AdminCatalogue({ kind, q, check, toCheck, items, pagination }: Props) {
   const { t, tc } = useI18n()
-  const query: Record<string, string> = q ? { type: kind, q } : { type: kind }
+  const query: Record<string, string> = {
+    type: kind,
+    ...(q && { q }),
+    ...(check && { verifier: '1' }),
+  }
+  const href = (params: Record<string, string>) => `/admin/catalogue?${new URLSearchParams(params)}`
 
   return (
     <AdminShell title={t('admin.nav.catalogue')}>
@@ -38,7 +47,7 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
             {(['sets', 'minifigs'] as const).map((type) => (
               <li key={type}>
                 <Link
-                  href={`/admin/catalogue?type=${type}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
+                  href={href({ ...query, type })}
                   className="tabs__link"
                   aria-current={kind === type ? 'page' : undefined}
                 >
@@ -56,6 +65,7 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
           method="get"
         >
           <input type="hidden" name="type" value={kind} />
+          {check && <input type="hidden" name="verifier" value="1" />}
           <label className="visually-hidden" htmlFor="catalogue-q">
             {t('admin.catalogue.search')}
           </label>
@@ -73,13 +83,39 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
         </form>
       </div>
 
-      <p className="text-muted" role="status">
-        {q
-          ? tc('admin.catalogue.found', pagination.total)
-          : tc('admin.catalogue.corrected', pagination.total)}
+      <p>
+        {check ? (
+          <Link href={href({ type: kind, ...(q && { q }) })} className="btn btn--secondary btn--sm">
+            {t('admin.catalogue.allItems')}
+          </Link>
+        ) : (
+          <Link
+            href={href({ type: kind, verifier: '1', ...(q && { q }) })}
+            className="btn btn--secondary btn--sm"
+          >
+            {tc('admin.catalogue.namesToCheck', toCheck[kind])}
+          </Link>
+        )}
       </p>
+
+      <p className="text-muted" role="status">
+        {check
+          ? tc('admin.catalogue.toCheckCount', pagination.total)
+          : q
+            ? tc('admin.catalogue.found', pagination.total)
+            : tc('admin.catalogue.corrected', pagination.total)}
+      </p>
+      {check && pagination.total > 0 && (
+        <p className="text-muted">{t('admin.catalogue.checkLead')}</p>
+      )}
       {items.length === 0 ? (
-        <p>{q ? t('admin.catalogue.none') : t('admin.catalogue.noneCorrected')}</p>
+        <p>
+          {check
+            ? t('admin.catalogue.noneToCheck')
+            : q
+              ? t('admin.catalogue.none')
+              : t('admin.catalogue.noneCorrected')}
+        </p>
       ) : (
         <div
           className="table-scroll"
@@ -110,6 +146,11 @@ export default function AdminCatalogue({ kind, q, items, pagination }: Props) {
                     {item.nameFr && (
                       <span className="admin-catalogue__original" lang="en">
                         {item.name}
+                      </span>
+                    )}
+                    {item.nameFrCheck && (
+                      <span className="admin-catalogue__check">
+                        {t('admin.catalogue.checkReason', { reason: item.nameFrCheck })}
                       </span>
                     )}
                   </th>

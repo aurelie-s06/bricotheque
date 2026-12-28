@@ -5991,6 +5991,15 @@ a:not([class]):visited {
   color: var(--ink-muted);
 }
 
+/* Why a French name is to check */
+.admin-catalogue__check {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
 /* ---------- Parts list of a set ---------- */
 .parts-empty,
 .parts-owned,

@@ -274,6 +274,17 @@ const en: Record<keyof typeof fr, string> = {
   'admin.catalogue.corrected_other': '{count} items fixed by hand',
   'admin.catalogue.none': 'No result.',
   'admin.catalogue.noneCorrected': 'No fix yet. Search an item to fix it.',
+  'admin.catalogue.namesToCheck_one': '{count} French name to check',
+  'admin.catalogue.namesToCheck_other': '{count} French names to check',
+  'admin.catalogue.toCheckCount_one': '{count} name to check',
+  'admin.catalogue.toCheckCount_other': '{count} names to check',
+  'admin.catalogue.checkLead':
+    'Translated with a doubt. Fix the French name if needed, then save: the name is then approved and leaves the list.',
+  'admin.catalogue.noneToCheck': 'No name to check.',
+  'admin.catalogue.allItems': 'Back to the list',
+  'admin.catalogue.checkReason': 'To check: {reason}',
+  'admin.catalogue.checkHint':
+    'To check: {reason}. Saving approves this name (it is no longer replaced).',
   'admin.catalogue.item': 'Item',
   'admin.catalogue.lockedColumn': 'Protected fields',
   'admin.catalogue.actions': 'Actions',

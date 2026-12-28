@@ -18,6 +18,7 @@ type Props = InertiaProps<{
     number: string
     name: string
     nameFr: string | null
+    nameFrCheck: string | null
     url: string
     values: Record<string, Value>
     locked: string[]
@@ -79,9 +80,11 @@ export default function AdminCatalogueEdit({ item }: Props) {
                   name="nameFr"
                   label={label('nameFr')}
                   hint={
-                    locked.has('nameFr')
-                      ? t('admin.catalogue.lockedHint')
-                      : t('admin.catalogue.fromClaude')
+                    item.nameFrCheck
+                      ? t('admin.catalogue.checkHint', { reason: item.nameFrCheck })
+                      : locked.has('nameFr')
+                        ? t('admin.catalogue.lockedHint')
+                        : t('admin.catalogue.fromClaude')
                   }
                   defaultValue={asText(item.values.nameFr)}
                   maxLength={255}

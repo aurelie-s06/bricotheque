@@ -61,7 +61,7 @@ export class JobSchema extends BaseModel {
 }
 
 export class MinifigSchema extends BaseModel {
-  static $columns = ['createdAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'figNum', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'lockedFields', 'mainThemeId', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numParts', 'slug', 'updatedAt', 'yearFirst'] as const
+  static $columns = ['createdAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'figNum', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'lockedFields', 'mainThemeId', 'name', 'nameFr', 'nameFrCheck', 'nameFrSource', 'nameFrTranslatedAt', 'numParts', 'slug', 'updatedAt', 'yearFirst'] as const
   $columns = MinifigSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -95,6 +95,8 @@ export class MinifigSchema extends BaseModel {
   declare name: string
   @column()
   declare nameFr: string | null
+  @column()
+  declare nameFrCheck: string | null
   @column()
   declare nameFrSource: string | null
   @column.dateTime()
@@ -212,7 +214,7 @@ export class SetPartSchema extends BaseModel {
 }
 
 export class SetSchema extends BaseModel {
-  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'partsFetchedAt', 'partsRequestedAt', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
+  static $columns = ['additionalImageCount', 'additionalImagesFetchedAt', 'availabilityStatus', 'bricksetId', 'bricksetSyncedAt', 'createdAt', 'dateFirstAvailable', 'dateLastAvailable', 'description', 'descriptionFr', 'descriptionFrCheckedHash', 'descriptionFrSourceHash', 'descriptionFrTranslatedAt', 'estimatedValueCurrency', 'estimatedValueNew', 'estimatedValueUpdatedAt', 'estimatedValueUsed', 'id', 'imgBrokenAt', 'imgCheckedAt', 'imgUrl', 'imgUrlManual', 'isManual', 'kind', 'lockedFields', 'name', 'nameFr', 'nameFrCheck', 'nameFrSource', 'nameFrTranslatedAt', 'numMinifigs', 'numParts', 'number', 'partsFetchedAt', 'partsRequestedAt', 'rrpEur', 'rrpGbp', 'rrpUsd', 'setNum', 'slug', 'subtheme', 'themeId', 'updatedAt', 'variant', 'year'] as const
   $columns = SetSchema.$columns
   @column()
   declare additionalImageCount: number | null
@@ -268,6 +270,8 @@ export class SetSchema extends BaseModel {
   declare name: string
   @column()
   declare nameFr: string | null
+  @column()
+  declare nameFrCheck: string | null
   @column()
   declare nameFrSource: string | null
   @column.dateTime()

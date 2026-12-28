@@ -78,6 +78,29 @@ test.group('French names from the files', (group) => {
     assert.isTrue(pending.slice(firstMinifig).every((item) => item.type === 'minifig'))
   })
 
+  test('a doubtful name is flagged, a later file wins', async ({ assert }) => {
+    const directory = await namesFolder([['set', '8880-1', 'Super Car', 'La super voiture']])
+    const header = 'type,number,name,name_fr,check'
+    await writeFile(
+      join(directory, '002.csv'),
+      [header, 'set,8880-1,Super Car,La supervoiture,nom officiel inconnu'].join('\n')
+    )
+    const stats = await NameFiles.importAll(directory)
+    assert.deepEqual(stats, { saved: 1, unchanged: 0, skipped: 0 })
+    const row = await db.from('sets').where('set_num', '8880-1').firstOrFail()
+    assert.equal(row.name_fr, 'La supervoiture')
+    assert.equal(row.name_fr_check, 'nom officiel inconnu')
+
+    // Corrected in a newer file: no longer to check
+    await writeFile(
+      join(directory, '003.csv'),
+      [header, 'set,8880-1,Super Car,La supervoiture,'].join('\n')
+    )
+    assert.deepEqual(await NameFiles.importAll(directory), { saved: 1, unchanged: 0, skipped: 0 })
+    const after = await db.from('sets').where('set_num', '8880-1').firstOrFail()
+    assert.isNull(after.name_fr_check)
+  })
+
   test('a missing folder imports nothing', async ({ assert }) => {
     const stats = await NameFiles.importAll('/nowhere/names_fr')
     assert.deepEqual(stats, { saved: 0, unchanged: 0, skipped: 0 })

@@ -22,6 +22,8 @@ export type PendingName = {
   year: number | null
 }
 
+type NameRow = { type: string; number: string; name: string; name_fr: string; check: string }
+
 export type ImportStats = { saved: number; unchanged: number; skipped: number }
 
 /** Numbers looked up at once */
@@ -41,6 +43,10 @@ export const csvField = (value: string | number | null) => {
  *
  * A name is saved only while the English name is still the one translated,
  * and never over a name corrected in the back office (locked).
+ *
+ * An optional "check" column tells why a name is doubtful: it is listed in
+ * the back office (Corriger le catalogue › Noms à vérifier) until corrected
+ * or confirmed there (which locks it).
  */
 export default class NameFiles {
   static directory = app.makePath('database/data/names_fr')
@@ -71,37 +77,37 @@ export default class NameFiles {
     } catch {
       return stats
     }
+    // A later file wins: a name corrected or flagged again in a newer file
+    const byNumber = new Map<string, NameRow>()
     for (const file of files) {
-      const rows: { type: string; number: string; name: string; name_fr: string }[] = []
       for await (const row of readCsv(join(directory, file), [
         'type',
         'number',
         'name',
         'name_fr',
       ] as const)) {
-        rows.push(row)
+        const check = (row as { check?: string }).check ?? ''
+        byNumber.set(`${row.type}:${row.number}`, { ...row, check })
       }
-      for (const type of Object.keys(TABLES) as NameType[]) {
-        const ofType = rows.filter((row) => row.type === type && row.name_fr.trim())
-        for (let index = 0; index < ofType.length; index += CHUNK) {
-          await this.#save(type, ofType.slice(index, index + CHUNK), stats)
-        }
+    }
+    const rows = [...byNumber.values()]
+    for (const type of Object.keys(TABLES) as NameType[]) {
+      const ofType = rows.filter((row) => row.type === type && row.name_fr.trim())
+      for (let index = 0; index < ofType.length; index += CHUNK) {
+        await this.#save(type, ofType.slice(index, index + CHUNK), stats)
       }
     }
     return stats
   }
 
-  static async #save(
-    type: NameType,
-    rows: { number: string; name: string; name_fr: string }[],
-    stats: ImportStats
-  ) {
+  static async #save(type: NameType, rows: NameRow[], stats: ImportStats) {
     const { table, number } = TABLES[type]
     const stored: {
       id: number
       number: string
       name: string
       name_fr: string | null
+      name_fr_check: string | null
       locked_fields: string | null
     }[] = await db
       .from(table)
@@ -109,13 +115,14 @@ export default class NameFiles {
         number,
         rows.map((row) => row.number)
       )
-      .select('id', `${number} as number`, 'name', 'name_fr', 'locked_fields')
+      .select('id', `${number} as number`, 'name', 'name_fr', 'name_fr_check', 'locked_fields')
     const byNumber = new Map(stored.map((row) => [row.number, row]))
     const translatedAt = nowForSql()
 
     for (const row of rows) {
       const current = byNumber.get(row.number)
       const french = row.name_fr.trim().slice(0, 255)
+      const check = row.check.trim().slice(0, 255) || null
       // Unknown, renamed since, or corrected by hand
       if (
         !current ||
@@ -125,15 +132,23 @@ export default class NameFiles {
         stats.skipped++
         continue
       }
-      if (current.name_fr === french) {
+      if (current.name_fr === french && current.name_fr_check === check) {
         stats.unchanged++
         continue
       }
-      await db.from(table).where('id', current.id).update({
-        name_fr: french,
-        name_fr_source: current.name,
-        name_fr_translated_at: translatedAt,
-      })
+      await db
+        .from(table)
+        .where('id', current.id)
+        .update(
+          current.name_fr === french
+            ? { name_fr_check: check }
+            : {
+                name_fr: french,
+                name_fr_check: check,
+                name_fr_source: current.name,
+                name_fr_translated_at: translatedAt,
+              }
+        )
       stats.saved++
     }
   }

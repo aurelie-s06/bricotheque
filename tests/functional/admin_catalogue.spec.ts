@@ -141,6 +141,39 @@ test.group('Back office: catalogue corrections', (group) => {
     assert.equal(minifig.lockedFields, 'name')
   })
 
+  test('lists the doubtful French names, saving the form approves one', async ({
+    client,
+    assert,
+  }) => {
+    await importRebrickable()
+    const admin = await createAdmin()
+    const minifig = await Minifig.query().orderBy('id').firstOrFail()
+    minifig.nameFr = 'Nom douteux'
+    minifig.nameFrCheck = 'nom officiel inconnu'
+    await minifig.save()
+
+    const list = await client
+      .get('/admin/catalogue?type=minifigs&verifier=1')
+      .loginAs(admin)
+      .withInertia()
+    assert.equal(list.inertiaProps.toCheck.minifigs, 1)
+    assert.deepEqual(
+      list.inertiaProps.items.map((item: { id: number }) => item.id),
+      [minifig.id]
+    )
+    assert.equal(list.inertiaProps.items[0].nameFrCheck, 'nom officiel inconnu')
+
+    // Saved unchanged: approved, and locked so the name files keep it
+    await client
+      .put(`/admin/catalogue/minifigs/${minifig.id}`)
+      .form({ name: minifig.name, nameFr: 'Nom douteux', numParts: String(minifig.numParts) })
+      .loginAs(admin)
+      .withCsrfToken()
+    await minifig.refresh()
+    assert.isNull(minifig.nameFrCheck)
+    assert.equal(minifig.lockedFields, 'name_fr')
+  })
+
   test('rejects invalid values and is reserved to administrators', async ({ client, assert }) => {
     await importRebrickable()
     const set = await BrickSet.findByOrFail('set_num', '75192-1')

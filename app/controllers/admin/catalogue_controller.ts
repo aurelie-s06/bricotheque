@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { Exception } from '@adonisjs/core/exceptions'
 import { DateTime } from 'luxon'
 import vine from '@vinejs/vine'
+import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import Minifig from '#models/minifig'
 import { availabilityStatus } from '#services/brickset/set_data'
@@ -114,6 +115,8 @@ function describe(kind: Kind, item: BrickSet | Minifig) {
     number: isSet ? (item as BrickSet).setNum : (item as Minifig).figNum,
     name: item.name,
     nameFr: item.nameFr,
+    /** Why the French name is doubtful (to check by hand), or null */
+    nameFrCheck: item.nameFrCheck,
     url: isSet ? setPath(item as BrickSet) : minifigPath(item as Minifig),
     values: currentValues(kind, item),
     /** Form fields corrected by hand (kept by the imports) */
@@ -141,14 +144,17 @@ function applySet(set: BrickSet, field: SetField, value: string | number | null)
  * changed here are "locked": the imports no longer overwrite them.
  */
 export default class CatalogueController {
-  /** GET /admin/catalogue?type=sets|minifigs&q=&page= */
+  /** GET /admin/catalogue?type=sets|minifigs&q=&verifier=1&page= */
   async index({ inertia, request }: HttpContext) {
     const kind = kindOf(request.input('type'))
     const q = String(request.input('q', '')).trim().slice(0, 100)
+    /** Only the French names to check */
+    const check = request.input('verifier') === '1'
     const page = Math.max(1, Number(request.input('page', 1)) || 1)
 
     const query = kind === 'sets' ? BrickSet.query() : Minifig.query()
     const numberColumn = kind === 'sets' ? 'set_num' : 'fig_num'
+    if (check) query.whereNotNull('name_fr_check')
     if (q) {
       query.where((sub) =>
         sub
@@ -157,15 +163,23 @@ export default class CatalogueController {
           .orWhereRaw(`\`${numberColumn}\` LIKE ?`, [`${q}%`])
       )
       query.orderBy(numberColumn, 'asc')
+    } else if (check) {
+      query.orderBy(numberColumn, 'asc')
     } else {
       // Without a search: the items already corrected by hand
       query.whereNotNull('locked_fields').orderBy('updated_at', 'desc')
     }
     const result = await query.paginate(page, PER_PAGE)
+    const toCheck = async (table: 'sets' | 'minifigs') => {
+      const [row] = await db.from(table).whereNotNull('name_fr_check').count('* as total')
+      return Number(row.total)
+    }
 
     return inertia.render('admin/catalogue', {
       kind,
       q,
+      check,
+      toCheck: { sets: await toCheck('sets'), minifigs: await toCheck('minifigs') },
       items: result.all().map((item) => {
         const { values, ...rest } = describe(kind, item)
         return { ...rest, year: kind === 'sets' ? (values.year as number | null) : null }
@@ -242,6 +256,11 @@ export default class CatalogueController {
       }
     }
 
+    // A doubtful French name, now checked: kept as it is by the name files
+    if (item.nameFrCheck) {
+      item.nameFrCheck = null
+      if (item.nameFr) locked.add('name_fr')
+    }
     item.lockedFields = serializeLocked(locked)
     await item.save()
     session.flash('success', serverMessage(locale, 'admin.catalogue.saved', { name: item.name }))

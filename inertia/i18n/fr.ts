@@ -275,6 +275,17 @@ const fr = {
   'admin.catalogue.none': 'Aucun résultat.',
   'admin.catalogue.noneCorrected':
     'Aucune correction pour l’instant. Cherche un élément pour le corriger.',
+  'admin.catalogue.namesToCheck_one': '{count} nom français à vérifier',
+  'admin.catalogue.namesToCheck_other': '{count} noms français à vérifier',
+  'admin.catalogue.toCheckCount_one': '{count} nom à vérifier',
+  'admin.catalogue.toCheckCount_other': '{count} noms à vérifier',
+  'admin.catalogue.checkLead':
+    'Traduits avec un doute. Corrige le nom français si besoin, puis enregistre : le nom est alors validé et sort de la liste.',
+  'admin.catalogue.noneToCheck': 'Aucun nom à vérifier.',
+  'admin.catalogue.allItems': 'Retour à la liste',
+  'admin.catalogue.checkReason': 'À vérifier : {reason}',
+  'admin.catalogue.checkHint':
+    'À vérifier : {reason}. Enregistrer valide ce nom (il n’est plus remplacé).',
   'admin.catalogue.item': 'Élément',
   'admin.catalogue.lockedColumn': 'Champs protégés',
   'admin.catalogue.actions': 'Actions',
