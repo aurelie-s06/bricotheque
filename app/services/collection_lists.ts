@@ -33,6 +33,9 @@ const pagination = (page: {
  * Sets or minifigs of one user's collection or wishlist, with the same
  * filters as the catalogue (plus the condition of owned sets).
  */
+/** Filter value of the sets whose condition or build is not filled in */
+export const NOT_SET = 'aucun'
+
 export async function setsOfUser(
   userId: number,
   status: CollectionStatus,
@@ -41,14 +44,27 @@ export async function setsOfUser(
 ) {
   // In a collection, books and gear count too: every type by default
   const filters = parseSetFilters({ type: 'all', ...qs })
-  const condition = CONDITIONS.includes(qs.condition) ? (qs.condition as Condition) : null
-  const build = BUILD_STATUSES.includes(qs.montage) ? (qs.montage as BuildStatus) : null
+  // "aucun": the sets whose condition (or build) was never filled in
+  const condition =
+    CONDITIONS.includes(qs.condition) || qs.condition === NOT_SET
+      ? (qs.condition as Condition | typeof NOT_SET)
+      : null
+  const build =
+    BUILD_STATUSES.includes(qs.montage) || qs.montage === NOT_SET
+      ? (qs.montage as BuildStatus | typeof NOT_SET)
+      : null
   const themes = await ThemeTree.load()
 
   const query = setCatalogueQuery(filters, themes, locale).whereIn('id', (sub) => {
     sub.from('user_sets').select('set_id').where({ user_id: userId, status })
-    if (condition && status === 'owned') sub.where('condition', condition)
-    if (build && status === 'owned') sub.where('build_status', build)
+    if (condition && status === 'owned') {
+      if (condition === NOT_SET) sub.whereNull('condition')
+      else sub.where('condition', condition)
+    }
+    if (build && status === 'owned') {
+      if (build === NOT_SET) sub.whereNull('build_status')
+      else sub.where('build_status', build)
+    }
   })
   const page = await query.paginate(filters.page, SETS_PER_PAGE)
 

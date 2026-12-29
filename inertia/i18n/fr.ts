@@ -1092,6 +1092,8 @@ const fr = {
   'build.days_one': 'en {count} jour',
   'build.days_other': 'en {count} jours',
   'filters.build': 'Montage (sets possédés)',
+  'filters.conditionNotSet': 'État non précisé',
+  'filters.buildNotSet': 'Montage pas suivi',
   'filters.allBuilds': 'Tous',
 
   // Installing the site as an application

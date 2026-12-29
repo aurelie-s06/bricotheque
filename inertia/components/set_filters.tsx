@@ -18,6 +18,8 @@ const STATUSES = ['upcoming', 'available', 'retired', 'unknown'] as const
 const TYPES = ['set', 'book', 'gear', 'bundle', 'all'] as const
 const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 const BUILD_STATUSES = ['todo', 'building', 'done'] as const
+/** Sets whose condition or build was never filled in */
+const NOT_SET = 'aucun'
 
 /**
  * Set filters: search, sort, then product type, theme, year, pieces and status (and
@@ -90,6 +92,12 @@ export default function SetFilters({
       keys: ['status'],
       label: t(`status.${query.status as (typeof STATUSES)[number]}`),
     })
+  }
+  if (showCondition && query.condition === NOT_SET) {
+    active.push({ keys: ['condition'], label: t('filters.conditionNotSet') })
+  }
+  if (showCondition && query.montage === NOT_SET) {
+    active.push({ keys: ['montage'], label: t('filters.buildNotSet') })
   }
   if (
     showCondition &&
@@ -173,6 +181,7 @@ export default function SetFilters({
               value: condition,
               label: t(`condition.${condition}`),
             })),
+            { value: NOT_SET, label: t('details.noCondition') },
           ]}
         />
       )}
@@ -185,6 +194,7 @@ export default function SetFilters({
           options={[
             { value: '', label: t('filters.allBuilds') },
             ...BUILD_STATUSES.map((status) => ({ value: status, label: t(`build.${status}`) })),
+            { value: NOT_SET, label: t('build.notTracked') },
           ]}
         />
       )}

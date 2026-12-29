@@ -1083,6 +1083,8 @@ const en: Record<keyof typeof fr, string> = {
   'build.days_one': 'in {count} day',
   'build.days_other': 'in {count} days',
   'filters.build': 'Build (owned sets)',
+  'filters.conditionNotSet': 'Condition not set',
+  'filters.buildNotSet': 'Build not tracked',
   'filters.allBuilds': 'All',
 
   // Installing the site as an application

@@ -489,6 +489,23 @@ test.group('Collection pages', (group) => {
   group.each.setup(() => resetRateLimits())
   group.each.setup(() => seedCatalogue())
 
+  test('lists the sets whose condition or build is not filled in', async ({ client, assert }) => {
+    const user = await createUser()
+    const falcon = await setId('75192-1')
+    const otherSet = await BrickSet.query().whereNot('id', falcon).firstOrFail()
+    const other = otherSet.id
+    await UserSet.create({ userId: user.id, setId: falcon, status: 'owned', condition: 'sealed' })
+    await UserSet.create({ userId: user.id, setId: other, status: 'owned', buildStatus: 'done' })
+
+    const ids = async (url: string) => {
+      const page = await client.get(url).loginAs(user).withInertia()
+      return page.inertiaProps.sets.map((set: { id: number }) => set.id)
+    }
+    assert.deepEqual(await ids('/ma-collection?condition=aucun'), [other])
+    assert.deepEqual(await ids('/ma-collection?montage=aucun'), [falcon])
+    assert.deepEqual(await ids('/ma-collection?condition=aucun&montage=aucun'), [])
+  })
+
   test('filters the collection like the catalogue, plus the condition', async ({
     client,
     assert,
