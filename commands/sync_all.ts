@@ -11,6 +11,7 @@ import DescriptionFiles from '#services/translation/description_files'
 import SetGallery from '#services/brickset/set_gallery'
 import SiteHealth from '#services/admin/site_health'
 import SiteAlerts from '#services/admin/site_alerts'
+import PartsPrice from '#services/parts/parts_price'
 
 /**
  * Full data update now (Rebrickable, then Brickset), e.g. from a nightly
@@ -105,6 +106,17 @@ export default class SyncAll extends BaseCommand {
         )
       } catch (error) {
         this.#fail(`Traductions en échec : ${(error as Error).message}`)
+      }
+    }
+
+    // BrickLink prices of the missing parts of the members (account page)
+    if (PartsPrice.isConfigured()) {
+      try {
+        const prices = await PartsPrice.refreshAll()
+        if (prices.error) this.logger.warning(`Prix BrickLink interrompus : ${prices.error}`)
+        this.logger.success(`Prix BrickLink : ${prices.fetched} pièce(s) mise(s) à jour`)
+      } catch (error) {
+        this.#fail(`Prix BrickLink en échec : ${(error as Error).message}`)
       }
     }
 

@@ -140,6 +140,9 @@ router
       .post('mon-compte/alertes/proposition', [controllers.WishlistAlerts, 'answerPrompt'])
       .as('wishlist_alerts.prompt')
     router
+      .post('mon-compte/pieces/prix', [controllers.Account, 'refreshPartsPrice'])
+      .as('account.refresh_parts_price')
+    router
       .put('mon-compte/preferences', [controllers.Account, 'updatePreferences'])
       .as('account.update_preferences')
 

@@ -2,6 +2,7 @@ import { DateTime } from 'luxon'
 import type { HttpContext } from '@adonisjs/core/http'
 import PasswordReset from '#services/password_reset'
 import Collection from '#services/collection'
+import PartsPrice, { PRICES_ON_DEMAND } from '#services/parts/parts_price'
 import hash from '@adonisjs/core/services/hash'
 import { preferencesValidator } from '#validators/collection'
 import {
@@ -15,6 +16,7 @@ import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { backWithErrors } from '#helpers/form_errors'
 import mail from '@adonisjs/mail/services/main'
+import logger from '@adonisjs/core/services/logger'
 import env from '#start/env'
 import { SecurityAlertMail } from '#mails/account_mails'
 
@@ -35,6 +37,11 @@ export default class AccountController {
       },
       /** Minifigs of the owned sets not in the collection yet */
       missingMinifigs: await new Collection(user).countMissingMinifigsOfOwnedSets(),
+      /** Missing parts of the collection and their estimated price on BrickLink */
+      partsOrder: {
+        ...(await PartsPrice.estimate(user.id)),
+        priceAvailable: PartsPrice.isConfigured(),
+      },
       shareUrl: user.wishlistShareToken
         ? `${request.protocol()}://${request.host()}/wishlist/${user.wishlistShareToken}`
         : null,
@@ -141,6 +148,29 @@ export default class AccountController {
       session.flash('info', serverMessage(locale, 'collection.autoMinifigsOff'))
     }
     return response.redirect().back()
+  }
+
+  /**
+   * POST /mon-compte/pieces/prix: asks BrickLink the prices not known yet
+   * (the others come with the nightly update)
+   */
+  async refreshPartsPrice({ request, auth, session, response }: HttpContext) {
+    const user = auth.getUserOrFail()
+    const locale = resolveLocale(request)
+    const back = () => response.redirect().toPath('/mon-compte?reglage=pieces')
+    if (!PartsPrice.isConfigured()) {
+      session.flash('error', serverMessage(locale, 'partsOrder.unavailable'))
+      return back()
+    }
+    const { items } = await PartsPrice.items(user.id)
+    const { fetched, error } = await PartsPrice.refresh(items, PRICES_ON_DEMAND)
+    if (error) {
+      logger.warn({ err: error }, 'Prix BrickLink : appel en échec')
+      session.flash('error', serverMessage(locale, 'partsOrder.failed'))
+    } else {
+      session.flash('success', serverMessage(locale, 'partsOrder.refreshed', { count: fetched }))
+    }
+    return back()
   }
 
   /** PUT /mon-compte/mot-de-passe */

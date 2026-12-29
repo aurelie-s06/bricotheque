@@ -5,8 +5,25 @@
  */
 
 import { BaseModel, column } from '@adonisjs/lucid/orm'
-import { jsonColumn, decimalColumn, booleanColumn } from '#database/column_types'
 import { DateTime } from 'luxon'
+import { decimalColumn, jsonColumn, booleanColumn } from '#database/column_types'
+
+export class BricklinkPriceSchema extends BaseModel {
+  static $columns = ['colorId', 'currency', 'fetchedAt', 'id', 'itemNo', 'price'] as const
+  $columns = BricklinkPriceSchema.$columns
+  @column()
+  declare colorId: number
+  @column()
+  declare currency: string
+  @column.dateTime()
+  declare fetchedAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare itemNo: string
+  @decimalColumn()
+  declare price: number | null
+}
 
 export class ImportRunSchema extends BaseModel {
   static $columns = ['cursor', 'error', 'finishedAt', 'id', 'source', 'startedAt', 'stats', 'status', 'type'] as const

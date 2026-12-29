@@ -278,6 +278,12 @@ const routes = {
     tokens: [[0,"mon-compte"],[0,"alertes"],[0,"proposition"]],
     types: placeholder as Registry['wishlist_alerts.prompt']['types'],
   },
+  'account.refresh_parts_price': {
+    methods: ["POST"],
+    pattern: '/mon-compte/pieces/prix',
+    tokens: [[0,"mon-compte"],[0,"pieces"],[0,"prix"]],
+    types: placeholder as Registry['account.refresh_parts_price']['types'],
+  },
   'account.update_preferences': {
     methods: ["PUT"],
     pattern: '/mon-compte/preferences',

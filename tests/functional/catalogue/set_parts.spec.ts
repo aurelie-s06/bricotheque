@@ -9,6 +9,7 @@ import SetPart from '#models/set_part'
 import UserSet from '#models/user_set'
 import UserMissingPart from '#models/user_missing_part'
 import SetInventory, {
+  brickLinkPartUrl,
   brickLinkXml,
   mergeLines,
   type PartLine,
@@ -213,9 +214,16 @@ test.group('Set parts', (group) => {
     )
     assert.notInclude(xml.text(), 'x99')
 
-    // Every set at once
+    // Every set at once, and each part with a link to buy it
     const all = await client.get('/ma-collection/pieces-manquantes').loginAs(user).withInertia()
     assert.equal(all.inertiaProps.total, 3)
+    const brick = all.inertiaProps.parts.find(
+      (part: { partNum: string }) => part.partNum === '3001'
+    )
+    assert.equal(
+      brick.buyUrl,
+      'https://www.bricklink.com/v2/catalog/catalogitem.page?P=3001&idColor=5#T=S&C=5'
+    )
     assert.equal(all.inertiaProps.lines, 1)
     assert.equal(all.inertiaProps.skipped, 1)
     assert.lengthOf(all.inertiaProps.sets, 1)
@@ -267,5 +275,9 @@ test.group('Set parts helpers', () => {
     assert.equal(items, 1)
     assert.equal(skipped, 4)
     assert.include(xml, '<ITEMID>a&#38;b</ITEMID><COLOR>1</COLOR><MINQTY>3</MINQTY>')
+    assert.equal(
+      brickLinkPartUrl({ bricklinkPart: null, partNum: '973 pr1', bricklinkColor: null }),
+      'https://www.bricklink.com/v2/catalog/catalogitem.page?P=973%20pr1#T=S'
+    )
   })
 })

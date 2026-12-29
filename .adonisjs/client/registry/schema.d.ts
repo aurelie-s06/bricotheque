@@ -593,6 +593,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/wishlist_alerts_controller').default['answerPrompt']>>>
     }
   }
+  'account.refresh_parts_price': {
+    methods: ["POST"]
+    pattern: '/mon-compte/pieces/prix'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/account_controller').default['refreshPartsPrice']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/account_controller').default['refreshPartsPrice']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/account_controller').default['refreshPartsPrice']>>>
+    }
+  }
   'account.update_preferences': {
     methods: ["PUT"]
     pattern: '/mon-compte/preferences'

@@ -16,13 +16,23 @@ type Props = InertiaProps<{
   total: number
   lines: number
   skipped: number
+  parts: {
+    partNum: string
+    name: string
+    colorName: string
+    colorRgb: string | null
+    isTrans: boolean
+    imgUrl: string | null
+    quantity: number
+    buyUrl: string
+  }[]
 }>
 
 const BRICKLINK_UPLOAD = 'https://www.bricklink.com/v2/wanted/upload.page'
 
 /** Missing parts of every set of the collection, exported in one list */
-export default function MissingParts({ sets, missing, total, lines, skipped }: Props) {
-  const { t, tc, itemName } = useI18n()
+export default function MissingParts({ sets, missing, total, lines, skipped, parts }: Props) {
+  const { t, tc, itemName, formatNumber } = useI18n()
 
   return (
     <>
@@ -78,6 +88,54 @@ export default function MissingParts({ sets, missing, total, lines, skipped }: P
                   >
                     {t('missingParts.edit')}
                   </Link>
+                </li>
+              )
+            })}
+          </ul>
+
+          <h2 className="missing-parts__heading">{t('missingParts.partsTitle')}</h2>
+          <p className="text-muted">{t('missingParts.partsLead')}</p>
+          <ul className="missing-parts__parts">
+            {parts.map((part) => {
+              const color = part.isTrans
+                ? `${part.colorName} (${t('parts.trans')})`
+                : part.colorName
+              return (
+                <li key={`${part.partNum}|${part.colorName}`} className="missing-part">
+                  {part.imgUrl ? (
+                    <img
+                      className="missing-part__image"
+                      src={part.imgUrl}
+                      alt=""
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span className="missing-part__image" />
+                  )}
+                  <div className="missing-part__body">
+                    <p className="missing-part__name" lang="en">
+                      <strong>{formatNumber(part.quantity)} ×</strong> {part.name}
+                    </p>
+                    <p className="missing-part__color text-muted">
+                      <span
+                        className="part-card__swatch"
+                        style={part.colorRgb ? { backgroundColor: `#${part.colorRgb}` } : undefined}
+                        aria-hidden="true"
+                      />
+                      <span lang="en">{color}</span> ·{' '}
+                      {t('parts.number', { partNum: part.partNum })}
+                    </p>
+                  </div>
+                  <ExternalLink href={part.buyUrl} lang="en">
+                    {t('parts.buy')}
+                    <span className="visually-hidden">
+                      {' '}
+                      {t('parts.buyFor', { name: part.name, color: part.colorName })}
+                    </span>
+                  </ExternalLink>
                 </li>
               )
             })}

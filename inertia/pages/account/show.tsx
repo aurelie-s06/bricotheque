@@ -1,5 +1,14 @@
 import { usePage } from '@inertiajs/react'
-import { Download, KeyRound, Mail, Pencil, Share2, SlidersHorizontal, Trash2 } from 'lucide-react'
+import {
+  Download,
+  KeyRound,
+  Mail,
+  Pencil,
+  Share2,
+  ShoppingCart,
+  SlidersHorizontal,
+  Trash2,
+} from 'lucide-react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -11,6 +20,7 @@ import Breadcrumb from '~/components/breadcrumb'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
 import { InstallPanel } from '~/components/install_app'
+import PartsOrderPanel, { type PartsOrder } from '~/components/parts_order_panel'
 
 type Props = InertiaProps<{
   account: {
@@ -22,6 +32,7 @@ type Props = InertiaProps<{
     newSetsAlerts: boolean
   }
   missingMinifigs: number
+  partsOrder: PartsOrder
   shareUrl: string | null
 }>
 
@@ -49,7 +60,7 @@ function SaveButton({
  * Account page: the member's card, then one round button per setting. Its
  * form opens below, one at a time; the deletion is confirmed.
  */
-export default function AccountShow({ account, missingMinifigs, shareUrl }: Props) {
+export default function AccountShow({ account, missingMinifigs, partsOrder, shareUrl }: Props) {
   const { t, tc, tn, dateNode } = useI18n()
   const { url } = usePage()
   const settings = [
@@ -57,6 +68,12 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
     { key: 'email', label: t('account.emailShort'), icon: Mail },
     { key: 'mot-de-passe', label: t('account.passwordTitle'), icon: KeyRound },
     { key: 'preferences', label: t('account.preferencesTitle'), icon: SlidersHorizontal },
+    {
+      key: 'pieces',
+      label: t('partsOrder.setting'),
+      icon: ShoppingCart,
+      title: t('partsOrder.title'),
+    },
     {
       key: 'partage',
       label: t('account.shareShort'),
@@ -131,6 +148,7 @@ export default function AccountShow({ account, missingMinifigs, shareUrl }: Prop
         <section className="account-panel" key={opened.key} aria-labelledby="setting-title">
           <h2 id="setting-title">{opened.title}</h2>
           {current === 'application' && <InstallPanel />}
+          {current === 'pieces' && <PartsOrderPanel order={partsOrder} />}
           {current === 'pseudo' && (
             <>
               <Form route="account.update_username" className="account-form">

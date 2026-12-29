@@ -1182,6 +1182,36 @@ const fr = {
     'Aucune pièce manquante pour le moment. Ouvre un set de ta collection, puis « Voir la liste des pièces » pour en indiquer.',
   'missingParts.editLabel': 'Modifier les pièces manquantes de {name}',
   'missingParts.link': 'Pièces manquantes',
+  'parts.buy': 'Acheter sur BrickLink',
+  'parts.buyFor': '({name}, {color})',
+  'missingParts.partsTitle': 'Les pièces une par une',
+  'missingParts.partsLead':
+    'Toutes tes pièces manquantes, tous sets confondus. Chaque lien ouvre la pièce sur BrickLink, dans la bonne couleur, avec les vendeurs qui l’ont.',
+  'partsOrder.setting': 'Pièces à commander',
+  'partsOrder.title': 'Commander mes pièces manquantes',
+  'partsOrder.none':
+    'Aucune pièce manquante pour le moment. Ouvre un set de ta collection, puis « Voir la liste des pièces » pour cocher celles qui manquent.',
+  'partsOrder.toCollection': 'Voir ma collection',
+  'partsOrder.about': 'Prix estimé sur BrickLink :',
+  'partsOrder.priceHint':
+    'Prix moyen des pièces neuves en vente en Europe, hors frais de port. Le prix réel dépend des vendeurs choisis.',
+  'partsOrder.since': 'Prix relevés depuis le {date}.',
+  'partsOrder.pending_one': 'Le prix de {count} pièce n’est pas encore connu.',
+  'partsOrder.pending_other': 'Le prix de {count} pièces n’est pas encore connu.',
+  'partsOrder.compute': 'Calculer le prix maintenant',
+  'partsOrder.computing': 'Calcul en cours…',
+  'partsOrder.unavailable_one':
+    '{count} pièce n’a aucun vendeur sur BrickLink en ce moment : elle n’est pas dans le total.',
+  'partsOrder.unavailable_other':
+    '{count} pièces n’ont aucun vendeur sur BrickLink en ce moment : elles ne sont pas dans le total.',
+  'partsOrder.noPrice':
+    'Le prix n’est pas encore disponible : le site n’est pas encore relié à BrickLink. Tu peux déjà commander tes pièces en suivant les étapes ci-dessous.',
+  'partsOrder.howTitle': 'Commander sur BrickLink',
+  'partsOrder.step1': 'Télécharge la liste de toutes tes pièces manquantes.',
+  'partsOrder.download': 'Télécharger la liste',
+  'partsOrder.step3':
+    'Ouvre ta liste dans « Want », puis « Buy All » : BrickLink cherche les vendeurs qui ont tes pièces et affiche le prix exact avec les frais de port.',
+  'partsOrder.detail': 'Voir les pièces manquantes set par set',
 } as const
 
 export default fr

@@ -49,6 +49,7 @@ export type ScannedRoutes = {
     'account.add_owned_minifigs': { paramsTuple?: []; params?: {} }
     'account.minifig_prompt': { paramsTuple?: []; params?: {} }
     'wishlist_alerts.prompt': { paramsTuple?: []; params?: {} }
+    'account.refresh_parts_price': { paramsTuple?: []; params?: {} }
     'account.update_preferences': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
     'year.current': { paramsTuple?: []; params?: {} }
@@ -231,6 +232,7 @@ export type ScannedRoutes = {
     'account.add_owned_minifigs': { paramsTuple?: []; params?: {} }
     'account.minifig_prompt': { paramsTuple?: []; params?: {} }
     'wishlist_alerts.prompt': { paramsTuple?: []; params?: {} }
+    'account.refresh_parts_price': { paramsTuple?: []; params?: {} }
     'collection.add_missing_minifigs': { paramsTuple?: []; params?: {} }
     'wishlist.share': { paramsTuple?: []; params?: {} }
     'wishlist.unshare': { paramsTuple?: []; params?: {} }

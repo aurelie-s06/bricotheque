@@ -1168,6 +1168,36 @@ const en: Record<keyof typeof fr, string> = {
     'No missing parts for now. Open a set of your collection, then “See the parts list” to mark some.',
   'missingParts.editLabel': 'Edit the missing parts of {name}',
   'missingParts.link': 'Missing parts',
+  'parts.buy': 'Buy on BrickLink',
+  'parts.buyFor': '({name}, {color})',
+  'missingParts.partsTitle': 'The parts one by one',
+  'missingParts.partsLead':
+    'All your missing parts, every set together. Each link opens the part on BrickLink, in the right colour, with the sellers who have it.',
+  'partsOrder.setting': 'Parts to order',
+  'partsOrder.title': 'Order my missing parts',
+  'partsOrder.none':
+    'No missing parts yet. Open a set of your collection, then “See the parts list” to tick the ones that are missing.',
+  'partsOrder.toCollection': 'See my collection',
+  'partsOrder.about': 'Estimated price on BrickLink:',
+  'partsOrder.priceHint':
+    'Average price of the new parts for sale in Europe, without shipping. The real price depends on the sellers you choose.',
+  'partsOrder.since': 'Prices checked since {date}.',
+  'partsOrder.pending_one': 'The price of {count} part is not known yet.',
+  'partsOrder.pending_other': 'The price of {count} parts is not known yet.',
+  'partsOrder.compute': 'Work out the price now',
+  'partsOrder.computing': 'Working it out…',
+  'partsOrder.unavailable_one':
+    '{count} part has no seller on BrickLink right now: it is not in the total.',
+  'partsOrder.unavailable_other':
+    '{count} parts have no seller on BrickLink right now: they are not in the total.',
+  'partsOrder.noPrice':
+    'The price is not available yet: the site is not linked to BrickLink yet. You can already order your parts with the steps below.',
+  'partsOrder.howTitle': 'Order on BrickLink',
+  'partsOrder.step1': 'Download the list of all your missing parts.',
+  'partsOrder.download': 'Download the list',
+  'partsOrder.step3':
+    'Open your list in “Want”, then “Buy All”: BrickLink finds the sellers who have your parts and shows the exact price with shipping.',
+  'partsOrder.detail': 'See the missing parts set by set',
 }
 
 export default en

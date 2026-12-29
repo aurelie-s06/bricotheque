@@ -3,6 +3,7 @@ import ace from '@adonisjs/core/services/ace'
 import db from '@adonisjs/lucid/services/db'
 
 const APP_TABLES = [
+  'bricklink_prices',
   'import_runs',
   'jobs',
   'minifigs',

@@ -115,6 +115,10 @@ const fr = {
   'parts.requested':
     'C’est noté : la liste des pièces arrive cette nuit, avec la mise à jour du catalogue.',
   'parts.saved': 'Pièces manquantes de « {name} » enregistrées : {count}.',
+  'partsOrder.refreshed': 'Prix mis à jour : {count} pièce(s) demandée(s) à BrickLink.',
+  'partsOrder.failed':
+    'BrickLink ne répond pas pour le moment. Les prix seront mis à jour cette nuit.',
+  'partsOrder.unavailable': 'Le calcul du prix n’est pas encore activé sur le site.',
   'collection.buildDone': 'Bravo, « {name} » est monté !',
   'collection.preferencesSaved': 'Tes préférences sont enregistrées.',
   'collection.ownedMinifigsAdded': '{count} minifig(s) de tes sets ajoutée(s) à ta collection.',
@@ -270,6 +274,9 @@ const en: Record<MessageKey, string> = {
   'parts.empty': 'Rebrickable has no parts list for this set.',
   'parts.requested': 'Noted: the parts list arrives tonight, with the catalogue update.',
   'parts.saved': 'Missing parts of “{name}” saved: {count}.',
+  'partsOrder.refreshed': 'Prices updated: {count} part(s) asked to BrickLink.',
+  'partsOrder.failed': 'BrickLink is not answering right now. The prices will be updated tonight.',
+  'partsOrder.unavailable': 'The price estimate is not turned on on the site yet.',
   'collection.buildDone': 'Well done, “{name}” is built!',
   'collection.preferencesSaved': 'Your preferences are saved.',
   'collection.ownedMinifigsAdded': '{count} minifig(s) from your sets added to your collection.',

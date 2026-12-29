@@ -70,6 +70,7 @@ export interface ApiDefinition {
     destroy: typeof routes['account.destroy']
     addOwnedMinifigs: typeof routes['account.add_owned_minifigs']
     minifigPrompt: typeof routes['account.minifig_prompt']
+    refreshPartsPrice: typeof routes['account.refresh_parts_price']
     updatePreferences: typeof routes['account.update_preferences']
   }
   wishlistAlerts: {

@@ -5,7 +5,7 @@ import BrickSet from '#models/brick_set'
 import SetPart from '#models/set_part'
 import SetPartsImporter from '#services/rebrickable/set_parts_importer'
 import Collection from '#services/collection'
-import SetInventory, { brickLinkXml } from '#services/parts/set_inventory'
+import SetInventory, { brickLinkPartUrl, brickLinkXml } from '#services/parts/set_inventory'
 import BrickSetTransformer from '#transformers/brick_set_transformer'
 import { setNumCandidates, setPath } from '#helpers/urls'
 import { resolveLocale, type Locale } from '#helpers/locale'
@@ -62,6 +62,7 @@ export default class SetPartsController {
           isTrans: line.isTrans,
           imgUrl: line.imgUrl,
           quantity: line.quantity,
+          buyUrl: brickLinkPartUrl(line),
         })) ?? null,
       requested: set.partsRequestedAt !== null,
       owned: entry
@@ -151,6 +152,7 @@ export default class SetPartsController {
       total: [...counts.values()].reduce((sum, count) => sum + count, 0),
       lines: items,
       skipped,
+      parts: await SetInventory.missingDetails(user.id),
     })
   }
 }

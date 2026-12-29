@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import { router } from '@inertiajs/react'
-import { Minus, Plus, Download } from 'lucide-react'
+import { Minus, Plus, Download, ShoppingCart } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -20,6 +20,8 @@ type Part = {
   isTrans: boolean
   imgUrl: string | null
   quantity: number
+  /** BrickLink page of the part in its colour */
+  buyUrl: string
 }
 
 type Owned = { userSetId: number; copies: number; missing: Record<string, number> }
@@ -133,6 +135,15 @@ const PartCard = memo(function PartCardItem({
             </span>
           </div>
         )}
+        {missing ? (
+          <p className="part-card__buy">
+            <ShoppingCart size={16} aria-hidden="true" />
+            <ExternalLink href={part.buyUrl} lang="en">
+              {t('parts.buy')}
+              <span className="visually-hidden"> {t('parts.buyFor', names)}</span>
+            </ExternalLink>
+          </p>
+        ) : null}
       </div>
     </li>
   )
