@@ -18,6 +18,7 @@ import { resolveLocale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { Exception } from '@adonisjs/core/exceptions'
 import { applyBuild } from '#services/build_tracking'
+import { columnsOf, completeOf } from '#services/set_state'
 
 /** Session key of the last move that can be undone */
 const UNDO_KEY = 'collectionUndo'
@@ -158,8 +159,8 @@ export default class CollectionActionsController {
   }
 
   /**
-   * PUT /collection/sets/:id: the whole form of the set page, my copy
-   * (quantity, condition) and my build, with one button
+   * PUT /collection/sets/:id: the whole form of the set page (quantity, one
+   * state for the condition and the build, complete or not), with one button
    */
   async updateSetEntry({ params, request, auth, session, response }: HttpContext) {
     const locale = resolveLocale(request)
@@ -171,8 +172,20 @@ export default class CollectionActionsController {
       messagesProvider: validationMessages(locale),
     })
     const wasDone = entry.buildStatus === 'done'
-    entry.merge({ quantity: data.quantity, condition: data.condition ?? null })
-    await applyBuild(entry, data).save()
+    const { condition, buildStatus } = columnsOf(data.state)
+    entry.merge({
+      quantity: data.quantity,
+      condition,
+      complete: completeOf(data.state, data.complete),
+    })
+    // No dates nor note in this form: the ones saved before stay
+    await applyBuild(entry, {
+      buildStatus,
+      buildStep: data.buildStep,
+      buildNote: entry.buildNote ?? undefined,
+      buildStartedAt: entry.buildStartedAt ?? undefined,
+      buildFinishedAt: entry.buildFinishedAt ?? undefined,
+    }).save()
     const name = await itemName('sets', entry.setId)
     const message = entry.buildStatus === 'done' && !wasDone ? 'buildDone' : 'detailsSaved'
     session.flash('success', serverMessage(locale, `collection.${message}`, { name }))

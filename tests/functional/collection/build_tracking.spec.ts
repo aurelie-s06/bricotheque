@@ -17,33 +17,55 @@ test.group('Build tracking', (group) => {
   group.each.setup(() => resetRateLimits())
   group.each.setup(() => seedCatalogue())
 
-  test('saves the copy and the build with one button', async ({ client, assert }) => {
+  test('saves the quantity and the one state with one button', async ({ client, assert }) => {
     const user = await createUser()
     const id = await setId('75192-1')
-    await UserSet.create({ userId: user.id, setId: id, status: 'owned' })
+    await UserSet.create({ userId: user.id, setId: id, status: 'owned', buildNote: 'Gardée' })
 
     const response = await client
       .put(`/collection/sets/${id}`)
       .loginAs(user)
       .withCsrfToken()
-      .form({ quantity: '2', condition: 'partial', buildStatus: 'done' })
+      .form({ quantity: '2', state: 'done', complete: 'incomplete' })
       .redirects(0)
     response.assertStatus(302)
 
     const entry = await UserSet.findByOrFail({ userId: user.id, setId: id })
     assert.equal(entry.quantity, 2)
-    assert.equal(entry.condition, 'partial')
+    assert.isNull(entry.condition)
     assert.equal(entry.buildStatus, 'done')
+    assert.isFalse(entry.complete)
+    // No note in this form: the one saved before stays
+    assert.equal(entry.buildNote, 'Gardée')
 
-    // Empty condition and status: not tracked any more
+    // Sealed, or taken apart: a condition and no build
+    for (const [state, condition] of [
+      ['sealed', 'sealed'],
+      ['stored', 'in_box'],
+    ]) {
+      await client
+        .put(`/collection/sets/${id}`)
+        .loginAs(user)
+        .withCsrfToken()
+        .form({ quantity: '1', state, complete: 'complete' })
+      await entry.refresh()
+      assert.equal(entry.condition, condition)
+      assert.isNull(entry.buildStatus)
+      // Not asked for a sealed set
+      if (state === 'sealed') assert.isNull(entry.complete)
+      else assert.isTrue(entry.complete)
+    }
+
+    // Empty state: not filled in any more
     await client
       .put(`/collection/sets/${id}`)
       .loginAs(user)
       .withCsrfToken()
-      .form({ quantity: '1', condition: '', buildStatus: '' })
+      .form({ quantity: '1', state: '', complete: '' })
     await entry.refresh()
     assert.isNull(entry.condition)
     assert.isNull(entry.buildStatus)
+    assert.isNull(entry.complete)
 
     // Not in the collection: 404
     const other = await createUser({ email: 'autre@example.com', username: 'autre' })

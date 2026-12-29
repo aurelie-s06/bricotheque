@@ -386,7 +386,7 @@ export class UserMissingPartSchema extends BaseModel {
 }
 
 export class UserSetSchema extends BaseModel {
-  static $columns = ['buildFinishedAt', 'buildNote', 'buildStartedAt', 'buildStatus', 'buildStep', 'condition', 'createdAt', 'id', 'quantity', 'setId', 'status', 'updatedAt', 'userId'] as const
+  static $columns = ['buildFinishedAt', 'buildNote', 'buildStartedAt', 'buildStatus', 'buildStep', 'complete', 'condition', 'createdAt', 'id', 'quantity', 'setId', 'status', 'updatedAt', 'userId'] as const
   $columns = UserSetSchema.$columns
   @column.dateTime()
   declare buildFinishedAt: DateTime | null
@@ -398,6 +398,8 @@ export class UserSetSchema extends BaseModel {
   declare buildStatus: 'todo' | 'building' | 'done' | null
   @column()
   declare buildStep: number | null
+  @booleanColumn()
+  declare complete: boolean | null
   @column()
   declare condition: 'in_box' | 'sealed' | 'partial' | null
   @column.dateTime({ autoCreate: true })

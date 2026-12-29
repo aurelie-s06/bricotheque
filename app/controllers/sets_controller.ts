@@ -82,9 +82,7 @@ export default class SetsController {
             condition: owned.condition,
             buildStatus: owned.buildStatus,
             buildStep: owned.buildStep,
-            buildNote: owned.buildNote,
-            buildStartedAt: owned.buildStartedAt?.toISODate() ?? null,
-            buildFinishedAt: owned.buildFinishedAt?.toISODate() ?? null,
+            complete: owned.complete,
             missingParts: await SetInventory.missingCount(owned.id),
           }
         : null,

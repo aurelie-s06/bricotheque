@@ -13,6 +13,7 @@ import BrickSetTransformer from '#transformers/brick_set_transformer'
 import MinifigTransformer from '#transformers/minifig_transformer'
 import type { CollectionStatus } from '#services/collection'
 import { BUILD_STATUSES, type BuildStatus } from '#services/build_tracking'
+import { SET_STATES, type SetState } from '#services/set_state'
 
 export const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 type Condition = (typeof CONDITIONS)[number]
@@ -35,6 +36,9 @@ const pagination = (page: {
  */
 /** Filter value of the sets whose condition or build is not filled in */
 export const NOT_SET = 'aucun'
+/** Filter values: complete, or incomplete (chosen, or parts noted as missing) */
+export const COMPLETE = 'complet'
+export const INCOMPLETE = 'incomplet'
 
 export async function setsOfUser(
   userId: number,
@@ -53,10 +57,34 @@ export async function setsOfUser(
     BUILD_STATUSES.includes(qs.montage) || qs.montage === NOT_SET
       ? (qs.montage as BuildStatus | typeof NOT_SET)
       : null
+  // "etat": the one state of the set page, or not filled in; "complet": complete or not
+  const state =
+    SET_STATES.includes(qs.etat) || qs.etat === NOT_SET
+      ? (qs.etat as SetState | typeof NOT_SET)
+      : null
+  const completeness = qs.complet === COMPLETE || qs.complet === INCOMPLETE ? qs.complet : null
   const themes = await ThemeTree.load()
 
   const query = setCatalogueQuery(filters, themes, locale).whereIn('id', (sub) => {
     sub.from('user_sets').select('set_id').where({ user_id: userId, status })
+    if (state && status === 'owned') {
+      if (state === 'sealed' || state === 'stored') {
+        sub.whereNull('build_status').where('condition', state === 'sealed' ? 'sealed' : 'in_box')
+      } else if (state === NOT_SET) {
+        sub
+          .whereNull('build_status')
+          .where((or) => or.whereNull('condition').orWhere('condition', 'partial'))
+      } else {
+        sub.where('build_status', state)
+      }
+    }
+    // Incomplete: chosen so, or with parts noted as missing
+    const missing = db.from('user_missing_parts').select('user_set_id')
+    if (completeness === INCOMPLETE && status === 'owned') {
+      sub.where((or) => or.where('complete', false).orWhereIn('id', missing))
+    } else if (completeness === COMPLETE && status === 'owned') {
+      sub.where('complete', true).whereNotIn('id', missing)
+    }
     if (condition && status === 'owned') {
       if (condition === NOT_SET) sub.whereNull('condition')
       else sub.where('condition', condition)
@@ -74,6 +102,7 @@ export async function setsOfUser(
     condition: Condition | null
     build_status: BuildStatus | null
     build_step: number | null
+    complete: number | boolean | null
     missing_parts: number | string | null
   }[] = await db
     .from('user_sets')
@@ -82,7 +111,7 @@ export async function setsOfUser(
       'set_id',
       page.all().map((set) => set.id)
     )
-    .select('set_id', 'quantity', 'condition', 'build_status', 'build_step')
+    .select('set_id', 'quantity', 'condition', 'build_status', 'build_step', 'complete')
     .select(
       db.raw(
         '(SELECT SUM(quantity) FROM user_missing_parts WHERE user_set_id = user_sets.id) as missing_parts'
@@ -96,6 +125,8 @@ export async function setsOfUser(
   if (filters.type !== 'all') queryString.type = filters.type
   if (condition) queryString.condition = condition
   if (build) queryString.montage = build
+  if (state) queryString.etat = state
+  if (completeness) queryString.complet = completeness
 
   return {
     sets: BrickSetTransformer.transform(page.all()),
@@ -110,6 +141,7 @@ export async function setsOfUser(
           condition: row.condition,
           buildStatus: row.build_status,
           buildStep: row.build_step,
+          complete: row.complete === null ? null : Boolean(row.complete),
           missingParts: Number(row.missing_parts ?? 0),
         },
       ])

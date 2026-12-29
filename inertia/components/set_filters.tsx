@@ -18,8 +18,13 @@ const STATUSES = ['upcoming', 'available', 'retired', 'unknown'] as const
 const TYPES = ['set', 'book', 'gear', 'bundle', 'all'] as const
 const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 const BUILD_STATUSES = ['todo', 'building', 'done'] as const
-/** Sets whose condition or build was never filled in */
+/** One state of an owned set, as on its page */
+const SET_STATES = ['sealed', 'todo', 'building', 'done', 'stored'] as const
+/** Sets whose state was never filled in */
 const NOT_SET = 'aucun'
+/** Complete or not (incomplete: chosen so, or with parts noted as missing) */
+const COMPLETE = 'complet'
+const INCOMPLETE = 'incomplet'
 
 /**
  * Set filters: search, sort, then product type, theme, year, pieces and status (and
@@ -99,6 +104,21 @@ export default function SetFilters({
   if (showCondition && query.montage === NOT_SET) {
     active.push({ keys: ['montage'], label: t('filters.buildNotSet') })
   }
+  if (showCondition && query.etat) {
+    const label =
+      query.etat === NOT_SET
+        ? t('filters.conditionNotSet')
+        : (SET_STATES as readonly string[]).includes(query.etat)
+          ? t(`state.${query.etat as (typeof SET_STATES)[number]}`)
+          : null
+    if (label) active.push({ keys: ['etat'], label })
+  }
+  if (showCondition && (query.complet === COMPLETE || query.complet === INCOMPLETE)) {
+    active.push({
+      keys: ['complet'],
+      label: t(query.complet === COMPLETE ? 'details.complete' : 'details.incomplete'),
+    })
+  }
   if (
     showCondition &&
     query.condition &&
@@ -172,15 +192,12 @@ export default function SetFilters({
 
       {showCondition && (
         <PillGroup
-          name="condition"
-          legend={t('filters.condition')}
-          value={value('condition')}
+          name="etat"
+          legend={t('filters.state')}
+          value={value('etat')}
           options={[
             { value: '', label: t('filters.allConditions') },
-            ...CONDITIONS.map((condition) => ({
-              value: condition,
-              label: t(`condition.${condition}`),
-            })),
+            ...SET_STATES.map((state) => ({ value: state, label: t(`state.${state}`) })),
             { value: NOT_SET, label: t('details.noCondition') },
           ]}
         />
@@ -188,13 +205,13 @@ export default function SetFilters({
 
       {showCondition && (
         <PillGroup
-          name="montage"
-          legend={t('filters.build')}
-          value={value('montage')}
+          name="complet"
+          legend={t('filters.completeness')}
+          value={value('complet')}
           options={[
             { value: '', label: t('filters.allBuilds') },
-            ...BUILD_STATUSES.map((status) => ({ value: status, label: t(`build.${status}`) })),
-            { value: NOT_SET, label: t('build.notTracked') },
+            { value: COMPLETE, label: t('details.complete') },
+            { value: INCOMPLETE, label: t('details.incomplete') },
           ]}
         />
       )}

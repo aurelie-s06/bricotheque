@@ -506,6 +506,37 @@ test.group('Collection pages', (group) => {
     assert.deepEqual(await ids('/ma-collection?condition=aucun&montage=aucun'), [])
   })
 
+  test('filters the collection by state and by complete or not', async ({ client, assert }) => {
+    const user = await createUser()
+    const [sealed, built, partial] = await BrickSet.query().orderBy('id').limit(3)
+    await UserSet.create({
+      userId: user.id,
+      setId: sealed.id,
+      status: 'owned',
+      condition: 'sealed',
+    })
+    await UserSet.create({
+      userId: user.id,
+      setId: built.id,
+      status: 'owned',
+      buildStatus: 'done',
+      complete: true,
+    })
+    await UserSet.create({ userId: user.id, setId: partial.id, status: 'owned', complete: false })
+
+    const ids = async (url: string) => {
+      const page = await client.get(url).loginAs(user).withInertia()
+      return page.inertiaProps.sets.map((set: { id: number }) => set.id)
+    }
+    assert.deepEqual(await ids('/ma-collection?etat=sealed'), [sealed.id])
+    assert.deepEqual(await ids('/ma-collection?etat=done'), [built.id])
+    assert.deepEqual(await ids('/ma-collection?etat=aucun'), [partial.id])
+    assert.deepEqual(await ids('/ma-collection?etat=stored'), [])
+    assert.deepEqual(await ids('/ma-collection?complet=complet'), [built.id])
+    assert.deepEqual(await ids('/ma-collection?complet=incomplet'), [partial.id])
+    assert.deepEqual(await ids('/ma-collection?etat=done&complet=incomplet'), [])
+  })
+
   test('filters the collection like the catalogue, plus the condition', async ({
     client,
     assert,
@@ -543,6 +574,7 @@ test.group('Collection pages', (group) => {
       condition: 'sealed',
       buildStatus: null,
       buildStep: null,
+      complete: null,
       missingParts: 0,
     })
 

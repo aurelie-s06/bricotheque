@@ -276,7 +276,12 @@ export default function SetShow({
       </article>
 
       {ownedEntry && (
-        <SetCollectionPanel setId={set.id} entry={ownedEntry} hasMinifigs={set.numMinifigs > 0} />
+        <SetCollectionPanel
+          setId={set.id}
+          entry={ownedEntry}
+          hasMinifigs={set.numMinifigs > 0}
+          partsUrl={set.numParts > 0 ? `${set.url}/pieces` : undefined}
+        />
       )}
 
       <hr className="section-divider studs studs--muted" />

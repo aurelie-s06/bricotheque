@@ -1,4 +1,5 @@
 import vine from '@vinejs/vine'
+import { COMPLETENESS, SET_STATES } from '#services/set_state'
 
 /** Build tracking: empty status = not tracked */
 const buildFields = {
@@ -24,11 +25,14 @@ export const setDetailsValidator = vine.create({
 
 export const setBuildValidator = vine.create(buildFields)
 
-/** The whole "In my collection" form of a set page: copy and build, saved together */
+/** The whole "In my collection" form of a set page: quantity, state, complete or not, bag or step */
 export const setEntryValidator = vine.create({
   quantity: vine.number().withoutDecimals().range([1, 999]),
-  condition: vine.enum(['in_box', 'sealed', 'partial'] as const).optional(),
-  ...buildFields,
+  // One choice for the state of the set (empty: not filled in)
+  state: vine.enum(SET_STATES).optional(),
+  // Complete or not (empty: not filled in)
+  complete: vine.enum(COMPLETENESS).optional(),
+  buildStep: buildFields.buildStep,
 })
 
 export const minifigDetailsValidator = vine.create({

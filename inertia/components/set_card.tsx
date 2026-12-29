@@ -4,6 +4,7 @@ import { type Data } from '@generated/data'
 import SetImage from '~/components/set_image'
 import StatusBadge from '~/components/status_badge'
 import CollectionButtons from '~/components/collection_buttons'
+import { stateOf } from '~/components/collection_details'
 import { useI18n } from '~/i18n'
 import { displaySetNum } from '~/lib/set_number'
 
@@ -11,6 +12,8 @@ export type CollectionEntry = {
   quantity: number
   condition: string | null
   buildStatus?: 'todo' | 'building' | 'done' | null
+  /** Complete or not (empty: not filled in) */
+  complete?: boolean | null
   buildStep?: number | null
   /** Parts marked as missing (collection only) */
   missingParts?: number
@@ -48,20 +51,16 @@ export default function SetCard({
     set.numParts > 0 ? tc('count.pieces', set.numParts) : null,
   ].filter(Boolean)
 
+  const entryState = entry ? stateOf(entry.condition, entry.buildStatus) : null
   // Copies only from two: a single one goes without saying
   const owned = [
     entry && entry.quantity > 1 ? tc('collection.copies', entry.quantity) : null,
-    entry?.condition ? t(`condition.${entry.condition}` as 'condition.sealed') : null,
-    // Build in progress: "En cours · sachet 4"
-    entry?.buildStatus === 'building'
-      ? entry.buildStep
-        ? t('build.buildingStep', { step: entry.buildStep })
-        : t('build.building')
-      : entry?.buildStatus === 'todo'
-        ? t('build.todo')
-        : entry?.buildStatus === 'done'
-          ? t('build.done')
-          : null,
+    entryState === 'building' && entry?.buildStep
+      ? t('build.buildingStep', { step: entry.buildStep })
+      : entryState
+        ? t(`state.${entryState}`)
+        : null,
+    entry?.complete === false ? t('details.incomplete') : null,
   ].filter(Boolean)
 
   return (
