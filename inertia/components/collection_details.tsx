@@ -18,6 +18,8 @@ export type SetEntry = {
   buildNote: string | null
   buildStartedAt: string | null
   buildFinishedAt: string | null
+  /** Parts marked as missing in the parts list */
+  missingParts?: number
 }
 
 /** Whole days between two ISO dates (the day it began counts) */

@@ -270,6 +270,27 @@ test.group('Set parts', (group) => {
     )
   })
 
+  test('shows how many parts are missing on the set and in the collection', async ({
+    client,
+    assert,
+  }) => {
+    const set = await BrickSet.findByOrFail('set_num', '75192-1')
+    const red = await savePart(set.id, {})
+    const black = await savePart(set.id, { partNum: '3023', colorId: 0, bricklinkColor: 11 })
+    const user = await createUser()
+    const entry = await UserSet.create({ userId: user.id, setId: set.id, status: 'owned' })
+    await UserMissingPart.createMany([
+      { userSetId: entry.id, setPartId: red.id, quantity: 2 },
+      { userSetId: entry.id, setPartId: black.id, quantity: 1 },
+    ])
+
+    const page = await client.get('/sets/75192-1-millennium-falcon').loginAs(user).withInertia()
+    assert.equal(page.inertiaProps.ownedEntry.missingParts, 3)
+
+    const list = await client.get('/ma-collection').loginAs(user).withInertia()
+    assert.equal(list.inertiaProps.entries[set.id].missingParts, 3)
+  })
+
   test('only for a set of the collection', async ({ client }) => {
     const user = await createUser()
     const set = await BrickSet.findByOrFail('set_num', '75192-1')

@@ -1168,6 +1168,7 @@ const en: Record<keyof typeof fr, string> = {
     'No missing parts for now. Open a set of your collection, then “See the parts list” to mark some.',
   'missingParts.editLabel': 'Edit the missing parts of {name}',
   'missingParts.link': 'Missing parts',
+  'parts.editMissing': 'See the parts list and the missing ones',
   'parts.buy': 'Buy on BrickLink',
   'parts.buyFor': '({name}, {color})',
   'missingParts.partsTitle': 'The parts one by one',

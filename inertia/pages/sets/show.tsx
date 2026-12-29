@@ -1,4 +1,5 @@
 import { Link } from '@adonisjs/inertia/react'
+import { Puzzle } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -125,7 +126,7 @@ export default function SetShow({
   fallbackDescription,
 }: Props) {
   const { props } = usePage()
-  const { t, formatNumber, formatSetPrice, locale, itemName, originalName } = useI18n()
+  const { t, tc, formatNumber, formatSetPrice, locale, itemName, originalName } = useI18n()
   const price = formatSetPrice(set)
   const lastTheme = themeChain.at(-1)
   const showSubtheme = set.subtheme && set.subtheme !== lastTheme?.name
@@ -212,9 +213,15 @@ export default function SetShow({
             )}
           </dl>
 
+          {ownedEntry?.missingParts ? (
+            <p className="missing-badge missing-badge--large">
+              <Puzzle size={18} aria-hidden="true" />
+              {tc('missingParts.set', ownedEntry.missingParts)}
+            </p>
+          ) : null}
           {set.numParts > 0 && (
             <Link href={`${set.url}/pieces`} className="btn btn--secondary btn--block">
-              {t('parts.seeList')}
+              {ownedEntry?.missingParts ? t('parts.editMissing') : t('parts.seeList')}
             </Link>
           )}
 

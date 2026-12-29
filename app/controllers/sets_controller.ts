@@ -10,6 +10,7 @@ import { setNumCandidates, setPath, themePath } from '#helpers/urls'
 import { resolveLocale } from '#helpers/locale'
 import { rememberListUrl } from '#helpers/catalogue_memory'
 import Collection from '#services/collection'
+import SetInventory from '#services/parts/set_inventory'
 import SetGallery from '#services/brickset/set_gallery'
 
 export default class SetsController {
@@ -84,6 +85,7 @@ export default class SetsController {
             buildNote: owned.buildNote,
             buildStartedAt: owned.buildStartedAt?.toISODate() ?? null,
             buildFinishedAt: owned.buildFinishedAt?.toISODate() ?? null,
+            missingParts: await SetInventory.missingCount(owned.id),
           }
         : null,
       fallbackDescription: set.description

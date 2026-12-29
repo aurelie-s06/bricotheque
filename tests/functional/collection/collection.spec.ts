@@ -526,6 +526,7 @@ test.group('Collection pages', (group) => {
       condition: 'sealed',
       buildStatus: null,
       buildStep: null,
+      missingParts: 0,
     })
 
     const technic = await client

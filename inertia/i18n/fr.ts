@@ -1182,6 +1182,7 @@ const fr = {
     'Aucune pièce manquante pour le moment. Ouvre un set de ta collection, puis « Voir la liste des pièces » pour en indiquer.',
   'missingParts.editLabel': 'Modifier les pièces manquantes de {name}',
   'missingParts.link': 'Pièces manquantes',
+  'parts.editMissing': 'Voir la liste des pièces et les manquantes',
   'parts.buy': 'Acheter sur BrickLink',
   'parts.buyFor': '({name}, {color})',
   'missingParts.partsTitle': 'Les pièces une par une',

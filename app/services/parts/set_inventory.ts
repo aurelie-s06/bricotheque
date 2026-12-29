@@ -167,6 +167,15 @@ export default class SetInventory {
     return rows.reduce((sum, row) => sum + Number(row.quantity), 0)
   }
 
+  /** Number of parts missing in one set of a collection */
+  static async missingCount(userSetId: number) {
+    const rows = await db
+      .from('user_missing_parts')
+      .where('user_set_id', userSetId)
+      .sum('quantity as total')
+    return Number(rows[0]?.total ?? 0)
+  }
+
   /** Sets of the collection with missing parts: set id → number of parts */
   static async missingBySet(userId: number) {
     const rows = await db

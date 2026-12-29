@@ -1,4 +1,5 @@
 import { Link } from '@adonisjs/inertia/react'
+import { Puzzle } from 'lucide-react'
 import { type Data } from '@generated/data'
 import SetImage from '~/components/set_image'
 import StatusBadge from '~/components/status_badge'
@@ -11,6 +12,8 @@ export type CollectionEntry = {
   condition: string | null
   buildStatus?: 'todo' | 'building' | 'done' | null
   buildStep?: number | null
+  /** Parts marked as missing (collection only) */
+  missingParts?: number
 }
 
 export default function SetCard({
@@ -81,6 +84,15 @@ export default function SetCard({
         <p className="set-card__meta">{meta.join(' · ')}</p>
         {note && <p className="set-card__note">{note}</p>}
         {owned.length > 0 && <p className="set-card__entry">{owned.join(' · ')}</p>}
+        {entry?.missingParts ? (
+          <p className="missing-badge">
+            <Puzzle size={14} aria-hidden="true" />
+            <Link href={`${set.url}/pieces`}>
+              {tc('missingParts.set', entry.missingParts)}
+              <span className="visually-hidden"> – {itemName(set)}</span>
+            </Link>
+          </p>
+        ) : null}
         {/* Bottom of the card: the status on the left, the price on the right */}
         <div className="set-card__footer">
           <StatusBadge status={set.availabilityStatus} />

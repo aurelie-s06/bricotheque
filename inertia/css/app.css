@@ -4451,6 +4451,31 @@ html:has(.filter-bar__panel:modal) {
   font-size: 1.25rem;
 }
 
+/* parts marked as missing in a set of the collection */
+.missing-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  width: fit-content;
+  margin: var(--space-1) 0 0;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius);
+  background: var(--brick-red);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.missing-badge a {
+  color: inherit;
+}
+
+.missing-badge--large {
+  margin: 0 0 var(--space-2);
+  padding: 6px var(--space-2);
+  font-size: 1rem;
+}
+
 /* where the build is: a coloured brick */
 .build-badge {
   --brick-color: var(--brick-blue);

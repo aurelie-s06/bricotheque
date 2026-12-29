@@ -58,6 +58,7 @@ export async function setsOfUser(
     condition: Condition | null
     build_status: BuildStatus | null
     build_step: number | null
+    missing_parts: number | string | null
   }[] = await db
     .from('user_sets')
     .where({ user_id: userId, status })
@@ -66,6 +67,11 @@ export async function setsOfUser(
       page.all().map((set) => set.id)
     )
     .select('set_id', 'quantity', 'condition', 'build_status', 'build_step')
+    .select(
+      db.raw(
+        '(SELECT SUM(quantity) FROM user_missing_parts WHERE user_set_id = user_sets.id) as missing_parts'
+      )
+    )
 
   const counts = await themes.setCounts()
   // "all" is the default here: only an explicit other type goes in the URL
@@ -88,6 +94,7 @@ export async function setsOfUser(
           condition: row.condition,
           buildStatus: row.build_status,
           buildStep: row.build_step,
+          missingParts: Number(row.missing_parts ?? 0),
         },
       ])
     ),
