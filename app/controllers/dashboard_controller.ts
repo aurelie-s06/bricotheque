@@ -25,6 +25,7 @@ export default class DashboardController {
         data.doubles.top.map((row) => [row.minifig.id, row.quantity])
       ),
       missingMinifigs: data.missingMinifigs,
+      setStates: data.setStates,
       wishlistDates: Object.fromEntries(
         [...withDate(data.wishlist.retiringSoon), ...withDate(data.wishlist.retired)].map(
           (entry) => [entry.id, entry.until]

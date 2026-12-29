@@ -6,6 +6,7 @@ import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
 import Breadcrumb from '~/components/breadcrumb'
 import BrickChart from '~/components/brick_chart'
+import DonutChart from '~/components/donut_chart'
 import SetImage from '~/components/set_image'
 import StatusBadge from '~/components/status_badge'
 import { type InertiaProps } from '~/types'
@@ -34,7 +35,22 @@ type Props = InertiaProps<{
   doublesTop: Data.Minifig[]
   doublesQuantities: Record<string, number>
   missingMinifigs: { name: string; slug: string; count: number }[]
+  setStates: {
+    state: Record<(typeof STATES)[number] | 'none', number>
+    completeness: Record<'complete' | 'incomplete' | 'none', number>
+  }
 }>
+
+/** States of an owned set, in the order of the set page, with their colour */
+const STATES = ['sealed', 'todo', 'building', 'done', 'stored'] as const
+const STATE_COLORS = {
+  sealed: 'var(--brick-blue)',
+  todo: 'var(--brick-yellow)',
+  building: '#e0782a',
+  done: 'var(--brick-green)',
+  stored: '#7a8a99',
+  none: '#cfccc4',
+}
 
 type Completion = { name: string; url: string; owned: number; total: number; percent: number }
 
@@ -118,6 +134,7 @@ export default function DashboardPage(props: Props) {
     doublesTop,
     doublesQuantities,
     missingMinifigs,
+    setStates,
   } = props
   const missingTotal = missingMinifigs.reduce((total, row) => total + row.count, 0)
   const { t, tc, tn, formatNumber, formatPrice, priceCurrency, dateNode, itemName } = useI18n()
@@ -254,6 +271,69 @@ export default function DashboardPage(props: Props) {
               <h2 id="sets-title" className="visually-hidden">
                 {t('dashboard.sets')}
               </h2>
+              {/* Where the sets are: state, then complete or not */}
+              <div className="dashboard-grid dashboard-grid--split">
+                <section className="dashboard-card" aria-labelledby="states-title">
+                  <h3 id="states-title">{t('dashboard.statesTitle')}</h3>
+                  <DonutChart
+                    title={t('dashboard.statesTitle')}
+                    totalLabel={(count) => tc('dashboard.setsUnit', count)}
+                    slices={[
+                      ...STATES.map((state) => ({
+                        key: state,
+                        label: t(`state.${state}`),
+                        value: setStates.state[state],
+                        color: STATE_COLORS[state],
+                        url: `/ma-collection?etat=${state}`,
+                      })),
+                      {
+                        key: 'none',
+                        label: t('details.noCondition'),
+                        value: setStates.state.none,
+                        color: STATE_COLORS.none,
+                        url: '/ma-collection?etat=aucun',
+                      },
+                    ]}
+                  />
+                </section>
+                <section className="dashboard-card" aria-labelledby="complete-title">
+                  <h3 id="complete-title">{t('dashboard.completeTitle')}</h3>
+                  {setStates.state.sealed < figures.sets ? (
+                    <DonutChart
+                      title={t('dashboard.completeTitle')}
+                      totalLabel={(count) => tc('dashboard.setsUnit', count)}
+                      slices={[
+                        {
+                          key: 'complete',
+                          label: t('details.complete'),
+                          value: setStates.completeness.complete,
+                          color: 'var(--brick-green)',
+                          url: '/ma-collection?complet=complet',
+                        },
+                        {
+                          key: 'incomplete',
+                          label: t('details.incomplete'),
+                          value: setStates.completeness.incomplete,
+                          color: 'var(--brick-red)',
+                          url: '/ma-collection?complet=incomplet',
+                        },
+                        {
+                          key: 'none',
+                          label: t('details.noCondition'),
+                          value: setStates.completeness.none,
+                          color: STATE_COLORS.none,
+                        },
+                      ]}
+                    />
+                  ) : (
+                    <p className="text-muted donut-empty">{t('dashboard.allSealed')}</p>
+                  )}
+                  {setStates.state.sealed > 0 && setStates.state.sealed < figures.sets && (
+                    <p className="field__hint">{t('dashboard.completeHint')}</p>
+                  )}
+                </section>
+              </div>
+
               <div className="dashboard-grid dashboard-grid--split">
                 {byDecade.length > 0 && (
                   <section className="dashboard-card" aria-labelledby="decades-title">

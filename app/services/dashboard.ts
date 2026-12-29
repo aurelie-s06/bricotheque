@@ -4,6 +4,8 @@ import BrickSet from '#models/brick_set'
 import Minifig from '#models/minifig'
 import ThemeTree from '#services/catalogue/theme_tree'
 import { themePath } from '#helpers/urls'
+import type { BuildStatus } from '#services/build_tracking'
+import { stateOf, type SetState } from '#services/set_state'
 
 /** Minifigs owned more than once shown on the dashboard */
 export const DOUBLES_SHOWN = 6
@@ -60,7 +62,52 @@ export default class Dashboard {
       wishlist: await this.#wishlistAlerts(today),
       doubles: await this.#doubles(),
       missingMinifigs: await this.#missingMinifigsByTheme(),
+      setStates: await this.#setStates(),
     }
+  }
+
+  /**
+   * Owned sets by state (sealed, to build… not filled in) and by complete or
+   * not. A sealed set is left out of the second: it is complete by nature.
+   * Incomplete: chosen so, or with parts noted as missing.
+   */
+  async #setStates() {
+    const rows: {
+      condition: string | null
+      build_status: BuildStatus | null
+      complete: number | boolean | null
+      missing: number | string
+    }[] = await db
+      .from('user_sets')
+      .where({ user_id: this.userId, status: 'owned' })
+      .select('condition', 'build_status', 'complete')
+      .select(
+        db.raw(
+          'EXISTS (SELECT 1 FROM user_missing_parts WHERE user_set_id = user_sets.id) as missing'
+        )
+      )
+    const state: Record<SetState | 'none', number> = {
+      sealed: 0,
+      todo: 0,
+      building: 0,
+      done: 0,
+      stored: 0,
+      none: 0,
+    }
+    const completeness = { complete: 0, incomplete: 0, none: 0 }
+    for (const row of rows) {
+      const value = stateOf(row.condition, row.build_status)
+      state[value ?? 'none'] += 1
+      if (value === 'sealed') continue
+      if (row.complete === false || row.complete === 0 || Number(row.missing) > 0) {
+        completeness.incomplete += 1
+      } else if (row.complete === true || row.complete === 1) {
+        completeness.complete += 1
+      } else {
+        completeness.none += 1
+      }
+    }
+    return { state, completeness }
   }
 
   /** Minifigs owned in more than one copy, the most copies first */
