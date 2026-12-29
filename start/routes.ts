@@ -162,6 +162,9 @@ router
       .post('ma-collection/minifigs-manquantes', [controllers.MyCollection, 'addMissingMinifigs'])
       .as('collection.add_missing_minifigs')
     router
+      .get('ma-collection/a-completer', [controllers.MyCollection, 'toFill'])
+      .as('collection.to_fill')
+    router
       .get('ma-collection/pieces-manquantes', [controllers.SetParts, 'missing'])
       .as('collection.missing_parts')
     router

@@ -710,6 +710,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['addMissingMinifigs']>>>
     }
   }
+  'collection.to_fill': {
+    methods: ["GET","HEAD"]
+    pattern: '/ma-collection/a-completer'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['toFill']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['toFill']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/my_collection_controller').default['toFill']>>>
+    }
+  }
   'collection.missing_parts': {
     methods: ["GET","HEAD"]
     pattern: '/ma-collection/pieces-manquantes'

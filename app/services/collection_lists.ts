@@ -13,7 +13,8 @@ import BrickSetTransformer from '#transformers/brick_set_transformer'
 import MinifigTransformer from '#transformers/minifig_transformer'
 import type { CollectionStatus } from '#services/collection'
 import { BUILD_STATUSES, type BuildStatus } from '#services/build_tracking'
-import { SET_STATES, type SetState } from '#services/set_state'
+import { SET_STATES, stateOf, type SetState } from '#services/set_state'
+import BrickSet from '#models/brick_set'
 
 export const CONDITIONS = ['in_box', 'sealed', 'partial'] as const
 type Condition = (typeof CONDITIONS)[number]
@@ -251,5 +252,72 @@ export async function wishlistTotal(userId: number, locale: Locale = 'fr') {
     currency: priceCurrency(locale),
     total: Math.round((Number(sets?.total ?? 0) + Number(minifigs?.total ?? 0)) * 100) / 100,
     unknownPrices: Number(sets?.unknown ?? 0) + Number(minifigs?.unknown ?? 0),
+  }
+}
+
+/** Sets per page on the "sets to fill in" page */
+export const TO_FILL_PER_PAGE = 20
+
+/**
+ * Owned sets whose state is not filled in, or whose complete or not is not
+ * (a sealed set is complete; parts noted as missing say incomplete), the most
+ * recently added first, to fill them in one after the other.
+ */
+export function toFillQuery(userId: number) {
+  return db
+    .from('user_sets')
+    .where({ user_id: userId, status: 'owned' })
+    .where((any) =>
+      any
+        .where((state) =>
+          state
+            .whereNull('build_status')
+            .where((condition) => condition.whereNull('condition').orWhere('condition', 'partial'))
+        )
+        .orWhere((complete) =>
+          complete
+            .whereNull('complete')
+            .where((condition) =>
+              condition.whereNull('condition').orWhereNot('condition', 'sealed')
+            )
+            .whereNotIn('id', db.from('user_missing_parts').select('user_set_id'))
+        )
+    )
+}
+
+export async function setsToFill(userId: number, page: number) {
+  const result = await toFillQuery(userId)
+    .orderBy('created_at', 'desc')
+    .orderBy('id', 'desc')
+    .select('set_id', 'quantity', 'condition', 'build_status', 'build_step', 'complete')
+    .paginate(page, TO_FILL_PER_PAGE)
+  const rows: {
+    set_id: number
+    quantity: number
+    condition: string | null
+    build_status: BuildStatus | null
+    build_step: number | null
+    complete: number | boolean | null
+  }[] = result.all()
+  const sets = await BrickSet.query().whereIn(
+    'id',
+    rows.map((row) => row.set_id)
+  )
+  const byId = new Map(sets.map((set) => [set.id, set]))
+  const shown = rows.filter((row) => byId.has(row.set_id))
+  return {
+    sets: BrickSetTransformer.transform(shown.map((row) => byId.get(row.set_id)!)),
+    entries: Object.fromEntries(
+      shown.map((row) => [
+        row.set_id,
+        {
+          quantity: row.quantity,
+          state: stateOf(row.condition, row.build_status),
+          buildStep: row.build_step,
+          complete: row.complete === null ? null : Boolean(row.complete),
+        },
+      ])
+    ),
+    pagination: pagination(result),
   }
 }

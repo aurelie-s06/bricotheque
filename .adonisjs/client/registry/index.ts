@@ -332,6 +332,12 @@ const routes = {
     tokens: [[0,"ma-collection"],[0,"minifigs-manquantes"]],
     types: placeholder as Registry['collection.add_missing_minifigs']['types'],
   },
+  'collection.to_fill': {
+    methods: ["GET","HEAD"],
+    pattern: '/ma-collection/a-completer',
+    tokens: [[0,"ma-collection"],[0,"a-completer"]],
+    types: placeholder as Registry['collection.to_fill']['types'],
+  },
   'collection.missing_parts': {
     methods: ["GET","HEAD"],
     pattern: '/ma-collection/pieces-manquantes',

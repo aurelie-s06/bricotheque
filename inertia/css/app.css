@@ -6745,3 +6745,80 @@ a:not([class]):visited {
 .donut-empty {
   margin: 0;
 }
+
+/* ---------- Sets to fill in: one small form per set ---------- */
+.to-fill__count {
+  margin: 0 0 var(--space-2);
+}
+
+.to-fill {
+  display: grid;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.to-fill__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.to-fill__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 600px) {
+  .to-fill__item {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+.to-fill__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.to-fill__name {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.to-fill__meta {
+  margin: 0 0 var(--space-2);
+}
+
+.to-fill__form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* what is still to fill in: a red line on its left */
+.to-fill__missing {
+  padding-left: var(--space-1);
+  border-left: 4px solid var(--brick-red);
+}
+
+/* complete or not: not asked for a sealed set */
+.to-fill__form:has(input[name='state'][value='sealed']:checked) .to-fill__completeness {
+  display: none;
+}
+
+/* dashboard: link to the sets to fill in */
+.to-fill-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-1) var(--space-2);
+  border-left: 4px solid var(--brick-red);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 700;
+}

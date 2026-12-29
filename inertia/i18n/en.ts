@@ -1009,6 +1009,18 @@ const en: Record<keyof typeof fr, string> = {
   'dashboard.figures': 'Key figures',
   'dashboard.mainTheme': 'Your main theme',
   'dashboard.sets': 'Sets',
+  'toFill.title': 'Sets to fill in',
+  'toFill.lead':
+    'The sets of your collection whose state or completeness is not filled in. Choose, save: the set leaves the list once everything is filled in.',
+  'toFill.count_one': '{count} set to fill in',
+  'toFill.count_other': '{count} sets to fill in',
+  'toFill.saveLabel': 'Save {name}',
+  'toFill.done': 'Everything is filled in!',
+  'toFill.doneHint':
+    'Every set of your collection has its state and you know whether it is complete.',
+  'toFill.toDashboard': 'See my dashboard',
+  'toFill.link_one': '{count} set to fill in: do them all at once',
+  'toFill.link_other': '{count} sets to fill in: do them all at once',
   'dashboard.statesTitle': 'Where are your sets?',
   'dashboard.completeTitle': 'Complete or not?',
   'dashboard.completeHint': 'Sealed sets left out: they are complete by nature.',

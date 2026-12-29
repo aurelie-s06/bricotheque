@@ -58,6 +58,7 @@ export type ScannedRoutes = {
     'wishlist.index': { paramsTuple?: []; params?: {} }
     'collection.missing_minifigs': { paramsTuple?: []; params?: {} }
     'collection.add_missing_minifigs': { paramsTuple?: []; params?: {} }
+    'collection.to_fill': { paramsTuple?: []; params?: {} }
     'collection.missing_parts': { paramsTuple?: []; params?: {} }
     'collection.missing_parts_export': { paramsTuple?: []; params?: {} }
     'collection.missing_part_found': { paramsTuple?: []; params?: {} }
@@ -145,6 +146,7 @@ export type ScannedRoutes = {
     'collection.index': { paramsTuple?: []; params?: {} }
     'wishlist.index': { paramsTuple?: []; params?: {} }
     'collection.missing_minifigs': { paramsTuple?: []; params?: {} }
+    'collection.to_fill': { paramsTuple?: []; params?: {} }
     'collection.missing_parts': { paramsTuple?: []; params?: {} }
     'collection.missing_parts_export': { paramsTuple?: []; params?: {} }
     'collection.set_missing_parts_export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -203,6 +205,7 @@ export type ScannedRoutes = {
     'collection.index': { paramsTuple?: []; params?: {} }
     'wishlist.index': { paramsTuple?: []; params?: {} }
     'collection.missing_minifigs': { paramsTuple?: []; params?: {} }
+    'collection.to_fill': { paramsTuple?: []; params?: {} }
     'collection.missing_parts': { paramsTuple?: []; params?: {} }
     'collection.missing_parts_export': { paramsTuple?: []; params?: {} }
     'collection.set_missing_parts_export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

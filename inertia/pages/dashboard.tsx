@@ -1,6 +1,6 @@
 import { Link } from '@adonisjs/inertia/react'
 import { usePage } from '@inertiajs/react'
-import { CalendarHeart } from 'lucide-react'
+import { CalendarHeart, ClipboardList } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -38,6 +38,8 @@ type Props = InertiaProps<{
   setStates: {
     state: Record<(typeof STATES)[number] | 'none', number>
     completeness: Record<'complete' | 'incomplete' | 'none', number>
+    /** Sets whose state or complete or not is missing */
+    toFill: number
   }
 }>
 
@@ -271,6 +273,14 @@ export default function DashboardPage(props: Props) {
               <h2 id="sets-title" className="visually-hidden">
                 {t('dashboard.sets')}
               </h2>
+              {setStates.toFill > 0 && (
+                <p className="to-fill-banner">
+                  <ClipboardList size={20} aria-hidden="true" />
+                  <Link href="/ma-collection/a-completer">
+                    {tc('toFill.link', setStates.toFill)}
+                  </Link>
+                </p>
+              )}
               {/* Where the sets are: state, then complete or not */}
               <div className="dashboard-grid dashboard-grid--split">
                 <section className="dashboard-card" aria-labelledby="states-title">

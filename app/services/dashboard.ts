@@ -95,9 +95,14 @@ export default class Dashboard {
       none: 0,
     }
     const completeness = { complete: 0, incomplete: 0, none: 0 }
+    // Sets to fill in: no state, or complete or not unknown (same as toFillQuery)
+    let toFill = 0
     for (const row of rows) {
       const value = stateOf(row.condition, row.build_status)
       state[value ?? 'none'] += 1
+      const unknownCompleteness =
+        value !== 'sealed' && row.complete === null && Number(row.missing) === 0
+      if (value === null || unknownCompleteness) toFill += 1
       if (value === 'sealed') continue
       if (row.complete === false || row.complete === 0 || Number(row.missing) > 0) {
         completeness.incomplete += 1
@@ -107,7 +112,7 @@ export default class Dashboard {
         completeness.none += 1
       }
     }
-    return { state, completeness }
+    return { state, completeness, toFill }
   }
 
   /** Minifigs owned in more than one copy, the most copies first */

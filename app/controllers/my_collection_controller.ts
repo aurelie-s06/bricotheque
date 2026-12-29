@@ -10,6 +10,7 @@ import {
   collectionCounts,
   minifigsOfUser,
   setsOfUser,
+  setsToFill,
   wishlistTotal,
 } from '#services/collection_lists'
 import { resolveLocale, type Locale } from '#helpers/locale'
@@ -93,6 +94,16 @@ export default class MyCollectionController {
       )
     )
     return response.redirect().toRoute('dashboard')
+  }
+
+  /**
+   * GET /ma-collection/a-completer: the owned sets whose state or complete
+   * or not is missing, to fill them in one after the other
+   */
+  async toFill({ request, inertia, auth }: HttpContext) {
+    const user = auth.getUserOrFail()
+    const page = Math.max(1, Number(request.input('page', 1)) || 1)
+    return inertia.render('collection/to_fill', await setsToFill(user.id, page))
   }
 
   /** GET /ma-collection?tab=sets|minifigs&… */

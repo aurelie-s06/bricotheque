@@ -34,6 +34,7 @@ declare module '@adonisjs/inertia/types' {
     'collection/list': ExtractProps<(typeof import('../../inertia/pages/collection/list.tsx'))['default']>
     'collection/missing_minifigs': ExtractProps<(typeof import('../../inertia/pages/collection/missing_minifigs.tsx'))['default']>
     'collection/missing_parts': ExtractProps<(typeof import('../../inertia/pages/collection/missing_parts.tsx'))['default']>
+    'collection/to_fill': ExtractProps<(typeof import('../../inertia/pages/collection/to_fill.tsx'))['default']>
     'dashboard': ExtractProps<(typeof import('../../inertia/pages/dashboard.tsx'))['default']>
     'errors/forbidden': ExtractProps<(typeof import('../../inertia/pages/errors/forbidden.tsx'))['default']>
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.tsx'))['default']>
