@@ -1173,6 +1173,7 @@ const en: Record<keyof typeof fr, string> = {
   'missingParts.partsTitle': 'The parts one by one',
   'missingParts.partsLead':
     'All your missing parts, every set together. Each link opens the part on BrickLink, in the right colour, with the sellers who have it.',
+  'missingParts.found': 'Got it',
   'partsOrder.setting': 'Parts to order',
   'partsOrder.title': 'Order my missing parts',
   'partsOrder.none':

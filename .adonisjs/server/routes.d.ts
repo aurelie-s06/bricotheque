@@ -60,6 +60,7 @@ export type ScannedRoutes = {
     'collection.add_missing_minifigs': { paramsTuple?: []; params?: {} }
     'collection.missing_parts': { paramsTuple?: []; params?: {} }
     'collection.missing_parts_export': { paramsTuple?: []; params?: {} }
+    'collection.missing_part_found': { paramsTuple?: []; params?: {} }
     'collection.set_missing_parts': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_missing_parts_export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'wishlist.share': { paramsTuple?: []; params?: {} }
@@ -269,6 +270,7 @@ export type ScannedRoutes = {
   }
   DELETE: {
     'account.destroy': { paramsTuple?: []; params?: {} }
+    'collection.missing_part_found': { paramsTuple?: []; params?: {} }
     'admin.users.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }

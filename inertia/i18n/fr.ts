@@ -1187,6 +1187,7 @@ const fr = {
   'missingParts.partsTitle': 'Les pièces une par une',
   'missingParts.partsLead':
     'Toutes tes pièces manquantes, tous sets confondus. Chaque lien ouvre la pièce sur BrickLink, dans la bonne couleur, avec les vendeurs qui l’ont.',
+  'missingParts.found': 'Je l’ai reçue',
   'partsOrder.setting': 'Pièces à commander',
   'partsOrder.title': 'Commander mes pièces manquantes',
   'partsOrder.none':

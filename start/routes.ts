@@ -168,6 +168,9 @@ router
       .get('ma-collection/pieces-manquantes/bricklink', [controllers.SetParts, 'exportAll'])
       .as('collection.missing_parts_export')
     router
+      .delete('ma-collection/pieces-manquantes/piece', [controllers.SetParts, 'found'])
+      .as('collection.missing_part_found')
+    router
       .put('collection/sets/:id/pieces-manquantes', [controllers.SetParts, 'saveMissing'])
       .where('id', router.matchers.number())
       .as('collection.set_missing_parts')

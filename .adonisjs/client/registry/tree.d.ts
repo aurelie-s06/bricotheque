@@ -88,6 +88,7 @@ export interface ApiDefinition {
     addMissingMinifigs: typeof routes['collection.add_missing_minifigs']
     missingParts: typeof routes['collection.missing_parts']
     missingPartsExport: typeof routes['collection.missing_parts_export']
+    missingPartFound: typeof routes['collection.missing_part_found']
     setMissingParts: typeof routes['collection.set_missing_parts']
     setMissingPartsExport: typeof routes['collection.set_missing_parts_export']
     quickAdd: typeof routes['collection.quick_add']

@@ -237,6 +237,39 @@ test.group('Set parts', (group) => {
     assert.lengthOf(await UserMissingPart.query().where('user_set_id', entry.id), 0)
   })
 
+  test('removes a part found or received, in every set', async ({ client, assert }) => {
+    const set = await BrickSet.findByOrFail('set_num', '75192-1')
+    const red = await savePart(set.id, {})
+    const black = await savePart(set.id, { partNum: '3023', colorId: 0, bricklinkColor: 11 })
+    const user = await createUser()
+    const other = await createUser({ email: 'autre@example.com', username: 'autre' })
+    const entry = await UserSet.create({ userId: user.id, setId: set.id, status: 'owned' })
+    const otherEntry = await UserSet.create({ userId: other.id, setId: set.id, status: 'owned' })
+    await UserMissingPart.createMany([
+      { userSetId: entry.id, setPartId: red.id, quantity: 2 },
+      { userSetId: entry.id, setPartId: black.id, quantity: 1 },
+      { userSetId: otherEntry.id, setPartId: red.id, quantity: 1 },
+    ])
+
+    const response = await client
+      .delete('/ma-collection/pieces-manquantes/piece')
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ partNum: '3001', colorId: '4' })
+      .redirects(0)
+    response.assertStatus(302)
+    response.assertHeader('location', '/ma-collection/pieces-manquantes')
+
+    const left = await UserMissingPart.query().orderBy('id')
+    assert.deepEqual(
+      left.map((row) => [row.userSetId, row.setPartId]),
+      [
+        [entry.id, black.id],
+        [otherEntry.id, red.id],
+      ]
+    )
+  })
+
   test('only for a set of the collection', async ({ client }) => {
     const user = await createUser()
     const set = await BrickSet.findByOrFail('set_num', '75192-1')

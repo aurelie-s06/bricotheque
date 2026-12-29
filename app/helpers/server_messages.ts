@@ -115,6 +115,8 @@ const fr = {
   'parts.requested':
     'C’est noté : la liste des pièces arrive cette nuit, avec la mise à jour du catalogue.',
   'parts.saved': 'Pièces manquantes de « {name} » enregistrées : {count}.',
+  'parts.found': 'Pièce {partNum} retirée de tes pièces manquantes ({count}).',
+  'parts.notMissing': 'La pièce {partNum} n’était plus dans tes pièces manquantes.',
   'partsOrder.refreshed': 'Prix mis à jour : {count} pièce(s) demandée(s) à BrickLink.',
   'partsOrder.failed':
     'BrickLink ne répond pas pour le moment. Les prix seront mis à jour cette nuit.',
@@ -274,6 +276,8 @@ const en: Record<MessageKey, string> = {
   'parts.empty': 'Rebrickable has no parts list for this set.',
   'parts.requested': 'Noted: the parts list arrives tonight, with the catalogue update.',
   'parts.saved': 'Missing parts of “{name}” saved: {count}.',
+  'parts.found': 'Part {partNum} removed from your missing parts ({count}).',
+  'parts.notMissing': 'Part {partNum} was no longer in your missing parts.',
   'partsOrder.refreshed': 'Prices updated: {count} part(s) asked to BrickLink.',
   'partsOrder.failed': 'BrickLink is not answering right now. The prices will be updated tonight.',
   'partsOrder.unavailable': 'The price estimate is not turned on on the site yet.',

@@ -736,6 +736,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['exportAll']>>>
     }
   }
+  'collection.missing_part_found': {
+    methods: ["DELETE"]
+    pattern: '/ma-collection/pieces-manquantes/piece'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/collection').foundPartValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/collection').foundPartValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['found']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['found']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/set_parts_controller').default['found']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'collection.set_missing_parts': {
     methods: ["PUT"]
     pattern: '/collection/sets/:id/pieces-manquantes'

@@ -344,6 +344,12 @@ const routes = {
     tokens: [[0,"ma-collection"],[0,"pieces-manquantes"],[0,"bricklink"]],
     types: placeholder as Registry['collection.missing_parts_export']['types'],
   },
+  'collection.missing_part_found': {
+    methods: ["DELETE"],
+    pattern: '/ma-collection/pieces-manquantes/piece',
+    tokens: [[0,"ma-collection"],[0,"pieces-manquantes"],[0,"piece"]],
+    types: placeholder as Registry['collection.missing_part_found']['types'],
+  },
   'collection.set_missing_parts': {
     methods: ["PUT"],
     pattern: '/collection/sets/:id/pieces-manquantes',

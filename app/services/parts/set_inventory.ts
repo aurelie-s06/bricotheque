@@ -114,6 +114,7 @@ export default class SetInventory {
       )
       .select(
         'set_parts.part_num as partNum',
+        'set_parts.color_id as colorId',
         'set_parts.part_name as name',
         'set_parts.color_name as colorName',
         'set_parts.color_rgb as colorRgb',
@@ -127,6 +128,7 @@ export default class SetInventory {
       .orderBy('set_parts.part_name')
     return rows.map((row) => ({
       partNum: String(row.partNum),
+      colorId: Number(row.colorId),
       name: String(row.name),
       colorName: String(row.colorName),
       colorRgb: row.colorRgb as string | null,
@@ -139,6 +141,30 @@ export default class SetInventory {
         bricklinkColor: row.bricklinkColor === null ? null : Number(row.bricklinkColor),
       }),
     }))
+  }
+
+  /**
+   * A part found or received: no longer missing in any set of the
+   * collection. Returns how many parts it removes.
+   */
+  static async removeFound(userId: number, partNum: string, colorId: number) {
+    const rows = await db
+      .from('user_missing_parts')
+      .join('user_sets', 'user_sets.id', 'user_missing_parts.user_set_id')
+      .join('set_parts', 'set_parts.id', 'user_missing_parts.set_part_id')
+      .where('user_sets.user_id', userId)
+      .where('user_sets.status', 'owned')
+      .where('set_parts.part_num', partNum)
+      .where('set_parts.color_id', colorId)
+      .select('user_missing_parts.id', 'user_missing_parts.quantity')
+    if (rows.length === 0) return 0
+    await UserMissingPart.query()
+      .whereIn(
+        'id',
+        rows.map((row) => row.id)
+      )
+      .delete()
+    return rows.reduce((sum, row) => sum + Number(row.quantity), 0)
   }
 
   /** Sets of the collection with missing parts: set id → number of parts */

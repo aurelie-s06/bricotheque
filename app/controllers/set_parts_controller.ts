@@ -11,7 +11,7 @@ import { setNumCandidates, setPath } from '#helpers/urls'
 import { resolveLocale, type Locale } from '#helpers/locale'
 import { serverMessage } from '#helpers/server_messages'
 import { validationMessages } from '#validators/messages'
-import { missingPartsValidator } from '#validators/collection'
+import { foundPartValidator, missingPartsValidator } from '#validators/collection'
 
 async function findSet(ref: string) {
   const candidates = await BrickSet.query().whereIn('set_num', setNumCandidates(ref.toLowerCase()))
@@ -118,6 +118,27 @@ export default class SetPartsController {
       serverMessage(locale, 'parts.saved', { name: displayName(set, locale), count })
     )
     return response.redirect().back()
+  }
+
+  /** DELETE /ma-collection/pieces-manquantes/piece: a part found or received */
+  async found({ request, auth, session, response }: HttpContext) {
+    const locale = resolveLocale(request)
+    const data = await request.validateUsing(foundPartValidator, {
+      messagesProvider: validationMessages(locale),
+    })
+    const count = await SetInventory.removeFound(
+      auth.getUserOrFail().id,
+      data.partNum,
+      data.colorId
+    )
+    session.flash(
+      count > 0 ? 'success' : 'info',
+      serverMessage(locale, count > 0 ? 'parts.found' : 'parts.notMissing', {
+        partNum: data.partNum,
+        count,
+      })
+    )
+    return response.redirect().toPath('/ma-collection/pieces-manquantes')
   }
 
   /** GET /collection/sets/:id/pieces-manquantes/bricklink */

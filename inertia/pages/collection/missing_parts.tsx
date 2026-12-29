@@ -1,5 +1,5 @@
-import { Link } from '@adonisjs/inertia/react'
-import { Download } from 'lucide-react'
+import { Form, Link } from '@adonisjs/inertia/react'
+import { Check, Download } from 'lucide-react'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app'
 import Seo from '~/components/seo'
@@ -18,6 +18,7 @@ type Props = InertiaProps<{
   skipped: number
   parts: {
     partNum: string
+    colorId: number
     name: string
     colorName: string
     colorRgb: string | null
@@ -101,7 +102,7 @@ export default function MissingParts({ sets, missing, total, lines, skipped, par
                 ? `${part.colorName} (${t('parts.trans')})`
                 : part.colorName
               return (
-                <li key={`${part.partNum}|${part.colorName}`} className="missing-part">
+                <li key={`${part.partNum}|${part.colorId}`} className="missing-part">
                   {part.imgUrl ? (
                     <img
                       className="missing-part__image"
@@ -129,13 +130,34 @@ export default function MissingParts({ sets, missing, total, lines, skipped, par
                       {t('parts.number', { partNum: part.partNum })}
                     </p>
                   </div>
-                  <ExternalLink href={part.buyUrl} lang="en">
-                    {t('parts.buy')}
-                    <span className="visually-hidden">
-                      {' '}
-                      {t('parts.buyFor', { name: part.name, color: part.colorName })}
-                    </span>
-                  </ExternalLink>
+                  <div className="missing-part__actions">
+                    <ExternalLink href={part.buyUrl} lang="en">
+                      {t('parts.buy')}
+                      <span className="visually-hidden">
+                        {' '}
+                        {t('parts.buyFor', { name: part.name, color: part.colorName })}
+                      </span>
+                    </ExternalLink>
+                    <Form route="collection.missing_part_found" options={{ preserveScroll: true }}>
+                      {({ processing }) => (
+                        <>
+                          <input type="hidden" name="partNum" value={part.partNum} />
+                          <input type="hidden" name="colorId" value={part.colorId} />
+                          <button
+                            type="submit"
+                            className="btn btn--secondary btn--sm"
+                            disabled={processing}
+                          >
+                            <Check size={16} aria-hidden="true" /> {t('missingParts.found')}
+                            <span className="visually-hidden">
+                              {' '}
+                              {t('parts.buyFor', { name: part.name, color: part.colorName })}
+                            </span>
+                          </button>
+                        </>
+                      )}
+                    </Form>
+                  </div>
                 </li>
               )
             })}

@@ -42,3 +42,9 @@ export const quickAddValidator = vine.create({
 export const missingPartsValidator = vine.create({
   missing: vine.record(vine.number().withoutDecimals().range([0, 99_999])).optional(),
 })
+
+/** A missing part found or received: its number and Rebrickable colour */
+export const foundPartValidator = vine.create({
+  partNum: vine.string().trim().maxLength(60),
+  colorId: vine.number().withoutDecimals().min(-1),
+})
