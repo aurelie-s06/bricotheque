@@ -853,6 +853,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['addSetMinifigs']>>>
     }
   }
+  'collection.set_entry': {
+    methods: ["PUT"]
+    pattern: '/collection/sets/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/collection').setEntryValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/collection').setEntryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetEntry']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetEntry']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/collection_actions_controller').default['updateSetEntry']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'collection.set_details': {
     methods: ["PUT"]
     pattern: '/collection/sets/:id/details'

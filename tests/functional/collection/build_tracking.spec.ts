@@ -17,6 +17,44 @@ test.group('Build tracking', (group) => {
   group.each.setup(() => resetRateLimits())
   group.each.setup(() => seedCatalogue())
 
+  test('saves the copy and the build with one button', async ({ client, assert }) => {
+    const user = await createUser()
+    const id = await setId('75192-1')
+    await UserSet.create({ userId: user.id, setId: id, status: 'owned' })
+
+    const response = await client
+      .put(`/collection/sets/${id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ quantity: '2', condition: 'partial', buildStatus: 'done' })
+      .redirects(0)
+    response.assertStatus(302)
+
+    const entry = await UserSet.findByOrFail({ userId: user.id, setId: id })
+    assert.equal(entry.quantity, 2)
+    assert.equal(entry.condition, 'partial')
+    assert.equal(entry.buildStatus, 'done')
+
+    // Empty condition and status: not tracked any more
+    await client
+      .put(`/collection/sets/${id}`)
+      .loginAs(user)
+      .withCsrfToken()
+      .form({ quantity: '1', condition: '', buildStatus: '' })
+    await entry.refresh()
+    assert.isNull(entry.condition)
+    assert.isNull(entry.buildStatus)
+
+    // Not in the collection: 404
+    const other = await createUser({ email: 'autre@example.com', username: 'autre' })
+    const denied = await client
+      .put(`/collection/sets/${id}`)
+      .loginAs(other)
+      .withCsrfToken()
+      .form({ quantity: '1' })
+    denied.assertStatus(404)
+  })
+
   test('saves the status, the step and the note of an owned set', async ({ client, assert }) => {
     const user = await createUser()
     const id = await setId('75192-1')

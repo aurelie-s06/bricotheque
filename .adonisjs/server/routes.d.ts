@@ -69,6 +69,7 @@ export type ScannedRoutes = {
     'collection.undo': { paramsTuple?: []; params?: {} }
     'collection.release_alert': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.add_set_minifigs': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'collection.set_entry': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_build': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.minifig_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -260,6 +261,7 @@ export type ScannedRoutes = {
     'account.update_password': { paramsTuple?: []; params?: {} }
     'account.update_preferences': { paramsTuple?: []; params?: {} }
     'collection.set_missing_parts': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'collection.set_entry': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.set_build': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'collection.minifig_details': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

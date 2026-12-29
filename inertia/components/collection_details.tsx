@@ -26,9 +26,12 @@ export type SetEntry = {
 const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1
 
+type FormErrors = Partial<Record<string, string>>
+
 /**
  * "In my collection" section of a set page, only for an owned set: my copy
- * (quantity, condition) and my build, side by side on a wide screen.
+ * (quantity, condition) and my build, side by side on a wide screen, saved
+ * together with one button.
  */
 export function SetCollectionPanel({
   setId,
@@ -45,68 +48,21 @@ export function SetCollectionPanel({
       <h2 id="owned-title" className="brick-title brick-title--green">
         <span>{t('details.title')}</span>
       </h2>
-      <div className="owned-panel__parts">
-        <CopyPart setId={setId} entry={entry} hasMinifigs={hasMinifigs} />
-        <BuildPart setId={setId} entry={entry} />
-      </div>
-    </section>
-  )
-}
-
-/** My copy: quantity and condition, and the minifigs of the set */
-function CopyPart({
-  setId,
-  entry,
-  hasMinifigs,
-}: {
-  setId: number
-  entry: SetEntry
-  hasMinifigs: boolean
-}) {
-  const { t } = useI18n()
-  return (
-    <div className="owned-panel__part">
-      <h3 className="owned-panel__title">
-        <Package size={20} aria-hidden="true" /> {t('details.copy')}
-      </h3>
-      <Form route="collection.set_details" routeParams={{ id: setId }} className="details-form">
+      <Form
+        route="collection.set_entry"
+        routeParams={{ id: setId }}
+        className="details-form owned-panel__form"
+        options={{ preserveScroll: true }}
+      >
         {({ errors, processing }) => (
           <>
             <RequiredNotice />
-            <div className="details-form__row">
-              <FormField
-                name="quantity"
-                type="number"
-                label={t('details.quantity')}
-                min={1}
-                max={999}
-                defaultValue={entry.quantity}
-                required
-                error={errors.quantity}
-              />
-              <div className="field">
-                <label className="field__label" htmlFor="condition">
-                  {t('details.condition')}
-                </label>
-                <select
-                  className="field__input"
-                  id="condition"
-                  name="condition"
-                  defaultValue={entry.condition ?? ''}
-                  aria-invalid={errors.condition ? 'true' : undefined}
-                >
-                  <option value="">{t('details.noCondition')}</option>
-                  {CONDITIONS.map((condition) => (
-                    <option key={condition} value={condition}>
-                      {t(`condition.${condition}`)}
-                    </option>
-                  ))}
-                </select>
-                {errors.condition && <p className="field__error">{errors.condition}</p>}
-              </div>
+            <div className="owned-panel__parts">
+              <CopyPart entry={entry} errors={errors} />
+              <BuildPart entry={entry} errors={errors} />
             </div>
-            <div className="form-actions details-form__actions">
-              <button type="submit" className="btn btn--secondary" disabled={processing}>
+            <div className="form-actions owned-panel__actions">
+              <button type="submit" className="btn" disabled={processing}>
                 {processing ? t('form.saving') : t('details.save')}
               </button>
             </div>
@@ -126,15 +82,59 @@ function CopyPart({
           )}
         </Form>
       )}
+    </section>
+  )
+}
+
+/** My copy: quantity and condition */
+function CopyPart({ entry, errors }: { entry: SetEntry; errors: FormErrors }) {
+  const { t } = useI18n()
+  return (
+    <div className="owned-panel__part">
+      <h3 className="owned-panel__title">
+        <Package size={20} aria-hidden="true" /> {t('details.copy')}
+      </h3>
+      <div className="details-form__row">
+        <FormField
+          name="quantity"
+          type="number"
+          label={t('details.quantity')}
+          min={1}
+          max={999}
+          defaultValue={entry.quantity}
+          required
+          error={errors.quantity}
+        />
+        <div className="field">
+          <label className="field__label" htmlFor="condition">
+            {t('details.condition')}
+          </label>
+          <select
+            className="field__input"
+            id="condition"
+            name="condition"
+            defaultValue={entry.condition ?? ''}
+            aria-invalid={errors.condition ? 'true' : undefined}
+          >
+            <option value="">{t('details.noCondition')}</option>
+            {CONDITIONS.map((condition) => (
+              <option key={condition} value={condition}>
+                {t(`condition.${condition}`)}
+              </option>
+            ))}
+          </select>
+          {errors.condition && <p className="field__error">{errors.condition}</p>}
+        </div>
+      </div>
     </div>
   )
 }
 
 /**
- * My build: a coloured brick says where it is, then the form (status, bag
+ * My build: a coloured brick says where it is, then the fields (status, bag
  * or step while building, personal note folded when empty).
  */
-function BuildPart({ setId, entry }: { setId: number; entry: SetEntry }) {
+function BuildPart({ entry, errors }: { entry: SetEntry; errors: FormErrors }) {
   const { t, tc, tn, dateNode } = useI18n()
   const { buildStatus, buildStartedAt, buildFinishedAt, buildStep } = entry
   // Latest date of the date fields (the server checks it too)
@@ -154,7 +154,7 @@ function BuildPart({ setId, entry }: { setId: number; entry: SetEntry }) {
         : []
   const shown = facts.filter(Boolean)
   return (
-    <div className="owned-panel__part">
+    <div className="owned-panel__part build-form">
       <h3 className="owned-panel__title">
         <Hammer size={20} aria-hidden="true" /> {t('build.title')}
       </h3>
@@ -168,100 +168,82 @@ function BuildPart({ setId, entry }: { setId: number; entry: SetEntry }) {
           ))}
         </p>
       )}
-      <Form
-        route="collection.set_build"
-        routeParams={{ id: setId }}
-        className="details-form build-form"
-      >
-        {({ errors, processing }) => (
-          <>
-            <PillGroup
-              name="buildStatus"
-              legend={t('build.status')}
-              value={buildStatus ?? ''}
-              options={[
-                { value: '', label: t('build.notTracked') },
-                ...BUILD_STATUSES.map((status) => ({
-                  value: status,
-                  label: t(`build.${status}`),
-                })),
-              ]}
-            />
-            {errors.buildStatus && <p className="field__error">{errors.buildStatus}</p>}
-            {/* Only useful while building: hidden for the other statuses (CSS) */}
-            <div className="build-form__step">
-              <FormField
-                name="buildStep"
-                type="number"
-                label={t('build.step')}
-                min={1}
-                max={999}
-                defaultValue={entry.buildStep ?? ''}
-                error={errors.buildStep}
-              />
-            </div>
-            {/* Dates: started (building or built), finished (built). Empty: unknown */}
-            <div className="details-form__row build-form__dates">
-              <div className="build-form__started">
-                <FormField
-                  name="buildStartedAt"
-                  type="date"
-                  label={t('build.startedLabel')}
-                  max={today}
-                  defaultValue={entry.buildStartedAt ?? ''}
-                  error={errors.buildStartedAt}
-                />
-              </div>
-              <div className="build-form__finished">
-                <FormField
-                  name="buildFinishedAt"
-                  type="date"
-                  label={t('build.finishedLabel')}
-                  max={today}
-                  defaultValue={entry.buildFinishedAt ?? ''}
-                  error={errors.buildFinishedAt}
-                />
-              </div>
-            </div>
-            <p className="field__hint build-form__dates-hint">{t('build.datesHint')}</p>
-            <details
-              className="build-form__note"
-              open={Boolean(entry.buildNote || errors.buildNote)}
-            >
-              <summary>{entry.buildNote ? t('build.note') : t('build.addNote')}</summary>
-              <div className="field">
-                <label className="visually-hidden" htmlFor="buildNote">
-                  {t('build.note')}
-                </label>
-                <p className="field__hint" id="buildNote-hint">
-                  {t('build.noteHint')}
-                </p>
-                <textarea
-                  className="field__input"
-                  id="buildNote"
-                  name="buildNote"
-                  maxLength={2000}
-                  defaultValue={entry.buildNote ?? ''}
-                  aria-describedby={
-                    errors.buildNote ? 'buildNote-hint buildNote-error' : 'buildNote-hint'
-                  }
-                  aria-invalid={errors.buildNote ? 'true' : undefined}
-                />
-                {errors.buildNote && (
-                  <p className="field__error" id="buildNote-error">
-                    {errors.buildNote}
-                  </p>
-                )}
-              </div>
-            </details>
-            <div className="form-actions details-form__actions">
-              <button type="submit" className="btn" disabled={processing}>
-                {processing ? t('form.saving') : t('build.save')}
-              </button>
-            </div>
-          </>
-        )}
-      </Form>
+      <PillGroup
+        name="buildStatus"
+        legend={t('build.status')}
+        value={buildStatus ?? ''}
+        options={[
+          { value: '', label: t('build.notTracked') },
+          ...BUILD_STATUSES.map((status) => ({
+            value: status,
+            label: t(`build.${status}`),
+          })),
+        ]}
+      />
+      {errors.buildStatus && <p className="field__error">{errors.buildStatus}</p>}
+      {/* Only useful while building: hidden for the other statuses (CSS) */}
+      <div className="build-form__step">
+        <FormField
+          name="buildStep"
+          type="number"
+          label={t('build.step')}
+          min={1}
+          max={999}
+          defaultValue={entry.buildStep ?? ''}
+          error={errors.buildStep}
+        />
+      </div>
+      {/* Dates: started (building or built), finished (built). Empty: unknown */}
+      <div className="details-form__row build-form__dates">
+        <div className="build-form__started">
+          <FormField
+            name="buildStartedAt"
+            type="date"
+            label={t('build.startedLabel')}
+            max={today}
+            defaultValue={entry.buildStartedAt ?? ''}
+            error={errors.buildStartedAt}
+          />
+        </div>
+        <div className="build-form__finished">
+          <FormField
+            name="buildFinishedAt"
+            type="date"
+            label={t('build.finishedLabel')}
+            max={today}
+            defaultValue={entry.buildFinishedAt ?? ''}
+            error={errors.buildFinishedAt}
+          />
+        </div>
+      </div>
+      <p className="field__hint build-form__dates-hint">{t('build.datesHint')}</p>
+      <details className="build-form__note" open={Boolean(entry.buildNote || errors.buildNote)}>
+        <summary>{entry.buildNote ? t('build.note') : t('build.addNote')}</summary>
+        <div className="field">
+          <label className="visually-hidden" htmlFor="buildNote">
+            {t('build.note')}
+          </label>
+          <p className="field__hint" id="buildNote-hint">
+            {t('build.noteHint')}
+          </p>
+          <textarea
+            className="field__input"
+            id="buildNote"
+            name="buildNote"
+            maxLength={2000}
+            defaultValue={entry.buildNote ?? ''}
+            aria-describedby={
+              errors.buildNote ? 'buildNote-hint buildNote-error' : 'buildNote-hint'
+            }
+            aria-invalid={errors.buildNote ? 'true' : undefined}
+          />
+          {errors.buildNote && (
+            <p className="field__error" id="buildNote-error">
+              {errors.buildNote}
+            </p>
+          )}
+        </div>
+      </details>
     </div>
   )
 }

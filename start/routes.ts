@@ -196,6 +196,10 @@ router
       .where('id', router.matchers.number())
       .as('collection.add_set_minifigs')
     router
+      .put('collection/sets/:id', [controllers.CollectionActions, 'updateSetEntry'])
+      .where('id', router.matchers.number())
+      .as('collection.set_entry')
+    router
       .put('collection/sets/:id/details', [controllers.CollectionActions, 'updateSetDetails'])
       .where('id', router.matchers.number())
       .as('collection.set_details')

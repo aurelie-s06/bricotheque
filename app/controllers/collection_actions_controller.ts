@@ -11,6 +11,7 @@ import {
   quickAddValidator,
   setBuildValidator,
   setDetailsValidator,
+  setEntryValidator,
 } from '#validators/collection'
 import { validationMessages } from '#validators/messages'
 import { resolveLocale } from '#helpers/locale'
@@ -153,6 +154,28 @@ export default class CollectionActionsController {
     await entry.save()
     const name = await itemName('sets', entry.setId)
     session.flash('success', serverMessage(locale, 'collection.detailsSaved', { name }))
+    return response.redirect().back()
+  }
+
+  /**
+   * PUT /collection/sets/:id: the whole form of the set page, my copy
+   * (quantity, condition) and my build, with one button
+   */
+  async updateSetEntry({ params, request, auth, session, response }: HttpContext) {
+    const locale = resolveLocale(request)
+    const entry = await new Collection(auth.getUserOrFail()).ownedSet(Number(params.id))
+    if (!entry) {
+      throw new Exception('Set absent de la collection', { status: 404, code: 'E_NOT_OWNED' })
+    }
+    const data = await request.validateUsing(setEntryValidator, {
+      messagesProvider: validationMessages(locale),
+    })
+    const wasDone = entry.buildStatus === 'done'
+    entry.merge({ quantity: data.quantity, condition: data.condition ?? null })
+    await applyBuild(entry, data).save()
+    const name = await itemName('sets', entry.setId)
+    const message = entry.buildStatus === 'done' && !wasDone ? 'buildDone' : 'detailsSaved'
+    session.flash('success', serverMessage(locale, `collection.${message}`, { name }))
     return response.redirect().back()
   }
 

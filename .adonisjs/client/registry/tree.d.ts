@@ -95,6 +95,7 @@ export interface ApiDefinition {
     undo: typeof routes['collection.undo']
     releaseAlert: typeof routes['collection.release_alert']
     addSetMinifigs: typeof routes['collection.add_set_minifigs']
+    setEntry: typeof routes['collection.set_entry']
     setDetails: typeof routes['collection.set_details']
     setBuild: typeof routes['collection.set_build']
     minifigDetails: typeof routes['collection.minifig_details']

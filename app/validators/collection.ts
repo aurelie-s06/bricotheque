@@ -1,12 +1,7 @@
 import vine from '@vinejs/vine'
 
-export const setDetailsValidator = vine.create({
-  quantity: vine.number().withoutDecimals().range([1, 999]),
-  condition: vine.enum(['in_box', 'sealed', 'partial'] as const).optional(),
-})
-
 /** Build tracking: empty status = not tracked */
-export const setBuildValidator = vine.create({
+const buildFields = {
   buildStatus: vine.enum(['todo', 'building', 'done'] as const).optional(),
   buildStep: vine.number().withoutDecimals().range([1, 999]).optional(),
   buildNote: vine.string().trim().maxLength(2000).optional(),
@@ -20,6 +15,20 @@ export const setBuildValidator = vine.create({
     .beforeOrEqual('today')
     .afterOrSameAs('buildStartedAt')
     .optional(),
+}
+
+export const setDetailsValidator = vine.create({
+  quantity: vine.number().withoutDecimals().range([1, 999]),
+  condition: vine.enum(['in_box', 'sealed', 'partial'] as const).optional(),
+})
+
+export const setBuildValidator = vine.create(buildFields)
+
+/** The whole "In my collection" form of a set page: copy and build, saved together */
+export const setEntryValidator = vine.create({
+  quantity: vine.number().withoutDecimals().range([1, 999]),
+  condition: vine.enum(['in_box', 'sealed', 'partial'] as const).optional(),
+  ...buildFields,
 })
 
 export const minifigDetailsValidator = vine.create({
