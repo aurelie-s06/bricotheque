@@ -6822,3 +6822,102 @@ a:not([class]):visited {
   background: var(--surface);
   font-weight: 700;
 }
+
+/* Health page: translations of each of the last 30 days, stacked bars */
+.translations-chart {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.translations-chart__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.translations-chart__figures li {
+  display: grid;
+  font-size: 0.875rem;
+}
+
+.translations-chart__big {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.translations-chart__plot {
+  position: relative;
+  padding-top: var(--space-2);
+}
+
+/* the highest day, written above the bars, with a dashed line */
+.translations-chart__max {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.translations-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 180px;
+  padding: 4px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 2px solid var(--line);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 44px,
+    var(--line) 44px 45px
+  );
+}
+
+.translations-chart__slot {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  height: 100%;
+}
+
+.translations-chart__stack {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  transition: filter var(--duration) ease;
+}
+
+.translations-chart__slot:hover .translations-chart__stack {
+  filter: brightness(1.12);
+}
+
+.translations-chart__part {
+  min-height: 2px;
+}
+
+.translations-chart__part + .translations-chart__part {
+  border-bottom: 1px solid var(--surface);
+}
+
+.translations-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: 0.875rem;
+}
+
+.translations-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

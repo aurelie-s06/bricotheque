@@ -12,6 +12,8 @@ import DbBackup from '#services/admin/db_backup'
 import { TestMail } from '#mails/account_mails'
 import { FakeBricksetApi } from '#tests/helpers/brickset'
 import { createUser, resetRateLimits } from '#tests/helpers/auth'
+import { seedCatalogue } from '#tests/helpers/catalogue'
+import { DateTime } from 'luxon'
 
 const createAdmin = async () => {
   const admin = await createUser({ email: 'admin@example.com', username: 'admin' })
@@ -146,6 +148,35 @@ test.group('Back office: site health', (group) => {
     assert.deepInclude(brickset.at(-1), { used: 12, quota: 100 })
     assert.isNull(brickset[0].used)
     assert.equal(page.inertiaProps.quotas.history.pictures.at(-1).used, 0)
+  })
+
+  test('counts the translations of each of the last days', async ({ assert }) => {
+    await seedCatalogue()
+    const [first, second] = await db.from('sets').orderBy('id').limit(2).select('id')
+    const [minifig] = await db.from('minifigs').orderBy('id').limit(1).select('id')
+    await db
+      .from('sets')
+      .update({ description_fr_translated_at: null, name_fr_translated_at: null })
+    await db.from('minifigs').update({ name_fr_translated_at: null })
+    await db
+      .from('sets')
+      .whereIn('id', [first.id, second.id])
+      .update({ description_fr_translated_at: '2026-12-29 22:10:00' })
+    await db
+      .from('sets')
+      .where('id', first.id)
+      .update({ name_fr_translated_at: '2026-12-30 08:00:00' })
+    await db
+      .from('minifigs')
+      .where('id', minifig.id)
+      .update({ name_fr_translated_at: '2026-12-30 09:00:00' })
+
+    const days = await SiteHealth.translationsPerDay(3, DateTime.utc(2026, 12, 30, 12))
+    assert.deepEqual(days, [
+      { day: '2026-12-28', descriptions: 0, setNames: 0, minifigNames: 0 },
+      { day: '2026-12-29', descriptions: 2, setNames: 0, minifigNames: 0 },
+      { day: '2026-12-30', descriptions: 0, setNames: 1, minifigNames: 1 },
+    ])
   })
 
   test('counts the broken and missing pictures', async ({ client, assert }) => {

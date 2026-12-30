@@ -16,6 +16,9 @@ import DbBackup, { BACKUP_EVERY, KEEP_BACKUPS } from '#services/admin/db_backup'
 import QuotaHistory from '#services/admin/quota_history'
 import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
+/** Days of the "translations per day" chart of the health page */
+export const TRANSLATION_DAYS = 30
+
 export type CheckStatus = 'ok' | 'warning' | 'error'
 
 /** Logs written by the cron tasks (see docs/deploiement-o2switch.md) */
@@ -184,7 +187,45 @@ export default class SiteHealth {
         translatedAt: new Date(row.description_fr_translated_at).toISOString(),
         ok: !toCheck.has(Number(row.id)),
       })),
+      perDay: await this.translationsPerDay(),
     }
+  }
+
+  /**
+   * Translations of each of the last days (UTC), every day present, oldest
+   * first: descriptions of sets, names of sets, names of minifigs. A text
+   * translated again counts on its last day.
+   */
+  static async translationsPerDay(days = TRANSLATION_DAYS, now: DateTime = DateTime.utc()) {
+    const calendar = Array.from({ length: days }, (_, index) =>
+      now.minus({ days: days - 1 - index }).toISODate()!
+    )
+    const since = `${calendar[0]} 00:00:00`
+    const count = async (table: 'sets' | 'minifigs', column: string) => {
+      const rows: { day: Date | string; total: number | string }[] = await db
+        .from(table)
+        .where(column, '>=', since)
+        .groupByRaw(`DATE(${column})`)
+        .select(db.raw(`DATE(${column}) as day`))
+        .count('* as total')
+      return new Map(
+        rows.map((row) => [
+          row.day instanceof Date
+            ? DateTime.fromJSDate(row.day, { zone: 'utc' }).toISODate()!
+            : String(row.day).slice(0, 10),
+          Number(row.total),
+        ])
+      )
+    }
+    const descriptions = await count('sets', 'description_fr_translated_at')
+    const setNames = await count('sets', 'name_fr_translated_at')
+    const minifigNames = await count('minifigs', 'name_fr_translated_at')
+    return calendar.map((day) => ({
+      day,
+      descriptions: descriptions.get(day) ?? 0,
+      setNames: setNames.get(day) ?? 0,
+      minifigNames: minifigNames.get(day) ?? 0,
+    }))
   }
 
   /**
