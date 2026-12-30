@@ -34,13 +34,15 @@ function niceStep(max: number) {
 
 /**
  * Translations of each of the last 30 days: one line of points per kind
- * (descriptions, set names, minifig names), the number of each day written
- * above its point. Buttons show or hide each kind. The drawing is decorative,
- * a hidden table gives the figures of the kinds shown.
+ * (descriptions, set names, minifig names); the figures of a day in a bubble
+ * when the pointer is over it. Buttons show or hide each kind. The drawing is
+ * decorative, a hidden table gives the figures of the kinds shown.
  */
 export default function TranslationsChart({ days }: { days: TranslationDay[] }) {
   const { t, locale, formatNumber } = useI18n()
   const [shown, setShown] = useState<SeriesKey[]>(SERIES.map((series) => series.key))
+  // Day under the pointer: its figures in a bubble
+  const [hovered, setHovered] = useState<number | null>(null)
   const dayFormat = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     day: 'numeric',
     month: 'short',
@@ -127,54 +129,108 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
       </ul>
 
       <div className="translations-chart__scroll">
-        <svg
-          className="translations-chart__svg"
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          aria-hidden="true"
-          focusable="false"
-        >
-          {grid.map((value) => (
-            <g key={value}>
+        <div className="translations-chart__canvas" onMouseLeave={() => setHovered(null)}>
+          <svg
+            className="translations-chart__svg"
+            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            aria-hidden="true"
+            focusable="false"
+          >
+            {grid.map((value) => (
+              <g key={value}>
+                <line
+                  className="translations-chart__grid"
+                  x1={PAD.left}
+                  x2={WIDTH - PAD.right}
+                  y1={y(value)}
+                  y2={y(value)}
+                />
+                <text className="translations-chart__tick" x={PAD.left - 8} y={y(value) + 4}>
+                  {formatNumber(value)}
+                </text>
+              </g>
+            ))}
+            {days.map((day, index) =>
+              index % 5 === 0 || index === days.length - 1 ? (
+                <text
+                  key={day.day}
+                  className="translations-chart__date"
+                  x={x(index)}
+                  y={HEIGHT - 10}
+                >
+                  {label(day.day)}
+                </text>
+              ) : null
+            )}
+            {hovered !== null && (
               <line
-                className="translations-chart__grid"
-                x1={PAD.left}
-                x2={WIDTH - PAD.right}
-                y1={y(value)}
-                y2={y(value)}
+                className="translations-chart__guide"
+                x1={x(hovered)}
+                x2={x(hovered)}
+                y1={PAD.top}
+                y2={PAD.top + PLOT_H}
               />
-              <text className="translations-chart__tick" x={PAD.left - 8} y={y(value) + 4}>
-                {formatNumber(value)}
-              </text>
-            </g>
-          ))}
-          {days.map((day, index) =>
-            index % 5 === 0 || index === days.length - 1 ? (
-              <text key={day.day} className="translations-chart__date" x={x(index)} y={HEIGHT - 10}>
-                {label(day.day)}
-              </text>
-            ) : null
-          )}
-          {visible.map(({ key, color }) => (
-            <g key={key} style={{ color }}>
-              <polyline
-                className="translations-chart__line"
-                points={days.map((day, index) => `${x(index)},${y(day[key])}`).join(' ')}
+            )}
+            {visible.map(({ key, color }) => (
+              <g key={key} style={{ color }}>
+                <polyline
+                  className="translations-chart__line"
+                  points={days.map((day, index) => `${x(index)},${y(day[key])}`).join(' ')}
+                />
+                {days.map((day, index) =>
+                  day[key] > 0 || index === hovered ? (
+                    <circle
+                      key={day.day}
+                      className="translations-chart__point"
+                      cx={x(index)}
+                      cy={y(day[key])}
+                      r={index === hovered ? 6 : 3.5}
+                    />
+                  ) : null
+                )}
+              </g>
+            ))}
+            {/* One invisible column per day catches the pointer */}
+            {days.map((day, index) => (
+              <rect
+                key={day.day}
+                className="translations-chart__hit"
+                x={x(index) - PLOT_W / (days.length - 1) / 2}
+                y={PAD.top}
+                width={PLOT_W / (days.length - 1)}
+                height={PLOT_H}
+                onMouseEnter={() => setHovered(index)}
               />
-              {days.map((day, index) => (
-                <g key={day.day} className="translations-chart__point">
-                  <circle cx={x(index)} cy={y(day[key])} r={day[key] > 0 ? 5 : 3}>
-                    <title>{`${label(day.day)} · ${labels[key]} : ${formatNumber(day[key])}`}</title>
-                  </circle>
-                  {day[key] > 0 && (
-                    <text className="translations-chart__value" x={x(index)} y={y(day[key]) - 10}>
-                      {formatNumber(day[key])}
-                    </text>
-                  )}
-                </g>
+            ))}
+          </svg>
+          {hovered !== null && (
+            <div
+              className={`translations-chart__bubble${
+                hovered > days.length * 0.7 ? ' translations-chart__bubble--left' : ''
+              }`}
+              style={{ left: `${(x(hovered) / WIDTH) * 100}%` }}
+              aria-hidden="true"
+            >
+              <strong>{label(days[hovered].day)}</strong>
+              {visible.map(({ key, color }) => (
+                <span key={key} className="translations-chart__bubble-row">
+                  <span
+                    className="translations-chart__dot"
+                    style={{ '--swatch': color } as React.CSSProperties}
+                  />
+                  {labels[key]}
+                  <strong>{formatNumber(days[hovered][key])}</strong>
+                </span>
               ))}
-            </g>
-          ))}
-        </svg>
+              {visible.length > 1 && (
+                <span className="translations-chart__bubble-row translations-chart__bubble-total">
+                  {t('admin.health.perDayDayTotal')}
+                  <strong>{formatNumber(total(days[hovered]))}</strong>
+                </span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       <table className="visually-hidden">

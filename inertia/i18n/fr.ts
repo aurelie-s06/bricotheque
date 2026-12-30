@@ -110,6 +110,7 @@ const fr = {
   'admin.health.deeplUnknown': 'Quota indisponible : clé DeepL absente ou DeepL ne répond pas.',
   'admin.health.namesTitle': 'Noms en français',
   'admin.health.perDayTitle': 'Traductions par jour',
+  'admin.health.perDayDayTotal': 'Total du jour',
   'admin.health.perDayFilter': 'Catégories affichées',
   'admin.health.perDayPeriod': '30 derniers jours',
   'admin.health.perDayDescriptions': 'Descriptions',
