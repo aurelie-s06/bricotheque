@@ -76,23 +76,24 @@ export default class TranslationsController {
     }
     query.orderBy('year', 'desc').orderBy('set_num', 'asc')
     catalogueFilter.apply(query, 'sets')
-    const result = await query.paginate(page, PER_PAGE)
-    // Sets left to translate in each main theme
-    await catalogueFilter.countLeft(
-      hasEnglish(db.from('sets')).where((sub) =>
-        sub.whereNull('description_fr').orWhere('description_fr', '')
+    // The page, the sets left per theme and the counts: all at once
+    const [result, , [counts], [names]] = await Promise.all([
+      query.paginate(page, PER_PAGE),
+      catalogueFilter.countLeft(
+        hasEnglish(db.from('sets')).where((sub) =>
+          sub.whereNull('description_fr').orWhere('description_fr', '')
+        ),
+        'sets'
       ),
-      'sets'
-    )
-
-    const [counts] = await hasEnglish(db.from('sets')).select(
-      db.raw("SUM(description_fr IS NOT NULL AND description_fr <> '') as translated"),
-      db.raw('COUNT(*) as total')
-    )
+      hasEnglish(db.from('sets')).select(
+        db.raw("SUM(description_fr IS NOT NULL AND description_fr <> '') as translated"),
+        db.raw('COUNT(*) as total')
+      ),
+      db
+        .from('sets')
+        .select(db.raw('SUM(name_fr IS NOT NULL) as done'), db.raw('COUNT(*) as total')),
+    ])
     const translated = Number(counts.translated ?? 0)
-    const [names] = await db
-      .from('sets')
-      .select(db.raw('SUM(name_fr IS NOT NULL) as done'), db.raw('COUNT(*) as total'))
 
     return inertia.render('admin/translations', {
       filter,

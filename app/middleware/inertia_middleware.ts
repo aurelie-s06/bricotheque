@@ -8,20 +8,23 @@ import Collection from '#services/collection'
 import type User from '#models/user'
 import env from '#start/env'
 
-async function minifigPrompt(user: User | undefined) {
-  if (!user || user.autoAddMinifigs || user.minifigPromptAnswered) return null
-  const collection = new Collection(user)
-  const { ownedSets } = await collection.ids()
-  if (ownedSets.length === 0) return null
-  return { missing: await collection.countMissingMinifigsOfOwnedSets() }
+type Ids = Awaited<ReturnType<Collection['ids']>>
+
+async function minifigPrompt(user: User | undefined, ids: Ids | null) {
+  if (!user || !ids || user.autoAddMinifigs || user.minifigPromptAnswered) return null
+  if (ids.ownedSets.length === 0) return null
+  return { missing: await new Collection(user).countMissingMinifigsOfOwnedSets() }
 }
 
-async function wishlistAlertsPrompt(user: User | undefined) {
-  if (!user || user.wishlistAlerts || user.wishlistAlertsPromptAnswered) return false
+function wishlistAlertsPrompt(
+  user: User | undefined,
+  ids: Ids | null,
+  minifigs: { missing: number } | null
+) {
+  if (!user || !ids || user.wishlistAlerts || user.wishlistAlertsPromptAnswered) return false
   // One question at a time: the minifigs one first
-  if (await minifigPrompt(user)) return false
-  const { wantedSets } = await new Collection(user).ids()
-  return wantedSets.length > 0
+  if (minifigs) return false
+  return ids.wantedSets.length > 0
 }
 
 export default class InertiaMiddleware extends BaseInertiaMiddleware {
@@ -35,6 +38,9 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
      * with all the properties
      */
     const { auth, request } = ctx as Partial<HttpContext>
+    // What the visitor owns and wants: read once, used by the buttons and the two questions
+    const ids = auth?.user ? await new Collection(auth.user).ids() : null
+    const minifigs = await minifigPrompt(auth?.user, ids)
 
     /**
      * Data shared with all Inertia pages. Make sure you are using
@@ -48,14 +54,14 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       siteUrl: ctx.inertia.always(env.get('APP_URL').replace(/\/$/, '')),
       catalogueUrls: ctx.inertia.always(catalogueUrls(ctx)),
       /** What the visitor owns and wants, for the buttons of every page */
-      collectionIds: ctx.inertia.always(auth?.user ? await new Collection(auth.user).ids() : null),
+      collectionIds: ctx.inertia.always(ids),
       /**
        * Asked once, after the first set in the collection: add the minifigs
        * of the sets too? (null: nothing to ask)
        */
-      minifigPrompt: ctx.inertia.always(await minifigPrompt(auth?.user)),
+      minifigPrompt: ctx.inertia.always(minifigs),
       /** Asked once, after the first set in the wishlist: email alerts? */
-      wishlistAlertsPrompt: ctx.inertia.always(await wishlistAlertsPrompt(auth?.user)),
+      wishlistAlertsPrompt: ctx.inertia.always(wishlistAlertsPrompt(auth?.user, ids, minifigs)),
       /** For the plain forms that must work without JavaScript */
       csrfToken: ctx.inertia.always(request?.csrfToken ?? ''),
     }

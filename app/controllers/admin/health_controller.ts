@@ -20,23 +20,35 @@ export default class HealthController {
   /** GET /admin/sante?tout=1 (shows the idle lines of the logs too) */
   async index({ inertia, request }: HttpContext) {
     const showIdle = request.input('tout') === '1'
-    const translations = await SiteHealth.translations()
+    // The checks do not depend on each other: all at once
+    const [cron, imports, database, backups, disk, translations, catalogue, images, logs] =
+      await Promise.all([
+        SiteHealth.cron(),
+        SiteHealth.imports(),
+        SiteHealth.database(),
+        SiteHealth.backups(),
+        SiteHealth.disk(),
+        SiteHealth.translations(),
+        SiteHealth.catalogue(),
+        SiteHealth.images(),
+        Promise.all([
+          SiteHealth.readLog('jobs', { showIdle }),
+          SiteHealth.readLog('sync', { showIdle }),
+        ]),
+      ])
     return inertia.render('admin/health', {
       showIdle,
-      cron: await SiteHealth.cron(),
-      imports: await SiteHealth.imports(),
-      database: await SiteHealth.database(),
-      backups: await SiteHealth.backups(),
-      disk: await SiteHealth.disk(),
+      cron,
+      imports,
+      database,
+      backups,
+      disk,
       translations,
       quotas: await SiteHealth.quotas(translations.deepl),
-      catalogue: await SiteHealth.catalogue(),
-      images: await SiteHealth.images(),
+      catalogue,
+      images,
       environment: SiteHealth.environment(),
-      logs: [
-        await SiteHealth.readLog('jobs', { showIdle }),
-        await SiteHealth.readLog('sync', { showIdle }),
-      ],
+      logs,
     })
   }
 
