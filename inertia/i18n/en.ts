@@ -110,6 +110,7 @@ const en: Record<keyof typeof fr, string> = {
   'admin.health.deeplUnknown': 'Quota unavailable: no DeepL key, or DeepL does not answer.',
   'admin.health.namesTitle': 'French names',
   'admin.health.perDayTitle': 'Translations per day',
+  'admin.health.perDayFilter': 'Kinds shown',
   'admin.health.perDayPeriod': 'Last 30 days',
   'admin.health.perDayDescriptions': 'Descriptions',
   'admin.health.perDaySetNames': 'Set names',

@@ -6823,11 +6823,60 @@ a:not([class]):visited {
   font-weight: 700;
 }
 
-/* Health page: translations of each of the last 30 days, stacked bars */
+/* Health page: translations of each of the last 30 days, lines of points */
 .translations-chart {
   display: grid;
   gap: var(--space-2);
   margin: 0;
+}
+
+.translations-chart__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* one button per kind: filled with its colour when shown */
+.translations-chart__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 2px solid var(--swatch);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background var(--duration) ease;
+}
+
+.translations-chart__filter[aria-pressed='false'] {
+  border-color: var(--line);
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.translations-chart__filter[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--swatch) 12%, var(--surface));
+}
+
+.translations-chart__filter:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.translations-chart__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.translations-chart__filter[aria-pressed='false'] .translations-chart__dot {
+  background: var(--line);
 }
 
 .translations-chart__figures {
@@ -6852,72 +6901,62 @@ a:not([class]):visited {
   font-variant-numeric: tabular-nums;
 }
 
-.translations-chart__plot {
-  position: relative;
-  padding-top: var(--space-2);
+/* on a phone the chart keeps a readable width and scrolls sideways */
+.translations-chart__scroll {
+  overflow-x: auto;
 }
 
-/* the highest day, written above the bars, with a dashed line */
-.translations-chart__max {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-.translations-chart__bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 180px;
-  padding: 4px;
-  border-top: 1px dashed var(--line);
-  border-bottom: 2px solid var(--line);
-  background: repeating-linear-gradient(
-    to top,
-    transparent 0 44px,
-    var(--line) 44px 45px
-  );
-}
-
-.translations-chart__slot {
-  display: flex;
-  align-items: flex-end;
-  flex: 1;
-  height: 100%;
-}
-
-.translations-chart__stack {
-  display: flex;
-  flex-direction: column-reverse;
+.translations-chart__svg {
+  display: block;
   width: 100%;
-  overflow: hidden;
-  border-radius: 3px 3px 0 0;
-  transition: filter var(--duration) ease;
+  min-width: 640px;
+  height: auto;
 }
 
-.translations-chart__slot:hover .translations-chart__stack {
-  filter: brightness(1.12);
+.translations-chart__grid {
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
 }
 
-.translations-chart__part {
-  min-height: 2px;
+.translations-chart__tick,
+.translations-chart__date {
+  fill: var(--ink-muted);
+  font-size: 12px;
 }
 
-.translations-chart__part + .translations-chart__part {
-  border-bottom: 1px solid var(--surface);
+.translations-chart__tick {
+  text-anchor: end;
 }
 
-.translations-chart__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  font-size: 0.875rem;
+.translations-chart__date {
+  text-anchor: middle;
 }
 
-.translations-chart__key {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
+.translations-chart__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.translations-chart__point circle {
+  fill: currentColor;
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r var(--duration) ease;
+}
+
+.translations-chart__point:hover circle {
+  r: 7;
+}
+
+.translations-chart__value {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
 }
