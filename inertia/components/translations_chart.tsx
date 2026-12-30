@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useI18n } from '~/i18n'
 
 export type TranslationDay = {
@@ -14,7 +14,7 @@ type SeriesKey = 'descriptions' | 'setNames' | 'minifigNames'
 const SERIES: { key: SeriesKey; color: string }[] = [
   { key: 'descriptions', color: 'var(--brick-red)' },
   { key: 'setNames', color: 'var(--brick-blue)' },
-  { key: 'minifigNames', color: 'var(--brick-yellow-dark)' },
+  { key: 'minifigNames', color: '#a35f0a' },
 ]
 
 /** Drawing area (the SVG scales to the width of the card) */
@@ -117,6 +117,18 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
   const { t, locale, formatNumber } = useI18n()
   const [current, setCurrent] = useState<SeriesKey>('descriptions')
   const [hovered, setHovered] = useState<number | null>(null)
+  // Place of the line under the choice, measured in the browser
+  const switchRef = useRef<HTMLDivElement>(null)
+  const [underline, setUnderline] = useState<{ left: number; width: number } | null>(null)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const chosen = switchRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (chosen) setUnderline({ left: chosen.offsetLeft, width: chosen.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [current])
   const dayFormat = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     day: 'numeric',
     month: 'short',
@@ -149,13 +161,14 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
   const y = (value: number) => PAD.top + PLOT_H - (value / Math.max(1, top)) * PLOT_H
   const points = shownValues.map((value, index) => ({ x: x(index), y: y(value) }))
   const line = smoothPath(points)
-  const area = `${line} L${x(days.length - 1)},${y(0)} L${x(0)},${y(0)} Z`
   const column = PLOT_W / Math.max(1, days.length - 1)
 
   return (
     <figure className="translations-chart" style={{ '--line-color': color } as React.CSSProperties}>
+      {/* One choice out of three: a coloured line slides under the one chosen */}
       <div
-        className="translations-chart__filters"
+        ref={switchRef}
+        className="translations-chart__switch"
         role="group"
         aria-label={t('admin.health.perDayFilter')}
       >
@@ -163,16 +176,21 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
           <button
             key={series.key}
             type="button"
-            className="translations-chart__filter"
+            className="translations-chart__choice"
             aria-pressed={series.key === current}
-            style={{ '--swatch': series.color } as React.CSSProperties}
             onClick={() => setCurrent(series.key)}
           >
-            <span className="translations-chart__dot" aria-hidden="true" />
             {labels[series.key]}
-            <strong>{formatNumber(sumOf(series.key))}</strong>
+            <span className="translations-chart__choice-count">
+              {formatNumber(sumOf(series.key))}
+            </span>
           </button>
         ))}
+        <span
+          className="translations-chart__underline"
+          style={underline ?? undefined}
+          aria-hidden="true"
+        />
       </div>
 
       <ul className="translations-chart__figures" aria-live="polite">
@@ -204,12 +222,6 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
             aria-hidden="true"
             focusable="false"
           >
-            <defs>
-              <linearGradient id="translations-area" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="currentColor" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-              </linearGradient>
-            </defs>
             {grid.map((value) => (
               <g key={value}>
                 <line
@@ -237,7 +249,6 @@ export default function TranslationsChart({ days }: { days: TranslationDay[] }) 
               ) : null
             )}
             <g className="translations-chart__series">
-              <path className="translations-chart__area" d={area} />
               <path className="translations-chart__line" d={line} />
               {hovered !== null && (
                 <>

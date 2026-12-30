@@ -6830,48 +6830,63 @@ a:not([class]):visited {
   margin: 0;
 }
 
-.translations-chart__filters {
+.translations-chart__switch {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
 }
 
-/* one button per kind: filled with its colour when it is the one shown */
-.translations-chart__filter {
+.translations-chart__choice {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 40px;
-  padding: 0 var(--space-2);
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
+  align-items: baseline;
+  gap: 6px;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
   font: inherit;
-  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
-  transition:
-    background 250ms ease,
-    border-color 250ms ease,
-    color 250ms ease;
+  transition: color 250ms ease;
 }
 
-.translations-chart__filter:hover {
-  border-color: var(--swatch);
+.translations-chart__choice:hover {
+  color: var(--ink);
 }
 
-.translations-chart__filter[aria-pressed='true'] {
-  border-color: var(--swatch);
-  background: color-mix(in srgb, var(--swatch) 14%, var(--surface));
+.translations-chart__choice[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 800;
 }
 
-.translations-chart__filter strong {
+.translations-chart__choice:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+.translations-chart__choice-count {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.translations-chart__filter:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
+/* the coloured line under the choice: slides and stretches to the next one */
+.translations-chart__underline {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-color);
+  transition:
+    left 350ms cubic-bezier(0.65, 0, 0.35, 1),
+    width 350ms cubic-bezier(0.65, 0, 0.35, 1),
+    background 350ms ease;
 }
 
 .translations-chart__dot {
@@ -6943,10 +6958,6 @@ a:not([class]):visited {
 .translations-chart__series {
   color: var(--line-color);
   transition: color 400ms ease;
-}
-
-.translations-chart__area {
-  fill: url(#translations-area);
 }
 
 .translations-chart__line {
@@ -7025,7 +7036,8 @@ a:not([class]):visited {
 @media (prefers-reduced-motion: reduce) {
   .translations-chart__bubble,
   .translations-chart__series,
-  .translations-chart__filter {
+  .translations-chart__underline,
+  .translations-chart__choice {
     transition: none;
   }
 }
