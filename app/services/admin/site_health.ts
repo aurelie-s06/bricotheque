@@ -201,21 +201,15 @@ export default class SiteHealth {
       now.minus({ days: days - 1 - index }).toISODate()!
     )
     const since = `${calendar[0]} 00:00:00`
+    // The day as text, so that no time zone moves it (the dates are stored in UTC)
     const count = async (table: 'sets' | 'minifigs', column: string) => {
-      const rows: { day: Date | string; total: number | string }[] = await db
+      const rows: { day: string; total: number | string }[] = await db
         .from(table)
         .where(column, '>=', since)
-        .groupByRaw(`DATE(${column})`)
-        .select(db.raw(`DATE(${column}) as day`))
+        .groupByRaw(`DATE_FORMAT(${column}, '%Y-%m-%d')`)
+        .select(db.raw(`DATE_FORMAT(${column}, '%Y-%m-%d') as day`))
         .count('* as total')
-      return new Map(
-        rows.map((row) => [
-          row.day instanceof Date
-            ? DateTime.fromJSDate(row.day, { zone: 'utc' }).toISODate()!
-            : String(row.day).slice(0, 10),
-          Number(row.total),
-        ])
-      )
+      return new Map(rows.map((row) => [String(row.day), Number(row.total)]))
     }
     const descriptions = await count('sets', 'description_fr_translated_at')
     const setNames = await count('sets', 'name_fr_translated_at')
