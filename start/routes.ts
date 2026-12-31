@@ -302,6 +302,7 @@ router
       .as('admin.catalogue.release')
       .where('kind', /^(sets|minifigs)$/)
       .where('id', router.matchers.number())
+    router.get('listes-de-pieces', [controllers.admin.PartsLists, 'index']).as('admin.partsLists')
     router.get('traductions', [controllers.admin.Translations, 'index']).as('admin.translations')
     router
       .get('traductions/suivi', [controllers.admin.Translations, 'progress'])

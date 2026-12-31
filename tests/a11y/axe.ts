@@ -53,6 +53,7 @@ async function main() {
     memberPages.push(
       '/admin',
       '/admin/images',
+      '/admin/listes-de-pieces',
       '/admin/traductions',
       '/admin/traductions/noms',
       '/admin/traductions/suivi',

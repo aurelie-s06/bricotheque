@@ -3,6 +3,7 @@ import { usePage } from '@inertiajs/react'
 import { Link } from '@adonisjs/inertia/react'
 import {
   Activity,
+  Blocks,
   ChartColumn,
   Image,
   Languages,
@@ -22,6 +23,7 @@ const ITEMS = [
   { href: '/admin/ajouts', label: 'admin.nav.manual', icon: SquarePlus },
   { href: '/admin/images', label: 'admin.nav.images', icon: Image },
   { href: '/admin/traductions', label: 'admin.nav.translations', icon: Languages },
+  { href: '/admin/listes-de-pieces', label: 'admin.nav.partsLists', icon: Blocks },
   { href: '/admin/mises-a-jour', label: 'admin.nav.updates', icon: RefreshCw },
   { href: '/admin/utilisateurs', label: 'admin.nav.users', icon: Users },
   { href: '/admin/statistiques', label: 'admin.nav.stats', icon: ChartColumn },

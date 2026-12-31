@@ -22,6 +22,7 @@ declare module '@adonisjs/inertia/types' {
     'admin/manual_create': ExtractProps<(typeof import('../../inertia/pages/admin/manual_create.tsx'))['default']>
     'admin/manual': ExtractProps<(typeof import('../../inertia/pages/admin/manual.tsx'))['default']>
     'admin/names': ExtractProps<(typeof import('../../inertia/pages/admin/names.tsx'))['default']>
+    'admin/parts_lists': ExtractProps<(typeof import('../../inertia/pages/admin/parts_lists.tsx'))['default']>
     'admin/stats': ExtractProps<(typeof import('../../inertia/pages/admin/stats.tsx'))['default']>
     'admin/translations_progress': ExtractProps<(typeof import('../../inertia/pages/admin/translations_progress.tsx'))['default']>
     'admin/translations': ExtractProps<(typeof import('../../inertia/pages/admin/translations.tsx'))['default']>

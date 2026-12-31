@@ -141,6 +141,7 @@ export interface ApiDefinition {
       update: typeof routes['admin.catalogue.update']
       release: typeof routes['admin.catalogue.release']
     }
+    partsLists: typeof routes['admin.partsLists']
     translations: typeof routes['admin.translations'] & {
       progress: typeof routes['admin.translations.progress']
       update: typeof routes['admin.translations.update']

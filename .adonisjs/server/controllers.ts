@@ -12,6 +12,7 @@ export const controllers = {
     Images: () => import('#controllers/admin/images_controller'),
     Manual: () => import('#controllers/admin/manual_controller'),
     Names: () => import('#controllers/admin/names_controller'),
+    PartsLists: () => import('#controllers/admin/parts_lists_controller'),
     Stats: () => import('#controllers/admin/stats_controller'),
     Translations: () => import('#controllers/admin/translations_controller'),
     Updates: () => import('#controllers/admin/updates_controller'),

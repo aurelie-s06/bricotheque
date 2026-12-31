@@ -17,6 +17,7 @@ const en: Record<keyof typeof fr, string> = {
   'admin.nav.manual': 'Additions and merges',
   'admin.nav.images': 'Missing pictures',
   'admin.nav.translations': 'Translations',
+  'admin.nav.partsLists': 'Parts lists',
   'admin.nav.updates': 'Data updates',
   'admin.nav.users': 'Users',
   'admin.nav.stats': 'Statistics',
@@ -75,6 +76,22 @@ const en: Record<keyof typeof fr, string> = {
   'admin.image.clearHint': 'Empty the field and save to go back to the imported picture.',
   'admin.translations.lead':
     'Descriptions are translated automatically each night (DeepL): the sets of the collections and wishlists first, then the biggest ones. You can correct each translation: it is never replaced.',
+  'admin.partsLists.lead':
+    'Each night, the site loads the lists asked for and those of the collections, plus {count} prepared ahead.',
+  'admin.partsLists.filters': 'Filter the parts lists',
+  'admin.partsLists.filter.missing': 'Not loaded',
+  'admin.partsLists.filter.waiting': 'Waiting',
+  'admin.partsLists.filter.empty': 'Empty',
+  'admin.partsLists.filter.ready': 'Loaded',
+  'admin.partsLists.hint.missing':
+    'Sets whose list was never loaded, the latest first. Open a set to load its list right away.',
+  'admin.partsLists.hint.waiting':
+    'Lists asked for on the site, or sets of a collection: they will be loaded next night.',
+  'admin.partsLists.hint.empty': 'List loaded, but Rebrickable gives no parts for these sets.',
+  'admin.partsLists.hint.ready': 'Loaded lists, the latest first.',
+  'admin.partsLists.load': 'Open to load',
+  'admin.partsLists.see': 'See the parts',
+  'admin.partsLists.link': 'See the sets without a list',
   'admin.names.lead':
     'The names are translated with Claude, little by little. A name saved here is never replaced; empty the field to go back to Claude’s translation.',
   'admin.names.setsTodo': 'Sets not translated',

@@ -1282,6 +1282,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/catalogue_controller').default['release']>>>
     }
   }
+  'admin.partsLists': {
+    methods: ["GET","HEAD"]
+    pattern: '/admin/listes-de-pieces'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/parts_lists_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/parts_lists_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/parts_lists_controller').default['index']>>>
+    }
+  }
   'admin.translations': {
     methods: ["GET","HEAD"]
     pattern: '/admin/traductions'

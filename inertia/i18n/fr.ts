@@ -16,6 +16,7 @@ const fr = {
   'admin.nav.manual': 'Ajouts et fusions',
   'admin.nav.images': 'Images manquantes',
   'admin.nav.translations': 'Traductions',
+  'admin.nav.partsLists': 'Listes de pièces',
   'admin.nav.updates': 'Mises à jour des données',
   'admin.nav.users': 'Utilisateurs',
   'admin.nav.stats': 'Statistiques',
@@ -74,6 +75,23 @@ const fr = {
   'admin.image.clearHint': 'Vide le champ et enregistre pour revenir à l’image importée.',
   'admin.translations.lead':
     'Des descriptions sont traduites automatiquement chaque nuit (DeepL) : d’abord les sets des collections et des wishlists, puis les plus gros. Tu peux corriger chaque traduction : elle n’est jamais remplacée.',
+  'admin.partsLists.lead':
+    'Chaque nuit, le site charge les listes demandées et celles des collections, plus {count} préparées à l’avance.',
+  'admin.partsLists.filters': 'Filtrer les listes de pièces',
+  'admin.partsLists.filter.missing': 'Pas chargées',
+  'admin.partsLists.filter.waiting': 'En attente',
+  'admin.partsLists.filter.empty': 'Vides',
+  'admin.partsLists.filter.ready': 'Chargées',
+  'admin.partsLists.hint.missing':
+    'Sets dont la liste n’a jamais été chargée, les plus récents d’abord. Ouvre un set pour charger sa liste tout de suite.',
+  'admin.partsLists.hint.waiting':
+    'Listes demandées sur le site ou sets d’une collection : elles seront chargées la nuit prochaine.',
+  'admin.partsLists.hint.empty':
+    'Liste chargée, mais Rebrickable ne donne aucune pièce pour ces sets.',
+  'admin.partsLists.hint.ready': 'Listes chargées, les dernières d’abord.',
+  'admin.partsLists.load': 'Ouvrir pour charger',
+  'admin.partsLists.see': 'Voir les pièces',
+  'admin.partsLists.link': 'Voir les sets sans liste',
   'admin.names.lead':
     'Les noms sont traduits avec Claude, au fur et à mesure. Un nom enregistré ici n’est plus jamais remplacé ; vide le champ pour revenir à la traduction de Claude.',
   'admin.names.setsTodo': 'Sets pas traduits',

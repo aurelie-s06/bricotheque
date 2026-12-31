@@ -1,3 +1,4 @@
+import { Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
@@ -135,6 +136,9 @@ export default function AdminStats({ figures, catalogue, signups, top }: Props) 
           </dl>
           <p className="text-muted">
             {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
+          </p>
+          <p className="health-card__link">
+            <Link href="/admin/listes-de-pieces">{t('admin.partsLists.link')}</Link>
           </p>
         </div>
       </section>

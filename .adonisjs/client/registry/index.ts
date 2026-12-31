@@ -596,6 +596,12 @@ const routes = {
     tokens: [[0,"admin"],[0,"catalogue"],[1,"kind"],[1,"id"],[0,"liberer"]],
     types: placeholder as Registry['admin.catalogue.release']['types'],
   },
+  'admin.partsLists': {
+    methods: ["GET","HEAD"],
+    pattern: '/admin/listes-de-pieces',
+    tokens: [[0,"admin"],[0,"listes-de-pieces"]],
+    types: placeholder as Registry['admin.partsLists']['types'],
+  },
   'admin.translations': {
     methods: ["GET","HEAD"],
     pattern: '/admin/traductions',
