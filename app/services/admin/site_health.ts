@@ -6,6 +6,7 @@ import db from '@adonisjs/lucid/services/db'
 import env from '#start/env'
 import TranslationCheck from '#services/translation/translation_check'
 import NightlyTranslator from '#services/translation/nightly_translator'
+import UntranslatedNames from '#services/translation/untranslated_names'
 import NameFiles from '#services/translation/name_files'
 import { setPath } from '#helpers/urls'
 import BricksetClient from '#services/brickset/brickset_client'
@@ -185,6 +186,9 @@ export default class SiteHealth {
         sets: { done: await namesDone('sets'), left: namesLeft.sets },
         minifigs: { done: await namesDone('minifigs'), left: namesLeft.minifigs },
       },
+      /** Still in English on the French site */
+      namesTodo:
+        (await UntranslatedNames.count('sets')) + (await UntranslatedNames.count('minifigs')),
       toCheck: toCheck.size,
       latest: latest.map((row) => ({
         id: Number(row.id),

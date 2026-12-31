@@ -306,6 +306,12 @@ router
     router
       .get('traductions/suivi', [controllers.admin.Translations, 'progress'])
       .as('admin.translations.progress')
+    router.get('traductions/noms', [controllers.admin.Names, 'index']).as('admin.names')
+    router
+      .put('traductions/noms/:kind/:id', [controllers.admin.Names, 'update'])
+      .as('admin.names.update')
+      .where('kind', /^(sets|minifigs)$/)
+      .where('id', router.matchers.number())
     router
       .put('traductions/:id', [controllers.admin.Translations, 'update'])
       .as('admin.translations.update')

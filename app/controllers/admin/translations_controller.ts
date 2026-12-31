@@ -22,8 +22,6 @@ const translationValidator = vine.create({
   // Corrected by hand: locked, the imports no longer replace it
   description: vine.string().trim().minLength(1).maxLength(20000).optional(),
   descriptionFr: vine.string().trim().maxLength(20000).optional(),
-  /** Typed by hand: locked, the name files no longer replace it */
-  nameFr: vine.string().trim().maxLength(255).optional(),
 })
 
 const hasEnglish = (query: ReturnType<typeof db.from>) =>
@@ -78,7 +76,7 @@ export default class TranslationsController {
     query.orderBy('year', 'desc').orderBy('set_num', 'asc')
     catalogueFilter.apply(query, 'sets')
     // The page, the sets left per theme and the counts: all at once
-    const [result, , [counts], [names]] = await Promise.all([
+    const [result, , [counts]] = await Promise.all([
       query.paginate(page, PER_PAGE),
       catalogueFilter.countLeft(
         hasEnglish(db.from('sets')).where((sub) =>
@@ -90,9 +88,6 @@ export default class TranslationsController {
         db.raw("SUM(description_fr IS NOT NULL AND description_fr <> '') as translated"),
         db.raw('COUNT(*) as total')
       ),
-      db
-        .from('sets')
-        .select(db.raw('SUM(name_fr IS NOT NULL) as done'), db.raw('COUNT(*) as total')),
     ])
     const translated = Number(counts.translated ?? 0)
 
@@ -103,9 +98,6 @@ export default class TranslationsController {
         translated,
         toTranslate: Number(counts.total) - translated,
         toCheck: toCheck.length,
-        /** French names of the sets */
-        names: Number(names.done ?? 0),
-        namesTotal: Number(names.total),
       },
       items: result.all().map(describeTranslation),
       pagination: {
@@ -138,25 +130,14 @@ export default class TranslationsController {
     const englishChanged = english.replace(/\r\n/g, '\n') !== set.description.replace(/\r\n/g, '\n')
     const locked = parseLocked(set.lockedFields)
     if (englishChanged) locked.add('description')
-    // French name: locked once typed, released once emptied (the files give it back)
-    // An emptied field comes as undefined after validation: its presence in the form tells
-    const nameFr = 'nameFr' in request.all() ? data.nameFr || null : undefined
-    const nameChanged = nameFr !== undefined && nameFr !== (set.nameFr ?? null)
-    if (nameChanged) {
-      if (nameFr) locked.add('name_fr')
-      else locked.delete('name_fr')
-    }
 
     await db
       .from('sets')
       .where('id', set.id)
       .update({
-        ...(englishChanged && { description: english }),
-        ...((englishChanged || nameChanged) && { locked_fields: serializeLocked(locked) }),
-        ...(nameChanged && {
-          name_fr: nameFr,
-          name_fr_source: nameFr ? set.name : null,
-          name_fr_translated_at: nameFr ? nowForSql() : null,
+        ...(englishChanged && {
+          description: english,
+          locked_fields: serializeLocked(locked),
         }),
         description_fr: french,
         // Marked up to date with the current English text (the automatic

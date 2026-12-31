@@ -11,6 +11,7 @@ export const controllers = {
     Health: () => import('#controllers/admin/health_controller'),
     Images: () => import('#controllers/admin/images_controller'),
     Manual: () => import('#controllers/admin/manual_controller'),
+    Names: () => import('#controllers/admin/names_controller'),
     Stats: () => import('#controllers/admin/stats_controller'),
     Translations: () => import('#controllers/admin/translations_controller'),
     Updates: () => import('#controllers/admin/updates_controller'),

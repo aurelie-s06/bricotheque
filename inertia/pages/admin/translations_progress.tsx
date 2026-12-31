@@ -14,6 +14,7 @@ type Props = InertiaProps<{
   configured: boolean
   descriptions: Progress
   names: { sets: Progress; minifigs: Progress }
+  namesTodo: number
   toCheck: number
   perDay: TranslationDay[]
   latest: {
@@ -31,6 +32,7 @@ export default function AdminTranslationsProgress({
   configured,
   descriptions,
   names,
+  namesTodo,
   toCheck,
   perDay,
   latest,
@@ -83,6 +85,13 @@ export default function AdminTranslationsProgress({
             max={names.minifigs.done + names.minifigs.left}
             label={t('admin.health.namesMinifigs', figures(names.minifigs))}
           />
+          {namesTodo > 0 && (
+            <p>
+              <Link href="/admin/traductions/noms">
+                {tc('admin.names.stillEnglish', namesTodo)}
+              </Link>
+            </p>
+          )}
         </section>
 
         <section className="health-card health-card--span" aria-labelledby="per-day-title">

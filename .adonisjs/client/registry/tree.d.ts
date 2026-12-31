@@ -146,6 +146,9 @@ export interface ApiDefinition {
       update: typeof routes['admin.translations.update']
       accept: typeof routes['admin.translations.accept']
     }
+    names: typeof routes['admin.names'] & {
+      update: typeof routes['admin.names.update']
+    }
     updates: typeof routes['admin.updates'] & {
       store: typeof routes['admin.updates.store']
     }

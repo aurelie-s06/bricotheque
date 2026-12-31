@@ -104,23 +104,6 @@ export default function TranslationForm({ item }: { item: TranslationItem }) {
           const errors = formErrors as Record<string, string | undefined>
           return (
             <>
-              <div className="translation__field translation__name">
-                <label className="field__label" htmlFor={`${fieldId}-name`}>
-                  {t('admin.translations.nameFr')}
-                </label>
-                <p className="field__hint" id={`${fieldId}-name-hint`}>
-                  {t('admin.translations.nameFrHint', { name: item.name })}
-                </p>
-                <input
-                  id={`${fieldId}-name`}
-                  name="nameFr"
-                  type="text"
-                  maxLength={255}
-                  className="field__input"
-                  defaultValue={item.nameFr}
-                  aria-describedby={`${fieldId}-name-hint`}
-                />
-              </div>
               <div className="translation__columns">
                 <div className="translation__field">
                   <div className="translation__label-row">

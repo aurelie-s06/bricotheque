@@ -608,6 +608,18 @@ const routes = {
     tokens: [[0,"admin"],[0,"traductions"],[0,"suivi"]],
     types: placeholder as Registry['admin.translations.progress']['types'],
   },
+  'admin.names': {
+    methods: ["GET","HEAD"],
+    pattern: '/admin/traductions/noms',
+    tokens: [[0,"admin"],[0,"traductions"],[0,"noms"]],
+    types: placeholder as Registry['admin.names']['types'],
+  },
+  'admin.names.update': {
+    methods: ["PUT"],
+    pattern: '/admin/traductions/noms/:kind/:id',
+    tokens: [[0,"admin"],[0,"traductions"],[0,"noms"],[1,"kind"],[1,"id"]],
+    types: placeholder as Registry['admin.names.update']['types'],
+  },
   'admin.translations.update': {
     methods: ["PUT"],
     pattern: '/admin/traductions/:id',

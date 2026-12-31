@@ -18,8 +18,6 @@ type Props = InertiaProps<{
     translated: number
     toTranslate: number
     toCheck: number
-    names: number
-    namesTotal: number
   }
   items: TranslationItem[]
   pagination: PaginationData
@@ -28,7 +26,7 @@ type Props = InertiaProps<{
 const FILTERS: Filter[] = ['todo', 'done', 'check', 'all']
 
 export default function AdminTranslations({ filter, filters, counts, items, pagination }: Props) {
-  const { t, tc, formatNumber } = useI18n()
+  const { t, tc } = useI18n()
   const total = counts.translated + counts.toTranslate
   const percent = total ? Math.round((counts.translated / total) * 100) : 0
   const query: Record<string, string> = {
@@ -52,11 +50,6 @@ export default function AdminTranslations({ filter, filters, counts, items, pagi
           },
           { label: t('admin.translations.toTranslate'), value: counts.toTranslate },
           { label: t('admin.translations.filter.check'), value: counts.toCheck },
-          {
-            label: t('admin.translations.names'),
-            value: counts.names,
-            hint: t('admin.translations.namesOf', { total: formatNumber(counts.namesTotal) }),
-          },
         ]}
       />
 

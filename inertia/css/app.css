@@ -5967,11 +5967,6 @@ a:not([class]):visited {
   font-size: 0.9375rem;
 }
 
-.translation__name {
-  max-width: 40rem;
-  margin-bottom: var(--space-2);
-}
-
 .translation__done {
   color: var(--brick-green-dark);
   font-size: 0.875rem;
@@ -6037,6 +6032,54 @@ a:not([class]):visited {
 
 .translation__form .btn {
   margin-top: var(--space-1);
+}
+
+/* French names: one line per set or minifig */
+.name-list {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.name-row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.name-row .btn {
+  justify-self: start;
+}
+
+.name-row__english {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.name-row__english a {
+  justify-self: start;
+  font-size: 0.875rem;
+}
+
+.name-row__english label {
+  font-weight: 700;
+}
+
+.name-row__check {
+  margin: var(--half) 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 760px) {
+  .name-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+  }
 }
 
 /* ---------- Year in bricks (/mon-annee) ---------- */

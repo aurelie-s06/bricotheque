@@ -54,6 +54,7 @@ async function main() {
       '/admin',
       '/admin/images',
       '/admin/traductions',
+      '/admin/traductions/noms',
       '/admin/traductions/suivi',
       '/admin/statistiques',
       '/admin/sante',

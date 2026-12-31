@@ -4,6 +4,7 @@ import { useI18n } from '~/i18n'
 
 const TABS = [
   { href: '/admin/traductions', label: 'admin.translations.tab.descriptions' },
+  { href: '/admin/traductions/noms', label: 'admin.translations.tab.names' },
   { href: '/admin/traductions/suivi', label: 'admin.translations.tab.progress' },
 ] as const
 

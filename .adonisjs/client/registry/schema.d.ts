@@ -1308,6 +1308,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['progress']>>>
     }
   }
+  'admin.names': {
+    methods: ["GET","HEAD"]
+    pattern: '/admin/traductions/noms'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['index']>>>
+    }
+  }
+  'admin.names.update': {
+    methods: ["PUT"]
+    pattern: '/admin/traductions/noms/:kind/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue, ParamValue]
+      params: { kind: ParamValue; id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['update']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/names_controller').default['update']>>>
+    }
+  }
   'admin.translations.update': {
     methods: ["PUT"]
     pattern: '/admin/traductions/:id'
