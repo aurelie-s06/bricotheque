@@ -4,7 +4,7 @@ import type { CommandOptions } from '@adonisjs/core/types/ace'
 import env from '#start/env'
 import ImportRun from '#models/import_run'
 import { trackImportRun } from '#services/import_run_tracker'
-import BricksetClient from '#services/brickset/brickset_client'
+import BricksetClient, { PATIENT_RETRIES_MS } from '#services/brickset/brickset_client'
 import BricksetImporter, {
   type BricksetCursor,
   type BricksetStats,
@@ -149,7 +149,9 @@ export default class ImportBrickset extends BaseCommand {
   }
 
   #createClient() {
-    return new BricksetClient(env.get('BRICKSET_API_KEY')?.release() ?? '')
+    return new BricksetClient(env.get('BRICKSET_API_KEY')?.release() ?? '', {
+      retriesMs: PATIENT_RETRIES_MS,
+    })
   }
 
   #importer(api: BricksetApi, onCursor?: (cursor: BricksetCursor, stats: BricksetStats) => void) {

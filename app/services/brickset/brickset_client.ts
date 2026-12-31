@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from 'node:timers/promises'
 import type {
   BricksetApi,
   BricksetImage,
@@ -10,6 +11,17 @@ export const BRICKSET_API_URL = 'https://brickset.com/api/v3.asmx'
 
 export class BricksetError extends Error {}
 
+/** Brickset answered with a server error: worth another try */
+class BricksetUnavailableError extends BricksetError {}
+
+/** Pauses before each new try of the nightly import, when Brickset is slow or down */
+export const PATIENT_RETRIES_MS = [5_000, 30_000, 60_000]
+
+/** Timeout, network failure or server error; not a refusal (wrong key, quota…) */
+const isTemporary = (error: unknown) =>
+  error instanceof BricksetUnavailableError ||
+  (error instanceof Error && (error.name === 'TimeoutError' || error.message === 'fetch failed'))
+
 type Fetch = typeof fetch
 
 /**
@@ -19,13 +31,16 @@ type Fetch = typeof fetch
 export default class BricksetClient implements BricksetApi {
   #apiKey: string
   #fetch: Fetch
+  #retriesMs: number[]
 
-  constructor(apiKey: string, options: { fetch?: Fetch } = {}) {
+  /** `retriesMs`: pauses before each new try; none by default (a page must not wait) */
+  constructor(apiKey: string, options: { fetch?: Fetch; retriesMs?: number[] } = {}) {
     if (!apiKey) {
       throw new BricksetError('BRICKSET_API_KEY manquante dans .env')
     }
     this.#apiKey = apiKey
     this.#fetch = options.fetch ?? fetch
+    this.#retriesMs = options.retriesMs ?? []
   }
 
   async checkKey() {
@@ -69,6 +84,18 @@ export default class BricksetClient implements BricksetApi {
     fields: Record<string, string> = {},
     timeoutMs = 60_000
   ): Promise<T> {
+    for (const pause of this.#retriesMs) {
+      try {
+        return await this.#request<T>(method, fields, timeoutMs)
+      } catch (error) {
+        if (!isTemporary(error)) throw error
+        await sleep(pause)
+      }
+    }
+    return this.#request<T>(method, fields, timeoutMs)
+  }
+
+  async #request<T>(method: string, fields: Record<string, string>, timeoutMs: number): Promise<T> {
     const response = await this.#fetch(`${BRICKSET_API_URL}/${method}`, {
       method: 'POST',
       headers: {
@@ -79,7 +106,10 @@ export default class BricksetClient implements BricksetApi {
       signal: AbortSignal.timeout(timeoutMs),
     })
     if (!response.ok) {
-      throw new BricksetError(`Brickset ${method} : HTTP ${response.status}`)
+      const message = `Brickset ${method} : HTTP ${response.status}`
+      throw response.status >= 500
+        ? new BricksetUnavailableError(message)
+        : new BricksetError(message)
     }
 
     const body = (await response.json()) as { status: string; message?: string } & T
