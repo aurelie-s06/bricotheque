@@ -150,8 +150,11 @@ test.group('Translations typed in the site', (group) => {
     assert.lengthOf(await toCheck(), 0)
     const healthy = await client.get('/admin/sante').loginAs(admin).withInertia()
     assert.equal(healthy.inertiaProps.translations.toCheck, 0)
-    assert.equal(healthy.inertiaProps.translations.latest[0].setNum, set.set_num)
-    assert.isTrue(healthy.inertiaProps.translations.latest[0].ok)
+    const progress = await client.get('/admin/traductions/suivi').loginAs(admin).withInertia()
+    progress.assertInertiaComponent('admin/translations_progress')
+    assert.equal(progress.inertiaProps.descriptions.done, 1)
+    assert.equal(progress.inertiaProps.latest[0].setNum, set.set_num)
+    assert.isTrue(progress.inertiaProps.latest[0].ok)
 
     await save('Une introduction. • Titre – Premier point • Autre – Second point &amp; fin')
     const [item] = await toCheck()
@@ -159,7 +162,8 @@ test.group('Translations typed in the site', (group) => {
     assert.sameMembers(item.issues, ['code', 'features'])
     const warned = await client.get('/admin/sante').loginAs(admin).withInertia()
     assert.equal(warned.inertiaProps.translations.status, 'warning')
-    assert.isFalse(warned.inertiaProps.translations.latest[0].ok)
+    const warnedProgress = await client.get('/admin/traductions/suivi').loginAs(admin).withInertia()
+    assert.isFalse(warnedProgress.inertiaProps.latest[0].ok)
   })
 
   test('a reported layout can be accepted, until a text changes', async ({ client, assert }) => {

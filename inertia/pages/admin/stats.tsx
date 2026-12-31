@@ -1,6 +1,7 @@
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
+import Meter from '~/components/meter'
 import BrickChart from '~/components/brick_chart'
 import { displaySetNum } from '~/lib/set_number'
 import { type InertiaProps } from '~/types'
@@ -19,6 +20,13 @@ type Props = InertiaProps<{
     minifigsOwned: number
     sharedWishlists: number
   }
+  catalogue: {
+    sets: number
+    minifigs: number
+    parts: { possible: number; ready: number; waiting: number; aheadPerNight: number }
+    pictures: number
+    descriptions: number
+  }
   signups: { month: string; value: number }[]
   top: {
     setsOwned: TopItem[]
@@ -35,8 +43,8 @@ const TOPS = [
   { key: 'minifigsWanted', title: 'admin.stats.topMinifigsWanted', sets: false },
 ] as const
 
-export default function AdminStats({ figures, signups, top }: Props) {
-  const { t, locale } = useI18n()
+export default function AdminStats({ figures, catalogue, signups, top }: Props) {
+  const { t, locale, formatNumber } = useI18n()
   // Same text on the server and in the browser: fixed time zone
   const monthFormat = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     month: 'long',
@@ -56,6 +64,7 @@ export default function AdminStats({ figures, signups, top }: Props) {
 
   return (
     <AdminShell title={t('admin.nav.stats')}>
+      <h2 className="brick-title brick-title--green">{t('admin.stats.members')}</h2>
       <AdminFigures figures={tiles.map(([label, value]) => ({ label: t(label), value }))} />
 
       <div className="admin-sections">
@@ -97,6 +106,38 @@ export default function AdminStats({ figures, signups, top }: Props) {
         ))}
       </div>
       <p className="text-muted">{t('admin.stats.note')}</p>
+
+      <section className="health-block" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title" className="brick-title brick-title--yellow">
+          {t('admin.health.catalogue')}
+        </h2>
+        <AdminFigures
+          figures={[
+            { label: t('admin.health.figures.sets'), value: catalogue.sets },
+            { label: t('admin.health.figures.minifigs'), value: catalogue.minifigs },
+            { label: t('admin.health.figures.pictures'), value: catalogue.pictures },
+            { label: t('admin.health.figures.descriptions'), value: catalogue.descriptions },
+          ]}
+        />
+        <div className="health-card">
+          <h3 className="health-card__title">{t('admin.health.partsTitle')}</h3>
+          <Meter
+            value={catalogue.parts.ready}
+            max={catalogue.parts.possible}
+            label={t('admin.health.partsMeter', {
+              done: formatNumber(catalogue.parts.ready),
+              total: formatNumber(catalogue.parts.possible),
+            })}
+          />
+          <dl className="health-card__facts">
+            <dt>{t('admin.health.figures.partsWaiting')}</dt>
+            <dd>{formatNumber(catalogue.parts.waiting)}</dd>
+          </dl>
+          <p className="text-muted">
+            {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
+          </p>
+        </div>
+      </section>
     </AdminShell>
   )
 }

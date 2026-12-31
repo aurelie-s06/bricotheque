@@ -1,13 +1,11 @@
-import { Fragment, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Form, Link } from '@adonisjs/inertia/react'
 import { CircleAlert, CircleCheck, CircleX, Server } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
-import AdminFigures from '~/components/admin_figures'
-import { displaySetNum } from '~/lib/set_number'
+import Meter from '~/components/meter'
 import { type InertiaProps } from '~/types'
 import { useI18n, type MessageKey } from '~/i18n'
-import TranslationsChart, { type TranslationDay } from '~/components/translations_chart'
 
 type CheckStatus = 'ok' | 'warning' | 'error'
 
@@ -44,40 +42,14 @@ type Props = InertiaProps<{
     keep: number
     next: string | null
   }
-  translations: {
-    status: CheckStatus
-    configured: boolean
-    total: number
-    left: number
-    deepl: { used: number; limit: number } | null
-    names: {
-      sets: { done: number; left: number }
-      minifigs: { done: number; left: number }
-    }
-    toCheck: number
-    perDay: TranslationDay[]
-    latest: {
-      id: number
-      setNum: string
-      name: string
-      url: string
-      translatedAt: string
-      ok: boolean
-    }[]
-  }
+  translations: { status: CheckStatus; configured: boolean; left: number; toCheck: number }
   quotas: {
+    deepl: { used: number; limit: number } | null
     brickset: { configured: boolean; used: number | null; limit: number }
     pictures: { used: number; limit: number }
     rebrickable: { configured: boolean }
     deeplPerNight: number
     history: Record<'deepl' | 'brickset' | 'pictures', QuotaDay[]>
-  }
-  catalogue: {
-    sets: number
-    minifigs: number
-    parts: { possible: number; ready: number; waiting: number; aheadPerNight: number }
-    pictures: number
-    descriptions: number
   }
   images: {
     status: CheckStatus
@@ -124,33 +96,6 @@ function StatusCard({
       </div>
       {children}
     </section>
-  )
-}
-
-/** A quota (or a progress): label, bar, percentage; a quota bar turns yellow then red near the end */
-function Meter({
-  value,
-  max,
-  label,
-  quota = false,
-}: {
-  value: number
-  max: number
-  label: string
-  quota?: boolean
-}) {
-  const percent = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
-  const tone = !quota ? 'progress' : percent >= 90 ? 'error' : percent >= 70 ? 'warning' : 'ok'
-  return (
-    <div className={`health-meter health-meter--${tone}`}>
-      <p className="health-meter__label">
-        <span>{label}</span>
-        <strong className="health-meter__percent">{percent} %</strong>
-      </p>
-      <div className="health-meter__track" aria-hidden="true">
-        <div className="health-meter__bar" style={{ width: `${percent}%` }} />
-      </div>
-    </div>
   )
 }
 
@@ -266,7 +211,6 @@ export default function AdminHealth({
   disk,
   translations,
   quotas,
-  catalogue,
   images,
   environment,
   logs,
@@ -277,7 +221,6 @@ export default function AdminHealth({
     t('admin.health.megabytes', { size: formatNumber(Math.round((bytes / 1024 / 1024) * 10) / 10) })
   const hours = Math.floor(environment.uptimeSeconds / 3600)
   const minutes = Math.floor((environment.uptimeSeconds % 3600) / 60)
-  const descriptionsAll = translations.total + translations.left
 
   return (
     <AdminShell title={t('admin.nav.health')}>
@@ -376,6 +319,36 @@ export default function AdminHealth({
             </p>
           </StatusCard>
 
+          <StatusCard id="images" title={t('admin.health.imagesTitle')} status={images.status}>
+            <p className="health-card__value">
+              {tc('admin.health.imagesBroken', images.broken.sets + images.broken.minifigs)}
+            </p>
+            <p className="text-muted">
+              {t('admin.health.imagesLastCheck', { date: when(images.check.lastCheck) })}
+            </p>
+            <p className="health-card__link">
+              <Link href="/admin/images">{t('admin.health.imagesLink')}</Link>
+            </p>
+          </StatusCard>
+
+          <StatusCard
+            id="translations"
+            title={t('admin.health.translations')}
+            status={translations.status}
+          >
+            <p className="health-card__value">
+              {tc('admin.health.translationsToCheck', translations.toCheck)}
+            </p>
+            <p className="text-muted">
+              {translations.configured
+                ? tc('admin.health.descriptionsLeft', translations.left)
+                : t('admin.health.translationsNoKey')}
+            </p>
+            <p className="health-card__link">
+              <Link href="/admin/traductions/suivi">{t('admin.health.translationsLink')}</Link>
+            </p>
+          </StatusCard>
+
           <section className="health-card" aria-labelledby="server-title">
             <div className="health-card__head">
               <Server size={20} aria-hidden="true" className="health-card__icon" />
@@ -404,14 +377,14 @@ export default function AdminHealth({
         <p className="text-muted">{t('admin.health.quotasLead')}</p>
         <div className="health-grid">
           <QuotaCard title={t('admin.health.deeplCard')} period={t('admin.health.perMonth')}>
-            {translations.deepl ? (
+            {quotas.deepl ? (
               <Meter
                 quota
-                value={translations.deepl.used}
-                max={translations.deepl.limit}
+                value={quotas.deepl.used}
+                max={quotas.deepl.limit}
                 label={t('admin.health.deeplQuota', {
-                  used: formatNumber(translations.deepl.used),
-                  limit: formatNumber(translations.deepl.limit),
+                  used: formatNumber(quotas.deepl.used),
+                  limit: formatNumber(quotas.deepl.limit),
                 })}
               />
             ) : (
@@ -461,178 +434,6 @@ export default function AdminHealth({
             <p className="health-card__value">{t('admin.health.rebrickableValue')}</p>
             <p className="text-muted">{t('admin.health.rebrickableHint')}</p>
           </QuotaCard>
-        </div>
-      </section>
-
-      <section className="health-block" aria-labelledby="catalogue-title">
-        <h2 id="catalogue-title" className="brick-title">
-          {t('admin.health.catalogue')}
-        </h2>
-        <AdminFigures
-          figures={[
-            { label: t('admin.health.figures.sets'), value: catalogue.sets },
-            { label: t('admin.health.figures.minifigs'), value: catalogue.minifigs },
-            { label: t('admin.health.figures.partsReady'), value: catalogue.parts.ready },
-            { label: t('admin.health.figures.partsWaiting'), value: catalogue.parts.waiting },
-            { label: t('admin.health.figures.pictures'), value: catalogue.pictures },
-            { label: t('admin.health.figures.descriptions'), value: catalogue.descriptions },
-          ]}
-        />
-        <div className="health-grid health-grid--two">
-          <div className="health-card">
-            <h3 className="health-card__title">{t('admin.health.partsTitle')}</h3>
-            <Meter
-              value={catalogue.parts.ready}
-              max={catalogue.parts.possible}
-              label={t('admin.health.partsMeter', {
-                done: formatNumber(catalogue.parts.ready),
-                total: formatNumber(catalogue.parts.possible),
-              })}
-            />
-            <p className="text-muted">
-              {t('admin.health.partsHint', { count: catalogue.parts.aheadPerNight })}
-            </p>
-          </div>
-          <StatusCard id="images" title={t('admin.health.imagesTitle')} status={images.status}>
-            <dl className="health-card__facts">
-              {(['sets', 'minifigs'] as const).map((kind) => (
-                <Fragment key={kind}>
-                  <dt>
-                    {t(
-                      kind === 'sets'
-                        ? 'admin.health.imagesBrokenSets'
-                        : 'admin.health.imagesBrokenMinifigs'
-                    )}
-                  </dt>
-                  <dd>
-                    {images.broken[kind] > 0 ? (
-                      <Link href={`/admin/images?type=${kind}&etat=broken`}>
-                        {formatNumber(images.broken[kind])}
-                      </Link>
-                    ) : (
-                      0
-                    )}
-                  </dd>
-                </Fragment>
-              ))}
-              <dt>{t('admin.health.imagesMissing')}</dt>
-              <dd>
-                {images.missing.sets + images.missing.minifigs > 0 ? (
-                  <Link
-                    href={`/admin/images?type=${images.missing.sets > 0 ? 'sets' : 'minifigs'}&etat=missing`}
-                  >
-                    {formatNumber(images.missing.sets + images.missing.minifigs)}
-                  </Link>
-                ) : (
-                  0
-                )}
-              </dd>
-            </dl>
-            <Meter
-              value={images.check.checked}
-              max={images.check.total}
-              label={t('admin.health.imagesChecked', {
-                done: formatNumber(images.check.checked),
-                total: formatNumber(images.check.total),
-              })}
-            />
-            <p className="text-muted">
-              {t('admin.health.imagesLastCheck', { date: when(images.check.lastCheck) })}
-            </p>
-            <p className="health-card__link">
-              <Link href="/admin/images">{t('admin.health.imagesLink')}</Link>
-            </p>
-          </StatusCard>
-        </div>
-      </section>
-
-      <section className="health-block" aria-labelledby="translations-title">
-        <h2 id="translations-title" className="brick-title brick-title--red">
-          <span>
-            {t('admin.health.translations')}
-            <span className="health-block__state">
-              {' · '}
-              {t(`admin.health.status.${translations.status}` as MessageKey)}
-            </span>
-          </span>
-        </h2>
-        {!translations.configured && (
-          <p className="text-muted">{t('admin.health.translationsNoKey')}</p>
-        )}
-        <div className="health-grid health-grid--two">
-          <div className="health-card">
-            <h3 className="health-card__title">{t('admin.health.descriptionsTitle')}</h3>
-            <Meter
-              value={translations.total}
-              max={descriptionsAll}
-              label={t('admin.health.descriptionsMeter', {
-                done: formatNumber(translations.total),
-                total: formatNumber(descriptionsAll),
-              })}
-            />
-            {translations.total > 0 && (
-              <p className="text-muted">
-                {translations.toCheck > 0 ? (
-                  <Link href="/admin/traductions?statut=check">
-                    {tc('admin.health.translationsToCheck', translations.toCheck)}
-                  </Link>
-                ) : (
-                  t('admin.health.translationsOk')
-                )}
-              </p>
-            )}
-          </div>
-
-          <div className="health-card">
-            <h3 className="health-card__title">{t('admin.health.namesTitle')}</h3>
-            {(['sets', 'minifigs'] as const).map((kind) => {
-              const { done, left } = translations.names[kind]
-              return (
-                <Meter
-                  key={kind}
-                  value={done}
-                  max={done + left}
-                  label={t(
-                    kind === 'sets' ? 'admin.health.namesSets' : 'admin.health.namesMinifigs',
-                    { done: formatNumber(done), total: formatNumber(done + left) }
-                  )}
-                />
-              )
-            })}
-          </div>
-
-          <div className="health-card health-card--span">
-            <div className="health-card__head">
-              <h3 className="health-card__title">{t('admin.health.perDayTitle')}</h3>
-              <span className="health-card__tag">{t('admin.health.perDayPeriod')}</span>
-            </div>
-            <TranslationsChart days={translations.perDay} />
-          </div>
-
-          {translations.latest.length > 0 && (
-            <div className="health-card health-card--span">
-              <h3 className="health-card__title">{t('admin.health.translationsLatest')}</h3>
-              <ul className="health-latest">
-                {translations.latest.map((set) => (
-                  <li key={set.id}>
-                    <Link href={set.url}>
-                      <span className="health-latest__number">{displaySetNum(set.setNum)}</span>{' '}
-                      {set.name}
-                    </Link>
-                    <span className="text-muted">
-                      {formatDateTime(set.translatedAt)}
-                      {!set.ok && <strong> · {t('admin.translations.filter.check')}</strong>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="health-card__link">
-                <Link href="/admin/traductions?statut=done">
-                  {t('admin.health.translationsAll')}
-                </Link>
-              </p>
-            </div>
-          )}
         </div>
       </section>
 

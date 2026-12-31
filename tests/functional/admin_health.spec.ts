@@ -93,12 +93,16 @@ test.group('Back office: site health', (group) => {
     assert.include(quota.flashMessages().info, '58')
   })
 
-  test('shows the quotas of the keys and the parts lists', async ({ client, assert }) => {
+  test('shows the quotas of the keys, and the parts lists in the statistics', async ({
+    client,
+    assert,
+  }) => {
     const admin = await createAdmin()
     SiteHealth.bricksetFactory = () => new FakeBricksetApi([], 37)
-    const before = await client.get('/admin/sante').loginAs(admin).withInertia()
-    assert.equal(before.inertiaProps.quotas.brickset.used, 37)
-    assert.isTrue(before.inertiaProps.quotas.brickset.configured)
+    const health = await client.get('/admin/sante').loginAs(admin).withInertia()
+    assert.equal(health.inertiaProps.quotas.brickset.used, 37)
+    assert.isTrue(health.inertiaProps.quotas.brickset.configured)
+    const before = await client.get('/admin/statistiques').loginAs(admin).withInertia()
 
     const theme = 999_001
     await db.table('themes').insert({ id: theme, name: 'Health', slug: 'health' })
@@ -124,7 +128,7 @@ test.group('Back office: site health', (group) => {
         set('99103', {}),
       ])
 
-    const after = await client.get('/admin/sante').loginAs(admin).withInertia()
+    const after = await client.get('/admin/statistiques').loginAs(admin).withInertia()
     const parts = after.inertiaProps.catalogue.parts
     const old = before.inertiaProps.catalogue.parts
     assert.equal(after.inertiaProps.catalogue.sets - before.inertiaProps.catalogue.sets, 3)
@@ -214,6 +218,8 @@ test.group('Back office: site health', (group) => {
     assert.equal(images.broken.sets - before.inertiaProps.images.broken.sets, 1)
     assert.equal(images.missing.sets - before.inertiaProps.images.missing.sets, 1)
     assert.equal(images.status, 'warning')
+    const list = await client.get('/admin/images').loginAs(admin).withInertia()
+    assert.deepEqual(list.inertiaProps.counts, { broken: images.broken, missing: images.missing })
   })
 
   test('shows the backups of the database', async ({ client, assert }) => {

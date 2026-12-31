@@ -16,7 +16,7 @@ import DbBackup, { BACKUP_EVERY, KEEP_BACKUPS } from '#services/admin/db_backup'
 import QuotaHistory from '#services/admin/quota_history'
 import { PARTS_AHEAD_PER_NIGHT } from '#services/rebrickable/set_parts_importer'
 
-/** Days of the "translations per day" chart of the health page */
+/** Days of the "translations per day" chart of the translations */
 export const TRANSLATION_DAYS = 30
 
 export type CheckStatus = 'ok' | 'warning' | 'error'
@@ -142,8 +142,21 @@ export default class SiteHealth {
     }
   }
 
-  /** French descriptions: layout check, and the latest translated sets */
+  /** French descriptions: is the nightly translation on, what is left or to check */
   static async translations() {
+    const toCheck = await TranslationCheck.setsToCheck()
+    const configured = NightlyTranslator.isConfigured()
+    const status: CheckStatus = toCheck.length > 0 || !configured ? 'warning' : 'ok'
+    const [{ left }] = await db
+      .from('sets')
+      .where('description', '<>', '')
+      .where((query) => query.whereNull('description_fr').orWhere('description_fr', ''))
+      .count('* as left')
+    return { status, configured, left: Number(left), toCheck: toCheck.length }
+  }
+
+  /** Progress of the translations: descriptions, names, days and latest sets */
+  static async translationsProgress() {
     const toCheck = new Set(await TranslationCheck.setsToCheck())
     const translated = () =>
       db.from('sets').where('description', '<>', '').where('description_fr', '<>', '')
@@ -154,8 +167,6 @@ export default class SiteHealth {
       .orderBy('id', 'desc')
       .limit(TRANSLATIONS_SHOWN)
       .select('id', 'set_num', 'slug', 'name', 'description_fr_translated_at')
-    const configured = NightlyTranslator.isConfigured()
-    const status: CheckStatus = toCheck.size > 0 || !configured ? 'warning' : 'ok'
     const [{ left }] = await db
       .from('sets')
       .where('description', '<>', '')
@@ -167,12 +178,8 @@ export default class SiteHealth {
       return Number(row.done)
     }
     return {
-      status,
-      configured,
-      total: Number(total),
-      left: Number(left),
-      /** Free DeepL quota of the month (descriptions) */
-      deepl: await NightlyTranslator.usage(),
+      configured: NightlyTranslator.isConfigured(),
+      descriptions: { done: Number(total), left: Number(left) },
       /** French names, translated in Claude Code sessions */
       names: {
         sets: { done: await namesDone('sets'), left: namesLeft.sets },
@@ -224,10 +231,9 @@ export default class SiteHealth {
 
   /**
    * Daily or monthly quotas of the API keys, saved in their history. Brickset
-   * is asked how many calls were used today (that call is not counted);
-   * DeepL is given by translations() or asked here.
+   * is asked how many calls were used today (that call is not counted).
    */
-  static async quotas(deepl?: { used: number; limit: number } | null) {
+  static async quotas() {
     const bricksetKey = Boolean(this.bricksetFactory ?? env.get('BRICKSET_API_KEY')?.release())
     let bricksetUsed: number | null = null
     // In the tests, no real call to Brickset
@@ -241,13 +247,15 @@ export default class SiteHealth {
     }
     const bricksetLimit = env.get('BRICKSET_DAILY_LIMIT') ?? 100
     const pictures = { used: await SetGallery.fetchedToday(), limit: SetGallery.dailyLimit() }
-    const deeplUsage = deepl === undefined ? await NightlyTranslator.usage() : deepl
+    const deepl = await NightlyTranslator.usage()
 
-    if (deeplUsage) await QuotaHistory.record('deepl', deeplUsage.used, deeplUsage.limit)
+    if (deepl) await QuotaHistory.record('deepl', deepl.used, deepl.limit)
     if (bricksetUsed !== null) await QuotaHistory.record('brickset', bricksetUsed, bricksetLimit)
     await QuotaHistory.record('pictures', pictures.used, pictures.limit)
 
     return {
+      /** Free DeepL quota of the month (descriptions) */
+      deepl,
       brickset: { configured: bricksetKey, used: bricksetUsed, limit: bricksetLimit },
       /** Additional pictures: part of the Brickset quota kept for them */
       pictures,

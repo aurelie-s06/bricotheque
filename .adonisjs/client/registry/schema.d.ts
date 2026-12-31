@@ -1295,6 +1295,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['index']>>>
     }
   }
+  'admin.translations.progress': {
+    methods: ["GET","HEAD"]
+    pattern: '/admin/traductions/suivi'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['progress']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['progress']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/translations_controller').default['progress']>>>
+    }
+  }
   'admin.translations.update': {
     methods: ["PUT"]
     pattern: '/admin/traductions/:id'

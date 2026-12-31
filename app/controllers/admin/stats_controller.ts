@@ -1,6 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
+import SiteHealth from '#services/admin/site_health'
 import { minifigPath, setPath } from '#helpers/urls'
 
 const TOP = 5
@@ -76,7 +77,7 @@ async function signupsByMonth(today: DateTime) {
 }
 
 /**
- * Back office: figures about the members and their collections.
+ * Back office: figures about the members, their collections and the catalogue.
  */
 export default class StatsController {
   /** GET /admin/statistiques */
@@ -95,6 +96,7 @@ export default class StatsController {
         minifigsOwned: await total(db.from('user_minifigs').where('status', 'owned')),
         sharedWishlists: await total(db.from('users').whereNotNull('wishlist_share_token')),
       },
+      catalogue: await SiteHealth.catalogue(),
       signups: await signupsByMonth(today),
       top: {
         setsOwned: await topSets('owned'),

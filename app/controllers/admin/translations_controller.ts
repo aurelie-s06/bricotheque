@@ -5,6 +5,7 @@ import db from '@adonisjs/lucid/services/db'
 import BrickSet from '#models/brick_set'
 import { parseLocked, serializeLocked } from '#services/catalogue/locked_fields'
 import CatalogueFilter from '#services/admin/catalogue_filter'
+import SiteHealth from '#services/admin/site_health'
 import { sha1 } from '#services/translation/description_translator'
 import TranslationCheck, { checkedHash, setIssues } from '#services/translation/translation_check'
 import { nowForSql } from '#services/rebrickable/bulk'
@@ -114,6 +115,11 @@ export default class TranslationsController {
         perPage: result.perPage,
       },
     })
+  }
+
+  /** GET /admin/traductions/suivi: progress, translations per day, latest sets */
+  async progress({ inertia }: HttpContext) {
+    return inertia.render('admin/translations_progress', await SiteHealth.translationsProgress())
   }
 
   /** PUT /admin/traductions/:id: saves the English text (if changed) and the French one */

@@ -21,7 +21,7 @@ export default class HealthController {
   async index({ inertia, request }: HttpContext) {
     const showIdle = request.input('tout') === '1'
     // The checks do not depend on each other: all at once
-    const [cron, imports, database, backups, disk, translations, catalogue, images, logs] =
+    const [cron, imports, database, backups, disk, translations, quotas, images, logs] =
       await Promise.all([
         SiteHealth.cron(),
         SiteHealth.imports(),
@@ -29,7 +29,7 @@ export default class HealthController {
         SiteHealth.backups(),
         SiteHealth.disk(),
         SiteHealth.translations(),
-        SiteHealth.catalogue(),
+        SiteHealth.quotas(),
         SiteHealth.images(),
         Promise.all([
           SiteHealth.readLog('jobs', { showIdle }),
@@ -44,8 +44,7 @@ export default class HealthController {
       backups,
       disk,
       translations,
-      quotas: await SiteHealth.quotas(translations.deepl),
-      catalogue,
+      quotas,
       images,
       environment: SiteHealth.environment(),
       logs,

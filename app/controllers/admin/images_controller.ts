@@ -8,7 +8,7 @@ import Minifig from '#models/minifig'
 import CatalogueFilter from '#services/admin/catalogue_filter'
 import { describeTranslation } from '#controllers/admin/translations_controller'
 import ImageUrlCheck from '#services/admin/image_url_check'
-import ImageHealth from '#services/admin/image_health'
+import SiteHealth from '#services/admin/site_health'
 import ImageCheckJob from '#services/jobs/image_check_job'
 import Job from '#models/job'
 import { backWithErrors } from '#helpers/form_errors'
@@ -88,12 +88,15 @@ export default class ImagesController {
       (await ImageCheckJob.current()) ??
       (await Job.query().where('type', 'images').orderBy('id', 'desc').first())
 
+    const { broken, missing, check } = await SiteHealth.images()
+
     return inertia.render('admin/images', {
       kind,
+      counts: { broken, missing },
       state,
       filters: filter.toProps(),
       check: {
-        ...(await ImageHealth.summary()),
+        ...check,
         job: job && {
           status: job.status,
           progress: job.progress,

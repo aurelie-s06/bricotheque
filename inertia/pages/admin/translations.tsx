@@ -2,6 +2,7 @@ import { Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
+import TranslationsTabs from '~/components/translations_tabs'
 import TranslationForm, { type TranslationItem } from '~/components/translation_form'
 import AdminFilters, { type AdminFilterValues } from '~/components/admin_filters'
 import Pagination, { type PaginationData } from '~/components/pagination'
@@ -39,6 +40,7 @@ export default function AdminTranslations({ filter, filters, counts, items, pagi
 
   return (
     <AdminShell title={t('admin.nav.translations')}>
+      <TranslationsTabs />
       <p className="text-muted">{t('admin.translations.lead')}</p>
 
       <AdminFigures

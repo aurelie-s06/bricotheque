@@ -1,6 +1,7 @@
 import { Form, Link } from '@adonisjs/inertia/react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
+import AdminFigures from '~/components/admin_figures'
 import ImageUrlForm, { type AdminImageItem } from '~/components/image_url_form'
 import AdminFilters, { type AdminFilterValues } from '~/components/admin_filters'
 import Pagination, { type PaginationData } from '~/components/pagination'
@@ -10,6 +11,7 @@ import { useI18n } from '~/i18n'
 type Props = InertiaProps<{
   kind: 'sets' | 'minifigs'
   state: '' | 'missing' | 'broken'
+  counts: Record<'broken' | 'missing', { sets: number; minifigs: number }>
   filters: AdminFilterValues
   items: AdminImageItem[]
   pagination: PaginationData
@@ -76,7 +78,15 @@ function CheckPanel({ check }: { check: Props['check'] }) {
   )
 }
 
-export default function AdminImages({ kind, state, filters, items, pagination, check }: Props) {
+export default function AdminImages({
+  kind,
+  state,
+  counts,
+  filters,
+  items,
+  pagination,
+  check,
+}: Props) {
   const { t, tc } = useI18n()
   const { q, theme } = filters
   const query: Record<string, string> = {
@@ -87,6 +97,20 @@ export default function AdminImages({ kind, state, filters, items, pagination, c
   return (
     <AdminShell title={t('admin.nav.images')}>
       <p className="text-muted">{t('admin.image.lead')}</p>
+      <AdminFigures
+        figures={(
+          [
+            ['admin.health.imagesBrokenSets', 'broken', 'sets'],
+            ['admin.health.imagesBrokenMinifigs', 'broken', 'minifigs'],
+            ['admin.health.imagesMissingSets', 'missing', 'sets'],
+            ['admin.health.imagesMissingMinifigs', 'missing', 'minifigs'],
+          ] as const
+        ).map(([label, etat, type]) => ({
+          label: t(label),
+          value: counts[etat][type],
+          href: `/admin/images?${new URLSearchParams({ type, etat })}`,
+        }))}
+      />
       <CheckPanel check={check} />
       <nav className="tabs" aria-label={t('admin.image.tabs')}>
         <ul className="tabs__list">

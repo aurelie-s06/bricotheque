@@ -304,6 +304,9 @@ router
       .where('id', router.matchers.number())
     router.get('traductions', [controllers.admin.Translations, 'index']).as('admin.translations')
     router
+      .get('traductions/suivi', [controllers.admin.Translations, 'progress'])
+      .as('admin.translations.progress')
+    router
       .put('traductions/:id', [controllers.admin.Translations, 'update'])
       .as('admin.translations.update')
     router
