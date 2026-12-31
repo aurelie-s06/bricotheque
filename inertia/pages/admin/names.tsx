@@ -43,10 +43,12 @@ function NameRow({ kind, item }: { kind: Kind; item: NameItem }) {
   const { t } = useI18n()
   const fieldId = `name-${kind}-${item.id}`
 
-  /** Copies the English name, to paste it into a translator */
+  const number = kind === 'sets' ? displaySetNum(item.number) : item.number
+
+  /** Copies the number and the English name ("75192 Millennium Falcon"), to look for the French one */
   async function copyEnglish() {
     try {
-      await navigator.clipboard.writeText(item.name)
+      await navigator.clipboard.writeText(`${number} ${item.name}`)
       notify(t('admin.names.copied'))
     } catch {
       notify(t('admin.translations.copyFailed'), 'error')
@@ -69,9 +71,7 @@ function NameRow({ kind, item }: { kind: Kind; item: NameItem }) {
           return (
             <>
               <div className="name-row__english">
-                <Link href={item.url}>
-                  {kind === 'sets' ? displaySetNum(item.number) : item.number}
-                </Link>
+                <Link href={item.url}>{number}</Link>
                 <label htmlFor={fieldId}>
                   <span className="visually-hidden">{t('admin.names.fieldLabel')} </span>
                   <span lang="en">{item.name}</span>

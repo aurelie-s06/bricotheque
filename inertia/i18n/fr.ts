@@ -111,7 +111,7 @@ const fr = {
   'admin.names.none': 'Aucun nom dans cette liste.',
   'admin.names.fieldLabel': 'Nom français de',
   'admin.names.copy': 'Copier',
-  'admin.names.copied': 'Nom anglais copié',
+  'admin.names.copied': 'Numéro et nom anglais copiés',
   'admin.names.save': 'Enregistrer',
   'admin.names.stillEnglish_one': '{count} nom est resté en anglais',
   'admin.names.stillEnglish_other': '{count} noms sont restés en anglais',
