@@ -1,10 +1,12 @@
 import { Form, Link } from '@adonisjs/inertia/react'
+import { Copy } from 'lucide-react'
 import AppLayout from '~/layouts/app'
 import AdminShell from '~/components/admin_shell'
 import AdminFigures from '~/components/admin_figures'
 import AdminFilters, { type AdminFilterValues } from '~/components/admin_filters'
 import Pagination, { type PaginationData } from '~/components/pagination'
 import TranslationsTabs from '~/components/translations_tabs'
+import { notify } from '~/lib/notify'
 import { displaySetNum } from '~/lib/set_number'
 import { type InertiaProps } from '~/types'
 import { useI18n } from '~/i18n'
@@ -40,6 +42,17 @@ const hrefOf = (query: Record<string, string>) => `${PATH}?${new URLSearchParams
 function NameRow({ kind, item }: { kind: Kind; item: NameItem }) {
   const { t } = useI18n()
   const fieldId = `name-${kind}-${item.id}`
+
+  /** Copies the English name, to paste it into a translator */
+  async function copyEnglish() {
+    try {
+      await navigator.clipboard.writeText(item.name)
+      notify(t('admin.names.copied'))
+    } catch {
+      notify(t('admin.translations.copyFailed'), 'error')
+    }
+  }
+
   return (
     <li>
       <Form
@@ -64,6 +77,10 @@ function NameRow({ kind, item }: { kind: Kind; item: NameItem }) {
                   <span lang="en">{item.name}</span>
                 </label>
               </div>
+              <button type="button" className="btn btn--secondary btn--sm" onClick={copyEnglish}>
+                <Copy size={16} aria-hidden="true" /> {t('admin.names.copy')}
+                <span className="visually-hidden"> {item.name}</span>
+              </button>
               <div className="name-row__french">
                 <input
                   id={fieldId}

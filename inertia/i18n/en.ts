@@ -110,6 +110,8 @@ const en: Record<keyof typeof fr, string> = {
     'Names that are empty or identical to the English one. If a name has no translation (Batman, Kai…), save it as it is: it leaves the list.',
   'admin.names.none': 'No name in this list.',
   'admin.names.fieldLabel': 'French name of',
+  'admin.names.copy': 'Copy',
+  'admin.names.copied': 'English name copied',
   'admin.names.save': 'Save',
   'admin.names.stillEnglish_one': '{count} name is still in English',
   'admin.names.stillEnglish_other': '{count} names are still in English',

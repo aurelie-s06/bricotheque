@@ -110,6 +110,8 @@ const fr = {
     'Noms vides ou identiques à l’anglais. Si un nom ne se traduit pas (Batman, Kai…), enregistre-le tel quel : il sort de la liste.',
   'admin.names.none': 'Aucun nom dans cette liste.',
   'admin.names.fieldLabel': 'Nom français de',
+  'admin.names.copy': 'Copier',
+  'admin.names.copied': 'Nom anglais copié',
   'admin.names.save': 'Enregistrer',
   'admin.names.stillEnglish_one': '{count} nom est resté en anglais',
   'admin.names.stillEnglish_other': '{count} noms sont restés en anglais',
