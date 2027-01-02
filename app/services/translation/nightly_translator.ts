@@ -9,7 +9,7 @@ import { sha1 } from '#services/translation/description_translator'
  * enough to use the whole free quota, the margin stops the run before it
  */
 export const DEFAULT_PER_NIGHT = 400
-/** Characters of the monthly quota never used (one long description) */
+/** Characters of the free quota never used (one long description) */
 const SAFETY_MARGIN = 3_000
 /** The text itself is refused: the next ones can still work */
 const TEXT_ERRORS = [400, 413]
@@ -31,7 +31,7 @@ export default class NightlyTranslator {
     return Boolean(this.apiFactory ?? env.get('DEEPL_API_KEY')?.release())
   }
 
-  /** Characters used this month on the free quota; null without a key or when DeepL does not answer */
+  /** Characters used so far on the free quota (a total, never reset); null without a key or when DeepL does not answer */
   static async usage(): Promise<{ used: number; limit: number } | null> {
     if (!this.isConfigured()) return null
     try {
@@ -57,7 +57,9 @@ export default class NightlyTranslator {
 
     for (const set of await this.#candidates(limit)) {
       if (used + stats.characters + set.description.length > quota - SAFETY_MARGIN) {
-        onWarning('Quota gratuit DeepL du mois presque atteint : la suite le mois prochain')
+        onWarning(
+          'Quota gratuit DeepL presque épuisé (il ne se renouvelle pas) : plus de traduction automatique'
+        )
         break
       }
       try {

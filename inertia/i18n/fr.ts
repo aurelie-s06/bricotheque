@@ -265,9 +265,9 @@ const fr = {
   'admin.health.uptimeLabel': 'En ligne',
   'admin.health.quotas': 'Quotas des clés d’API',
   'admin.health.quotasLead':
-    'Ce que chaque clé a déjà utilisé. Les compteurs repartent à zéro tout seuls.',
+    'Ce que chaque clé a déjà utilisé. Les compteurs Brickset repartent à zéro chaque jour ; celui de DeepL est un total, qui ne se renouvelle pas.',
   'admin.health.perDay': 'par jour',
-  'admin.health.perMonth': 'par mois',
+  'admin.health.inTotal': 'en tout',
   'admin.health.noQuota': 'sans quota',
   'admin.health.deeplCard': 'DeepL · descriptions',
   'admin.health.deeplPerNight': '{count} descriptions traduites au plus chaque nuit.',

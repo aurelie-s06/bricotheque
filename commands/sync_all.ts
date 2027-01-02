@@ -102,7 +102,7 @@ export default class SyncAll extends BaseCommand {
           this.logger.warning(message)
         )
         this.logger.success(
-          `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés ce mois-ci`
+          `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés en tout`
         )
       } catch (error) {
         this.#fail(`Traductions en échec : ${(error as Error).message}`)

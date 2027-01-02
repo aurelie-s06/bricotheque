@@ -263,9 +263,10 @@ const en: Record<keyof typeof fr, string> = {
   'admin.health.overview': 'Site status',
   'admin.health.uptimeLabel': 'Up',
   'admin.health.quotas': 'API key quotas',
-  'admin.health.quotasLead': 'What each key has already used. The counters reset on their own.',
+  'admin.health.quotasLead':
+    'What each key has already used. The Brickset counters reset each day; the DeepL one is a total, never reset.',
   'admin.health.perDay': 'per day',
-  'admin.health.perMonth': 'per month',
+  'admin.health.inTotal': 'in total',
   'admin.health.noQuota': 'no quota',
   'admin.health.deeplCard': 'DeepL · descriptions',
   'admin.health.deeplPerNight': 'At most {count} descriptions translated each night.',

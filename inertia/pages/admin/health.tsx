@@ -376,7 +376,7 @@ export default function AdminHealth({
         </h2>
         <p className="text-muted">{t('admin.health.quotasLead')}</p>
         <div className="health-grid">
-          <QuotaCard title={t('admin.health.deeplCard')} period={t('admin.health.perMonth')}>
+          <QuotaCard title={t('admin.health.deeplCard')} period={t('admin.health.inTotal')}>
             {quotas.deepl ? (
               <Meter
                 quota

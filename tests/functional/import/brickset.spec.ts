@@ -254,8 +254,10 @@ test.group('import:brickset command', (group) => {
     const second = await ace.create(ImportBrickset, ['--resume', '--refresh'])
     await second.exec()
     second.assertSucceeded()
-    second.assertLogMatches(/Reprise à l'année 2025, page 1/)
-    assert.equal(api.calls[0].year, '2025')
+    // The import starts from next year: two calls later, last year
+    const resumed = new Date().getUTCFullYear() - 1
+    second.assertLogMatches(new RegExp(`Reprise à l'année ${resumed}, page 1`))
+    assert.equal(api.calls[0].year, String(resumed))
 
     const runs = await ImportRun.query().where('source', 'brickset').orderBy('id')
     assert.deepEqual(

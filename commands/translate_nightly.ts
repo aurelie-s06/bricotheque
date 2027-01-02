@@ -8,7 +8,7 @@ import NightlyTranslator from '#services/translation/nightly_translator'
  */
 export default class TranslateNightly extends BaseCommand {
   static commandName = 'translate:nightly'
-  static description = 'Translate a few descriptions into French with DeepL (free monthly quota)'
+  static description = 'Translate a few descriptions into French with DeepL (free quota)'
   static options: CommandOptions = { startApp: true }
 
   @flags.number({ description: 'Translate at most N descriptions' })
@@ -20,7 +20,7 @@ export default class TranslateNightly extends BaseCommand {
         this.logger.warning(message)
       )
       this.logger.success(
-        `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés ce mois-ci`
+        `Traductions DeepL : ${stats.translated} set(s), ${stats.used + stats.characters} / ${stats.limit} caractères utilisés en tout`
       )
     } catch (error) {
       this.logger.error(`Traductions en échec : ${(error as Error).message}`)

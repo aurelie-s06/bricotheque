@@ -23,7 +23,7 @@ const percentOf = (used: number, quota: number) =>
 /**
  * Email to the administrators after the nightly update when something
  * failed, or when a quota went past 90 %. A quota is announced once: not
- * again while it stays above (DeepL counts the whole month).
+ * again while it stays above (DeepL counts a total, never reset).
  */
 export default class SiteAlerts {
   /** Quotas that went past the limit today (they were below yesterday) */
@@ -46,13 +46,7 @@ export default class SiteAlerts {
       const percent = percentOf(Number(current.used), Number(current.quota))
       if (percent < QUOTA_ALERT_PERCENT) continue
       const before = find(source, yesterday)
-      // DeepL starts again each month: the 1st, yesterday does not count
-      const sameMonth = source !== 'deepl' || now.day !== 1
-      if (
-        before &&
-        sameMonth &&
-        percentOf(Number(before.used), Number(before.quota)) >= QUOTA_ALERT_PERCENT
-      ) {
+      if (before && percentOf(Number(before.used), Number(before.quota)) >= QUOTA_ALERT_PERCENT) {
         continue
       }
       alerts.push({

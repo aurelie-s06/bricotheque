@@ -234,7 +234,7 @@ export default class SiteHealth {
   }
 
   /**
-   * Daily or monthly quotas of the API keys, saved in their history. Brickset
+   * Quotas of the API keys, saved in their history. Brickset
    * is asked how many calls were used today (that call is not counted).
    */
   static async quotas() {
@@ -258,7 +258,7 @@ export default class SiteHealth {
     await QuotaHistory.record('pictures', pictures.used, pictures.limit)
 
     return {
-      /** Free DeepL quota of the month (descriptions) */
+      /** Free DeepL quota, a total never reset (descriptions) */
       deepl,
       brickset: { configured: bricksetKey, used: bricksetUsed, limit: bricksetLimit },
       /** Additional pictures: part of the Brickset quota kept for them */

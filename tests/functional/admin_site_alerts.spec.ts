@@ -56,4 +56,11 @@ test.group('Back office: alerts after the nightly update', (group) => {
     await QuotaHistory.record('brickset', 99, 100, tomorrow)
     assert.deepEqual(await SiteAlerts.quotas(tomorrow), [])
   })
+
+  test('the DeepL quota is a total: not announced again on the 1st', async ({ assert }) => {
+    const first = DateTime.utc(2027, 1, 1, 3)
+    await QuotaHistory.record('deepl', 950_000, 1_000_000, first.minus({ days: 1 }))
+    await QuotaHistory.record('deepl', 990_000, 1_000_000, first)
+    assert.deepEqual(await SiteAlerts.quotas(first), [])
+  })
 })

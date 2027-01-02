@@ -34,8 +34,8 @@ const unescapeXml = (text: string) =>
     .replace(/&amp;/g, '&')
 
 /**
- * DeepL API Free (the key ends with ":fx"): a number of characters each
- * month, then DeepL refuses the calls. Nothing is ever charged.
+ * DeepL API Free (the key ends with ":fx"): a number of characters in
+ * all (never reset), then DeepL refuses the calls. Nothing is ever charged.
  */
 export default class DeeplApi implements DeeplTranslationApi {
   #key: string
@@ -117,7 +117,7 @@ export default class DeeplApi implements DeeplTranslationApi {
     if (!response.ok) {
       const reason =
         response.status === 456
-          ? 'quota gratuit du mois atteint'
+          ? 'quota gratuit épuisé'
           : response.status === 403
             ? 'clé refusée'
             : `erreur ${response.status}`
